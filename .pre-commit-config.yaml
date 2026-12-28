@@ -1,0 +1,18 @@
+# Git pre-commit hooks — enforces the Google-style-aligned ruff ruleset
+# configured in pyproject.toml ([tool.ruff] / [tool.ruff.lint]).
+#
+#   pre-commit install        # install the hook into .git/hooks
+#   pre-commit run --all-files  # check the whole tree (what CI runs)
+#
+# Notes:
+#   * The ruff *lint* hook auto-fixes safe issues (import order, pyupgrade) and
+#     fails with `--exit-non-zero-on-fix` so the commit stops if anything
+#     changed. The `ruff-format` hook enforces Google-style formatting
+#     (80-column, double quotes) — see pyproject.toml [tool.ruff.format].
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.16.1
+    hooks:
+      - id: ruff
+        args: [--fix, --exit-non-zero-on-fix]
+      - id: ruff-format

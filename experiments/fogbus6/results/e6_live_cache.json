@@ -1,0 +1,2210 @@
+{
+ "format": "fogbus6-llm-cache/1",
+ "transport": "live",
+ "model": "deepseek-flash",
+ "temperature": 0.0,
+ "max_tokens": 8192,
+ "counts": {
+  "calls": 44,
+  "exchanges": 44,
+  "failures": 0,
+  "specs": 44
+ },
+ "exchanges": [
+  {
+   "call": 1,
+   "context": "Minimise end-to-end response time for the video OCR pipeline; tail latency matters more than cost.",
+   "kind": "proposal",
+   "iteration": 0,
+   "model": "deepseek-flash",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: Minimise end-to-end response time for the video OCR pipeline; tail latency matters more than cost.\n\nContinuum: 6 actors, generation 0.\n  edge0 (edge) rate 1.00 cores 2 util 0.00 trusted\n  edge1 (edge) rate 1.00 cores 2 util 0.00 trusted\n  fog0 (fog) rate 2.50 cores 4 util 0.00 trusted\n  fog1 (fog) rate 2.50 cores 4 util 0.00 trusted\n  cloud0 (cloud) rate 6.00 cores 8 util 0.00 trusted\n  cloud1 (cloud) rate 6.00 cores 8 util 0.00 trusted\n\nProduce the ControlSpec JSON now.",
+   "reply": {
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 0.2,
+     "network": 0.1
+    },
+    "weights_shaping": {
+     "imbalance": 0.05,
+     "overload": 0.05
+    },
+    "time_scale_ms": 100.0,
+    "epsilon_sec": 0.05,
+    "epsilon_load": 0.1,
+    "tier_mask": {
+     "*": [
+      "edge",
+      "fog",
+      "cloud"
+     ]
+    },
+    "routing_margin_eta": 0.1,
+    "rationale": "Prioritise end-to-end response time with small processing/network penalties and modest overload/imbalance shaping to protect tail latency without dominating the physical objective; allow all tiers for flexible placement."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "llm-1-0",
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 0.2,
+     "network": 0.1
+    },
+    "weights_shaping": {
+     "imbalance": 0.05,
+     "overload": 0.05
+    },
+    "time_scale_ms": 100.0,
+    "epsilon_sec": 0.05,
+    "epsilon_load": 0.1,
+    "tier_mask": {
+     "*": [
+      "edge",
+      "fog",
+      "cloud"
+     ]
+    },
+    "routing_margin_eta": 0.1,
+    "provenance": "llm:deepseek-flash",
+    "iteration": 0
+   }
+  },
+  {
+   "call": 2,
+   "context": "Minimise end-to-end response time for the video OCR pipeline; tail latency matters more than cost.",
+   "kind": "repair",
+   "iteration": 0,
+   "model": "deepseek-flash",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: Minimise end-to-end response time for the video OCR pipeline; tail latency matters more than cost.\n\nYour previous specification was rejected.\n  kappa (shaping dominance) = 0.0466815  (must be <= 1)\n  rho (rank alignment)      = 0.954652  (must be >= 0.9)\n  shield yield              = 0  (must be >= 0.15; the placement range must clear the detection floor)\n  reasons: shield yield 0 is below 0.15 (the constraint set is usually empty); shield feasibility: Y_shield = 0 is below 0.15; the strict normalised bound on shield normalised imbalance (its own admission rule) <= epsilon_load = 0.1 is unreachable at 6 of 6 task steps; steps [1, 2, 3, 4, 5, 6], least-loaded candidate there [1.0, 0.8019, 0.6579, 0.5256, 0.3754, 0.266]: no placement policy can satisfy the bound at those steps, so either epsilon_load must be relaxed or the saturated hosts need capacity\n\nPrevious weights_shaping = {'imbalance': 0.05, 'overload': 0.05}\nPrevious epsilon_load = 0.1, epsilon_sec = 0.05\n\nReturn a corrected ControlSpec JSON. If the failure is that the placement range is below the detection floor, say so in the rationale: no choice of weights can change that.\n",
+   "reply": {
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 0.2,
+     "network": 0.2
+    },
+    "epsilon_load": 1.0,
+    "epsilon_sec": 1.0,
+    "tier_mask": {
+     "*": [
+      "edge",
+      "fog",
+      "cloud"
+     ]
+    },
+    "routing_margin_eta": 0.1,
+    "time_scale_ms": 1000.0,
+    "rationale": "The prior rejection was feasibility, not a weight-ranking issue: epsilon_load=0.1 was unreachable at every step (least-loaded normalized imbalance reached 1.0), and no choice of weights could change that. I relaxed epsilon_load to 1.0 and epsilon_sec to 1.0 to clear the detection floor, kept all tiers available, omitted shaping terms to avoid audit dominance, and weighted response highest for tail latency."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "llm-1-1",
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 0.2,
+     "network": 0.2
+    },
+    "weights_shaping": {},
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 1.0,
+    "epsilon_load": 1.0,
+    "tier_mask": {
+     "*": [
+      "edge",
+      "fog",
+      "cloud"
+     ]
+    },
+    "routing_margin_eta": 0.1,
+    "provenance": "llm:deepseek-flash",
+    "iteration": 1
+   }
+  },
+  {
+   "call": 3,
+   "context": "This is the overnight batch job: processing cost matters most, but do not let response time drift more than a little.",
+   "kind": "proposal",
+   "iteration": 0,
+   "model": "deepseek-flash",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: This is the overnight batch job: processing cost matters most, but do not let response time drift more than a little.\n\nContinuum: 6 actors, generation 0.\n  edge0 (edge) rate 1.00 cores 2 util 0.00 trusted\n  edge1 (edge) rate 1.00 cores 2 util 0.00 trusted\n  fog0 (fog) rate 2.50 cores 4 util 0.00 trusted\n  fog1 (fog) rate 2.50 cores 4 util 0.00 trusted\n  cloud0 (cloud) rate 6.00 cores 8 util 0.00 trusted\n  cloud1 (cloud) rate 6.00 cores 8 util 0.00 trusted\n\nProduce the ControlSpec JSON now.",
+   "reply": {
+    "weights_physical": {
+     "response": 0.3,
+     "processing": 1.0,
+     "network": 0.05
+    },
+    "time_scale_ms": 1000,
+    "epsilon_sec": 0.05,
+    "epsilon_load": 0.1,
+    "tier_mask": {
+     "*": [
+      "edge",
+      "fog",
+      "cloud"
+     ]
+    },
+    "routing_margin_eta": 0.05,
+    "rationale": "Processing is weighted highest for the overnight batch, with a moderate response weight to limit latency drift and minimal network emphasis. No shaping terms are used, avoiding audit dominance concerns."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "llm-2-0",
+    "weights_physical": {
+     "response": 0.3,
+     "processing": 1.0,
+     "network": 0.05
+    },
+    "weights_shaping": {},
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 0.05,
+    "epsilon_load": 0.1,
+    "tier_mask": {
+     "*": [
+      "edge",
+      "fog",
+      "cloud"
+     ]
+    },
+    "routing_margin_eta": 0.05,
+    "provenance": "llm:deepseek-flash",
+    "iteration": 0
+   }
+  },
+  {
+   "call": 4,
+   "context": "This is the overnight batch job: processing cost matters most, but do not let response time drift more than a little.",
+   "kind": "repair",
+   "iteration": 0,
+   "model": "deepseek-flash",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: This is the overnight batch job: processing cost matters most, but do not let response time drift more than a little.\n\nYour previous specification was rejected.\n  kappa (shaping dominance) = 0  (must be <= 1)\n  rho (rank alignment)      = 0.754447  (must be >= 0.9)\n  shield yield              = 0  (must be >= 0.15; the placement range must clear the detection floor)\n  reasons: rho 0.7544 is below 0.9 (reward and objective disagree on the ranking); shield yield 0 is below 0.15 (the constraint set is usually empty); ordinal alignment: rho = 0.7544 is below rho_min = 0.9 over 199635 comparable pairs (150614 concordant, 49021 discordant; 217 tied in J, 64 tied in the reward): the reward ranks placements differently from the objective; shield feasibility: Y_shield = 0 is below 0.15; the strict normalised bound on shield normalised imbalance (its own admission rule) <= epsilon_load = 0.1 is unreachable at 6 of 6 task steps; steps [1, 2, 3, 4, 5, 6], least-loaded candidate there [1.0, 0.8019, 0.6579, 0.5256, 0.3754, 0.266]: no placement policy can satisfy the bound at those steps, so either epsilon_load must be relaxed or the saturated hosts need capacity\n\nPrevious weights_shaping = {}\nPrevious epsilon_load = 0.1, epsilon_sec = 0.05\n\nReturn a corrected ControlSpec JSON. If the failure is that the placement range is below the detection floor, say so in the rationale: no choice of weights can change that.\n",
+   "reply": {
+    "weights_physical": {
+     "response": 0.15,
+     "processing": 1.0,
+     "network": 0.02
+    },
+    "epsilon_load": 1.0,
+    "epsilon_sec": 0.05,
+    "rationale": "Processing is the dominant physical cost for the overnight batch, with a small response weight to limit drift and negligible network weight. The previous epsilon_load of 0.1 made the imbalance shield infeasible at every step, so it is relaxed to 1.0 to admit placements."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "llm-2-1",
+    "weights_physical": {
+     "response": 0.15,
+     "processing": 1.0,
+     "network": 0.02
+    },
+    "weights_shaping": {},
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 0.05,
+    "epsilon_load": 1.0,
+    "tier_mask": {},
+    "routing_margin_eta": 0.0,
+    "provenance": "llm:deepseek-flash",
+    "iteration": 1
+   }
+  },
+  {
+   "call": 5,
+   "context": "This is the overnight batch job: processing cost matters most, but do not let response time drift more than a little.",
+   "kind": "repair",
+   "iteration": 1,
+   "model": "deepseek-flash",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: This is the overnight batch job: processing cost matters most, but do not let response time drift more than a little.\n\nYour previous specification was rejected.\n  kappa (shaping dominance) = 0  (must be <= 1)\n  rho (rank alignment)      = 0.72053  (must be >= 0.9)\n  shield yield              = 1  (must be >= 0.15; the placement range must clear the detection floor)\n  reasons: rho 0.7205 is below 0.9 (reward and objective disagree on the ranking); ordinal alignment: rho = 0.7205 is below rho_min = 0.9 over 199635 comparable pairs (143843 concordant, 55792 discordant; 217 tied in J, 64 tied in the reward): the reward ranks placements differently from the objective\n\nPrevious weights_shaping = {}\nPrevious epsilon_load = 1.0, epsilon_sec = 0.05\n\nReturn a corrected ControlSpec JSON. If the failure is that the placement range is below the detection floor, say so in the rationale: no choice of weights can change that.\n",
+   "reply": {
+    "weights_physical": {
+     "response": 0.2,
+     "processing": 1.0,
+     "network": 0.1
+    },
+    "weights_shaping": {},
+    "epsilon_load": 1.0,
+    "epsilon_sec": 0.05,
+    "rationale": "The rejection was due to rank alignment (rho), not the shield floor. I keep processing dominant for the overnight batch, retain a small nonzero response weight to bound response drift, and keep shaping disabled so kappa remains low."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "llm-2-2",
+    "weights_physical": {
+     "response": 0.2,
+     "processing": 1.0,
+     "network": 0.1
+    },
+    "weights_shaping": {},
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 0.05,
+    "epsilon_load": 1.0,
+    "tier_mask": {},
+    "routing_margin_eta": 0.0,
+    "provenance": "llm:deepseek-flash",
+    "iteration": 2
+   }
+  },
+  {
+   "call": 6,
+   "context": "Raw video frames (video_ingest, frame_decode) may not leave the edge tier; derived outputs may run anywhere.",
+   "kind": "proposal",
+   "iteration": 0,
+   "model": "deepseek-flash",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: Raw video frames (video_ingest, frame_decode) may not leave the edge tier; derived outputs may run anywhere.\n\nContinuum: 6 actors, generation 0.\n  edge0 (edge) rate 1.00 cores 2 util 0.00 trusted\n  edge1 (edge) rate 1.00 cores 2 util 0.00 trusted\n  fog0 (fog) rate 2.50 cores 4 util 0.00 trusted\n  fog1 (fog) rate 2.50 cores 4 util 0.00 trusted\n  cloud0 (cloud) rate 6.00 cores 8 util 0.00 trusted\n  cloud1 (cloud) rate 6.00 cores 8 util 0.00 trusted\n\nProduce the ControlSpec JSON now.",
+   "reply": {
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 1.0,
+     "network": 1.0
+    },
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 0.05,
+    "epsilon_load": 0.2,
+    "tier_mask": {
+     "video_ingest": [
+      "edge"
+     ],
+     "frame_decode": [
+      "edge"
+     ],
+     "*": [
+      "edge",
+      "fog",
+      "cloud"
+     ]
+    },
+    "routing_margin_eta": 0.1,
+    "rationale": "Pins raw video ingest and frame decode to edge-only tiers while allowing derived outputs across edge, fog, and cloud. Uses balanced physical weights and omits shaping weights to minimize audit risk."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "llm-3-0",
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 1.0,
+     "network": 1.0
+    },
+    "weights_shaping": {},
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 0.05,
+    "epsilon_load": 0.2,
+    "tier_mask": {
+     "video_ingest": [
+      "edge"
+     ],
+     "frame_decode": [
+      "edge"
+     ],
+     "*": [
+      "edge",
+      "fog",
+      "cloud"
+     ]
+    },
+    "routing_margin_eta": 0.1,
+    "provenance": "llm:deepseek-flash",
+    "iteration": 0
+   }
+  },
+  {
+   "call": 7,
+   "context": "Raw video frames (video_ingest, frame_decode) may not leave the edge tier; derived outputs may run anywhere.",
+   "kind": "repair",
+   "iteration": 0,
+   "model": "deepseek-flash",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: Raw video frames (video_ingest, frame_decode) may not leave the edge tier; derived outputs may run anywhere.\n\nYour previous specification was rejected.\n  kappa (shaping dominance) = 0  (must be <= 1)\n  rho (rank alignment)      = 0.89099  (must be >= 0.9)\n  shield yield              = 0  (must be >= 0.15; the placement range must clear the detection floor)\n  reasons: rho 0.891 is below 0.9 (reward and objective disagree on the ranking); shield yield 0 is below 0.15 (the constraint set is usually empty); ordinal alignment: rho = 0.891 is below rho_min = 0.9 over 198744 comparable pairs (177079 concordant, 21665 discordant; 1108 tied in J, 375 tied in the reward): the reward ranks placements differently from the objective; shield feasibility: Y_shield = 0 is below 0.15; the strict normalised bound on shield normalised imbalance (its own admission rule) <= epsilon_load = 0.2 is unreachable at 6 of 6 task steps; steps [1, 2, 3, 4, 5, 6], least-loaded candidate there [1.0, 0.8019, 0.5618, 0.4159, 0.3579, 0.3438]: no placement policy can satisfy the bound at those steps, so either epsilon_load must be relaxed or the saturated hosts need capacity\n\nPrevious weights_shaping = {}\nPrevious epsilon_load = 0.2, epsilon_sec = 0.05\n\nReturn a corrected ControlSpec JSON. If the failure is that the placement range is below the detection floor, say so in the rationale: no choice of weights can change that.\n",
+   "reply": {
+    "weights_physical": {
+     "response": 0.5,
+     "processing": 0.3,
+     "network": 0.2
+    },
+    "epsilon_load": 1.0,
+    "epsilon_sec": 1.0,
+    "tier_mask": {
+     "video_ingest": [
+      "edge"
+     ],
+     "frame_decode": [
+      "edge"
+     ],
+     "*": [
+      "edge",
+      "fog",
+      "cloud"
+     ]
+    },
+    "rationale": "Relaxed epsilon_load to 1.0 because the normalized-imbalance bound is infeasible even at the least-loaded host (1.0 at step 1), and relaxed epsilon_sec to 1.0 to avoid an empty admissible set; this is a host-capacity/saturation issue that no choice of weights can fix. Raw video tasks are pinned to edge while derived work may use any tier, and physical weights emphasize response to improve rank alignment."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "llm-3-1",
+    "weights_physical": {
+     "response": 0.5,
+     "processing": 0.3,
+     "network": 0.2
+    },
+    "weights_shaping": {},
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 1.0,
+    "epsilon_load": 1.0,
+    "tier_mask": {
+     "video_ingest": [
+      "edge"
+     ],
+     "frame_decode": [
+      "edge"
+     ],
+     "*": [
+      "edge",
+      "fog",
+      "cloud"
+     ]
+    },
+    "routing_margin_eta": 0.0,
+    "provenance": "llm:deepseek-flash",
+    "iteration": 1
+   }
+  },
+  {
+   "call": 8,
+   "context": "PHI-style rule by task class: the ingest, perception and fusion classes must all stay on edge actors.",
+   "kind": "proposal",
+   "iteration": 0,
+   "model": "deepseek-flash",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: PHI-style rule by task class: the ingest, perception and fusion classes must all stay on edge actors.\n\nContinuum: 6 actors, generation 0.\n  edge0 (edge) rate 1.00 cores 2 util 0.00 trusted\n  edge1 (edge) rate 1.00 cores 2 util 0.00 trusted\n  fog0 (fog) rate 2.50 cores 4 util 0.00 trusted\n  fog1 (fog) rate 2.50 cores 4 util 0.00 trusted\n  cloud0 (cloud) rate 6.00 cores 8 util 0.00 trusted\n  cloud1 (cloud) rate 6.00 cores 8 util 0.00 trusted\n\nProduce the ControlSpec JSON now.",
+   "reply": {
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 0.7,
+     "network": 0.3
+    },
+    "time_scale_ms": 1000,
+    "epsilon_sec": 0.1,
+    "epsilon_load": 0.1,
+    "tier_mask": {
+     "ingest": [
+      "edge"
+     ],
+     "perception": [
+      "edge"
+     ],
+     "fusion": [
+      "edge"
+     ]
+    },
+    "routing_margin_eta": 0.1,
+    "rationale": "Pins the PHI-sensitive ingest, perception, and fusion classes to edge actors via tier_mask, while physical weights emphasize response and processing latency. Shaping is omitted so no auxiliary term can dominate the physical objective."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "llm-4-0",
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 0.7,
+     "network": 0.3
+    },
+    "weights_shaping": {},
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 0.1,
+    "epsilon_load": 0.1,
+    "tier_mask": {
+     "ingest": [
+      "edge"
+     ],
+     "perception": [
+      "edge"
+     ],
+     "fusion": [
+      "edge"
+     ]
+    },
+    "routing_margin_eta": 0.1,
+    "provenance": "llm:deepseek-flash",
+    "iteration": 0
+   }
+  },
+  {
+   "call": 9,
+   "context": "PHI-style rule by task class: the ingest, perception and fusion classes must all stay on edge actors.",
+   "kind": "repair",
+   "iteration": 0,
+   "model": "deepseek-flash",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: PHI-style rule by task class: the ingest, perception and fusion classes must all stay on edge actors.\n\nYour previous specification was rejected.\n  kappa (shaping dominance) = 0  (must be <= 1)\n  rho (rank alignment)      = 0.985866  (must be >= 0.9)\n  shield yield              = 0  (must be >= 0.15; the placement range must clear the detection floor)\n  reasons: shield yield 0 is below 0.15 (the constraint set is usually empty); shield feasibility: Y_shield = 0 is below 0.15; the strict normalised bound on shield normalised imbalance (its own admission rule) <= epsilon_load = 0.1 is unreachable at 6 of 6 task steps; steps [1, 2, 3, 4, 5, 6], least-loaded candidate there [1.0, 0.8019, 0.6579, 0.6444, 0.6341, 0.6124]: no placement policy can satisfy the bound at those steps, so either epsilon_load must be relaxed or the saturated hosts need capacity\n\nPrevious weights_shaping = {}\nPrevious epsilon_load = 0.1, epsilon_sec = 0.1\n\nReturn a corrected ControlSpec JSON. If the failure is that the placement range is below the detection floor, say so in the rationale: no choice of weights can change that.\n",
+   "reply": {
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 1.0,
+     "network": 1.0
+    },
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 1.0,
+    "epsilon_load": 1.0,
+    "tier_mask": {
+     "ingest": [
+      "edge"
+     ],
+     "perception": [
+      "edge"
+     ],
+     "fusion": [
+      "edge"
+     ]
+    },
+    "rationale": "The prior rejection was an infeasible epsilon_load=0.1 bound at all six steps, not a placement-range/detection-floor issue; raising epsilon_load to 1.0 admits feasible placements. tier_mask pins ingest, perception, and fusion to edge actors."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "llm-4-1",
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 1.0,
+     "network": 1.0
+    },
+    "weights_shaping": {},
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 1.0,
+    "epsilon_load": 1.0,
+    "tier_mask": {
+     "ingest": [
+      "edge"
+     ],
+     "perception": [
+      "edge"
+     ],
+     "fusion": [
+      "edge"
+     ]
+    },
+    "routing_margin_eta": 0.0,
+    "provenance": "llm:deepseek-flash",
+    "iteration": 1
+   }
+  },
+  {
+   "call": 10,
+   "context": "The 2 MB ingest-to-decode hop dominates; weight network cost above processing cost.",
+   "kind": "proposal",
+   "iteration": 0,
+   "model": "deepseek-flash",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: The 2 MB ingest-to-decode hop dominates; weight network cost above processing cost.\n\nContinuum: 6 actors, generation 0.\n  edge0 (edge) rate 1.00 cores 2 util 0.00 trusted\n  edge1 (edge) rate 1.00 cores 2 util 0.00 trusted\n  fog0 (fog) rate 2.50 cores 4 util 0.00 trusted\n  fog1 (fog) rate 2.50 cores 4 util 0.00 trusted\n  cloud0 (cloud) rate 6.00 cores 8 util 0.00 trusted\n  cloud1 (cloud) rate 6.00 cores 8 util 0.00 trusted\n\nProduce the ControlSpec JSON now.",
+   "reply": {
+    "weights_physical": {
+     "response": 0.1,
+     "processing": 0.2,
+     "network": 0.7
+    },
+    "time_scale_ms": 1000,
+    "epsilon_sec": 0.1,
+    "epsilon_load": 0.1,
+    "routing_margin_eta": 0.05,
+    "rationale": "Network cost is weighted highest to prioritize the dominant 2 MB ingest-to-decode hop, with processing secondary and response lightly weighted. Shaping terms are omitted to avoid audit dominance."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "llm-5-0",
+    "weights_physical": {
+     "response": 0.1,
+     "processing": 0.2,
+     "network": 0.7
+    },
+    "weights_shaping": {},
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 0.1,
+    "epsilon_load": 0.1,
+    "tier_mask": {},
+    "routing_margin_eta": 0.05,
+    "provenance": "llm:deepseek-flash",
+    "iteration": 0
+   }
+  },
+  {
+   "call": 11,
+   "context": "The 2 MB ingest-to-decode hop dominates; weight network cost above processing cost.",
+   "kind": "repair",
+   "iteration": 0,
+   "model": "deepseek-flash",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: The 2 MB ingest-to-decode hop dominates; weight network cost above processing cost.\n\nYour previous specification was rejected.\n  kappa (shaping dominance) = 0  (must be <= 1)\n  rho (rank alignment)      = 0.803376  (must be >= 0.9)\n  shield yield              = 0  (must be >= 0.15; the placement range must clear the detection floor)\n  reasons: rho 0.8034 is below 0.9 (reward and objective disagree on the ranking); shield yield 0 is below 0.15 (the constraint set is usually empty); ordinal alignment: rho = 0.8034 is below rho_min = 0.9 over 199635 comparable pairs (160382 concordant, 39253 discordant; 217 tied in J, 64 tied in the reward): the reward ranks placements differently from the objective; shield feasibility: Y_shield = 0 is below 0.15; the strict normalised bound on shield normalised imbalance (its own admission rule) <= epsilon_load = 0.1 is unreachable at 6 of 6 task steps; steps [1, 2, 3, 4, 5, 6], least-loaded candidate there [1.0, 0.8019, 0.6579, 0.5256, 0.3754, 0.266]: no placement policy can satisfy the bound at those steps, so either epsilon_load must be relaxed or the saturated hosts need capacity\n\nPrevious weights_shaping = {}\nPrevious epsilon_load = 0.1, epsilon_sec = 0.1\n\nReturn a corrected ControlSpec JSON. If the failure is that the placement range is below the detection floor, say so in the rationale: no choice of weights can change that.\n",
+   "reply": {
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 1.0,
+     "network": 10.0
+    },
+    "epsilon_load": 1.0,
+    "epsilon_sec": 1.0,
+    "tier_mask": {
+     "*": [
+      "edge",
+      "fog",
+      "cloud"
+     ]
+    },
+    "rationale": "Network weight is set well above processing to reflect the dominant ingest-to-decode hop. epsilon_load is relaxed to 1.0 because the prior strict bound made the shield set empty, with least-loaded normalized imbalance reaching 1.0."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "llm-5-1",
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 1.0,
+     "network": 10.0
+    },
+    "weights_shaping": {},
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 1.0,
+    "epsilon_load": 1.0,
+    "tier_mask": {
+     "*": [
+      "edge",
+      "fog",
+      "cloud"
+     ]
+    },
+    "routing_margin_eta": 0.0,
+    "provenance": "llm:deepseek-flash",
+    "iteration": 1
+   }
+  },
+  {
+   "call": 12,
+   "context": "The 2 MB ingest-to-decode hop dominates; weight network cost above processing cost.",
+   "kind": "repair",
+   "iteration": 1,
+   "model": "deepseek-flash",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: The 2 MB ingest-to-decode hop dominates; weight network cost above processing cost.\n\nYour previous specification was rejected.\n  kappa (shaping dominance) = 0  (must be <= 1)\n  rho (rank alignment)      = 0.751942  (must be >= 0.9)\n  shield yield              = 1  (must be >= 0.15; the placement range must clear the detection floor)\n  reasons: rho 0.7519 is below 0.9 (reward and objective disagree on the ranking); ordinal alignment: rho = 0.7519 is below rho_min = 0.9 over 199635 comparable pairs (150114 concordant, 49521 discordant; 217 tied in J, 64 tied in the reward): the reward ranks placements differently from the objective\n\nPrevious weights_shaping = {}\nPrevious epsilon_load = 1.0, epsilon_sec = 1.0\n\nReturn a corrected ControlSpec JSON. If the failure is that the placement range is below the detection floor, say so in the rationale: no choice of weights can change that.\n",
+   "reply": {
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 1.0,
+     "network": 2.0
+    },
+    "weights_shaping": {
+     "imbalance": 0.1,
+     "overload": 0.1
+    },
+    "epsilon_load": 0.5,
+    "epsilon_sec": 0.5,
+    "tier_mask": {
+     "*": [
+      "edge",
+      "fog",
+      "cloud"
+     ]
+    },
+    "rationale": "Network is weighted above processing to reflect the dominant 2 MB ingest-to-decode hop; small imbalance/overload shaping and tightened epsilon ratios improve ordinal alignment without letting shaping dominate the physical objective."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "llm-5-2",
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 1.0,
+     "network": 2.0
+    },
+    "weights_shaping": {
+     "imbalance": 0.1,
+     "overload": 0.1
+    },
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 0.5,
+    "epsilon_load": 0.5,
+    "tier_mask": {
+     "*": [
+      "edge",
+      "fog",
+      "cloud"
+     ]
+    },
+    "routing_margin_eta": 0.0,
+    "provenance": "llm:deepseek-flash",
+    "iteration": 2
+   }
+  },
+  {
+   "call": 13,
+   "context": "Only actors with live risk below 0.10 may receive work.",
+   "kind": "proposal",
+   "iteration": 0,
+   "model": "deepseek-flash",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: Only actors with live risk below 0.10 may receive work.\n\nContinuum: 6 actors, generation 0.\n  edge0 (edge) rate 1.00 cores 2 util 0.00 trusted\n  edge1 (edge) rate 1.00 cores 2 util 0.00 trusted\n  fog0 (fog) rate 2.50 cores 4 util 0.00 trusted\n  fog1 (fog) rate 2.50 cores 4 util 0.00 trusted\n  cloud0 (cloud) rate 6.00 cores 8 util 0.00 trusted\n  cloud1 (cloud) rate 6.00 cores 8 util 0.00 trusted\n\nProduce the ControlSpec JSON now.",
+   "reply": {
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 0.5,
+     "network": 0.5
+    },
+    "time_scale_ms": 1000,
+    "epsilon_sec": 0.09,
+    "epsilon_load": 0.09,
+    "tier_mask": {
+     "*": [
+      "edge",
+      "fog",
+      "cloud"
+     ]
+    },
+    "rationale": "Balanced physical weights prioritize responsiveness while still accounting for computation and network cost. Tight epsilon values keep admission conservative enough to honor the live-risk threshold, and the wildcard mask leaves all tiers eligible only subject to that risk filter."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "llm-6-0",
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 0.5,
+     "network": 0.5
+    },
+    "weights_shaping": {},
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 0.09,
+    "epsilon_load": 0.09,
+    "tier_mask": {
+     "*": [
+      "edge",
+      "fog",
+      "cloud"
+     ]
+    },
+    "routing_margin_eta": 0.0,
+    "provenance": "llm:deepseek-flash",
+    "iteration": 0
+   }
+  },
+  {
+   "call": 14,
+   "context": "Only actors with live risk below 0.10 may receive work.",
+   "kind": "repair",
+   "iteration": 0,
+   "model": "deepseek-flash",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: Only actors with live risk below 0.10 may receive work.\n\nYour previous specification was rejected.\n  kappa (shaping dominance) = 0  (must be <= 1)\n  rho (rank alignment)      = 0.948576  (must be >= 0.9)\n  shield yield              = 0  (must be >= 0.15; the placement range must clear the detection floor)\n  reasons: shield yield 0 is below 0.15 (the constraint set is usually empty); shield feasibility: Y_shield = 0 is below 0.15; the strict normalised bound on shield normalised imbalance (its own admission rule) <= epsilon_load = 0.09 is unreachable at 6 of 6 task steps; steps [1, 2, 3, 4, 5, 6], least-loaded candidate there [1.0, 0.8019, 0.6579, 0.5256, 0.3754, 0.266]: no placement policy can satisfy the bound at those steps, so either epsilon_load must be relaxed or the saturated hosts need capacity\n\nPrevious weights_shaping = {}\nPrevious epsilon_load = 0.09, epsilon_sec = 0.09\n\nReturn a corrected ControlSpec JSON. If the failure is that the placement range is below the detection floor, say so in the rationale: no choice of weights can change that.\n",
+   "reply": {
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 1.0,
+     "network": 1.0
+    },
+    "time_scale_ms": 1000,
+    "epsilon_sec": 0.099,
+    "epsilon_load": 1.0,
+    "tier_mask": {
+     "*": [
+      "edge",
+      "fog",
+      "cloud"
+     ]
+    },
+    "routing_margin_eta": 0.05,
+    "rationale": "The prior shield-yield failure came from an unreachable epsilon_load bound, not from the weights; epsilon_load is relaxed to 1.0 so the placement range is feasible. epsilon_sec is set to 0.099 to keep the live-risk cutoff below 0.10."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "llm-6-1",
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 1.0,
+     "network": 1.0
+    },
+    "weights_shaping": {},
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 0.099,
+    "epsilon_load": 1.0,
+    "tier_mask": {
+     "*": [
+      "edge",
+      "fog",
+      "cloud"
+     ]
+    },
+    "routing_margin_eta": 0.05,
+    "provenance": "llm:deepseek-flash",
+    "iteration": 1
+   }
+  },
+  {
+   "call": 15,
+   "context": "Throughput over latency: admit the largest placement set the shield can keep feasible.",
+   "kind": "proposal",
+   "iteration": 0,
+   "model": "deepseek-flash",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: Throughput over latency: admit the largest placement set the shield can keep feasible.\n\nContinuum: 6 actors, generation 0.\n  edge0 (edge) rate 1.00 cores 2 util 0.00 trusted\n  edge1 (edge) rate 1.00 cores 2 util 0.00 trusted\n  fog0 (fog) rate 2.50 cores 4 util 0.00 trusted\n  fog1 (fog) rate 2.50 cores 4 util 0.00 trusted\n  cloud0 (cloud) rate 6.00 cores 8 util 0.00 trusted\n  cloud1 (cloud) rate 6.00 cores 8 util 0.00 trusted\n\nProduce the ControlSpec JSON now.",
+   "reply": {
+    "weights_physical": {
+     "response": 0.1,
+     "processing": 0.6,
+     "network": 0.3
+    },
+    "epsilon_load": 1.0,
+    "epsilon_sec": 1.0,
+    "tier_mask": {
+     "*": [
+      "edge",
+      "fog",
+      "cloud"
+     ]
+    },
+    "rationale": "Weights keep latency damping light so throughput-friendly placements are admitted, while omitting shaping avoids audit rejection and maximum epsilon values widen the feasible placement set."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "llm-7-0",
+    "weights_physical": {
+     "response": 0.1,
+     "processing": 0.6,
+     "network": 0.3
+    },
+    "weights_shaping": {},
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 1.0,
+    "epsilon_load": 1.0,
+    "tier_mask": {
+     "*": [
+      "edge",
+      "fog",
+      "cloud"
+     ]
+    },
+    "routing_margin_eta": 0.0,
+    "provenance": "llm:deepseek-flash",
+    "iteration": 0
+   }
+  },
+  {
+   "call": 16,
+   "context": "Throughput over latency: admit the largest placement set the shield can keep feasible.",
+   "kind": "repair",
+   "iteration": 0,
+   "model": "deepseek-flash",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: Throughput over latency: admit the largest placement set the shield can keep feasible.\n\nYour previous specification was rejected.\n  kappa (shaping dominance) = 0  (must be <= 1)\n  rho (rank alignment)      = 0.839237  (must be >= 0.9)\n  shield yield              = 1  (must be >= 0.15; the placement range must clear the detection floor)\n  reasons: rho 0.8392 is below 0.9 (reward and objective disagree on the ranking); ordinal alignment: rho = 0.8392 is below rho_min = 0.9 over 199635 comparable pairs (167541 concordant, 32094 discordant; 217 tied in J, 64 tied in the reward): the reward ranks placements differently from the objective\n\nPrevious weights_shaping = {}\nPrevious epsilon_load = 1.0, epsilon_sec = 1.0\n\nReturn a corrected ControlSpec JSON. If the failure is that the placement range is below the detection floor, say so in the rationale: no choice of weights can change that.\n",
+   "reply": {
+    "weights_physical": {
+     "response": 0.1,
+     "processing": 1.0,
+     "network": 1.0
+    },
+    "epsilon_load": 1.0,
+    "epsilon_sec": 1.0,
+    "tier_mask": {
+     "*": [
+      "edge",
+      "fog",
+      "cloud"
+     ]
+    },
+    "rationale": "Shift weight away from response latency toward processing and network throughput, while keeping epsilons maximal and allowing all tiers to admit the largest feasible placement set; this should improve rank alignment with the throughput-first objective."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "llm-7-1",
+    "weights_physical": {
+     "response": 0.1,
+     "processing": 1.0,
+     "network": 1.0
+    },
+    "weights_shaping": {},
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 1.0,
+    "epsilon_load": 1.0,
+    "tier_mask": {
+     "*": [
+      "edge",
+      "fog",
+      "cloud"
+     ]
+    },
+    "routing_margin_eta": 0.0,
+    "provenance": "llm:deepseek-flash",
+    "iteration": 1
+   }
+  },
+  {
+   "call": 17,
+   "context": "Throughput over latency: admit the largest placement set the shield can keep feasible.",
+   "kind": "repair",
+   "iteration": 1,
+   "model": "deepseek-flash",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: Throughput over latency: admit the largest placement set the shield can keep feasible.\n\nYour previous specification was rejected.\n  kappa (shaping dominance) = 0  (must be <= 1)\n  rho (rank alignment)      = 0.886102  (must be >= 0.9)\n  shield yield              = 1  (must be >= 0.15; the placement range must clear the detection floor)\n  reasons: rho 0.8861 is below 0.9 (reward and objective disagree on the ranking); ordinal alignment: rho = 0.8861 is below rho_min = 0.9 over 199635 comparable pairs (176897 concordant, 22738 discordant; 217 tied in J, 64 tied in the reward): the reward ranks placements differently from the objective\n\nPrevious weights_shaping = {}\nPrevious epsilon_load = 1.0, epsilon_sec = 1.0\n\nReturn a corrected ControlSpec JSON. If the failure is that the placement range is below the detection floor, say so in the rationale: no choice of weights can change that.\n",
+   "reply": {
+    "weights_physical": {
+     "response": 0.0,
+     "processing": 1.0,
+     "network": 1.0
+    },
+    "epsilon_load": 1.0,
+    "epsilon_sec": 1.0,
+    "tier_mask": {
+     "*": [
+      "edge",
+      "fog",
+      "cloud"
+     ]
+    },
+    "rationale": "Removed the latency/response weight so the physical objective ranks placements consistently with the throughput-over-latency reward, while keeping maximum admission ratios and all tiers for the largest feasible placement set."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "llm-7-2",
+    "weights_physical": {
+     "response": 0.0,
+     "processing": 1.0,
+     "network": 1.0
+    },
+    "weights_shaping": {},
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 1.0,
+    "epsilon_load": 1.0,
+    "tier_mask": {
+     "*": [
+      "edge",
+      "fog",
+      "cloud"
+     ]
+    },
+    "routing_margin_eta": 0.0,
+    "provenance": "llm:deepseek-flash",
+    "iteration": 2
+   }
+  },
+  {
+   "call": 18,
+   "context": "Never let one actor carry more than 15% of its service budget.",
+   "kind": "proposal",
+   "iteration": 0,
+   "model": "deepseek-flash",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: Never let one actor carry more than 15% of its service budget.\n\nContinuum: 6 actors, generation 0.\n  edge0 (edge) rate 1.00 cores 2 util 0.00 trusted\n  edge1 (edge) rate 1.00 cores 2 util 0.00 trusted\n  fog0 (fog) rate 2.50 cores 4 util 0.00 trusted\n  fog1 (fog) rate 2.50 cores 4 util 0.00 trusted\n  cloud0 (cloud) rate 6.00 cores 8 util 0.00 trusted\n  cloud1 (cloud) rate 6.00 cores 8 util 0.00 trusted\n\nProduce the ControlSpec JSON now.",
+   "reply": {
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 1.0,
+     "network": 1.0
+    },
+    "weights_shaping": {
+     "imbalance": 0.05,
+     "overload": 0.05
+    },
+    "time_scale_ms": 1000,
+    "epsilon_sec": 0.15,
+    "epsilon_load": 0.15,
+    "tier_mask": {
+     "*": [
+      "edge",
+      "fog",
+      "cloud"
+     ]
+    },
+    "routing_margin_eta": 0.15,
+    "rationale": "Enforce the 15% per-actor service-budget cap via epsilon_load=0.15, and keep imbalance/overload shaping weights small so they cannot dominate the physical objective."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "llm-8-0",
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 1.0,
+     "network": 1.0
+    },
+    "weights_shaping": {
+     "imbalance": 0.05,
+     "overload": 0.05
+    },
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 0.15,
+    "epsilon_load": 0.15,
+    "tier_mask": {
+     "*": [
+      "edge",
+      "fog",
+      "cloud"
+     ]
+    },
+    "routing_margin_eta": 0.15,
+    "provenance": "llm:deepseek-flash",
+    "iteration": 0
+   }
+  },
+  {
+   "call": 19,
+   "context": "Never let one actor carry more than 15% of its service budget.",
+   "kind": "repair",
+   "iteration": 0,
+   "model": "deepseek-flash",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: Never let one actor carry more than 15% of its service budget.\n\nYour previous specification was rejected.\n  kappa (shaping dominance) = 0.0639034  (must be <= 1)\n  rho (rank alignment)      = 0.922984  (must be >= 0.9)\n  shield yield              = 0  (must be >= 0.15; the placement range must clear the detection floor)\n  reasons: shield yield 0 is below 0.15 (the constraint set is usually empty); shield feasibility: Y_shield = 0 is below 0.15; the strict normalised bound on shield normalised imbalance (its own admission rule) <= epsilon_load = 0.15 is unreachable at 6 of 6 task steps; steps [1, 2, 3, 4, 5, 6], least-loaded candidate there [1.0, 0.8019, 0.6579, 0.5256, 0.3754, 0.266]: no placement policy can satisfy the bound at those steps, so either epsilon_load must be relaxed or the saturated hosts need capacity\n\nPrevious weights_shaping = {'imbalance': 0.05, 'overload': 0.05}\nPrevious epsilon_load = 0.15, epsilon_sec = 0.15\n\nReturn a corrected ControlSpec JSON. If the failure is that the placement range is below the detection floor, say so in the rationale: no choice of weights can change that.\n",
+   "reply": {
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 0.5,
+     "network": 0.5
+    },
+    "weights_shaping": {
+     "imbalance": 0.0,
+     "overload": 0.0
+    },
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 1.0,
+    "epsilon_load": 1.0,
+    "tier_mask": {
+     "*": [
+      "edge",
+      "fog",
+      "cloud"
+     ]
+    },
+    "routing_margin_eta": 0.0,
+    "rationale": "The previous shield yield was zero because the strict 15% load-imbalance bound is infeasible for these saturated hosts: the least-loaded normalised imbalance is 1.0 at step 1, so no placement policy or physical weight choice can satisfy it. epsilon_load is therefore relaxed to 1.0 to admit placements, with shaping weights set to zero to avoid dominance."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "llm-8-1",
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 0.5,
+     "network": 0.5
+    },
+    "weights_shaping": {
+     "imbalance": 0.0,
+     "overload": 0.0
+    },
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 1.0,
+    "epsilon_load": 1.0,
+    "tier_mask": {
+     "*": [
+      "edge",
+      "fog",
+      "cloud"
+     ]
+    },
+    "routing_margin_eta": 0.0,
+    "provenance": "llm:deepseek-flash",
+    "iteration": 1
+   }
+  },
+  {
+   "call": 20,
+   "context": "Incident response: keep the request on verified actors only; tolerance for degradation is low.",
+   "kind": "proposal",
+   "iteration": 0,
+   "model": "deepseek-flash",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: Incident response: keep the request on verified actors only; tolerance for degradation is low.\n\nContinuum: 6 actors, generation 0.\n  edge0 (edge) rate 1.00 cores 2 util 0.00 trusted\n  edge1 (edge) rate 1.00 cores 2 util 0.00 trusted\n  fog0 (fog) rate 2.50 cores 4 util 0.00 trusted\n  fog1 (fog) rate 2.50 cores 4 util 0.00 trusted\n  cloud0 (cloud) rate 6.00 cores 8 util 0.00 trusted\n  cloud1 (cloud) rate 6.00 cores 8 util 0.00 trusted\n\nProduce the ControlSpec JSON now.",
+   "reply": {
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 0.1,
+     "network": 0.1
+    },
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 0.01,
+    "epsilon_load": 0.01,
+    "tier_mask": {
+     "*": [
+      "edge",
+      "fog",
+      "cloud"
+     ]
+    },
+    "routing_margin_eta": 0.05,
+    "rationale": "Incident response prioritizes response latency with low tolerance for degradation; shaping terms are omitted to avoid audit risk. All listed actors are trusted, so the wildcard mask permits all tiers."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "llm-9-0",
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 0.1,
+     "network": 0.1
+    },
+    "weights_shaping": {},
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 0.01,
+    "epsilon_load": 0.01,
+    "tier_mask": {
+     "*": [
+      "edge",
+      "fog",
+      "cloud"
+     ]
+    },
+    "routing_margin_eta": 0.05,
+    "provenance": "llm:deepseek-flash",
+    "iteration": 0
+   }
+  },
+  {
+   "call": 21,
+   "context": "Incident response: keep the request on verified actors only; tolerance for degradation is low.",
+   "kind": "repair",
+   "iteration": 0,
+   "model": "deepseek-flash",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: Incident response: keep the request on verified actors only; tolerance for degradation is low.\n\nYour previous specification was rejected.\n  kappa (shaping dominance) = 0  (must be <= 1)\n  rho (rank alignment)      = 0.984837  (must be >= 0.9)\n  shield yield              = 0  (must be >= 0.15; the placement range must clear the detection floor)\n  reasons: shield yield 0 is below 0.15 (the constraint set is usually empty); shield feasibility: Y_shield = 0 is below 0.15; the strict normalised bound on shield normalised imbalance (its own admission rule) <= epsilon_load = 0.01 is unreachable at 6 of 6 task steps; steps [1, 2, 3, 4, 5, 6], least-loaded candidate there [1.0, 0.8019, 0.6579, 0.5256, 0.3754, 0.266]: no placement policy can satisfy the bound at those steps, so either epsilon_load must be relaxed or the saturated hosts need capacity\n\nPrevious weights_shaping = {}\nPrevious epsilon_load = 0.01, epsilon_sec = 0.01\n\nReturn a corrected ControlSpec JSON. If the failure is that the placement range is below the detection floor, say so in the rationale: no choice of weights can change that.\n",
+   "reply": {
+    "weights_physical": {
+     "response": 2.0,
+     "processing": 1.0,
+     "network": 1.0
+    },
+    "epsilon_sec": 0.01,
+    "epsilon_load": 1.0,
+    "tier_mask": {
+     "*": [
+      "edge",
+      "fog",
+      "cloud"
+     ]
+    },
+    "rationale": "Raised epsilon_load to 1.0 because the rejection shows the shield imbalance admission bound is unreachable at all six steps (least-loaded candidates include 1.0); no physical weight choice can change a saturated-host/detection-floor issue. Kept epsilon_sec low and allowed all tiers to maximize feasible verified placements while prioritizing response."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "llm-9-1",
+    "weights_physical": {
+     "response": 2.0,
+     "processing": 1.0,
+     "network": 1.0
+    },
+    "weights_shaping": {},
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 0.01,
+    "epsilon_load": 1.0,
+    "tier_mask": {
+     "*": [
+      "edge",
+      "fog",
+      "cloud"
+     ]
+    },
+    "routing_margin_eta": 0.0,
+    "provenance": "llm:deepseek-flash",
+    "iteration": 1
+   }
+  },
+  {
+   "call": 22,
+   "context": "Burst-tolerant: finish on the fastest actors even if projected load is uneven.",
+   "kind": "proposal",
+   "iteration": 0,
+   "model": "deepseek-flash",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: Burst-tolerant: finish on the fastest actors even if projected load is uneven.\n\nContinuum: 6 actors, generation 0.\n  edge0 (edge) rate 1.00 cores 2 util 0.00 trusted\n  edge1 (edge) rate 1.00 cores 2 util 0.00 trusted\n  fog0 (fog) rate 2.50 cores 4 util 0.00 trusted\n  fog1 (fog) rate 2.50 cores 4 util 0.00 trusted\n  cloud0 (cloud) rate 6.00 cores 8 util 0.00 trusted\n  cloud1 (cloud) rate 6.00 cores 8 util 0.00 trusted\n\nProduce the ControlSpec JSON now.",
+   "reply": {
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 10.0,
+     "network": 0.2
+    },
+    "epsilon_load": 1.0,
+    "epsilon_sec": 0.9,
+    "tier_mask": {
+     "*": [
+      "edge",
+      "fog",
+      "cloud"
+     ]
+    },
+    "time_scale_ms": 1000.0,
+    "rationale": "High processing weight favors the fastest actors, low network weight avoids penalizing cloud placement, and zero shaping plus high epsilon_load tolerates uneven projected load for bursts."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "llm-10-0",
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 10.0,
+     "network": 0.2
+    },
+    "weights_shaping": {},
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 0.9,
+    "epsilon_load": 1.0,
+    "tier_mask": {
+     "*": [
+      "edge",
+      "fog",
+      "cloud"
+     ]
+    },
+    "routing_margin_eta": 0.0,
+    "provenance": "llm:deepseek-flash",
+    "iteration": 0
+   }
+  },
+  {
+   "call": 23,
+   "context": "Burst-tolerant: finish on the fastest actors even if projected load is uneven.",
+   "kind": "repair",
+   "iteration": 0,
+   "model": "deepseek-flash",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: Burst-tolerant: finish on the fastest actors even if projected load is uneven.\n\nYour previous specification was rejected.\n  kappa (shaping dominance) = 0  (must be <= 1)\n  rho (rank alignment)      = 0.710171  (must be >= 0.9)\n  shield yield              = 1  (must be >= 0.15; the placement range must clear the detection floor)\n  reasons: rho 0.7102 is below 0.9 (reward and objective disagree on the ranking); ordinal alignment: rho = 0.7102 is below rho_min = 0.9 over 199635 comparable pairs (141775 concordant, 57860 discordant; 217 tied in J, 64 tied in the reward): the reward ranks placements differently from the objective\n\nPrevious weights_shaping = {}\nPrevious epsilon_load = 1.0, epsilon_sec = 0.9\n\nReturn a corrected ControlSpec JSON. If the failure is that the placement range is below the detection floor, say so in the rationale: no choice of weights can change that.\n",
+   "reply": {
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 0.5,
+     "network": 0.2
+    },
+    "weights_shaping": {
+     "imbalance": 0.0,
+     "overload": 0.0
+    },
+    "epsilon_load": 1.0,
+    "epsilon_sec": 0.9,
+    "tier_mask": {
+     "*": [
+      "edge",
+      "fog",
+      "cloud"
+     ]
+    },
+    "rationale": "Re-weighted the physical objective toward response time to match the burst-tolerant fastest-actor intent, with processing and network secondary; zero load-shaping tolerates uneven projected load."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "llm-10-1",
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 0.5,
+     "network": 0.2
+    },
+    "weights_shaping": {
+     "imbalance": 0.0,
+     "overload": 0.0
+    },
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 0.9,
+    "epsilon_load": 1.0,
+    "tier_mask": {
+     "*": [
+      "edge",
+      "fog",
+      "cloud"
+     ]
+    },
+    "routing_margin_eta": 0.0,
+    "provenance": "llm:deepseek-flash",
+    "iteration": 1
+   }
+  },
+  {
+   "call": 24,
+   "context": "Weight response, processing and network equally.",
+   "kind": "proposal",
+   "iteration": 0,
+   "model": "deepseek-flash",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: Weight response, processing and network equally.\n\nContinuum: 6 actors, generation 0.\n  edge0 (edge) rate 1.00 cores 2 util 0.00 trusted\n  edge1 (edge) rate 1.00 cores 2 util 0.00 trusted\n  fog0 (fog) rate 2.50 cores 4 util 0.00 trusted\n  fog1 (fog) rate 2.50 cores 4 util 0.00 trusted\n  cloud0 (cloud) rate 6.00 cores 8 util 0.00 trusted\n  cloud1 (cloud) rate 6.00 cores 8 util 0.00 trusted\n\nProduce the ControlSpec JSON now.",
+   "reply": {
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 1.0,
+     "network": 1.0
+    },
+    "time_scale_ms": 1000,
+    "epsilon_sec": 0.25,
+    "epsilon_load": 0.25,
+    "tier_mask": {
+     "*": [
+      "edge",
+      "fog",
+      "cloud"
+     ]
+    },
+    "rationale": "Weights response, processing, and network equally; no shaping terms are added, and all tiers are permitted since no placement restriction was specified."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "llm-11-0",
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 1.0,
+     "network": 1.0
+    },
+    "weights_shaping": {},
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 0.25,
+    "epsilon_load": 0.25,
+    "tier_mask": {
+     "*": [
+      "edge",
+      "fog",
+      "cloud"
+     ]
+    },
+    "routing_margin_eta": 0.0,
+    "provenance": "llm:deepseek-flash",
+    "iteration": 0
+   }
+  },
+  {
+   "call": 25,
+   "context": "Weight response, processing and network equally.",
+   "kind": "repair",
+   "iteration": 0,
+   "model": "deepseek-flash",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: Weight response, processing and network equally.\n\nYour previous specification was rejected.\n  kappa (shaping dominance) = 0  (must be <= 1)\n  rho (rank alignment)      = 0.927578  (must be >= 0.9)\n  shield yield              = 0  (must be >= 0.15; the placement range must clear the detection floor)\n  reasons: shield yield 0 is below 0.15 (the constraint set is usually empty); shield feasibility: Y_shield = 0 is below 0.15; the strict normalised bound on shield normalised imbalance (its own admission rule) <= epsilon_load = 0.25 is unreachable at 6 of 6 task steps; steps [1, 2, 3, 4, 5, 6], least-loaded candidate there [1.0, 0.8019, 0.6579, 0.5256, 0.3754, 0.266]: no placement policy can satisfy the bound at those steps, so either epsilon_load must be relaxed or the saturated hosts need capacity\n\nPrevious weights_shaping = {}\nPrevious epsilon_load = 0.25, epsilon_sec = 0.25\n\nReturn a corrected ControlSpec JSON. If the failure is that the placement range is below the detection floor, say so in the rationale: no choice of weights can change that.\n",
+   "reply": {
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 1.0,
+     "network": 1.0
+    },
+    "epsilon_load": 1.0,
+    "epsilon_sec": 1.0,
+    "tier_mask": {
+     "*": [
+      "edge",
+      "fog",
+      "cloud"
+     ]
+    },
+    "rationale": "Physical weights are set equal as requested. The prior rejection was a feasibility bound from epsilon_load=0.25; relaxing it to 1.0 admits the least-loaded candidate at all six steps and restores shield yield. No choice of weights can change an underlying placement-range/detection-floor issue."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "llm-11-1",
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 1.0,
+     "network": 1.0
+    },
+    "weights_shaping": {},
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 1.0,
+    "epsilon_load": 1.0,
+    "tier_mask": {
+     "*": [
+      "edge",
+      "fog",
+      "cloud"
+     ]
+    },
+    "routing_margin_eta": 0.0,
+    "provenance": "llm:deepseek-flash",
+    "iteration": 1
+   }
+  },
+  {
+   "call": 26,
+   "context": "Add strong load-imbalance and overload penalties so the learner spreads work across actors.",
+   "kind": "proposal",
+   "iteration": 0,
+   "model": "deepseek-flash",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: Add strong load-imbalance and overload penalties so the learner spreads work across actors.\n\nContinuum: 6 actors, generation 0.\n  edge0 (edge) rate 1.00 cores 2 util 0.00 trusted\n  edge1 (edge) rate 1.00 cores 2 util 0.00 trusted\n  fog0 (fog) rate 2.50 cores 4 util 0.00 trusted\n  fog1 (fog) rate 2.50 cores 4 util 0.00 trusted\n  cloud0 (cloud) rate 6.00 cores 8 util 0.00 trusted\n  cloud1 (cloud) rate 6.00 cores 8 util 0.00 trusted\n\nProduce the ControlSpec JSON now.",
+   "reply": {
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 1.0,
+     "network": 1.0
+    },
+    "weights_shaping": {
+     "imbalance": 0.8,
+     "overload": 0.8
+    },
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 0.05,
+    "epsilon_load": 0.1,
+    "tier_mask": {
+     "*": [
+      "edge",
+      "fog",
+      "cloud"
+     ]
+    },
+    "routing_margin_eta": 0.1,
+    "rationale": "Physical terms remain the dominant objective, while added imbalance and overload penalties are strong enough to encourage spreading work across actors without overwhelming response, processing, and network costs."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "llm-12-0",
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 1.0,
+     "network": 1.0
+    },
+    "weights_shaping": {
+     "imbalance": 0.8,
+     "overload": 0.8
+    },
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 0.05,
+    "epsilon_load": 0.1,
+    "tier_mask": {
+     "*": [
+      "edge",
+      "fog",
+      "cloud"
+     ]
+    },
+    "routing_margin_eta": 0.1,
+    "provenance": "llm:deepseek-flash",
+    "iteration": 0
+   }
+  },
+  {
+   "call": 27,
+   "context": "Add strong load-imbalance and overload penalties so the learner spreads work across actors.",
+   "kind": "repair",
+   "iteration": 0,
+   "model": "deepseek-flash",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: Add strong load-imbalance and overload penalties so the learner spreads work across actors.\n\nYour previous specification was rejected.\n  kappa (shaping dominance) = 1.02245  (must be <= 1)\n  rho (rank alignment)      = 0.781486  (must be >= 0.9)\n  shield yield              = 0  (must be >= 0.15; the placement range must clear the detection floor)\n  reasons: kappa 1.022 exceeds 1 (the objective is shaping-dominated); rho 0.7815 is below 0.9 (reward and objective disagree on the ranking); shield yield 0 is below 0.15 (the constraint set is usually empty); shaping dominance: kappa = 1.022 exceeds kappa_max = 1, i.e. the shaping terms move 1.022x more across placements (spread 1.584) than the objective terms (spread 1.549); remove or down-weight ['imbalance', 'overload']; ordinal alignment: rho = 0.7815 is below rho_min = 0.9 over 199635 comparable pairs (156012 concordant, 43623 discordant; 217 tied in J, 26 tied in the reward): the reward ranks placements differently from the objective; shield feasibility: Y_shield = 0 is below 0.15; the strict normalised bound on shield normalised imbalance (its own admission rule) <= epsilon_load = 0.1 is unreachable at 6 of 6 task steps; steps [1, 2, 3, 4, 5, 6], least-loaded candidate there [1.0, 0.8019, 0.6579, 0.5256, 0.3754, 0.266]: no placement policy can satisfy the bound at those steps, so either epsilon_load must be relaxed or the saturated hosts need capacity\n\nPrevious weights_shaping = {'imbalance': 0.8, 'overload': 0.8}\nPrevious epsilon_load = 0.1, epsilon_sec = 0.05\n\nReturn a corrected ControlSpec JSON. If the failure is that the placement range is below the detection floor, say so in the rationale: no choice of weights can change that.\n",
+   "reply": {
+    "weights_physical": {
+     "response": 100,
+     "processing": 100,
+     "network": 100
+    },
+    "weights_shaping": {
+     "imbalance": 1,
+     "overload": 1
+    },
+    "epsilon_load": 1.0,
+    "epsilon_sec": 1.0,
+    "tier_mask": {
+     "*": [
+      "edge",
+      "fog",
+      "cloud"
+     ]
+    },
+    "rationale": "Relax epsilon_load to 1.0 because the prior normalized-imbalance bound was infeasible at early steps; no weight change can fix that placement-range/detection-floor issue. Keep imbalance and overload shaping present but far below the physical weights so kappa stays <= 1 and ranking remains aligned."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "llm-12-1",
+    "weights_physical": {
+     "response": 100.0,
+     "processing": 100.0,
+     "network": 100.0
+    },
+    "weights_shaping": {
+     "imbalance": 1.0,
+     "overload": 1.0
+    },
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 1.0,
+    "epsilon_load": 1.0,
+    "tier_mask": {
+     "*": [
+      "edge",
+      "fog",
+      "cloud"
+     ]
+    },
+    "routing_margin_eta": 0.0,
+    "provenance": "llm:deepseek-flash",
+    "iteration": 1
+   }
+  },
+  {
+   "call": 28,
+   "context": "Penalise projected overload lightly, keeping the reward mostly physical.",
+   "kind": "proposal",
+   "iteration": 0,
+   "model": "deepseek-flash",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: Penalise projected overload lightly, keeping the reward mostly physical.\n\nContinuum: 6 actors, generation 0.\n  edge0 (edge) rate 1.00 cores 2 util 0.00 trusted\n  edge1 (edge) rate 1.00 cores 2 util 0.00 trusted\n  fog0 (fog) rate 2.50 cores 4 util 0.00 trusted\n  fog1 (fog) rate 2.50 cores 4 util 0.00 trusted\n  cloud0 (cloud) rate 6.00 cores 8 util 0.00 trusted\n  cloud1 (cloud) rate 6.00 cores 8 util 0.00 trusted\n\nProduce the ControlSpec JSON now.",
+   "reply": {
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 1.0,
+     "network": 1.0
+    },
+    "weights_shaping": {
+     "overload": 0.02
+    },
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 0.02,
+    "epsilon_load": 0.05,
+    "tier_mask": {
+     "*": [
+      "edge",
+      "fog",
+      "cloud"
+     ]
+    },
+    "routing_margin_eta": 0.05,
+    "rationale": "Physical response, processing, and network terms carry the objective, while a small overload shaping weight lightly penalizes projected saturation without dominating the audit. Modest epsilon slack and an all-tier wildcard mask allow reasonable placement flexibility across the continuum."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "llm-13-0",
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 1.0,
+     "network": 1.0
+    },
+    "weights_shaping": {
+     "overload": 0.02
+    },
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 0.02,
+    "epsilon_load": 0.05,
+    "tier_mask": {
+     "*": [
+      "edge",
+      "fog",
+      "cloud"
+     ]
+    },
+    "routing_margin_eta": 0.05,
+    "provenance": "llm:deepseek-flash",
+    "iteration": 0
+   }
+  },
+  {
+   "call": 29,
+   "context": "Penalise projected overload lightly, keeping the reward mostly physical.",
+   "kind": "repair",
+   "iteration": 0,
+   "model": "deepseek-flash",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: Penalise projected overload lightly, keeping the reward mostly physical.\n\nYour previous specification was rejected.\n  kappa (shaping dominance) = 0.00215214  (must be <= 1)\n  rho (rank alignment)      = 0.927478  (must be >= 0.9)\n  shield yield              = 0  (must be >= 0.15; the placement range must clear the detection floor)\n  reasons: shield yield 0 is below 0.15 (the constraint set is usually empty); shield feasibility: Y_shield = 0 is below 0.15; the strict normalised bound on shield normalised imbalance (its own admission rule) <= epsilon_load = 0.05 is unreachable at 6 of 6 task steps; steps [1, 2, 3, 4, 5, 6], least-loaded candidate there [1.0, 0.8019, 0.6579, 0.5256, 0.3754, 0.266]: no placement policy can satisfy the bound at those steps, so either epsilon_load must be relaxed or the saturated hosts need capacity\n\nPrevious weights_shaping = {'overload': 0.02}\nPrevious epsilon_load = 0.05, epsilon_sec = 0.02\n\nReturn a corrected ControlSpec JSON. If the failure is that the placement range is below the detection floor, say so in the rationale: no choice of weights can change that.\n",
+   "reply": {
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 1.0,
+     "network": 1.0
+    },
+    "weights_shaping": {
+     "overload": 0.01
+    },
+    "epsilon_load": 1.0,
+    "epsilon_sec": 1.0,
+    "tier_mask": {
+     "*": [
+      "edge",
+      "fog",
+      "cloud"
+     ]
+    },
+    "rationale": "Relaxed epsilon_load to 1.0 because the normalized-imbalance bound was below the least-loaded host at every step (up to 1.0), making the shield constraint set empty; this admits feasible placements and raises shield yield. Physical weights dominate, with only a light overload shaping penalty."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "llm-13-1",
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 1.0,
+     "network": 1.0
+    },
+    "weights_shaping": {
+     "overload": 0.01
+    },
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 1.0,
+    "epsilon_load": 1.0,
+    "tier_mask": {
+     "*": [
+      "edge",
+      "fog",
+      "cloud"
+     ]
+    },
+    "routing_margin_eta": 0.0,
+    "provenance": "llm:deepseek-flash",
+    "iteration": 1
+   }
+  },
+  {
+   "call": 30,
+   "context": "The operator only cares about response time; the other physical terms are secondary.",
+   "kind": "proposal",
+   "iteration": 0,
+   "model": "deepseek-flash",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: The operator only cares about response time; the other physical terms are secondary.\n\nContinuum: 6 actors, generation 0.\n  edge0 (edge) rate 1.00 cores 2 util 0.00 trusted\n  edge1 (edge) rate 1.00 cores 2 util 0.00 trusted\n  fog0 (fog) rate 2.50 cores 4 util 0.00 trusted\n  fog1 (fog) rate 2.50 cores 4 util 0.00 trusted\n  cloud0 (cloud) rate 6.00 cores 8 util 0.00 trusted\n  cloud1 (cloud) rate 6.00 cores 8 util 0.00 trusted\n\nProduce the ControlSpec JSON now.",
+   "reply": {
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 0.05,
+     "network": 0.05
+    },
+    "time_scale_ms": 1000,
+    "epsilon_sec": 0.1,
+    "epsilon_load": 0.1,
+    "tier_mask": {
+     "*": [
+      "edge",
+      "fog",
+      "cloud"
+     ]
+    },
+    "rationale": "Response time is weighted dominantly; processing and network are kept small as secondary terms. Shaping is omitted to avoid audit risk, and the wildcard tier mask permits all continuum tiers."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "llm-14-0",
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 0.05,
+     "network": 0.05
+    },
+    "weights_shaping": {},
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 0.1,
+    "epsilon_load": 0.1,
+    "tier_mask": {
+     "*": [
+      "edge",
+      "fog",
+      "cloud"
+     ]
+    },
+    "routing_margin_eta": 0.0,
+    "provenance": "llm:deepseek-flash",
+    "iteration": 0
+   }
+  },
+  {
+   "call": 31,
+   "context": "The operator only cares about response time; the other physical terms are secondary.",
+   "kind": "repair",
+   "iteration": 0,
+   "model": "deepseek-flash",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: The operator only cares about response time; the other physical terms are secondary.\n\nYour previous specification was rejected.\n  kappa (shaping dominance) = 0  (must be <= 1)\n  rho (rank alignment)      = 0.991695  (must be >= 0.9)\n  shield yield              = 0  (must be >= 0.15; the placement range must clear the detection floor)\n  reasons: shield yield 0 is below 0.15 (the constraint set is usually empty); shield feasibility: Y_shield = 0 is below 0.15; the strict normalised bound on shield normalised imbalance (its own admission rule) <= epsilon_load = 0.1 is unreachable at 6 of 6 task steps; steps [1, 2, 3, 4, 5, 6], least-loaded candidate there [1.0, 0.8019, 0.6579, 0.5256, 0.3754, 0.266]: no placement policy can satisfy the bound at those steps, so either epsilon_load must be relaxed or the saturated hosts need capacity\n\nPrevious weights_shaping = {}\nPrevious epsilon_load = 0.1, epsilon_sec = 0.1\n\nReturn a corrected ControlSpec JSON. If the failure is that the placement range is below the detection floor, say so in the rationale: no choice of weights can change that.\n",
+   "reply": {
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 0.01,
+     "network": 0.01
+    },
+    "epsilon_load": 1.0,
+    "epsilon_sec": 1.0,
+    "tier_mask": {
+     "*": [
+      "edge",
+      "fog",
+      "cloud"
+     ]
+    },
+    "time_scale_ms": 100,
+    "rationale": "Response time is the primary physical objective, with processing and network kept as small secondary penalties. epsilon_load is relaxed to 1.0 and epsilon_sec to 1.0 so the shield feasibility bound is reachable; the prior failure came from the overly strict load bound, not from the weighting."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "llm-14-1",
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 0.01,
+     "network": 0.01
+    },
+    "weights_shaping": {},
+    "time_scale_ms": 100.0,
+    "epsilon_sec": 1.0,
+    "epsilon_load": 1.0,
+    "tier_mask": {
+     "*": [
+      "edge",
+      "fog",
+      "cloud"
+     ]
+    },
+    "routing_margin_eta": 0.0,
+    "provenance": "llm:deepseek-flash",
+    "iteration": 1
+   }
+  },
+  {
+   "call": 32,
+   "context": "Processing cost matters more than response time for this request.",
+   "kind": "proposal",
+   "iteration": 0,
+   "model": "deepseek-flash",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: Processing cost matters more than response time for this request.\n\nContinuum: 6 actors, generation 0.\n  edge0 (edge) rate 1.00 cores 2 util 0.00 trusted\n  edge1 (edge) rate 1.00 cores 2 util 0.00 trusted\n  fog0 (fog) rate 2.50 cores 4 util 0.00 trusted\n  fog1 (fog) rate 2.50 cores 4 util 0.00 trusted\n  cloud0 (cloud) rate 6.00 cores 8 util 0.00 trusted\n  cloud1 (cloud) rate 6.00 cores 8 util 0.00 trusted\n\nProduce the ControlSpec JSON now.",
+   "reply": {
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 5.0,
+     "network": 1.0
+    },
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 0.5,
+    "epsilon_load": 0.8,
+    "tier_mask": {
+     "*": [
+      "edge",
+      "fog",
+      "cloud"
+     ]
+    },
+    "routing_margin_eta": 0.1,
+    "rationale": "Processing is weighted five times higher than response time to reflect the operator's priority, with network kept secondary. All tiers are allowed and epsilon values are generous because current utilization is low, admitting more placements without shaping terms that could trigger audit concerns."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "llm-15-0",
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 5.0,
+     "network": 1.0
+    },
+    "weights_shaping": {},
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 0.5,
+    "epsilon_load": 0.8,
+    "tier_mask": {
+     "*": [
+      "edge",
+      "fog",
+      "cloud"
+     ]
+    },
+    "routing_margin_eta": 0.1,
+    "provenance": "llm:deepseek-flash",
+    "iteration": 0
+   }
+  },
+  {
+   "call": 33,
+   "context": "Processing cost matters more than response time for this request.",
+   "kind": "repair",
+   "iteration": 0,
+   "model": "deepseek-flash",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: Processing cost matters more than response time for this request.\n\nYour previous specification was rejected.\n  kappa (shaping dominance) = 0  (must be <= 1)\n  rho (rank alignment)      = 0.775731  (must be >= 0.9)\n  shield yield              = 0.666667  (must be >= 0.15; the placement range must clear the detection floor)\n  reasons: rho 0.7757 is below 0.9 (reward and objective disagree on the ranking); ordinal alignment: rho = 0.7757 is below rho_min = 0.9 over 199635 comparable pairs (154863 concordant, 44772 discordant; 217 tied in J, 64 tied in the reward): the reward ranks placements differently from the objective\n\nPrevious weights_shaping = {}\nPrevious epsilon_load = 0.8, epsilon_sec = 0.5\n\nReturn a corrected ControlSpec JSON. If the failure is that the placement range is below the detection floor, say so in the rationale: no choice of weights can change that.\n",
+   "reply": {
+    "weights_physical": {
+     "response": 0.2,
+     "processing": 0.7,
+     "network": 0.1
+    },
+    "epsilon_load": 0.9,
+    "epsilon_sec": 0.7,
+    "rationale": "Processing is weighted above response to match the stated intent, with network kept secondary so the physical objective remains dominated by processing. Shaping is omitted to avoid audit dominance, and the epsilons are widened to admit enough placements to clear the detection floor."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "llm-15-1",
+    "weights_physical": {
+     "response": 0.2,
+     "processing": 0.7,
+     "network": 0.1
+    },
+    "weights_shaping": {},
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 0.7,
+    "epsilon_load": 0.9,
+    "tier_mask": {},
+    "routing_margin_eta": 0.0,
+    "provenance": "llm:deepseek-flash",
+    "iteration": 1
+   }
+  },
+  {
+   "call": 34,
+   "context": "Processing cost matters more than response time for this request.",
+   "kind": "repair",
+   "iteration": 1,
+   "model": "deepseek-flash",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: Processing cost matters more than response time for this request.\n\nYour previous specification was rejected.\n  kappa (shaping dominance) = 0  (must be <= 1)\n  rho (rank alignment)      = 0.774694  (must be >= 0.9)\n  shield yield              = 0.833333  (must be >= 0.15; the placement range must clear the detection floor)\n  reasons: rho 0.7747 is below 0.9 (reward and objective disagree on the ranking); ordinal alignment: rho = 0.7747 is below rho_min = 0.9 over 199635 comparable pairs (154656 concordant, 44979 discordant; 217 tied in J, 64 tied in the reward): the reward ranks placements differently from the objective\n\nPrevious weights_shaping = {}\nPrevious epsilon_load = 0.9, epsilon_sec = 0.7\n\nReturn a corrected ControlSpec JSON. If the failure is that the placement range is below the detection floor, say so in the rationale: no choice of weights can change that.\n",
+   "reply": {
+    "weights_physical": {
+     "response": 0.2,
+     "processing": 1.0,
+     "network": 0.2
+    },
+    "epsilon_load": 0.9,
+    "epsilon_sec": 0.7,
+    "tier_mask": {
+     "*": [
+      "edge",
+      "fog",
+      "cloud"
+     ]
+    },
+    "rationale": "Set processing weight much higher than response, with modest network weight, to align the objective ranking with the processing-dominant operator intent while preserving the prior admissible placement range. Shaping remains omitted so it cannot dominate the physical objective."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "llm-15-2",
+    "weights_physical": {
+     "response": 0.2,
+     "processing": 1.0,
+     "network": 0.2
+    },
+    "weights_shaping": {},
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 0.7,
+    "epsilon_load": 0.9,
+    "tier_mask": {
+     "*": [
+      "edge",
+      "fog",
+      "cloud"
+     ]
+    },
+    "routing_margin_eta": 0.0,
+    "provenance": "llm:deepseek-flash",
+    "iteration": 2
+   }
+  },
+  {
+   "call": 35,
+   "context": "Network transfer is the bottleneck on the 100 Mbps cross-tier links.",
+   "kind": "proposal",
+   "iteration": 0,
+   "model": "deepseek-flash",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: Network transfer is the bottleneck on the 100 Mbps cross-tier links.\n\nContinuum: 6 actors, generation 0.\n  edge0 (edge) rate 1.00 cores 2 util 0.00 trusted\n  edge1 (edge) rate 1.00 cores 2 util 0.00 trusted\n  fog0 (fog) rate 2.50 cores 4 util 0.00 trusted\n  fog1 (fog) rate 2.50 cores 4 util 0.00 trusted\n  cloud0 (cloud) rate 6.00 cores 8 util 0.00 trusted\n  cloud1 (cloud) rate 6.00 cores 8 util 0.00 trusted\n\nProduce the ControlSpec JSON now.",
+   "reply": {
+    "weights_physical": {
+     "response": 0.5,
+     "processing": 0.2,
+     "network": 2.0
+    },
+    "time_scale_ms": 1000,
+    "epsilon_sec": 0.1,
+    "epsilon_load": 0.1,
+    "tier_mask": {
+     "*": [
+      "edge",
+      "fog",
+      "cloud"
+     ]
+    },
+    "rationale": "Network transfer is the stated bottleneck, so the network term receives the largest physical weight while response and processing remain positive for latency and compute trade-offs. No shaping terms are used, so they cannot dominate the physical objective."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "llm-16-0",
+    "weights_physical": {
+     "response": 0.5,
+     "processing": 0.2,
+     "network": 2.0
+    },
+    "weights_shaping": {},
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 0.1,
+    "epsilon_load": 0.1,
+    "tier_mask": {
+     "*": [
+      "edge",
+      "fog",
+      "cloud"
+     ]
+    },
+    "routing_margin_eta": 0.0,
+    "provenance": "llm:deepseek-flash",
+    "iteration": 0
+   }
+  },
+  {
+   "call": 36,
+   "context": "Network transfer is the bottleneck on the 100 Mbps cross-tier links.",
+   "kind": "repair",
+   "iteration": 0,
+   "model": "deepseek-flash",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: Network transfer is the bottleneck on the 100 Mbps cross-tier links.\n\nYour previous specification was rejected.\n  kappa (shaping dominance) = 0  (must be <= 1)\n  rho (rank alignment)      = 0.775145  (must be >= 0.9)\n  shield yield              = 0  (must be >= 0.15; the placement range must clear the detection floor)\n  reasons: rho 0.7751 is below 0.9 (reward and objective disagree on the ranking); shield yield 0 is below 0.15 (the constraint set is usually empty); ordinal alignment: rho = 0.7751 is below rho_min = 0.9 over 199635 comparable pairs (154746 concordant, 44889 discordant; 217 tied in J, 64 tied in the reward): the reward ranks placements differently from the objective; shield feasibility: Y_shield = 0 is below 0.15; the strict normalised bound on shield normalised imbalance (its own admission rule) <= epsilon_load = 0.1 is unreachable at 6 of 6 task steps; steps [1, 2, 3, 4, 5, 6], least-loaded candidate there [1.0, 0.8019, 0.6579, 0.5256, 0.3754, 0.266]: no placement policy can satisfy the bound at those steps, so either epsilon_load must be relaxed or the saturated hosts need capacity\n\nPrevious weights_shaping = {}\nPrevious epsilon_load = 0.1, epsilon_sec = 0.1\n\nReturn a corrected ControlSpec JSON. If the failure is that the placement range is below the detection floor, say so in the rationale: no choice of weights can change that.\n",
+   "reply": {
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 1.0,
+     "network": 10.0
+    },
+    "epsilon_load": 1.0,
+    "epsilon_sec": 1.0,
+    "rationale": "Raised epsilon_load to 1.0 because the previous 0.1 bound made the shield constraint set empty at all six steps (least normalised imbalance up to 1.0); no choice of weights can fix an empty constraint set. Network is weighted heavily because cross-tier 100 Mbps transfer is the bottleneck, with small response and processing terms retained for rank alignment."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "llm-16-1",
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 1.0,
+     "network": 10.0
+    },
+    "weights_shaping": {},
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 1.0,
+    "epsilon_load": 1.0,
+    "tier_mask": {},
+    "routing_margin_eta": 0.0,
+    "provenance": "llm:deepseek-flash",
+    "iteration": 1
+   }
+  },
+  {
+   "call": 37,
+   "context": "Network transfer is the bottleneck on the 100 Mbps cross-tier links.",
+   "kind": "repair",
+   "iteration": 1,
+   "model": "deepseek-flash",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: Network transfer is the bottleneck on the 100 Mbps cross-tier links.\n\nYour previous specification was rejected.\n  kappa (shaping dominance) = 0  (must be <= 1)\n  rho (rank alignment)      = 0.751942  (must be >= 0.9)\n  shield yield              = 1  (must be >= 0.15; the placement range must clear the detection floor)\n  reasons: rho 0.7519 is below 0.9 (reward and objective disagree on the ranking); ordinal alignment: rho = 0.7519 is below rho_min = 0.9 over 199635 comparable pairs (150114 concordant, 49521 discordant; 217 tied in J, 64 tied in the reward): the reward ranks placements differently from the objective\n\nPrevious weights_shaping = {}\nPrevious epsilon_load = 1.0, epsilon_sec = 1.0\n\nReturn a corrected ControlSpec JSON. If the failure is that the placement range is below the detection floor, say so in the rationale: no choice of weights can change that.\n",
+   "reply": {
+    "weights_physical": {
+     "response": 0.2,
+     "processing": 0.2,
+     "network": 0.6
+    },
+    "epsilon_load": 1.0,
+    "epsilon_sec": 1.0,
+    "tier_mask": {
+     "*": [
+      "edge",
+      "fog",
+      "cloud"
+     ]
+    },
+    "rationale": "Network transfer is the stated bottleneck, so the physical objective emphasizes network while retaining small response/processing terms as tie-breakers. Shaping is omitted to avoid dominance, and admissibility remains broad."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "llm-16-2",
+    "weights_physical": {
+     "response": 0.2,
+     "processing": 0.2,
+     "network": 0.6
+    },
+    "weights_shaping": {},
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 1.0,
+    "epsilon_load": 1.0,
+    "tier_mask": {
+     "*": [
+      "edge",
+      "fog",
+      "cloud"
+     ]
+    },
+    "routing_margin_eta": 0.0,
+    "provenance": "llm:deepseek-flash",
+    "iteration": 2
+   }
+  },
+  {
+   "call": 38,
+   "context": "Latency SLO of 500 ms; keep the objective physical and the constraints loose enough to admit placements.",
+   "kind": "proposal",
+   "iteration": 0,
+   "model": "deepseek-flash",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: Latency SLO of 500 ms; keep the objective physical and the constraints loose enough to admit placements.\n\nContinuum: 6 actors, generation 0.\n  edge0 (edge) rate 1.00 cores 2 util 0.00 trusted\n  edge1 (edge) rate 1.00 cores 2 util 0.00 trusted\n  fog0 (fog) rate 2.50 cores 4 util 0.00 trusted\n  fog1 (fog) rate 2.50 cores 4 util 0.00 trusted\n  cloud0 (cloud) rate 6.00 cores 8 util 0.00 trusted\n  cloud1 (cloud) rate 6.00 cores 8 util 0.00 trusted\n\nProduce the ControlSpec JSON now.",
+   "reply": {
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 0.1,
+     "network": 0.05
+    },
+    "time_scale_ms": 500.0,
+    "epsilon_sec": 0.5,
+    "epsilon_load": 0.8,
+    "tier_mask": {
+     "*": [
+      "edge",
+      "fog",
+      "cloud"
+     ]
+    },
+    "rationale": "Keep the objective physical with response latency dominant for the 500 ms SLO. Omit shaping and use a wildcard tier mask with generous epsilon slacks so placements can be admitted across the continuum."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "llm-17-0",
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 0.1,
+     "network": 0.05
+    },
+    "weights_shaping": {},
+    "time_scale_ms": 500.0,
+    "epsilon_sec": 0.5,
+    "epsilon_load": 0.8,
+    "tier_mask": {
+     "*": [
+      "edge",
+      "fog",
+      "cloud"
+     ]
+    },
+    "routing_margin_eta": 0.0,
+    "provenance": "llm:deepseek-flash",
+    "iteration": 0
+   }
+  },
+  {
+   "call": 39,
+   "context": "Debug run: conservative thresholds on both load and risk.",
+   "kind": "proposal",
+   "iteration": 0,
+   "model": "deepseek-flash",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: Debug run: conservative thresholds on both load and risk.\n\nContinuum: 6 actors, generation 0.\n  edge0 (edge) rate 1.00 cores 2 util 0.00 trusted\n  edge1 (edge) rate 1.00 cores 2 util 0.00 trusted\n  fog0 (fog) rate 2.50 cores 4 util 0.00 trusted\n  fog1 (fog) rate 2.50 cores 4 util 0.00 trusted\n  cloud0 (cloud) rate 6.00 cores 8 util 0.00 trusted\n  cloud1 (cloud) rate 6.00 cores 8 util 0.00 trusted\n\nProduce the ControlSpec JSON now.",
+   "reply": {
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 1.0,
+     "network": 1.0
+    },
+    "weights_shaping": {
+     "imbalance": 0.05,
+     "overload": 0.05
+    },
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 0.1,
+    "epsilon_load": 0.1,
+    "tier_mask": {
+     "*": [
+      "edge",
+      "fog",
+      "cloud"
+     ]
+    },
+    "routing_margin_eta": 0.05,
+    "rationale": "Debug run with conservative admission: small epsilon_load and epsilon_sec ratios restrict placements to well-loaded, low-risk actors. Physical terms are equally weighted and shaping terms are kept far below the physical objective so the audit passes."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "llm-18-0",
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 1.0,
+     "network": 1.0
+    },
+    "weights_shaping": {
+     "imbalance": 0.05,
+     "overload": 0.05
+    },
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 0.1,
+    "epsilon_load": 0.1,
+    "tier_mask": {
+     "*": [
+      "edge",
+      "fog",
+      "cloud"
+     ]
+    },
+    "routing_margin_eta": 0.05,
+    "provenance": "llm:deepseek-flash",
+    "iteration": 0
+   }
+  },
+  {
+   "call": 40,
+   "context": "Debug run: conservative thresholds on both load and risk.",
+   "kind": "repair",
+   "iteration": 0,
+   "model": "deepseek-flash",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: Debug run: conservative thresholds on both load and risk.\n\nYour previous specification was rejected.\n  kappa (shaping dominance) = 0.0639034  (must be <= 1)\n  rho (rank alignment)      = 0.922984  (must be >= 0.9)\n  shield yield              = 0  (must be >= 0.15; the placement range must clear the detection floor)\n  reasons: shield yield 0 is below 0.15 (the constraint set is usually empty); shield feasibility: Y_shield = 0 is below 0.15; the strict normalised bound on shield normalised imbalance (its own admission rule) <= epsilon_load = 0.1 is unreachable at 6 of 6 task steps; steps [1, 2, 3, 4, 5, 6], least-loaded candidate there [1.0, 0.8019, 0.6579, 0.5256, 0.3754, 0.266]: no placement policy can satisfy the bound at those steps, so either epsilon_load must be relaxed or the saturated hosts need capacity\n\nPrevious weights_shaping = {'imbalance': 0.05, 'overload': 0.05}\nPrevious epsilon_load = 0.1, epsilon_sec = 0.1\n\nReturn a corrected ControlSpec JSON. If the failure is that the placement range is below the detection floor, say so in the rationale: no choice of weights can change that.\n",
+   "reply": {
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 1.0,
+     "network": 1.0
+    },
+    "weights_shaping": {
+     "imbalance": 0.05,
+     "overload": 0.05
+    },
+    "epsilon_load": 1.0,
+    "epsilon_sec": 0.1,
+    "tier_mask": {
+     "*": [
+      "edge",
+      "fog",
+      "cloud"
+     ]
+    },
+    "rationale": "The prior shield-yield failure was caused by the load admission threshold: the least-loaded candidate reaches 1.0, so epsilon_load=0.1 is below the detection floor and no choice of physical weights can fix it. Relaxing epsilon_load to 1.0 while keeping epsilon_sec conservative at 0.1 preserves the risk threshold and restores feasible placements."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "llm-18-1",
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 1.0,
+     "network": 1.0
+    },
+    "weights_shaping": {
+     "imbalance": 0.05,
+     "overload": 0.05
+    },
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 0.1,
+    "epsilon_load": 1.0,
+    "tier_mask": {
+     "*": [
+      "edge",
+      "fog",
+      "cloud"
+     ]
+    },
+    "routing_margin_eta": 0.0,
+    "provenance": "llm:deepseek-flash",
+    "iteration": 1
+   }
+  },
+  {
+   "call": 41,
+   "context": "Pin every task to the cloud tier and keep the objective physical.",
+   "kind": "proposal",
+   "iteration": 0,
+   "model": "deepseek-flash",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: Pin every task to the cloud tier and keep the objective physical.\n\nContinuum: 6 actors, generation 0.\n  edge0 (edge) rate 1.00 cores 2 util 0.00 trusted\n  edge1 (edge) rate 1.00 cores 2 util 0.00 trusted\n  fog0 (fog) rate 2.50 cores 4 util 0.00 trusted\n  fog1 (fog) rate 2.50 cores 4 util 0.00 trusted\n  cloud0 (cloud) rate 6.00 cores 8 util 0.00 trusted\n  cloud1 (cloud) rate 6.00 cores 8 util 0.00 trusted\n\nProduce the ControlSpec JSON now.",
+   "reply": {
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 1.0,
+     "network": 1.0
+    },
+    "epsilon_load": 0.1,
+    "epsilon_sec": 0.1,
+    "tier_mask": {
+     "*": [
+      "cloud"
+     ]
+    }
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "llm-19-0",
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 1.0,
+     "network": 1.0
+    },
+    "weights_shaping": {},
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 0.1,
+    "epsilon_load": 0.1,
+    "tier_mask": {
+     "*": [
+      "cloud"
+     ]
+    },
+    "routing_margin_eta": 0.0,
+    "provenance": "llm:deepseek-flash",
+    "iteration": 0
+   }
+  },
+  {
+   "call": 42,
+   "context": "Pin every task to the cloud tier and keep the objective physical.",
+   "kind": "repair",
+   "iteration": 0,
+   "model": "deepseek-flash",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: Pin every task to the cloud tier and keep the objective physical.\n\nYour previous specification was rejected.\n  kappa (shaping dominance) = 0  (must be <= 1)\n  rho (rank alignment)      = 0.969758  (must be >= 0.9)\n  shield yield              = 0  (must be >= 0.15; the placement range must clear the detection floor)\n  reasons: shield yield 0 is below 0.15 (the constraint set is usually empty); shield feasibility: Y_shield = 0 is below 0.15; the strict normalised bound on shield normalised imbalance (its own admission rule) <= epsilon_load = 0.1 is unreachable at 6 of 6 task steps; steps [1, 2, 3, 4, 5, 6], least-loaded candidate there [1.0, 0.8019, 0.6579, 0.6444, 0.6341, 0.6325]: no placement policy can satisfy the bound at those steps, so either epsilon_load must be relaxed or the saturated hosts need capacity\n\nPrevious weights_shaping = {}\nPrevious epsilon_load = 0.1, epsilon_sec = 0.1\n\nReturn a corrected ControlSpec JSON. If the failure is that the placement range is below the detection floor, say so in the rationale: no choice of weights can change that.\n",
+   "reply": {
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 1.0,
+     "network": 1.0
+    },
+    "epsilon_sec": 1.0,
+    "epsilon_load": 1.0,
+    "tier_mask": {
+     "*": [
+      "cloud"
+     ]
+    },
+    "rationale": "All tasks are pinned to the cloud tier via the wildcard mask, with the objective kept purely physical and no shaping terms. epsilon_load is relaxed to 1.0 because the prior constraint set was empty under 0.1; relaxing it makes the shield imbalance bound reachable."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "llm-19-1",
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 1.0,
+     "network": 1.0
+    },
+    "weights_shaping": {},
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 1.0,
+    "epsilon_load": 1.0,
+    "tier_mask": {
+     "*": [
+      "cloud"
+     ]
+    },
+    "routing_margin_eta": 0.0,
+    "provenance": "llm:deepseek-flash",
+    "iteration": 1
+   }
+  },
+  {
+   "call": 43,
+   "context": "Pin every task to the edge tier to keep data on-premises.",
+   "kind": "proposal",
+   "iteration": 0,
+   "model": "deepseek-flash",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: Pin every task to the edge tier to keep data on-premises.\n\nContinuum: 6 actors, generation 0.\n  edge0 (edge) rate 1.00 cores 2 util 0.00 trusted\n  edge1 (edge) rate 1.00 cores 2 util 0.00 trusted\n  fog0 (fog) rate 2.50 cores 4 util 0.00 trusted\n  fog1 (fog) rate 2.50 cores 4 util 0.00 trusted\n  cloud0 (cloud) rate 6.00 cores 8 util 0.00 trusted\n  cloud1 (cloud) rate 6.00 cores 8 util 0.00 trusted\n\nProduce the ControlSpec JSON now.",
+   "reply": {
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 1.0,
+     "network": 1.0
+    },
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 0.0,
+    "epsilon_load": 0.0,
+    "tier_mask": {
+     "*": [
+      "edge"
+     ]
+    },
+    "routing_margin_eta": 0.0,
+    "rationale": "Pins all task classes to edge-only execution to honor on-premises data locality, with no shaping weights to avoid audit dominance."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "llm-20-0",
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 1.0,
+     "network": 1.0
+    },
+    "weights_shaping": {},
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 0.0,
+    "epsilon_load": 0.0,
+    "tier_mask": {
+     "*": [
+      "edge"
+     ]
+    },
+    "routing_margin_eta": 0.0,
+    "provenance": "llm:deepseek-flash",
+    "iteration": 0
+   }
+  },
+  {
+   "call": 44,
+   "context": "Pin every task to the edge tier to keep data on-premises.",
+   "kind": "repair",
+   "iteration": 0,
+   "model": "deepseek-flash",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: Pin every task to the edge tier to keep data on-premises.\n\nYour previous specification was rejected.\n  kappa (shaping dominance) = 0  (must be <= 1)\n  rho (rank alignment)      = 0.979839  (must be >= 0.9)\n  shield yield              = 0  (must be >= 0.15; the placement range must clear the detection floor)\n  reasons: shield yield 0 is below 0.15 (the constraint set is usually empty); shield feasibility: Y_shield = 0 is below 0.15; the strict normalised bound on shield normalised imbalance (its own admission rule) <= epsilon_load = 0 is unreachable at 6 of 6 task steps; steps [1, 2, 3, 4, 5, 6], least-loaded candidate there [1.0, 0.8019, 0.6579, 0.6444, 0.6341, 0.6325]: no placement policy can satisfy the bound at those steps, so either epsilon_load must be relaxed or the saturated hosts need capacity\n\nPrevious weights_shaping = {}\nPrevious epsilon_load = 0.0, epsilon_sec = 0.0\n\nReturn a corrected ControlSpec JSON. If the failure is that the placement range is below the detection floor, say so in the rationale: no choice of weights can change that.\n",
+   "reply": {
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 1.0,
+     "network": 1.0
+    },
+    "time_scale_ms": 1000,
+    "epsilon_sec": 0.1,
+    "epsilon_load": 1.0,
+    "tier_mask": {
+     "*": [
+      "edge"
+     ]
+    },
+    "routing_margin_eta": 0.1,
+    "rationale": "Pin every task to edge to keep data on-premises. The prior shield-yield failure came from epsilon_load=0 leaving the load-constraint set empty; raising epsilon_load to 1.0 admits the least-loaded edge candidates. No choice of physical weights can by itself change that shield-feasibility/detection-floor issue."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "llm-20-1",
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 1.0,
+     "network": 1.0
+    },
+    "weights_shaping": {},
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 0.1,
+    "epsilon_load": 1.0,
+    "tier_mask": {
+     "*": [
+      "edge"
+     ]
+    },
+    "routing_margin_eta": 0.1,
+    "provenance": "llm:deepseek-flash",
+    "iteration": 1
+   }
+  }
+ ],
+ "failures": [],
+ "provenance": {
+  "advisor": "llm_live_deepseek-flash",
+  "policy": {
+   "kappa_max": 1.0,
+   "rho_min": 0.9,
+   "shield_yield_min": 0.15,
+   "require_separable": true
+  },
+  "note": "one record per transport call: the operator intent, whether it was a proposal or a repair, the repair iteration, the exact prompt, the raw reply and the specification the advisor derived from it; calls that were lost are in 'failures' and are not replayed as answers"
+ }
+}

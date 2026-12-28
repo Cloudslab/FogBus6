@@ -1,0 +1,201 @@
+{
+  "generated_utc": "2026-12-18T05:37:50Z",
+  "vision": {
+    "model": {
+      "filename": "mobilenetv2-12.onnx",
+      "source_url": "https://media.githubusercontent.com/media/onnx/models/main/validated/vision/classification/mobilenet/model/mobilenetv2-12.onnx",
+      "bytes": 13964571,
+      "sha256": "c0c3f76d93fa3fd6580652a45618618a220fced18babf65774ed169de0432ad5",
+      "output_shape": [
+        1,
+        1000
+      ]
+    },
+    "images": [
+      {
+        "filename": "street_bus_coco.jpg",
+        "source_url": "https://raw.githubusercontent.com/ultralytics/yolov5/master/data/images/bus.jpg",
+        "bytes": 120264,
+        "height": 640,
+        "width": 480,
+        "sha256": "d0f0aced3bbfd6c550c9d1fb089fc9a4db78ce592459e2dafae58d9bcf97c23a"
+      },
+      {
+        "filename": "street_zidane_coco.jpg",
+        "source_url": "https://raw.githubusercontent.com/ultralytics/yolov5/master/data/images/zidane.jpg",
+        "bytes": 48017,
+        "height": 360,
+        "width": 640,
+        "sha256": "552ade7e364e56a8c1025a53fc5735a43e5a707f59d9bde7c5fa3c435294ce8a"
+      },
+      {
+        "filename": "opencv_lena.jpg",
+        "source_url": "https://raw.githubusercontent.com/opencv/opencv/4.x/samples/data/lena.jpg",
+        "bytes": 76208,
+        "height": 512,
+        "width": 512,
+        "sha256": "839bc3f84fcaf30a29054a926e00b7020b87424e39e2de1e234398bee974623e"
+      },
+      {
+        "filename": "opencv_fruits.jpg",
+        "source_url": "https://raw.githubusercontent.com/opencv/opencv/4.x/samples/data/fruits.jpg",
+        "bytes": 65800,
+        "height": 480,
+        "width": 512,
+        "sha256": "139e9f4b4d0b99962d1e2f719066c2641d980972de5fcceb2981e4a95d457135"
+      },
+      {
+        "filename": "opencv_building.jpg",
+        "source_url": "https://raw.githubusercontent.com/opencv/opencv/4.x/samples/data/building.jpg",
+        "bytes": 79501,
+        "height": 442,
+        "width": 640,
+        "sha256": "8abf15e349b5f3914cbff15e974516ee3528bf75cae8aee57d046f2940984694"
+      },
+      {
+        "filename": "opencv_aero1.jpg",
+        "source_url": "https://raw.githubusercontent.com/opencv/opencv/4.x/samples/data/aero1.jpg",
+        "bytes": 87589,
+        "height": 480,
+        "width": 640,
+        "sha256": "3ddad247435f77daf2284f68d54d32f6a8033112e1cf5671b64102c83ea14f5d"
+      },
+      {
+        "filename": "opencv_aero3.jpg",
+        "source_url": "https://raw.githubusercontent.com/opencv/opencv/4.x/samples/data/aero3.jpg",
+        "bytes": 77541,
+        "height": 480,
+        "width": 640,
+        "sha256": "0ae7f7ec4bd149214e5489747d26a49507de71c6e417586a97f6127ee3d7293f"
+      },
+      {
+        "filename": "opencv_starry_night.jpg",
+        "source_url": "https://raw.githubusercontent.com/opencv/opencv/4.x/samples/data/starry_night.jpg",
+        "bytes": 150233,
+        "height": 511,
+        "width": 640,
+        "sha256": "4ceb094bff9ac7159d532086a00d515b4c9a9bef0e2495ebb20c26052d7b63b9"
+      },
+      {
+        "filename": "opencv_butterfly.jpg",
+        "source_url": "https://raw.githubusercontent.com/opencv/opencv/4.x/samples/data/butterfly.jpg",
+        "bytes": 64828,
+        "height": 356,
+        "width": 493,
+        "sha256": "902a51e09587cc8a14430e441dd415b6fd3677570c77baff5671976fa5efa76d"
+      },
+      {
+        "filename": "opencv_messi5.jpg",
+        "source_url": "https://raw.githubusercontent.com/opencv/opencv/4.x/samples/data/messi5.jpg",
+        "bytes": 53807,
+        "height": 342,
+        "width": 548,
+        "sha256": "e0489fd3cfd898e2f3572368b75573948b44db56ed681245c50e1c0a696e2657"
+      }
+    ]
+  },
+  "mitbih_ecg": {
+    "records": [
+      {
+        "record": "100",
+        "hea_url": "https://physionet.org/files/mitdb/1.0.0/100.hea",
+        "dat_url": "https://physionet.org/files/mitdb/1.0.0/100.dat",
+        "samples_per_lead": 36000,
+        "sampling_hz": 360,
+        "bytes": 108000,
+        "lead0_std_mv": 0.1764,
+        "sha256_dat": "bd7c1f6e7d1221f525aabeced8ba345378c078ae8ea2ec6f75ca06824de5192b"
+      },
+      {
+        "record": "101",
+        "hea_url": "https://physionet.org/files/mitdb/1.0.0/101.hea",
+        "dat_url": "https://physionet.org/files/mitdb/1.0.0/101.dat",
+        "samples_per_lead": 36000,
+        "sampling_hz": 360,
+        "bytes": 108000,
+        "lead0_std_mv": 0.2869,
+        "sha256_dat": "fbef2f73b9a5bd8acc441cafbd390793684a127b3ce69ec666bfa1bdc0a0da8d"
+      },
+      {
+        "record": "103",
+        "hea_url": "https://physionet.org/files/mitdb/1.0.0/103.hea",
+        "dat_url": "https://physionet.org/files/mitdb/1.0.0/103.dat",
+        "samples_per_lead": 36000,
+        "sampling_hz": 360,
+        "bytes": 108000,
+        "lead0_std_mv": 0.3189,
+        "sha256_dat": "6ce2bea6716ed58c922692590dfba2138d1b4fc874955df149817c0043e1f95e"
+      },
+      {
+        "record": "105",
+        "hea_url": "https://physionet.org/files/mitdb/1.0.0/105.hea",
+        "dat_url": "https://physionet.org/files/mitdb/1.0.0/105.dat",
+        "samples_per_lead": 36000,
+        "sampling_hz": 360,
+        "bytes": 108000,
+        "lead0_std_mv": 0.3103,
+        "sha256_dat": "adb7bac79f191b079cdca826735f75bb5c071cce37f30bacf35e75cb7d0e33ec"
+      },
+      {
+        "record": "106",
+        "hea_url": "https://physionet.org/files/mitdb/1.0.0/106.hea",
+        "dat_url": "https://physionet.org/files/mitdb/1.0.0/106.dat",
+        "samples_per_lead": 36000,
+        "sampling_hz": 360,
+        "bytes": 108000,
+        "lead0_std_mv": 0.3348,
+        "sha256_dat": "eba20096f9e6ffd628f9868e37d6f7b084c256b9e78ffd24219efecbee553bce"
+      },
+      {
+        "record": "108",
+        "hea_url": "https://physionet.org/files/mitdb/1.0.0/108.hea",
+        "dat_url": "https://physionet.org/files/mitdb/1.0.0/108.dat",
+        "samples_per_lead": 36000,
+        "sampling_hz": 360,
+        "bytes": 108000,
+        "lead0_std_mv": 0.1658,
+        "sha256_dat": "5aa7f7bdbddb28a6828f716f271335ba4dafc283aa5c8c77530effed0e3c0c0e"
+      },
+      {
+        "record": "109",
+        "hea_url": "https://physionet.org/files/mitdb/1.0.0/109.hea",
+        "dat_url": "https://physionet.org/files/mitdb/1.0.0/109.dat",
+        "samples_per_lead": 36000,
+        "sampling_hz": 360,
+        "bytes": 108000,
+        "lead0_std_mv": 0.4244,
+        "sha256_dat": "de0ca68b1b662b76437bed6af859817175a17ded349ba558bd73bd50301d1cf4"
+      },
+      {
+        "record": "118",
+        "hea_url": "https://physionet.org/files/mitdb/1.0.0/118.hea",
+        "dat_url": "https://physionet.org/files/mitdb/1.0.0/118.dat",
+        "samples_per_lead": 36000,
+        "sampling_hz": 360,
+        "bytes": 108000,
+        "lead0_std_mv": 0.4182,
+        "sha256_dat": "132d898782338f2c9a5d3f762de12d784b1e1a3386e188b5579db63cd1d9f8c6"
+      },
+      {
+        "record": "119",
+        "hea_url": "https://physionet.org/files/mitdb/1.0.0/119.hea",
+        "dat_url": "https://physionet.org/files/mitdb/1.0.0/119.dat",
+        "samples_per_lead": 36000,
+        "sampling_hz": 360,
+        "bytes": 108000,
+        "lead0_std_mv": 0.5425,
+        "sha256_dat": "ed34c0b89de045c6558ef66cebe968776c306b10f886a396cfe181981c284bbd"
+      },
+      {
+        "record": "200",
+        "hea_url": "https://physionet.org/files/mitdb/1.0.0/200.hea",
+        "dat_url": "https://physionet.org/files/mitdb/1.0.0/200.dat",
+        "samples_per_lead": 36000,
+        "sampling_hz": 360,
+        "bytes": 108000,
+        "lead0_std_mv": 0.383,
+        "sha256_dat": "b16408583d48ebec76f0efbac3c76aceefa40b92fa13ad2e1eeea846504df7c5"
+      }
+    ]
+  }
+}

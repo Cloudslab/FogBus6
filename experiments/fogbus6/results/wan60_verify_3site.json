@@ -1,0 +1,54 @@
+{
+  "captured_utc": "2026-12-24T18:58:12+00:00",
+  "regime": "wan60",
+  "probes": [
+    {
+      "src": "fb6-master",
+      "dst": "cloud1",
+      "relay_ip": "198.51.100.11",
+      "rtt_avg_ms": 58.357
+    },
+    {
+      "src": "fb6-master",
+      "dst": "cloud2",
+      "relay_ip": "198.51.100.10",
+      "rtt_avg_ms": 61.515
+    },
+    {
+      "src": "fb6-master",
+      "dst": "cloud3",
+      "relay_ip": "198.51.100.14",
+      "rtt_avg_ms": 60.859
+    },
+    {
+      "src": "fb6-master",
+      "dst": "cloud4",
+      "relay_ip": "198.51.100.19",
+      "rtt_avg_ms": 63.758
+    },
+    {
+      "src": "fb6-fog1",
+      "dst": "cloud1",
+      "relay_ip": "198.51.100.11",
+      "rtt_avg_ms": 61.676
+    },
+    {
+      "src": "fb6-fog1",
+      "dst": "cloud2",
+      "relay_ip": "198.51.100.10",
+      "rtt_avg_ms": 58.852
+    },
+    {
+      "src": "fb6-fog1",
+      "dst": "cloud3",
+      "relay_ip": "198.51.100.14",
+      "rtt_avg_ms": 60.265
+    },
+    {
+      "src": "fb6-fog1",
+      "dst": "cloud4",
+      "relay_ip": "198.51.100.19",
+      "rtt_avg_ms": 56.628
+    }
+  ]
+}

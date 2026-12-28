@@ -1,0 +1,499 @@
+{
+  "counts": {
+    "attempted": 15,
+    "failures": 0,
+    "rows": 15
+  },
+  "design": {
+    "checkpoint": "/workspace/fogbus6/experiments/fogbus6/results/gadrl_w1w2w3.pt",
+    "cpu_note": "decision CPU is process user+system time; one thread",
+    "experiment": "resource cost of one placement decision",
+    "provenance": "twin",
+    "reps": 300,
+    "rss_note": "RSS sampled at 1 kHz during the timed loop",
+    "threads": 1,
+    "warmups": 15,
+    "workloads": [
+      "MicroTelemetry4",
+      "VideoOcrPipeline6",
+      "MedicalStreamAnalytics8"
+    ]
+  },
+  "experiment": "e18_decision_resources",
+  "failures": [],
+  "provenance": {
+    "argv": [
+      "--reps",
+      "300",
+      "--warmups",
+      "15",
+      "--out",
+      "/workspace/fogbus6/experiments/fogbus6/results/e18_3site_decision_resources.json"
+    ],
+    "driver": "e18_decision_resources.py",
+    "paper_commit": "8bd43b0",
+    "paper_dirty": true,
+    "platform": "Linux-6.1.0-49-amd64-x86_64-with-glibc2.36",
+    "python": "3.13.7",
+    "runtime_commit": "db04a12",
+    "runtime_dirty": true
+  },
+  "rows": [
+    {
+      "arm": "HEFT",
+      "cpu_ms": {
+        "max": 0.15337000000001377,
+        "median": 0.10996600000001688,
+        "min": 0.10801000000001948,
+        "n": 300,
+        "p95": 0.12144105000000545
+      },
+      "kind": "decision",
+      "modes": {},
+      "reps": 300,
+      "rss_baseline_mb": 50.245632,
+      "rss_delta_mb": -50.245581754368,
+      "rss_mb": {
+        "max": 50.245632,
+        "median": 50.245632,
+        "min": 50.245632,
+        "n": 1,
+        "p95": 50.245632
+      },
+      "wall_ms": {
+        "max": 0.15234100010275142,
+        "median": 0.10899650033024955,
+        "min": 0.10705100066843443,
+        "n": 300,
+        "p95": 0.12048200014760369
+      },
+      "workload": "MicroTelemetry4"
+    },
+    {
+      "arm": "CPOP",
+      "cpu_ms": {
+        "max": 0.2455819999999942,
+        "median": 0.15533099999999467,
+        "min": 0.15130999999998784,
+        "n": 300,
+        "p95": 0.21857649999997703
+      },
+      "kind": "decision",
+      "modes": {},
+      "reps": 300,
+      "rss_baseline_mb": 50.388992,
+      "rss_delta_mb": -50.388941611008,
+      "rss_mb": {
+        "max": 50.388992,
+        "median": 50.388992,
+        "min": 50.388992,
+        "n": 1,
+        "p95": 50.388992
+      },
+      "wall_ms": {
+        "max": 0.24396299977524905,
+        "median": 0.15438699983860715,
+        "min": 0.1503710000179126,
+        "n": 300,
+        "p95": 0.21700545003113803
+      },
+      "workload": "MicroTelemetry4"
+    },
+    {
+      "arm": "RT-SANE",
+      "cpu_ms": {
+        "max": 0.11463099999997617,
+        "median": 0.04845000000000543,
+        "min": 0.0467410000000168,
+        "n": 300,
+        "p95": 0.07124500000002532
+      },
+      "kind": "decision",
+      "modes": {},
+      "reps": 300,
+      "rss_baseline_mb": 50.388992,
+      "rss_delta_mb": -50.388941611008,
+      "rss_mb": {
+        "max": 50.388992,
+        "median": 50.388992,
+        "min": 50.388992,
+        "n": 1,
+        "p95": 50.388992
+      },
+      "wall_ms": {
+        "max": 0.11311199978081277,
+        "median": 0.04748999981529778,
+        "min": 0.04580099994200282,
+        "n": 300,
+        "p95": 0.06984699994063703
+      },
+      "workload": "MicroTelemetry4"
+    },
+    {
+      "arm": "GA-DRL",
+      "cpu_ms": {
+        "max": 5.145839000000096,
+        "median": 3.069672000000079,
+        "min": 2.9511360000000764,
+        "n": 300,
+        "p95": 4.497139500000047
+      },
+      "kind": "decision",
+      "modes": {},
+      "reps": 300,
+      "rss_baseline_mb": 335.286272,
+      "rss_delta_mb": -335.285934133248,
+      "rss_mb": {
+        "max": 337.866752,
+        "median": 337.866752,
+        "min": 337.866752,
+        "n": 145,
+        "p95": 337.866752
+      },
+      "wall_ms": {
+        "max": 5.142985999555094,
+        "median": 3.0672379998577526,
+        "min": 2.9485810000551282,
+        "n": 300,
+        "p95": 4.494438000028822
+      },
+      "workload": "MicroTelemetry4"
+    },
+    {
+      "arm": "FogBus6-gate",
+      "cpu_ms": {
+        "max": 0.10197000000022882,
+        "median": 0.0650700000000004,
+        "min": 0.06215099999984375,
+        "n": 300,
+        "p95": 0.07826504999979281
+      },
+      "kind": "decision",
+      "modes": {
+        "fused_fast_path": 300
+      },
+      "reps": 300,
+      "rss_baseline_mb": 337.87904,
+      "rss_delta_mb": -337.87870212096,
+      "rss_mb": {
+        "max": 337.87904,
+        "median": 337.87904,
+        "min": 337.87904,
+        "n": 1,
+        "p95": 337.87904
+      },
+      "wall_ms": {
+        "max": 0.10093099990626797,
+        "median": 0.06410550031432649,
+        "min": 0.061190999986138195,
+        "n": 300,
+        "p95": 0.07730404995527354
+      },
+      "workload": "MicroTelemetry4"
+    },
+    {
+      "arm": "HEFT",
+      "cpu_ms": {
+        "max": 0.28759200000028073,
+        "median": 0.18967650000001335,
+        "min": 0.1859209999999223,
+        "n": 300,
+        "p95": 0.21390894999979704
+      },
+      "kind": "decision",
+      "modes": {},
+      "reps": 300,
+      "rss_baseline_mb": 337.87904,
+      "rss_delta_mb": -337.87870212096,
+      "rss_mb": {
+        "max": 337.87904,
+        "median": 337.87904,
+        "min": 337.87904,
+        "n": 1,
+        "p95": 337.87904
+      },
+      "wall_ms": {
+        "max": 0.28634400041482877,
+        "median": 0.18869749965233495,
+        "min": 0.18495199947210494,
+        "n": 300,
+        "p95": 0.2126694502294413
+      },
+      "workload": "VideoOcrPipeline6"
+    },
+    {
+      "arm": "CPOP",
+      "cpu_ms": {
+        "max": 0.42515300000012246,
+        "median": 0.2601515000000276,
+        "min": 0.25427100000019465,
+        "n": 300,
+        "p95": 0.29097955000012554
+      },
+      "kind": "decision",
+      "modes": {},
+      "reps": 300,
+      "rss_baseline_mb": 337.87904,
+      "rss_delta_mb": -337.87870212096,
+      "rss_mb": {
+        "max": 337.87904,
+        "median": 337.87904,
+        "min": 337.87904,
+        "n": 1,
+        "p95": 337.87904
+      },
+      "wall_ms": {
+        "max": 0.4234549996908754,
+        "median": 0.2591079996818735,
+        "min": 0.25313300011475803,
+        "n": 300,
+        "p95": 0.2895460500894842
+      },
+      "workload": "VideoOcrPipeline6"
+    },
+    {
+      "arm": "RT-SANE",
+      "cpu_ms": {
+        "max": 0.12689099999985132,
+        "median": 0.07541050000003935,
+        "min": 0.07284000000007396,
+        "n": 300,
+        "p95": 0.09287344999977523
+      },
+      "kind": "decision",
+      "modes": {},
+      "reps": 300,
+      "rss_baseline_mb": 337.87904,
+      "rss_delta_mb": -337.87870212096,
+      "rss_mb": {
+        "max": 337.87904,
+        "median": 337.87904,
+        "min": 337.87904,
+        "n": 1,
+        "p95": 337.87904
+      },
+      "wall_ms": {
+        "max": 0.1256219993592822,
+        "median": 0.07442499963872251,
+        "min": 0.07188000017777085,
+        "n": 300,
+        "p95": 0.09168144961222426
+      },
+      "workload": "VideoOcrPipeline6"
+    },
+    {
+      "arm": "GA-DRL",
+      "cpu_ms": {
+        "max": 7.587351999999825,
+        "median": 4.809280999999999,
+        "min": 4.674816000000526,
+        "n": 300,
+        "p95": 6.529823549999492
+      },
+      "kind": "decision",
+      "modes": {},
+      "reps": 300,
+      "rss_baseline_mb": 338.149376,
+      "rss_delta_mb": -338.14903785062404,
+      "rss_mb": {
+        "max": 338.149376,
+        "median": 338.149376,
+        "min": 338.149376,
+        "n": 227,
+        "p95": 338.149376
+      },
+      "wall_ms": {
+        "max": 7.583690999126702,
+        "median": 4.8072665003928705,
+        "min": 4.672709999795188,
+        "n": 300,
+        "p95": 6.525973550060371
+      },
+      "workload": "VideoOcrPipeline6"
+    },
+    {
+      "arm": "FogBus6-gate",
+      "cpu_ms": {
+        "max": 0.17179100000053182,
+        "median": 0.10500600000051818,
+        "min": 0.09692999999977303,
+        "n": 300,
+        "p95": 0.15007750000024525
+      },
+      "kind": "decision",
+      "modes": {
+        "fused_fast_path": 300
+      },
+      "reps": 300,
+      "rss_baseline_mb": 338.153472,
+      "rss_delta_mb": -338.153133846528,
+      "rss_mb": {
+        "max": 338.153472,
+        "median": 338.153472,
+        "min": 338.153472,
+        "n": 1,
+        "p95": 338.153472
+      },
+      "wall_ms": {
+        "max": 0.17047199980879668,
+        "median": 0.1039515000229585,
+        "min": 0.09593999948265264,
+        "n": 300,
+        "p95": 0.14882750015203783
+      },
+      "workload": "VideoOcrPipeline6"
+    },
+    {
+      "arm": "HEFT",
+      "cpu_ms": {
+        "max": 0.3043009999998958,
+        "median": 0.18728600000006423,
+        "min": 0.17535099999932413,
+        "n": 300,
+        "p95": 0.27840405000016943
+      },
+      "kind": "decision",
+      "modes": {},
+      "reps": 300,
+      "rss_baseline_mb": 338.153472,
+      "rss_delta_mb": -338.15313357619203,
+      "rss_mb": {
+        "max": 338.423808,
+        "median": 338.423808,
+        "min": 338.423808,
+        "n": 1,
+        "p95": 338.423808
+      },
+      "wall_ms": {
+        "max": 0.30240299929573666,
+        "median": 0.186197000402899,
+        "min": 0.17439199928048765,
+        "n": 300,
+        "p95": 0.27653060060401913
+      },
+      "workload": "MedicalStreamAnalytics8"
+    },
+    {
+      "arm": "CPOP",
+      "cpu_ms": {
+        "max": 0.38530199999975423,
+        "median": 0.2328309999999334,
+        "min": 0.20466099999971732,
+        "n": 300,
+        "p95": 0.3536010000005696
+      },
+      "kind": "decision",
+      "modes": {},
+      "reps": 300,
+      "rss_baseline_mb": 338.423808,
+      "rss_delta_mb": -338.423469576192,
+      "rss_mb": {
+        "max": 338.423808,
+        "median": 338.423808,
+        "min": 338.423808,
+        "n": 1,
+        "p95": 338.423808
+      },
+      "wall_ms": {
+        "max": 0.3832239999610465,
+        "median": 0.23179199979495024,
+        "min": 0.20371199934743345,
+        "n": 300,
+        "p95": 0.35141994994773995
+      },
+      "workload": "MedicalStreamAnalytics8"
+    },
+    {
+      "arm": "RT-SANE",
+      "cpu_ms": {
+        "max": 0.11392099999962824,
+        "median": 0.08160999999962115,
+        "min": 0.07979100000010675,
+        "n": 300,
+        "p95": 0.09104200000016327
+      },
+      "kind": "decision",
+      "modes": {},
+      "reps": 300,
+      "rss_baseline_mb": 338.423808,
+      "rss_delta_mb": -338.423469576192,
+      "rss_mb": {
+        "max": 338.423808,
+        "median": 338.423808,
+        "min": 338.423808,
+        "n": 1,
+        "p95": 338.423808
+      },
+      "wall_ms": {
+        "max": 0.11275100041530095,
+        "median": 0.08062149981924449,
+        "min": 0.07885200011514826,
+        "n": 300,
+        "p95": 0.09021204959935858
+      },
+      "workload": "MedicalStreamAnalytics8"
+    },
+    {
+      "arm": "GA-DRL",
+      "cpu_ms": {
+        "max": 11.227032000000747,
+        "median": 6.333295000000128,
+        "min": 6.171934000000157,
+        "n": 300,
+        "p95": 7.010239050000113
+      },
+      "kind": "decision",
+      "modes": {},
+      "reps": 300,
+      "rss_baseline_mb": 338.423808,
+      "rss_delta_mb": -338.423469576192,
+      "rss_mb": {
+        "max": 338.423808,
+        "median": 338.423808,
+        "min": 338.423808,
+        "n": 321,
+        "p95": 338.423808
+      },
+      "wall_ms": {
+        "max": 11.22295999994094,
+        "median": 6.3311579997389344,
+        "min": 6.169306000629149,
+        "n": 300,
+        "p95": 7.007062099728502
+      },
+      "workload": "MedicalStreamAnalytics8"
+    },
+    {
+      "arm": "FogBus6-gate",
+      "cpu_ms": {
+        "max": 0.23183099999979362,
+        "median": 0.146750999999945,
+        "min": 0.12637100000034707,
+        "n": 300,
+        "p95": 0.19489500000045012
+      },
+      "kind": "decision",
+      "modes": {
+        "twin_shielded_drl": 300
+      },
+      "reps": 300,
+      "rss_baseline_mb": 338.432,
+      "rss_delta_mb": -338.43166156800004,
+      "rss_mb": {
+        "max": 338.432,
+        "median": 338.432,
+        "min": 338.432,
+        "n": 1,
+        "p95": 338.432
+      },
+      "wall_ms": {
+        "max": 0.22987299962551333,
+        "median": 0.1457010002923198,
+        "min": 0.12537200018414296,
+        "n": 300,
+        "p95": 0.19348750020071748
+      },
+      "workload": "MedicalStreamAnalytics8"
+    }
+  ]
+}

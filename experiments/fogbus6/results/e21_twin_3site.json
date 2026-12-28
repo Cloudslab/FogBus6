@@ -1,0 +1,3986 @@
+{
+  "design": {
+    "always_fuse_policy": "fastest_pinned",
+    "applications": [
+      "CameraCapturePipeline6",
+      "SurveillanceCascade9"
+    ],
+    "mdd_by_workload_ms": {
+      "S08": 32.197061,
+      "S09": 12.743628
+    },
+    "mdd_mode": "scaled",
+    "mdd_online_ms": {
+      "S08": 32.197061,
+      "S09": 12.743628
+    },
+    "profile": "3site-14actor-continuum",
+    "profile_provenance": "live",
+    "progress": "twin",
+    "provenance": "twin",
+    "question": "how does concurrent closed-loop arrival load change mode routing, throughput, host imbalance and tail latency?",
+    "queue_gate_ms": 5.0,
+    "queue_model": "host queue q_j in work-ms drains at service_rate_j per ms and accumulates executed task compute; PramanaGate routes each event on the current snapshot with workload-scaled MDD_gate(W), TwinShield(queue_gate_ms=theta_q), and reconcile_mode hysteresis",
+    "rates_per_s": [
+      0.5,
+      1.0,
+      2.0,
+      4.0,
+      8.0,
+      12.0,
+      16.0,
+      24.0,
+      32.0,
+      40.0
+    ],
+    "requests_per_rate": 5000,
+    "seed": 7,
+    "workloads": [
+      "S09",
+      "S08"
+    ]
+  },
+  "experiment": "e21_concurrent_load",
+  "mode": "twin",
+  "provenance": {
+    "argv": [],
+    "driver": "-",
+    "paper_commit": "0633033",
+    "paper_dirty": true,
+    "platform": "Linux-6.1.0-49-amd64-x86_64-with-glibc2.36",
+    "profile": "3site-14actor-continuum",
+    "python": "3.13.7",
+    "runtime_commit": "9aa93f7",
+    "runtime_dirty": true
+  },
+  "rates": [
+    0.5,
+    1.0,
+    2.0,
+    4.0,
+    8.0,
+    12.0,
+    16.0,
+    24.0,
+    32.0,
+    40.0
+  ],
+  "rows": [
+    {
+      "always_fuse": {
+        "by_workload": {
+          "S08": {
+            "application": "SurveillanceCascade9",
+            "distributed_count": 0,
+            "distributed_pct": 0.0,
+            "mdd_online_ms": 32.197061,
+            "mean_ms": 113.054114,
+            "median_ms": 112.740037,
+            "n": 2500,
+            "p95_ms": 112.740037
+          },
+          "S09": {
+            "application": "CameraCapturePipeline6",
+            "distributed_count": 0,
+            "distributed_pct": 0.0,
+            "mdd_online_ms": 12.743628,
+            "mean_ms": 42.149114,
+            "median_ms": 38.717801,
+            "n": 2500,
+            "p95_ms": 50.38141
+          }
+        },
+        "distributed_count": 0,
+        "distributed_fraction": 0.0,
+        "distributed_pct": 0.0,
+        "iota_mean": 1.0,
+        "iota_median": 1.0,
+        "max_ms": 151.008729,
+        "max_queue_work_ms": 113.44,
+        "mean_ms": 77.601614,
+        "median_ms": 112.740037,
+        "modes": {
+          "distributed": 0,
+          "fused": 5000
+        },
+        "n": 5000,
+        "p50_ms": 112.740037,
+        "p95_ms": 112.740037,
+        "p95_queue_ms": 112.740037,
+        "p95_wall_ms": 112.740037,
+        "reconcile_reverts": 0
+      },
+      "always_fuse_fastest_pinned": {
+        "by_workload": {
+          "S08": {
+            "application": "SurveillanceCascade9",
+            "distributed_count": 0,
+            "distributed_pct": 0.0,
+            "mdd_online_ms": 32.197061,
+            "mean_ms": 113.054114,
+            "median_ms": 112.740037,
+            "n": 2500,
+            "p95_ms": 112.740037
+          },
+          "S09": {
+            "application": "CameraCapturePipeline6",
+            "distributed_count": 0,
+            "distributed_pct": 0.0,
+            "mdd_online_ms": 12.743628,
+            "mean_ms": 42.149114,
+            "median_ms": 38.717801,
+            "n": 2500,
+            "p95_ms": 50.38141
+          }
+        },
+        "distributed_count": 0,
+        "distributed_fraction": 0.0,
+        "distributed_pct": 0.0,
+        "iota_mean": 1.0,
+        "iota_median": 1.0,
+        "max_ms": 151.008729,
+        "max_queue_work_ms": 113.44,
+        "mean_ms": 77.601614,
+        "median_ms": 112.740037,
+        "modes": {
+          "distributed": 0,
+          "fused": 5000
+        },
+        "n": 5000,
+        "p50_ms": 112.740037,
+        "p95_ms": 112.740037,
+        "p95_queue_ms": 112.740037,
+        "p95_wall_ms": 112.740037,
+        "reconcile_reverts": 0
+      },
+      "always_fuse_fastest_pinned_p95_ms": 112.740037,
+      "always_fuse_least_loaded_n1": {
+        "by_workload": {
+          "S08": {
+            "application": "SurveillanceCascade9",
+            "distributed_count": 0,
+            "distributed_pct": 0.0,
+            "mdd_online_ms": 32.197061,
+            "mean_ms": 112.759516,
+            "median_ms": 112.740037,
+            "n": 2500,
+            "p95_ms": 112.740037
+          },
+          "S09": {
+            "application": "CameraCapturePipeline6",
+            "distributed_count": 0,
+            "distributed_pct": 0.0,
+            "mdd_online_ms": 12.743628,
+            "mean_ms": 38.738353,
+            "median_ms": 38.717801,
+            "n": 2500,
+            "p95_ms": 39.100949
+          }
+        },
+        "distributed_count": 0,
+        "distributed_fraction": 0.0,
+        "distributed_pct": 0.0,
+        "iota_mean": 0.991634,
+        "iota_median": 1.0,
+        "max_ms": 113.872833,
+        "max_queue_work_ms": 113.44,
+        "mean_ms": 75.748934,
+        "median_ms": 75.920493,
+        "modes": {
+          "distributed": 0,
+          "fused": 5000
+        },
+        "n": 5000,
+        "p50_ms": 75.920493,
+        "p95_ms": 112.740037,
+        "p95_queue_ms": 112.740037,
+        "p95_wall_ms": 112.740037,
+        "reconcile_reverts": 0
+      },
+      "always_fuse_least_loaded_n1_p95_ms": 112.740037,
+      "always_fuse_p95_ms": 112.740037,
+      "always_fuse_p95_queue_ms": 112.740037,
+      "arrivals_per_s": 0.5,
+      "by_workload": {
+        "S08": {
+          "application": "SurveillanceCascade9",
+          "distributed_count": 0,
+          "distributed_pct": 0.0,
+          "mdd_online_ms": 32.197061,
+          "mean_ms": 113.054114,
+          "median_ms": 112.740037,
+          "n": 2500,
+          "p95_ms": 112.740037
+        },
+        "S09": {
+          "application": "CameraCapturePipeline6",
+          "distributed_count": 0,
+          "distributed_pct": 0.0,
+          "mdd_online_ms": 12.743628,
+          "mean_ms": 42.149114,
+          "median_ms": 38.717801,
+          "n": 2500,
+          "p95_ms": 50.38141
+        }
+      },
+      "delta_p95_ms": 0.0,
+      "distributed_pct": 0.0,
+      "fogbus6": {
+        "by_workload": {
+          "S08": {
+            "application": "SurveillanceCascade9",
+            "distributed_count": 0,
+            "distributed_pct": 0.0,
+            "mdd_online_ms": 32.197061,
+            "mean_ms": 113.054114,
+            "median_ms": 112.740037,
+            "n": 2500,
+            "p95_ms": 112.740037
+          },
+          "S09": {
+            "application": "CameraCapturePipeline6",
+            "distributed_count": 0,
+            "distributed_pct": 0.0,
+            "mdd_online_ms": 12.743628,
+            "mean_ms": 42.149114,
+            "median_ms": 38.717801,
+            "n": 2500,
+            "p95_ms": 50.38141
+          }
+        },
+        "distributed_count": 0,
+        "distributed_fraction": 0.0,
+        "distributed_pct": 0.0,
+        "iota_mean": 1.0,
+        "iota_median": 1.0,
+        "max_ms": 151.008729,
+        "max_queue_work_ms": 113.44,
+        "mean_ms": 77.601614,
+        "median_ms": 112.740037,
+        "modes": {
+          "distributed": 0,
+          "fused": 5000
+        },
+        "n": 5000,
+        "p50_ms": 112.740037,
+        "p95_ms": 112.740037,
+        "p95_queue_ms": 112.740037,
+        "p95_wall_ms": 112.740037,
+        "reconcile_reverts": 122
+      },
+      "fogbus6_distributed_pct": 0.0,
+      "fogbus6_p95_ms": 112.740037,
+      "fogbus6_p95_queue_ms": 112.740037,
+      "p95_ms": 112.740037,
+      "policies": {
+        "always_fuse": {
+          "by_workload": {
+            "S08": {
+              "application": "SurveillanceCascade9",
+              "distributed_count": 0,
+              "distributed_pct": 0.0,
+              "mdd_online_ms": 32.197061,
+              "mean_ms": 113.054114,
+              "median_ms": 112.740037,
+              "n": 2500,
+              "p95_ms": 112.740037
+            },
+            "S09": {
+              "application": "CameraCapturePipeline6",
+              "distributed_count": 0,
+              "distributed_pct": 0.0,
+              "mdd_online_ms": 12.743628,
+              "mean_ms": 42.149114,
+              "median_ms": 38.717801,
+              "n": 2500,
+              "p95_ms": 50.38141
+            }
+          },
+          "distributed_count": 0,
+          "distributed_fraction": 0.0,
+          "distributed_pct": 0.0,
+          "iota_mean": 1.0,
+          "iota_median": 1.0,
+          "max_ms": 151.008729,
+          "max_queue_work_ms": 113.44,
+          "mean_ms": 77.601614,
+          "median_ms": 112.740037,
+          "modes": {
+            "distributed": 0,
+            "fused": 5000
+          },
+          "n": 5000,
+          "p50_ms": 112.740037,
+          "p95_ms": 112.740037,
+          "p95_queue_ms": 112.740037,
+          "p95_wall_ms": 112.740037,
+          "reconcile_reverts": 0
+        },
+        "always_fuse_fastest_pinned": {
+          "by_workload": {
+            "S08": {
+              "application": "SurveillanceCascade9",
+              "distributed_count": 0,
+              "distributed_pct": 0.0,
+              "mdd_online_ms": 32.197061,
+              "mean_ms": 113.054114,
+              "median_ms": 112.740037,
+              "n": 2500,
+              "p95_ms": 112.740037
+            },
+            "S09": {
+              "application": "CameraCapturePipeline6",
+              "distributed_count": 0,
+              "distributed_pct": 0.0,
+              "mdd_online_ms": 12.743628,
+              "mean_ms": 42.149114,
+              "median_ms": 38.717801,
+              "n": 2500,
+              "p95_ms": 50.38141
+            }
+          },
+          "distributed_count": 0,
+          "distributed_fraction": 0.0,
+          "distributed_pct": 0.0,
+          "iota_mean": 1.0,
+          "iota_median": 1.0,
+          "max_ms": 151.008729,
+          "max_queue_work_ms": 113.44,
+          "mean_ms": 77.601614,
+          "median_ms": 112.740037,
+          "modes": {
+            "distributed": 0,
+            "fused": 5000
+          },
+          "n": 5000,
+          "p50_ms": 112.740037,
+          "p95_ms": 112.740037,
+          "p95_queue_ms": 112.740037,
+          "p95_wall_ms": 112.740037,
+          "reconcile_reverts": 0
+        },
+        "always_fuse_least_loaded_n1": {
+          "by_workload": {
+            "S08": {
+              "application": "SurveillanceCascade9",
+              "distributed_count": 0,
+              "distributed_pct": 0.0,
+              "mdd_online_ms": 32.197061,
+              "mean_ms": 112.759516,
+              "median_ms": 112.740037,
+              "n": 2500,
+              "p95_ms": 112.740037
+            },
+            "S09": {
+              "application": "CameraCapturePipeline6",
+              "distributed_count": 0,
+              "distributed_pct": 0.0,
+              "mdd_online_ms": 12.743628,
+              "mean_ms": 38.738353,
+              "median_ms": 38.717801,
+              "n": 2500,
+              "p95_ms": 39.100949
+            }
+          },
+          "distributed_count": 0,
+          "distributed_fraction": 0.0,
+          "distributed_pct": 0.0,
+          "iota_mean": 0.991634,
+          "iota_median": 1.0,
+          "max_ms": 113.872833,
+          "max_queue_work_ms": 113.44,
+          "mean_ms": 75.748934,
+          "median_ms": 75.920493,
+          "modes": {
+            "distributed": 0,
+            "fused": 5000
+          },
+          "n": 5000,
+          "p50_ms": 75.920493,
+          "p95_ms": 112.740037,
+          "p95_queue_ms": 112.740037,
+          "p95_wall_ms": 112.740037,
+          "reconcile_reverts": 0
+        },
+        "fogbus6": {
+          "by_workload": {
+            "S08": {
+              "application": "SurveillanceCascade9",
+              "distributed_count": 0,
+              "distributed_pct": 0.0,
+              "mdd_online_ms": 32.197061,
+              "mean_ms": 113.054114,
+              "median_ms": 112.740037,
+              "n": 2500,
+              "p95_ms": 112.740037
+            },
+            "S09": {
+              "application": "CameraCapturePipeline6",
+              "distributed_count": 0,
+              "distributed_pct": 0.0,
+              "mdd_online_ms": 12.743628,
+              "mean_ms": 42.149114,
+              "median_ms": 38.717801,
+              "n": 2500,
+              "p95_ms": 50.38141
+            }
+          },
+          "distributed_count": 0,
+          "distributed_fraction": 0.0,
+          "distributed_pct": 0.0,
+          "iota_mean": 1.0,
+          "iota_median": 1.0,
+          "max_ms": 151.008729,
+          "max_queue_work_ms": 113.44,
+          "mean_ms": 77.601614,
+          "median_ms": 112.740037,
+          "modes": {
+            "distributed": 0,
+            "fused": 5000
+          },
+          "n": 5000,
+          "p50_ms": 112.740037,
+          "p95_ms": 112.740037,
+          "p95_queue_ms": 112.740037,
+          "p95_wall_ms": 112.740037,
+          "reconcile_reverts": 122
+        }
+      },
+      "rate_per_s": 0.5,
+      "requests": 5000
+    },
+    {
+      "always_fuse": {
+        "by_workload": {
+          "S08": {
+            "application": "SurveillanceCascade9",
+            "distributed_count": 0,
+            "distributed_pct": 0.0,
+            "mdd_online_ms": 32.197061,
+            "mean_ms": 113.705035,
+            "median_ms": 112.740037,
+            "n": 2500,
+            "p95_ms": 112.740037
+          },
+          "S09": {
+            "application": "CameraCapturePipeline6",
+            "distributed_count": 0,
+            "distributed_pct": 0.0,
+            "mdd_online_ms": 12.743628,
+            "mean_ms": 45.301832,
+            "median_ms": 38.717801,
+            "n": 2500,
+            "p95_ms": 102.167657
+          }
+        },
+        "distributed_count": 0,
+        "distributed_fraction": 0.0,
+        "distributed_pct": 0.0,
+        "iota_mean": 1.0,
+        "iota_median": 1.0,
+        "max_ms": 203.825567,
+        "max_queue_work_ms": 113.44,
+        "mean_ms": 79.503433,
+        "median_ms": 112.740037,
+        "modes": {
+          "distributed": 0,
+          "fused": 5000
+        },
+        "n": 5000,
+        "p50_ms": 112.740037,
+        "p95_ms": 112.740037,
+        "p95_queue_ms": 112.740037,
+        "p95_wall_ms": 112.740037,
+        "reconcile_reverts": 0
+      },
+      "always_fuse_fastest_pinned": {
+        "by_workload": {
+          "S08": {
+            "application": "SurveillanceCascade9",
+            "distributed_count": 0,
+            "distributed_pct": 0.0,
+            "mdd_online_ms": 32.197061,
+            "mean_ms": 113.705035,
+            "median_ms": 112.740037,
+            "n": 2500,
+            "p95_ms": 112.740037
+          },
+          "S09": {
+            "application": "CameraCapturePipeline6",
+            "distributed_count": 0,
+            "distributed_pct": 0.0,
+            "mdd_online_ms": 12.743628,
+            "mean_ms": 45.301832,
+            "median_ms": 38.717801,
+            "n": 2500,
+            "p95_ms": 102.167657
+          }
+        },
+        "distributed_count": 0,
+        "distributed_fraction": 0.0,
+        "distributed_pct": 0.0,
+        "iota_mean": 1.0,
+        "iota_median": 1.0,
+        "max_ms": 203.825567,
+        "max_queue_work_ms": 113.44,
+        "mean_ms": 79.503433,
+        "median_ms": 112.740037,
+        "modes": {
+          "distributed": 0,
+          "fused": 5000
+        },
+        "n": 5000,
+        "p50_ms": 112.740037,
+        "p95_ms": 112.740037,
+        "p95_queue_ms": 112.740037,
+        "p95_wall_ms": 112.740037,
+        "reconcile_reverts": 0
+      },
+      "always_fuse_fastest_pinned_p95_ms": 112.740037,
+      "always_fuse_least_loaded_n1": {
+        "by_workload": {
+          "S08": {
+            "application": "SurveillanceCascade9",
+            "distributed_count": 0,
+            "distributed_pct": 0.0,
+            "mdd_online_ms": 32.197061,
+            "mean_ms": 112.831923,
+            "median_ms": 112.740037,
+            "n": 2500,
+            "p95_ms": 112.740037
+          },
+          "S09": {
+            "application": "CameraCapturePipeline6",
+            "distributed_count": 0,
+            "distributed_pct": 0.0,
+            "mdd_online_ms": 12.743628,
+            "mean_ms": 38.784346,
+            "median_ms": 38.717801,
+            "n": 2500,
+            "p95_ms": 39.100949
+          }
+        },
+        "distributed_count": 0,
+        "distributed_fraction": 0.0,
+        "distributed_pct": 0.0,
+        "iota_mean": 0.982905,
+        "iota_median": 1.0,
+        "max_ms": 147.32798,
+        "max_queue_work_ms": 113.44,
+        "mean_ms": 75.808134,
+        "median_ms": 84.422101,
+        "modes": {
+          "distributed": 0,
+          "fused": 5000
+        },
+        "n": 5000,
+        "p50_ms": 84.422101,
+        "p95_ms": 112.740037,
+        "p95_queue_ms": 112.740037,
+        "p95_wall_ms": 112.740037,
+        "reconcile_reverts": 0
+      },
+      "always_fuse_least_loaded_n1_p95_ms": 112.740037,
+      "always_fuse_p95_ms": 112.740037,
+      "always_fuse_p95_queue_ms": 112.740037,
+      "arrivals_per_s": 1.0,
+      "by_workload": {
+        "S08": {
+          "application": "SurveillanceCascade9",
+          "distributed_count": 0,
+          "distributed_pct": 0.0,
+          "mdd_online_ms": 32.197061,
+          "mean_ms": 113.705035,
+          "median_ms": 112.740037,
+          "n": 2500,
+          "p95_ms": 112.740037
+        },
+        "S09": {
+          "application": "CameraCapturePipeline6",
+          "distributed_count": 0,
+          "distributed_pct": 0.0,
+          "mdd_online_ms": 12.743628,
+          "mean_ms": 45.301832,
+          "median_ms": 38.717801,
+          "n": 2500,
+          "p95_ms": 102.167657
+        }
+      },
+      "delta_p95_ms": 0.0,
+      "distributed_pct": 0.0,
+      "fogbus6": {
+        "by_workload": {
+          "S08": {
+            "application": "SurveillanceCascade9",
+            "distributed_count": 0,
+            "distributed_pct": 0.0,
+            "mdd_online_ms": 32.197061,
+            "mean_ms": 113.705035,
+            "median_ms": 112.740037,
+            "n": 2500,
+            "p95_ms": 112.740037
+          },
+          "S09": {
+            "application": "CameraCapturePipeline6",
+            "distributed_count": 0,
+            "distributed_pct": 0.0,
+            "mdd_online_ms": 12.743628,
+            "mean_ms": 45.301832,
+            "median_ms": 38.717801,
+            "n": 2500,
+            "p95_ms": 102.167657
+          }
+        },
+        "distributed_count": 0,
+        "distributed_fraction": 0.0,
+        "distributed_pct": 0.0,
+        "iota_mean": 1.0,
+        "iota_median": 1.0,
+        "max_ms": 203.825567,
+        "max_queue_work_ms": 113.44,
+        "mean_ms": 79.503433,
+        "median_ms": 112.740037,
+        "modes": {
+          "distributed": 0,
+          "fused": 5000
+        },
+        "n": 5000,
+        "p50_ms": 112.740037,
+        "p95_ms": 112.740037,
+        "p95_queue_ms": 112.740037,
+        "p95_wall_ms": 112.740037,
+        "reconcile_reverts": 248
+      },
+      "fogbus6_distributed_pct": 0.0,
+      "fogbus6_p95_ms": 112.740037,
+      "fogbus6_p95_queue_ms": 112.740037,
+      "p95_ms": 112.740037,
+      "policies": {
+        "always_fuse": {
+          "by_workload": {
+            "S08": {
+              "application": "SurveillanceCascade9",
+              "distributed_count": 0,
+              "distributed_pct": 0.0,
+              "mdd_online_ms": 32.197061,
+              "mean_ms": 113.705035,
+              "median_ms": 112.740037,
+              "n": 2500,
+              "p95_ms": 112.740037
+            },
+            "S09": {
+              "application": "CameraCapturePipeline6",
+              "distributed_count": 0,
+              "distributed_pct": 0.0,
+              "mdd_online_ms": 12.743628,
+              "mean_ms": 45.301832,
+              "median_ms": 38.717801,
+              "n": 2500,
+              "p95_ms": 102.167657
+            }
+          },
+          "distributed_count": 0,
+          "distributed_fraction": 0.0,
+          "distributed_pct": 0.0,
+          "iota_mean": 1.0,
+          "iota_median": 1.0,
+          "max_ms": 203.825567,
+          "max_queue_work_ms": 113.44,
+          "mean_ms": 79.503433,
+          "median_ms": 112.740037,
+          "modes": {
+            "distributed": 0,
+            "fused": 5000
+          },
+          "n": 5000,
+          "p50_ms": 112.740037,
+          "p95_ms": 112.740037,
+          "p95_queue_ms": 112.740037,
+          "p95_wall_ms": 112.740037,
+          "reconcile_reverts": 0
+        },
+        "always_fuse_fastest_pinned": {
+          "by_workload": {
+            "S08": {
+              "application": "SurveillanceCascade9",
+              "distributed_count": 0,
+              "distributed_pct": 0.0,
+              "mdd_online_ms": 32.197061,
+              "mean_ms": 113.705035,
+              "median_ms": 112.740037,
+              "n": 2500,
+              "p95_ms": 112.740037
+            },
+            "S09": {
+              "application": "CameraCapturePipeline6",
+              "distributed_count": 0,
+              "distributed_pct": 0.0,
+              "mdd_online_ms": 12.743628,
+              "mean_ms": 45.301832,
+              "median_ms": 38.717801,
+              "n": 2500,
+              "p95_ms": 102.167657
+            }
+          },
+          "distributed_count": 0,
+          "distributed_fraction": 0.0,
+          "distributed_pct": 0.0,
+          "iota_mean": 1.0,
+          "iota_median": 1.0,
+          "max_ms": 203.825567,
+          "max_queue_work_ms": 113.44,
+          "mean_ms": 79.503433,
+          "median_ms": 112.740037,
+          "modes": {
+            "distributed": 0,
+            "fused": 5000
+          },
+          "n": 5000,
+          "p50_ms": 112.740037,
+          "p95_ms": 112.740037,
+          "p95_queue_ms": 112.740037,
+          "p95_wall_ms": 112.740037,
+          "reconcile_reverts": 0
+        },
+        "always_fuse_least_loaded_n1": {
+          "by_workload": {
+            "S08": {
+              "application": "SurveillanceCascade9",
+              "distributed_count": 0,
+              "distributed_pct": 0.0,
+              "mdd_online_ms": 32.197061,
+              "mean_ms": 112.831923,
+              "median_ms": 112.740037,
+              "n": 2500,
+              "p95_ms": 112.740037
+            },
+            "S09": {
+              "application": "CameraCapturePipeline6",
+              "distributed_count": 0,
+              "distributed_pct": 0.0,
+              "mdd_online_ms": 12.743628,
+              "mean_ms": 38.784346,
+              "median_ms": 38.717801,
+              "n": 2500,
+              "p95_ms": 39.100949
+            }
+          },
+          "distributed_count": 0,
+          "distributed_fraction": 0.0,
+          "distributed_pct": 0.0,
+          "iota_mean": 0.982905,
+          "iota_median": 1.0,
+          "max_ms": 147.32798,
+          "max_queue_work_ms": 113.44,
+          "mean_ms": 75.808134,
+          "median_ms": 84.422101,
+          "modes": {
+            "distributed": 0,
+            "fused": 5000
+          },
+          "n": 5000,
+          "p50_ms": 84.422101,
+          "p95_ms": 112.740037,
+          "p95_queue_ms": 112.740037,
+          "p95_wall_ms": 112.740037,
+          "reconcile_reverts": 0
+        },
+        "fogbus6": {
+          "by_workload": {
+            "S08": {
+              "application": "SurveillanceCascade9",
+              "distributed_count": 0,
+              "distributed_pct": 0.0,
+              "mdd_online_ms": 32.197061,
+              "mean_ms": 113.705035,
+              "median_ms": 112.740037,
+              "n": 2500,
+              "p95_ms": 112.740037
+            },
+            "S09": {
+              "application": "CameraCapturePipeline6",
+              "distributed_count": 0,
+              "distributed_pct": 0.0,
+              "mdd_online_ms": 12.743628,
+              "mean_ms": 45.301832,
+              "median_ms": 38.717801,
+              "n": 2500,
+              "p95_ms": 102.167657
+            }
+          },
+          "distributed_count": 0,
+          "distributed_fraction": 0.0,
+          "distributed_pct": 0.0,
+          "iota_mean": 1.0,
+          "iota_median": 1.0,
+          "max_ms": 203.825567,
+          "max_queue_work_ms": 113.44,
+          "mean_ms": 79.503433,
+          "median_ms": 112.740037,
+          "modes": {
+            "distributed": 0,
+            "fused": 5000
+          },
+          "n": 5000,
+          "p50_ms": 112.740037,
+          "p95_ms": 112.740037,
+          "p95_queue_ms": 112.740037,
+          "p95_wall_ms": 112.740037,
+          "reconcile_reverts": 248
+        }
+      },
+      "rate_per_s": 1.0,
+      "requests": 5000
+    },
+    {
+      "always_fuse": {
+        "by_workload": {
+          "S08": {
+            "application": "SurveillanceCascade9",
+            "distributed_count": 0,
+            "distributed_pct": 0.0,
+            "mdd_online_ms": 32.197061,
+            "mean_ms": 116.01348,
+            "median_ms": 112.740037,
+            "n": 2500,
+            "p95_ms": 136.377736
+          },
+          "S09": {
+            "application": "CameraCapturePipeline6",
+            "distributed_count": 0,
+            "distributed_pct": 0.0,
+            "mdd_online_ms": 12.743628,
+            "mean_ms": 52.061685,
+            "median_ms": 38.717801,
+            "n": 2500,
+            "p95_ms": 130.131359
+          }
+        },
+        "distributed_count": 0,
+        "distributed_fraction": 0.0,
+        "distributed_pct": 0.0,
+        "iota_mean": 1.0,
+        "iota_median": 1.0,
+        "max_ms": 288.069179,
+        "max_queue_work_ms": 113.44,
+        "mean_ms": 84.037582,
+        "median_ms": 112.740037,
+        "modes": {
+          "distributed": 0,
+          "fused": 5000
+        },
+        "n": 5000,
+        "p50_ms": 112.740037,
+        "p95_ms": 133.123239,
+        "p95_queue_ms": 133.123239,
+        "p95_wall_ms": 133.123239,
+        "reconcile_reverts": 0
+      },
+      "always_fuse_fastest_pinned": {
+        "by_workload": {
+          "S08": {
+            "application": "SurveillanceCascade9",
+            "distributed_count": 0,
+            "distributed_pct": 0.0,
+            "mdd_online_ms": 32.197061,
+            "mean_ms": 116.01348,
+            "median_ms": 112.740037,
+            "n": 2500,
+            "p95_ms": 136.377736
+          },
+          "S09": {
+            "application": "CameraCapturePipeline6",
+            "distributed_count": 0,
+            "distributed_pct": 0.0,
+            "mdd_online_ms": 12.743628,
+            "mean_ms": 52.061685,
+            "median_ms": 38.717801,
+            "n": 2500,
+            "p95_ms": 130.131359
+          }
+        },
+        "distributed_count": 0,
+        "distributed_fraction": 0.0,
+        "distributed_pct": 0.0,
+        "iota_mean": 1.0,
+        "iota_median": 1.0,
+        "max_ms": 288.069179,
+        "max_queue_work_ms": 113.44,
+        "mean_ms": 84.037582,
+        "median_ms": 112.740037,
+        "modes": {
+          "distributed": 0,
+          "fused": 5000
+        },
+        "n": 5000,
+        "p50_ms": 112.740037,
+        "p95_ms": 133.123239,
+        "p95_queue_ms": 133.123239,
+        "p95_wall_ms": 133.123239,
+        "reconcile_reverts": 0
+      },
+      "always_fuse_fastest_pinned_p95_ms": 133.123239,
+      "always_fuse_least_loaded_n1": {
+        "by_workload": {
+          "S08": {
+            "application": "SurveillanceCascade9",
+            "distributed_count": 0,
+            "distributed_pct": 0.0,
+            "mdd_online_ms": 32.197061,
+            "mean_ms": 113.104233,
+            "median_ms": 112.740037,
+            "n": 2500,
+            "p95_ms": 113.872833
+          },
+          "S09": {
+            "application": "CameraCapturePipeline6",
+            "distributed_count": 0,
+            "distributed_pct": 0.0,
+            "mdd_online_ms": 12.743628,
+            "mean_ms": 38.867932,
+            "median_ms": 38.717801,
+            "n": 2500,
+            "p95_ms": 39.100949
+          }
+        },
+        "distributed_count": 0,
+        "distributed_fraction": 0.0,
+        "distributed_pct": 0.0,
+        "iota_mean": 0.964878,
+        "iota_median": 1.0,
+        "max_ms": 149.708498,
+        "max_queue_work_ms": 113.44,
+        "mean_ms": 75.986082,
+        "median_ms": 88.217312,
+        "modes": {
+          "distributed": 0,
+          "fused": 5000
+        },
+        "n": 5000,
+        "p50_ms": 88.217312,
+        "p95_ms": 112.740037,
+        "p95_queue_ms": 112.740037,
+        "p95_wall_ms": 112.740037,
+        "reconcile_reverts": 0
+      },
+      "always_fuse_least_loaded_n1_p95_ms": 112.740037,
+      "always_fuse_p95_ms": 133.123239,
+      "always_fuse_p95_queue_ms": 133.123239,
+      "arrivals_per_s": 2.0,
+      "by_workload": {
+        "S08": {
+          "application": "SurveillanceCascade9",
+          "distributed_count": 9,
+          "distributed_pct": 0.36,
+          "mdd_online_ms": 32.197061,
+          "mean_ms": 115.834773,
+          "median_ms": 112.740037,
+          "n": 2500,
+          "p95_ms": 135.893046
+        },
+        "S09": {
+          "application": "CameraCapturePipeline6",
+          "distributed_count": 0,
+          "distributed_pct": 0.0,
+          "mdd_online_ms": 12.743628,
+          "mean_ms": 51.951365,
+          "median_ms": 38.717801,
+          "n": 2500,
+          "p95_ms": 130.000133
+        }
+      },
+      "delta_p95_ms": 0.13331,
+      "distributed_pct": 0.18,
+      "fogbus6": {
+        "by_workload": {
+          "S08": {
+            "application": "SurveillanceCascade9",
+            "distributed_count": 9,
+            "distributed_pct": 0.36,
+            "mdd_online_ms": 32.197061,
+            "mean_ms": 115.834773,
+            "median_ms": 112.740037,
+            "n": 2500,
+            "p95_ms": 135.893046
+          },
+          "S09": {
+            "application": "CameraCapturePipeline6",
+            "distributed_count": 0,
+            "distributed_pct": 0.0,
+            "mdd_online_ms": 12.743628,
+            "mean_ms": 51.951365,
+            "median_ms": 38.717801,
+            "n": 2500,
+            "p95_ms": 130.000133
+          }
+        },
+        "distributed_count": 9,
+        "distributed_fraction": 0.0018,
+        "distributed_pct": 0.18,
+        "iota_mean": 0.999098,
+        "iota_median": 1.0,
+        "max_ms": 220.479351,
+        "max_queue_work_ms": 113.44,
+        "mean_ms": 83.893069,
+        "median_ms": 112.740037,
+        "modes": {
+          "distributed": 9,
+          "fused": 4991
+        },
+        "n": 5000,
+        "p50_ms": 112.740037,
+        "p95_ms": 132.989929,
+        "p95_queue_ms": 132.989929,
+        "p95_wall_ms": 132.989929,
+        "reconcile_reverts": 533
+      },
+      "fogbus6_distributed_pct": 0.18,
+      "fogbus6_p95_ms": 132.989929,
+      "fogbus6_p95_queue_ms": 132.989929,
+      "p95_ms": 132.989929,
+      "policies": {
+        "always_fuse": {
+          "by_workload": {
+            "S08": {
+              "application": "SurveillanceCascade9",
+              "distributed_count": 0,
+              "distributed_pct": 0.0,
+              "mdd_online_ms": 32.197061,
+              "mean_ms": 116.01348,
+              "median_ms": 112.740037,
+              "n": 2500,
+              "p95_ms": 136.377736
+            },
+            "S09": {
+              "application": "CameraCapturePipeline6",
+              "distributed_count": 0,
+              "distributed_pct": 0.0,
+              "mdd_online_ms": 12.743628,
+              "mean_ms": 52.061685,
+              "median_ms": 38.717801,
+              "n": 2500,
+              "p95_ms": 130.131359
+            }
+          },
+          "distributed_count": 0,
+          "distributed_fraction": 0.0,
+          "distributed_pct": 0.0,
+          "iota_mean": 1.0,
+          "iota_median": 1.0,
+          "max_ms": 288.069179,
+          "max_queue_work_ms": 113.44,
+          "mean_ms": 84.037582,
+          "median_ms": 112.740037,
+          "modes": {
+            "distributed": 0,
+            "fused": 5000
+          },
+          "n": 5000,
+          "p50_ms": 112.740037,
+          "p95_ms": 133.123239,
+          "p95_queue_ms": 133.123239,
+          "p95_wall_ms": 133.123239,
+          "reconcile_reverts": 0
+        },
+        "always_fuse_fastest_pinned": {
+          "by_workload": {
+            "S08": {
+              "application": "SurveillanceCascade9",
+              "distributed_count": 0,
+              "distributed_pct": 0.0,
+              "mdd_online_ms": 32.197061,
+              "mean_ms": 116.01348,
+              "median_ms": 112.740037,
+              "n": 2500,
+              "p95_ms": 136.377736
+            },
+            "S09": {
+              "application": "CameraCapturePipeline6",
+              "distributed_count": 0,
+              "distributed_pct": 0.0,
+              "mdd_online_ms": 12.743628,
+              "mean_ms": 52.061685,
+              "median_ms": 38.717801,
+              "n": 2500,
+              "p95_ms": 130.131359
+            }
+          },
+          "distributed_count": 0,
+          "distributed_fraction": 0.0,
+          "distributed_pct": 0.0,
+          "iota_mean": 1.0,
+          "iota_median": 1.0,
+          "max_ms": 288.069179,
+          "max_queue_work_ms": 113.44,
+          "mean_ms": 84.037582,
+          "median_ms": 112.740037,
+          "modes": {
+            "distributed": 0,
+            "fused": 5000
+          },
+          "n": 5000,
+          "p50_ms": 112.740037,
+          "p95_ms": 133.123239,
+          "p95_queue_ms": 133.123239,
+          "p95_wall_ms": 133.123239,
+          "reconcile_reverts": 0
+        },
+        "always_fuse_least_loaded_n1": {
+          "by_workload": {
+            "S08": {
+              "application": "SurveillanceCascade9",
+              "distributed_count": 0,
+              "distributed_pct": 0.0,
+              "mdd_online_ms": 32.197061,
+              "mean_ms": 113.104233,
+              "median_ms": 112.740037,
+              "n": 2500,
+              "p95_ms": 113.872833
+            },
+            "S09": {
+              "application": "CameraCapturePipeline6",
+              "distributed_count": 0,
+              "distributed_pct": 0.0,
+              "mdd_online_ms": 12.743628,
+              "mean_ms": 38.867932,
+              "median_ms": 38.717801,
+              "n": 2500,
+              "p95_ms": 39.100949
+            }
+          },
+          "distributed_count": 0,
+          "distributed_fraction": 0.0,
+          "distributed_pct": 0.0,
+          "iota_mean": 0.964878,
+          "iota_median": 1.0,
+          "max_ms": 149.708498,
+          "max_queue_work_ms": 113.44,
+          "mean_ms": 75.986082,
+          "median_ms": 88.217312,
+          "modes": {
+            "distributed": 0,
+            "fused": 5000
+          },
+          "n": 5000,
+          "p50_ms": 88.217312,
+          "p95_ms": 112.740037,
+          "p95_queue_ms": 112.740037,
+          "p95_wall_ms": 112.740037,
+          "reconcile_reverts": 0
+        },
+        "fogbus6": {
+          "by_workload": {
+            "S08": {
+              "application": "SurveillanceCascade9",
+              "distributed_count": 9,
+              "distributed_pct": 0.36,
+              "mdd_online_ms": 32.197061,
+              "mean_ms": 115.834773,
+              "median_ms": 112.740037,
+              "n": 2500,
+              "p95_ms": 135.893046
+            },
+            "S09": {
+              "application": "CameraCapturePipeline6",
+              "distributed_count": 0,
+              "distributed_pct": 0.0,
+              "mdd_online_ms": 12.743628,
+              "mean_ms": 51.951365,
+              "median_ms": 38.717801,
+              "n": 2500,
+              "p95_ms": 130.000133
+            }
+          },
+          "distributed_count": 9,
+          "distributed_fraction": 0.0018,
+          "distributed_pct": 0.18,
+          "iota_mean": 0.999098,
+          "iota_median": 1.0,
+          "max_ms": 220.479351,
+          "max_queue_work_ms": 113.44,
+          "mean_ms": 83.893069,
+          "median_ms": 112.740037,
+          "modes": {
+            "distributed": 9,
+            "fused": 4991
+          },
+          "n": 5000,
+          "p50_ms": 112.740037,
+          "p95_ms": 132.989929,
+          "p95_queue_ms": 132.989929,
+          "p95_wall_ms": 132.989929,
+          "reconcile_reverts": 533
+        }
+      },
+      "rate_per_s": 2.0,
+      "requests": 5000
+    },
+    {
+      "always_fuse": {
+        "by_workload": {
+          "S08": {
+            "application": "SurveillanceCascade9",
+            "distributed_count": 0,
+            "distributed_pct": 0.0,
+            "mdd_online_ms": 32.197061,
+            "mean_ms": 124.113525,
+            "median_ms": 112.740037,
+            "n": 2500,
+            "p95_ms": 190.695209
+          },
+          "S09": {
+            "application": "CameraCapturePipeline6",
+            "distributed_count": 0,
+            "distributed_pct": 0.0,
+            "mdd_online_ms": 12.743628,
+            "mean_ms": 67.040969,
+            "median_ms": 38.717801,
+            "n": 2500,
+            "p95_ms": 149.824394
+          }
+        },
+        "distributed_count": 0,
+        "distributed_fraction": 0.0,
+        "distributed_pct": 0.0,
+        "iota_mean": 1.0,
+        "iota_median": 1.0,
+        "max_ms": 462.55828,
+        "max_queue_work_ms": 113.44,
+        "mean_ms": 95.577247,
+        "median_ms": 112.740037,
+        "modes": {
+          "distributed": 0,
+          "fused": 5000
+        },
+        "n": 5000,
+        "p50_ms": 112.740037,
+        "p95_ms": 173.791155,
+        "p95_queue_ms": 173.791155,
+        "p95_wall_ms": 173.791155,
+        "reconcile_reverts": 0
+      },
+      "always_fuse_fastest_pinned": {
+        "by_workload": {
+          "S08": {
+            "application": "SurveillanceCascade9",
+            "distributed_count": 0,
+            "distributed_pct": 0.0,
+            "mdd_online_ms": 32.197061,
+            "mean_ms": 124.113525,
+            "median_ms": 112.740037,
+            "n": 2500,
+            "p95_ms": 190.695209
+          },
+          "S09": {
+            "application": "CameraCapturePipeline6",
+            "distributed_count": 0,
+            "distributed_pct": 0.0,
+            "mdd_online_ms": 12.743628,
+            "mean_ms": 67.040969,
+            "median_ms": 38.717801,
+            "n": 2500,
+            "p95_ms": 149.824394
+          }
+        },
+        "distributed_count": 0,
+        "distributed_fraction": 0.0,
+        "distributed_pct": 0.0,
+        "iota_mean": 1.0,
+        "iota_median": 1.0,
+        "max_ms": 462.55828,
+        "max_queue_work_ms": 113.44,
+        "mean_ms": 95.577247,
+        "median_ms": 112.740037,
+        "modes": {
+          "distributed": 0,
+          "fused": 5000
+        },
+        "n": 5000,
+        "p50_ms": 112.740037,
+        "p95_ms": 173.791155,
+        "p95_queue_ms": 173.791155,
+        "p95_wall_ms": 173.791155,
+        "reconcile_reverts": 0
+      },
+      "always_fuse_fastest_pinned_p95_ms": 173.791155,
+      "always_fuse_least_loaded_n1": {
+        "by_workload": {
+          "S08": {
+            "application": "SurveillanceCascade9",
+            "distributed_count": 0,
+            "distributed_pct": 0.0,
+            "mdd_online_ms": 32.197061,
+            "mean_ms": 113.900808,
+            "median_ms": 112.740037,
+            "n": 2500,
+            "p95_ms": 114.79725
+          },
+          "S09": {
+            "application": "CameraCapturePipeline6",
+            "distributed_count": 0,
+            "distributed_pct": 0.0,
+            "mdd_online_ms": 12.743628,
+            "mean_ms": 39.199328,
+            "median_ms": 38.717801,
+            "n": 2500,
+            "p95_ms": 39.100949
+          }
+        },
+        "distributed_count": 0,
+        "distributed_fraction": 0.0,
+        "distributed_pct": 0.0,
+        "iota_mean": 0.934015,
+        "iota_median": 1.0,
+        "max_ms": 162.571572,
+        "max_queue_work_ms": 113.44,
+        "mean_ms": 76.550068,
+        "median_ms": 88.217312,
+        "modes": {
+          "distributed": 0,
+          "fused": 5000
+        },
+        "n": 5000,
+        "p50_ms": 88.217312,
+        "p95_ms": 113.872833,
+        "p95_queue_ms": 113.872833,
+        "p95_wall_ms": 113.872833,
+        "reconcile_reverts": 0
+      },
+      "always_fuse_least_loaded_n1_p95_ms": 113.872833,
+      "always_fuse_p95_ms": 173.791155,
+      "always_fuse_p95_queue_ms": 173.791155,
+      "arrivals_per_s": 4.0,
+      "by_workload": {
+        "S08": {
+          "application": "SurveillanceCascade9",
+          "distributed_count": 43,
+          "distributed_pct": 1.72,
+          "mdd_online_ms": 32.197061,
+          "mean_ms": 122.434161,
+          "median_ms": 112.740037,
+          "n": 2500,
+          "p95_ms": 188.271246
+        },
+        "S09": {
+          "application": "CameraCapturePipeline6",
+          "distributed_count": 0,
+          "distributed_pct": 0.0,
+          "mdd_online_ms": 12.743628,
+          "mean_ms": 65.593185,
+          "median_ms": 38.717801,
+          "n": 2500,
+          "p95_ms": 147.547056
+        }
+      },
+      "delta_p95_ms": 5.858899,
+      "distributed_pct": 0.86,
+      "fogbus6": {
+        "by_workload": {
+          "S08": {
+            "application": "SurveillanceCascade9",
+            "distributed_count": 43,
+            "distributed_pct": 1.72,
+            "mdd_online_ms": 32.197061,
+            "mean_ms": 122.434161,
+            "median_ms": 112.740037,
+            "n": 2500,
+            "p95_ms": 188.271246
+          },
+          "S09": {
+            "application": "CameraCapturePipeline6",
+            "distributed_count": 0,
+            "distributed_pct": 0.0,
+            "mdd_online_ms": 12.743628,
+            "mean_ms": 65.593185,
+            "median_ms": 38.717801,
+            "n": 2500,
+            "p95_ms": 147.547056
+          }
+        },
+        "distributed_count": 43,
+        "distributed_fraction": 0.0086,
+        "distributed_pct": 0.86,
+        "iota_mean": 0.995272,
+        "iota_median": 1.0,
+        "max_ms": 255.503428,
+        "max_queue_work_ms": 113.44,
+        "mean_ms": 94.013673,
+        "median_ms": 112.740037,
+        "modes": {
+          "distributed": 43,
+          "fused": 4957
+        },
+        "n": 5000,
+        "p50_ms": 112.740037,
+        "p95_ms": 167.932256,
+        "p95_queue_ms": 167.932256,
+        "p95_wall_ms": 167.932256,
+        "reconcile_reverts": 1078
+      },
+      "fogbus6_distributed_pct": 0.86,
+      "fogbus6_p95_ms": 167.932256,
+      "fogbus6_p95_queue_ms": 167.932256,
+      "p95_ms": 167.932256,
+      "policies": {
+        "always_fuse": {
+          "by_workload": {
+            "S08": {
+              "application": "SurveillanceCascade9",
+              "distributed_count": 0,
+              "distributed_pct": 0.0,
+              "mdd_online_ms": 32.197061,
+              "mean_ms": 124.113525,
+              "median_ms": 112.740037,
+              "n": 2500,
+              "p95_ms": 190.695209
+            },
+            "S09": {
+              "application": "CameraCapturePipeline6",
+              "distributed_count": 0,
+              "distributed_pct": 0.0,
+              "mdd_online_ms": 12.743628,
+              "mean_ms": 67.040969,
+              "median_ms": 38.717801,
+              "n": 2500,
+              "p95_ms": 149.824394
+            }
+          },
+          "distributed_count": 0,
+          "distributed_fraction": 0.0,
+          "distributed_pct": 0.0,
+          "iota_mean": 1.0,
+          "iota_median": 1.0,
+          "max_ms": 462.55828,
+          "max_queue_work_ms": 113.44,
+          "mean_ms": 95.577247,
+          "median_ms": 112.740037,
+          "modes": {
+            "distributed": 0,
+            "fused": 5000
+          },
+          "n": 5000,
+          "p50_ms": 112.740037,
+          "p95_ms": 173.791155,
+          "p95_queue_ms": 173.791155,
+          "p95_wall_ms": 173.791155,
+          "reconcile_reverts": 0
+        },
+        "always_fuse_fastest_pinned": {
+          "by_workload": {
+            "S08": {
+              "application": "SurveillanceCascade9",
+              "distributed_count": 0,
+              "distributed_pct": 0.0,
+              "mdd_online_ms": 32.197061,
+              "mean_ms": 124.113525,
+              "median_ms": 112.740037,
+              "n": 2500,
+              "p95_ms": 190.695209
+            },
+            "S09": {
+              "application": "CameraCapturePipeline6",
+              "distributed_count": 0,
+              "distributed_pct": 0.0,
+              "mdd_online_ms": 12.743628,
+              "mean_ms": 67.040969,
+              "median_ms": 38.717801,
+              "n": 2500,
+              "p95_ms": 149.824394
+            }
+          },
+          "distributed_count": 0,
+          "distributed_fraction": 0.0,
+          "distributed_pct": 0.0,
+          "iota_mean": 1.0,
+          "iota_median": 1.0,
+          "max_ms": 462.55828,
+          "max_queue_work_ms": 113.44,
+          "mean_ms": 95.577247,
+          "median_ms": 112.740037,
+          "modes": {
+            "distributed": 0,
+            "fused": 5000
+          },
+          "n": 5000,
+          "p50_ms": 112.740037,
+          "p95_ms": 173.791155,
+          "p95_queue_ms": 173.791155,
+          "p95_wall_ms": 173.791155,
+          "reconcile_reverts": 0
+        },
+        "always_fuse_least_loaded_n1": {
+          "by_workload": {
+            "S08": {
+              "application": "SurveillanceCascade9",
+              "distributed_count": 0,
+              "distributed_pct": 0.0,
+              "mdd_online_ms": 32.197061,
+              "mean_ms": 113.900808,
+              "median_ms": 112.740037,
+              "n": 2500,
+              "p95_ms": 114.79725
+            },
+            "S09": {
+              "application": "CameraCapturePipeline6",
+              "distributed_count": 0,
+              "distributed_pct": 0.0,
+              "mdd_online_ms": 12.743628,
+              "mean_ms": 39.199328,
+              "median_ms": 38.717801,
+              "n": 2500,
+              "p95_ms": 39.100949
+            }
+          },
+          "distributed_count": 0,
+          "distributed_fraction": 0.0,
+          "distributed_pct": 0.0,
+          "iota_mean": 0.934015,
+          "iota_median": 1.0,
+          "max_ms": 162.571572,
+          "max_queue_work_ms": 113.44,
+          "mean_ms": 76.550068,
+          "median_ms": 88.217312,
+          "modes": {
+            "distributed": 0,
+            "fused": 5000
+          },
+          "n": 5000,
+          "p50_ms": 88.217312,
+          "p95_ms": 113.872833,
+          "p95_queue_ms": 113.872833,
+          "p95_wall_ms": 113.872833,
+          "reconcile_reverts": 0
+        },
+        "fogbus6": {
+          "by_workload": {
+            "S08": {
+              "application": "SurveillanceCascade9",
+              "distributed_count": 43,
+              "distributed_pct": 1.72,
+              "mdd_online_ms": 32.197061,
+              "mean_ms": 122.434161,
+              "median_ms": 112.740037,
+              "n": 2500,
+              "p95_ms": 188.271246
+            },
+            "S09": {
+              "application": "CameraCapturePipeline6",
+              "distributed_count": 0,
+              "distributed_pct": 0.0,
+              "mdd_online_ms": 12.743628,
+              "mean_ms": 65.593185,
+              "median_ms": 38.717801,
+              "n": 2500,
+              "p95_ms": 147.547056
+            }
+          },
+          "distributed_count": 43,
+          "distributed_fraction": 0.0086,
+          "distributed_pct": 0.86,
+          "iota_mean": 0.995272,
+          "iota_median": 1.0,
+          "max_ms": 255.503428,
+          "max_queue_work_ms": 113.44,
+          "mean_ms": 94.013673,
+          "median_ms": 112.740037,
+          "modes": {
+            "distributed": 43,
+            "fused": 4957
+          },
+          "n": 5000,
+          "p50_ms": 112.740037,
+          "p95_ms": 167.932256,
+          "p95_queue_ms": 167.932256,
+          "p95_wall_ms": 167.932256,
+          "reconcile_reverts": 1078
+        }
+      },
+      "rate_per_s": 4.0,
+      "requests": 5000
+    },
+    {
+      "always_fuse": {
+        "by_workload": {
+          "S08": {
+            "application": "SurveillanceCascade9",
+            "distributed_count": 0,
+            "distributed_pct": 0.0,
+            "mdd_online_ms": 32.197061,
+            "mean_ms": 165.152468,
+            "median_ms": 121.573968,
+            "n": 2500,
+            "p95_ms": 329.459654
+          },
+          "S09": {
+            "application": "CameraCapturePipeline6",
+            "distributed_count": 0,
+            "distributed_pct": 0.0,
+            "mdd_online_ms": 12.743628,
+            "mean_ms": 118.776779,
+            "median_ms": 102.427954,
+            "n": 2500,
+            "p95_ms": 291.341439
+          }
+        },
+        "distributed_count": 0,
+        "distributed_fraction": 0.0,
+        "distributed_pct": 0.0,
+        "iota_mean": 1.0,
+        "iota_median": 1.0,
+        "max_ms": 720.729615,
+        "max_queue_work_ms": 113.44,
+        "mean_ms": 141.964623,
+        "median_ms": 112.740037,
+        "modes": {
+          "distributed": 0,
+          "fused": 5000
+        },
+        "n": 5000,
+        "p50_ms": 112.740037,
+        "p95_ms": 312.012405,
+        "p95_queue_ms": 312.012405,
+        "p95_wall_ms": 312.012405,
+        "reconcile_reverts": 0
+      },
+      "always_fuse_fastest_pinned": {
+        "by_workload": {
+          "S08": {
+            "application": "SurveillanceCascade9",
+            "distributed_count": 0,
+            "distributed_pct": 0.0,
+            "mdd_online_ms": 32.197061,
+            "mean_ms": 165.152468,
+            "median_ms": 121.573968,
+            "n": 2500,
+            "p95_ms": 329.459654
+          },
+          "S09": {
+            "application": "CameraCapturePipeline6",
+            "distributed_count": 0,
+            "distributed_pct": 0.0,
+            "mdd_online_ms": 12.743628,
+            "mean_ms": 118.776779,
+            "median_ms": 102.427954,
+            "n": 2500,
+            "p95_ms": 291.341439
+          }
+        },
+        "distributed_count": 0,
+        "distributed_fraction": 0.0,
+        "distributed_pct": 0.0,
+        "iota_mean": 1.0,
+        "iota_median": 1.0,
+        "max_ms": 720.729615,
+        "max_queue_work_ms": 113.44,
+        "mean_ms": 141.964623,
+        "median_ms": 112.740037,
+        "modes": {
+          "distributed": 0,
+          "fused": 5000
+        },
+        "n": 5000,
+        "p50_ms": 112.740037,
+        "p95_ms": 312.012405,
+        "p95_queue_ms": 312.012405,
+        "p95_wall_ms": 312.012405,
+        "reconcile_reverts": 0
+      },
+      "always_fuse_fastest_pinned_p95_ms": 312.012405,
+      "always_fuse_least_loaded_n1": {
+        "by_workload": {
+          "S08": {
+            "application": "SurveillanceCascade9",
+            "distributed_count": 0,
+            "distributed_pct": 0.0,
+            "mdd_online_ms": 32.197061,
+            "mean_ms": 116.27938,
+            "median_ms": 112.740037,
+            "n": 2500,
+            "p95_ms": 139.869911
+          },
+          "S09": {
+            "application": "CameraCapturePipeline6",
+            "distributed_count": 0,
+            "distributed_pct": 0.0,
+            "mdd_online_ms": 12.743628,
+            "mean_ms": 40.600091,
+            "median_ms": 39.100949,
+            "n": 2500,
+            "p95_ms": 63.694588
+          }
+        },
+        "distributed_count": 0,
+        "distributed_fraction": 0.0,
+        "distributed_pct": 0.0,
+        "iota_mean": 0.877356,
+        "iota_median": 1.0,
+        "max_ms": 189.448595,
+        "max_queue_work_ms": 113.44,
+        "mean_ms": 78.439735,
+        "median_ms": 89.393184,
+        "modes": {
+          "distributed": 0,
+          "fused": 5000
+        },
+        "n": 5000,
+        "p50_ms": 89.393184,
+        "p95_ms": 128.282861,
+        "p95_queue_ms": 128.282861,
+        "p95_wall_ms": 128.282861,
+        "reconcile_reverts": 0
+      },
+      "always_fuse_least_loaded_n1_p95_ms": 128.282861,
+      "always_fuse_p95_ms": 312.012405,
+      "always_fuse_p95_queue_ms": 312.012405,
+      "arrivals_per_s": 8.0,
+      "by_workload": {
+        "S08": {
+          "application": "SurveillanceCascade9",
+          "distributed_count": 270,
+          "distributed_pct": 10.8,
+          "mdd_online_ms": 32.197061,
+          "mean_ms": 139.482297,
+          "median_ms": 112.740037,
+          "n": 2500,
+          "p95_ms": 210.683345
+        },
+        "S09": {
+          "application": "CameraCapturePipeline6",
+          "distributed_count": 0,
+          "distributed_pct": 0.0,
+          "mdd_online_ms": 12.743628,
+          "mean_ms": 92.807534,
+          "median_ms": 85.630738,
+          "n": 2500,
+          "p95_ms": 194.533341
+        }
+      },
+      "delta_p95_ms": 106.862524,
+      "distributed_pct": 5.4,
+      "fogbus6": {
+        "by_workload": {
+          "S08": {
+            "application": "SurveillanceCascade9",
+            "distributed_count": 270,
+            "distributed_pct": 10.8,
+            "mdd_online_ms": 32.197061,
+            "mean_ms": 139.482297,
+            "median_ms": 112.740037,
+            "n": 2500,
+            "p95_ms": 210.683345
+          },
+          "S09": {
+            "application": "CameraCapturePipeline6",
+            "distributed_count": 0,
+            "distributed_pct": 0.0,
+            "mdd_online_ms": 12.743628,
+            "mean_ms": 92.807534,
+            "median_ms": 85.630738,
+            "n": 2500,
+            "p95_ms": 194.533341
+          }
+        },
+        "distributed_count": 270,
+        "distributed_fraction": 0.054,
+        "distributed_pct": 5.4,
+        "iota_mean": 0.967205,
+        "iota_median": 1.0,
+        "max_ms": 263.198677,
+        "max_queue_work_ms": 113.44,
+        "mean_ms": 116.144916,
+        "median_ms": 112.740037,
+        "modes": {
+          "distributed": 270,
+          "fused": 4730
+        },
+        "n": 5000,
+        "p50_ms": 112.740037,
+        "p95_ms": 205.149881,
+        "p95_queue_ms": 205.149881,
+        "p95_wall_ms": 205.149881,
+        "reconcile_reverts": 1998
+      },
+      "fogbus6_distributed_pct": 5.4,
+      "fogbus6_p95_ms": 205.149881,
+      "fogbus6_p95_queue_ms": 205.149881,
+      "p95_ms": 205.149881,
+      "policies": {
+        "always_fuse": {
+          "by_workload": {
+            "S08": {
+              "application": "SurveillanceCascade9",
+              "distributed_count": 0,
+              "distributed_pct": 0.0,
+              "mdd_online_ms": 32.197061,
+              "mean_ms": 165.152468,
+              "median_ms": 121.573968,
+              "n": 2500,
+              "p95_ms": 329.459654
+            },
+            "S09": {
+              "application": "CameraCapturePipeline6",
+              "distributed_count": 0,
+              "distributed_pct": 0.0,
+              "mdd_online_ms": 12.743628,
+              "mean_ms": 118.776779,
+              "median_ms": 102.427954,
+              "n": 2500,
+              "p95_ms": 291.341439
+            }
+          },
+          "distributed_count": 0,
+          "distributed_fraction": 0.0,
+          "distributed_pct": 0.0,
+          "iota_mean": 1.0,
+          "iota_median": 1.0,
+          "max_ms": 720.729615,
+          "max_queue_work_ms": 113.44,
+          "mean_ms": 141.964623,
+          "median_ms": 112.740037,
+          "modes": {
+            "distributed": 0,
+            "fused": 5000
+          },
+          "n": 5000,
+          "p50_ms": 112.740037,
+          "p95_ms": 312.012405,
+          "p95_queue_ms": 312.012405,
+          "p95_wall_ms": 312.012405,
+          "reconcile_reverts": 0
+        },
+        "always_fuse_fastest_pinned": {
+          "by_workload": {
+            "S08": {
+              "application": "SurveillanceCascade9",
+              "distributed_count": 0,
+              "distributed_pct": 0.0,
+              "mdd_online_ms": 32.197061,
+              "mean_ms": 165.152468,
+              "median_ms": 121.573968,
+              "n": 2500,
+              "p95_ms": 329.459654
+            },
+            "S09": {
+              "application": "CameraCapturePipeline6",
+              "distributed_count": 0,
+              "distributed_pct": 0.0,
+              "mdd_online_ms": 12.743628,
+              "mean_ms": 118.776779,
+              "median_ms": 102.427954,
+              "n": 2500,
+              "p95_ms": 291.341439
+            }
+          },
+          "distributed_count": 0,
+          "distributed_fraction": 0.0,
+          "distributed_pct": 0.0,
+          "iota_mean": 1.0,
+          "iota_median": 1.0,
+          "max_ms": 720.729615,
+          "max_queue_work_ms": 113.44,
+          "mean_ms": 141.964623,
+          "median_ms": 112.740037,
+          "modes": {
+            "distributed": 0,
+            "fused": 5000
+          },
+          "n": 5000,
+          "p50_ms": 112.740037,
+          "p95_ms": 312.012405,
+          "p95_queue_ms": 312.012405,
+          "p95_wall_ms": 312.012405,
+          "reconcile_reverts": 0
+        },
+        "always_fuse_least_loaded_n1": {
+          "by_workload": {
+            "S08": {
+              "application": "SurveillanceCascade9",
+              "distributed_count": 0,
+              "distributed_pct": 0.0,
+              "mdd_online_ms": 32.197061,
+              "mean_ms": 116.27938,
+              "median_ms": 112.740037,
+              "n": 2500,
+              "p95_ms": 139.869911
+            },
+            "S09": {
+              "application": "CameraCapturePipeline6",
+              "distributed_count": 0,
+              "distributed_pct": 0.0,
+              "mdd_online_ms": 12.743628,
+              "mean_ms": 40.600091,
+              "median_ms": 39.100949,
+              "n": 2500,
+              "p95_ms": 63.694588
+            }
+          },
+          "distributed_count": 0,
+          "distributed_fraction": 0.0,
+          "distributed_pct": 0.0,
+          "iota_mean": 0.877356,
+          "iota_median": 1.0,
+          "max_ms": 189.448595,
+          "max_queue_work_ms": 113.44,
+          "mean_ms": 78.439735,
+          "median_ms": 89.393184,
+          "modes": {
+            "distributed": 0,
+            "fused": 5000
+          },
+          "n": 5000,
+          "p50_ms": 89.393184,
+          "p95_ms": 128.282861,
+          "p95_queue_ms": 128.282861,
+          "p95_wall_ms": 128.282861,
+          "reconcile_reverts": 0
+        },
+        "fogbus6": {
+          "by_workload": {
+            "S08": {
+              "application": "SurveillanceCascade9",
+              "distributed_count": 270,
+              "distributed_pct": 10.8,
+              "mdd_online_ms": 32.197061,
+              "mean_ms": 139.482297,
+              "median_ms": 112.740037,
+              "n": 2500,
+              "p95_ms": 210.683345
+            },
+            "S09": {
+              "application": "CameraCapturePipeline6",
+              "distributed_count": 0,
+              "distributed_pct": 0.0,
+              "mdd_online_ms": 12.743628,
+              "mean_ms": 92.807534,
+              "median_ms": 85.630738,
+              "n": 2500,
+              "p95_ms": 194.533341
+            }
+          },
+          "distributed_count": 270,
+          "distributed_fraction": 0.054,
+          "distributed_pct": 5.4,
+          "iota_mean": 0.967205,
+          "iota_median": 1.0,
+          "max_ms": 263.198677,
+          "max_queue_work_ms": 113.44,
+          "mean_ms": 116.144916,
+          "median_ms": 112.740037,
+          "modes": {
+            "distributed": 270,
+            "fused": 4730
+          },
+          "n": 5000,
+          "p50_ms": 112.740037,
+          "p95_ms": 205.149881,
+          "p95_queue_ms": 205.149881,
+          "p95_wall_ms": 205.149881,
+          "reconcile_reverts": 1998
+        }
+      },
+      "rate_per_s": 8.0,
+      "requests": 5000
+    },
+    {
+      "always_fuse": {
+        "by_workload": {
+          "S08": {
+            "application": "SurveillanceCascade9",
+            "distributed_count": 0,
+            "distributed_pct": 0.0,
+            "mdd_online_ms": 32.197061,
+            "mean_ms": 463.714637,
+            "median_ms": 358.666425,
+            "n": 2500,
+            "p95_ms": 1218.361762
+          },
+          "S09": {
+            "application": "CameraCapturePipeline6",
+            "distributed_count": 0,
+            "distributed_pct": 0.0,
+            "mdd_online_ms": 12.743628,
+            "mean_ms": 426.171698,
+            "median_ms": 322.336624,
+            "n": 2500,
+            "p95_ms": 1175.737809
+          }
+        },
+        "distributed_count": 0,
+        "distributed_fraction": 0.0,
+        "distributed_pct": 0.0,
+        "iota_mean": 1.0,
+        "iota_median": 1.0,
+        "max_ms": 2095.129205,
+        "max_queue_work_ms": 401.584417,
+        "mean_ms": 444.943168,
+        "median_ms": 338.991871,
+        "modes": {
+          "distributed": 0,
+          "fused": 5000
+        },
+        "n": 5000,
+        "p50_ms": 338.991871,
+        "p95_ms": 1196.225734,
+        "p95_queue_ms": 1196.225734,
+        "p95_wall_ms": 1196.225734,
+        "reconcile_reverts": 0
+      },
+      "always_fuse_fastest_pinned": {
+        "by_workload": {
+          "S08": {
+            "application": "SurveillanceCascade9",
+            "distributed_count": 0,
+            "distributed_pct": 0.0,
+            "mdd_online_ms": 32.197061,
+            "mean_ms": 463.714637,
+            "median_ms": 358.666425,
+            "n": 2500,
+            "p95_ms": 1218.361762
+          },
+          "S09": {
+            "application": "CameraCapturePipeline6",
+            "distributed_count": 0,
+            "distributed_pct": 0.0,
+            "mdd_online_ms": 12.743628,
+            "mean_ms": 426.171698,
+            "median_ms": 322.336624,
+            "n": 2500,
+            "p95_ms": 1175.737809
+          }
+        },
+        "distributed_count": 0,
+        "distributed_fraction": 0.0,
+        "distributed_pct": 0.0,
+        "iota_mean": 1.0,
+        "iota_median": 1.0,
+        "max_ms": 2095.129205,
+        "max_queue_work_ms": 401.584417,
+        "mean_ms": 444.943168,
+        "median_ms": 338.991871,
+        "modes": {
+          "distributed": 0,
+          "fused": 5000
+        },
+        "n": 5000,
+        "p50_ms": 338.991871,
+        "p95_ms": 1196.225734,
+        "p95_queue_ms": 1196.225734,
+        "p95_wall_ms": 1196.225734,
+        "reconcile_reverts": 0
+      },
+      "always_fuse_fastest_pinned_p95_ms": 1196.225734,
+      "always_fuse_least_loaded_n1": {
+        "by_workload": {
+          "S08": {
+            "application": "SurveillanceCascade9",
+            "distributed_count": 0,
+            "distributed_pct": 0.0,
+            "mdd_online_ms": 32.197061,
+            "mean_ms": 119.813521,
+            "median_ms": 112.740037,
+            "n": 2500,
+            "p95_ms": 148.700162
+          },
+          "S09": {
+            "application": "CameraCapturePipeline6",
+            "distributed_count": 0,
+            "distributed_pct": 0.0,
+            "mdd_online_ms": 12.743628,
+            "mean_ms": 42.796152,
+            "median_ms": 39.100949,
+            "n": 2500,
+            "p95_ms": 63.694588
+          }
+        },
+        "distributed_count": 0,
+        "distributed_fraction": 0.0,
+        "distributed_pct": 0.0,
+        "iota_mean": 0.827507,
+        "iota_median": 0.776681,
+        "max_ms": 189.448595,
+        "max_queue_work_ms": 113.44,
+        "mean_ms": 81.304837,
+        "median_ms": 106.330462,
+        "modes": {
+          "distributed": 0,
+          "fused": 5000
+        },
+        "n": 5000,
+        "p50_ms": 106.330462,
+        "p95_ms": 141.342472,
+        "p95_queue_ms": 141.342472,
+        "p95_wall_ms": 141.342472,
+        "reconcile_reverts": 0
+      },
+      "always_fuse_least_loaded_n1_p95_ms": 141.342472,
+      "always_fuse_p95_ms": 1196.225734,
+      "always_fuse_p95_queue_ms": 1196.225734,
+      "arrivals_per_s": 12.0,
+      "by_workload": {
+        "S08": {
+          "application": "SurveillanceCascade9",
+          "distributed_count": 591,
+          "distributed_pct": 23.64,
+          "mdd_online_ms": 32.197061,
+          "mean_ms": 157.536182,
+          "median_ms": 153.817228,
+          "n": 2500,
+          "p95_ms": 215.235135
+        },
+        "S09": {
+          "application": "CameraCapturePipeline6",
+          "distributed_count": 0,
+          "distributed_pct": 0.0,
+          "mdd_online_ms": 12.743628,
+          "mean_ms": 118.256226,
+          "median_ms": 122.76905,
+          "n": 2500,
+          "p95_ms": 217.851502
+        }
+      },
+      "delta_p95_ms": 980.29281,
+      "distributed_pct": 11.82,
+      "fogbus6": {
+        "by_workload": {
+          "S08": {
+            "application": "SurveillanceCascade9",
+            "distributed_count": 591,
+            "distributed_pct": 23.64,
+            "mdd_online_ms": 32.197061,
+            "mean_ms": 157.536182,
+            "median_ms": 153.817228,
+            "n": 2500,
+            "p95_ms": 215.235135
+          },
+          "S09": {
+            "application": "CameraCapturePipeline6",
+            "distributed_count": 0,
+            "distributed_pct": 0.0,
+            "mdd_online_ms": 12.743628,
+            "mean_ms": 118.256226,
+            "median_ms": 122.76905,
+            "n": 2500,
+            "p95_ms": 217.851502
+          }
+        },
+        "distributed_count": 591,
+        "distributed_fraction": 0.1182,
+        "distributed_pct": 11.82,
+        "iota_mean": 0.921414,
+        "iota_median": 1.0,
+        "max_ms": 319.484037,
+        "max_queue_work_ms": 113.44,
+        "mean_ms": 137.896204,
+        "median_ms": 136.848066,
+        "modes": {
+          "distributed": 591,
+          "fused": 4409
+        },
+        "n": 5000,
+        "p50_ms": 136.848066,
+        "p95_ms": 215.932924,
+        "p95_queue_ms": 215.932924,
+        "p95_wall_ms": 215.932924,
+        "reconcile_reverts": 2609
+      },
+      "fogbus6_distributed_pct": 11.82,
+      "fogbus6_p95_ms": 215.932924,
+      "fogbus6_p95_queue_ms": 215.932924,
+      "p95_ms": 215.932924,
+      "policies": {
+        "always_fuse": {
+          "by_workload": {
+            "S08": {
+              "application": "SurveillanceCascade9",
+              "distributed_count": 0,
+              "distributed_pct": 0.0,
+              "mdd_online_ms": 32.197061,
+              "mean_ms": 463.714637,
+              "median_ms": 358.666425,
+              "n": 2500,
+              "p95_ms": 1218.361762
+            },
+            "S09": {
+              "application": "CameraCapturePipeline6",
+              "distributed_count": 0,
+              "distributed_pct": 0.0,
+              "mdd_online_ms": 12.743628,
+              "mean_ms": 426.171698,
+              "median_ms": 322.336624,
+              "n": 2500,
+              "p95_ms": 1175.737809
+            }
+          },
+          "distributed_count": 0,
+          "distributed_fraction": 0.0,
+          "distributed_pct": 0.0,
+          "iota_mean": 1.0,
+          "iota_median": 1.0,
+          "max_ms": 2095.129205,
+          "max_queue_work_ms": 401.584417,
+          "mean_ms": 444.943168,
+          "median_ms": 338.991871,
+          "modes": {
+            "distributed": 0,
+            "fused": 5000
+          },
+          "n": 5000,
+          "p50_ms": 338.991871,
+          "p95_ms": 1196.225734,
+          "p95_queue_ms": 1196.225734,
+          "p95_wall_ms": 1196.225734,
+          "reconcile_reverts": 0
+        },
+        "always_fuse_fastest_pinned": {
+          "by_workload": {
+            "S08": {
+              "application": "SurveillanceCascade9",
+              "distributed_count": 0,
+              "distributed_pct": 0.0,
+              "mdd_online_ms": 32.197061,
+              "mean_ms": 463.714637,
+              "median_ms": 358.666425,
+              "n": 2500,
+              "p95_ms": 1218.361762
+            },
+            "S09": {
+              "application": "CameraCapturePipeline6",
+              "distributed_count": 0,
+              "distributed_pct": 0.0,
+              "mdd_online_ms": 12.743628,
+              "mean_ms": 426.171698,
+              "median_ms": 322.336624,
+              "n": 2500,
+              "p95_ms": 1175.737809
+            }
+          },
+          "distributed_count": 0,
+          "distributed_fraction": 0.0,
+          "distributed_pct": 0.0,
+          "iota_mean": 1.0,
+          "iota_median": 1.0,
+          "max_ms": 2095.129205,
+          "max_queue_work_ms": 401.584417,
+          "mean_ms": 444.943168,
+          "median_ms": 338.991871,
+          "modes": {
+            "distributed": 0,
+            "fused": 5000
+          },
+          "n": 5000,
+          "p50_ms": 338.991871,
+          "p95_ms": 1196.225734,
+          "p95_queue_ms": 1196.225734,
+          "p95_wall_ms": 1196.225734,
+          "reconcile_reverts": 0
+        },
+        "always_fuse_least_loaded_n1": {
+          "by_workload": {
+            "S08": {
+              "application": "SurveillanceCascade9",
+              "distributed_count": 0,
+              "distributed_pct": 0.0,
+              "mdd_online_ms": 32.197061,
+              "mean_ms": 119.813521,
+              "median_ms": 112.740037,
+              "n": 2500,
+              "p95_ms": 148.700162
+            },
+            "S09": {
+              "application": "CameraCapturePipeline6",
+              "distributed_count": 0,
+              "distributed_pct": 0.0,
+              "mdd_online_ms": 12.743628,
+              "mean_ms": 42.796152,
+              "median_ms": 39.100949,
+              "n": 2500,
+              "p95_ms": 63.694588
+            }
+          },
+          "distributed_count": 0,
+          "distributed_fraction": 0.0,
+          "distributed_pct": 0.0,
+          "iota_mean": 0.827507,
+          "iota_median": 0.776681,
+          "max_ms": 189.448595,
+          "max_queue_work_ms": 113.44,
+          "mean_ms": 81.304837,
+          "median_ms": 106.330462,
+          "modes": {
+            "distributed": 0,
+            "fused": 5000
+          },
+          "n": 5000,
+          "p50_ms": 106.330462,
+          "p95_ms": 141.342472,
+          "p95_queue_ms": 141.342472,
+          "p95_wall_ms": 141.342472,
+          "reconcile_reverts": 0
+        },
+        "fogbus6": {
+          "by_workload": {
+            "S08": {
+              "application": "SurveillanceCascade9",
+              "distributed_count": 591,
+              "distributed_pct": 23.64,
+              "mdd_online_ms": 32.197061,
+              "mean_ms": 157.536182,
+              "median_ms": 153.817228,
+              "n": 2500,
+              "p95_ms": 215.235135
+            },
+            "S09": {
+              "application": "CameraCapturePipeline6",
+              "distributed_count": 0,
+              "distributed_pct": 0.0,
+              "mdd_online_ms": 12.743628,
+              "mean_ms": 118.256226,
+              "median_ms": 122.76905,
+              "n": 2500,
+              "p95_ms": 217.851502
+            }
+          },
+          "distributed_count": 591,
+          "distributed_fraction": 0.1182,
+          "distributed_pct": 11.82,
+          "iota_mean": 0.921414,
+          "iota_median": 1.0,
+          "max_ms": 319.484037,
+          "max_queue_work_ms": 113.44,
+          "mean_ms": 137.896204,
+          "median_ms": 136.848066,
+          "modes": {
+            "distributed": 591,
+            "fused": 4409
+          },
+          "n": 5000,
+          "p50_ms": 136.848066,
+          "p95_ms": 215.932924,
+          "p95_queue_ms": 215.932924,
+          "p95_wall_ms": 215.932924,
+          "reconcile_reverts": 2609
+        }
+      },
+      "rate_per_s": 12.0,
+      "requests": 5000
+    },
+    {
+      "always_fuse": {
+        "by_workload": {
+          "S08": {
+            "application": "SurveillanceCascade9",
+            "distributed_count": 0,
+            "distributed_pct": 0.0,
+            "mdd_online_ms": 32.197061,
+            "mean_ms": 35457.618753,
+            "median_ms": 36183.840068,
+            "n": 2500,
+            "p95_ms": 65804.167745
+          },
+          "S09": {
+            "application": "CameraCapturePipeline6",
+            "distributed_count": 0,
+            "distributed_pct": 0.0,
+            "mdd_online_ms": 12.743628,
+            "mean_ms": 35408.65333,
+            "median_ms": 36121.32203,
+            "n": 2500,
+            "p95_ms": 65767.051408
+          }
+        },
+        "distributed_count": 0,
+        "distributed_fraction": 0.0,
+        "distributed_pct": 0.0,
+        "iota_mean": 1.0,
+        "iota_median": 1.0,
+        "max_ms": 67622.537053,
+        "max_queue_work_ms": 68108.73349,
+        "mean_ms": 35433.136042,
+        "median_ms": 36167.463501,
+        "modes": {
+          "distributed": 0,
+          "fused": 5000
+        },
+        "n": 5000,
+        "p50_ms": 36167.463501,
+        "p95_ms": 65779.626532,
+        "p95_queue_ms": 65779.626532,
+        "p95_wall_ms": 65779.626532,
+        "reconcile_reverts": 0
+      },
+      "always_fuse_fastest_pinned": {
+        "by_workload": {
+          "S08": {
+            "application": "SurveillanceCascade9",
+            "distributed_count": 0,
+            "distributed_pct": 0.0,
+            "mdd_online_ms": 32.197061,
+            "mean_ms": 35457.618753,
+            "median_ms": 36183.840068,
+            "n": 2500,
+            "p95_ms": 65804.167745
+          },
+          "S09": {
+            "application": "CameraCapturePipeline6",
+            "distributed_count": 0,
+            "distributed_pct": 0.0,
+            "mdd_online_ms": 12.743628,
+            "mean_ms": 35408.65333,
+            "median_ms": 36121.32203,
+            "n": 2500,
+            "p95_ms": 65767.051408
+          }
+        },
+        "distributed_count": 0,
+        "distributed_fraction": 0.0,
+        "distributed_pct": 0.0,
+        "iota_mean": 1.0,
+        "iota_median": 1.0,
+        "max_ms": 67622.537053,
+        "max_queue_work_ms": 68108.73349,
+        "mean_ms": 35433.136042,
+        "median_ms": 36167.463501,
+        "modes": {
+          "distributed": 0,
+          "fused": 5000
+        },
+        "n": 5000,
+        "p50_ms": 36167.463501,
+        "p95_ms": 65779.626532,
+        "p95_queue_ms": 65779.626532,
+        "p95_wall_ms": 65779.626532,
+        "reconcile_reverts": 0
+      },
+      "always_fuse_fastest_pinned_p95_ms": 65779.626532,
+      "always_fuse_least_loaded_n1": {
+        "by_workload": {
+          "S08": {
+            "application": "SurveillanceCascade9",
+            "distributed_count": 0,
+            "distributed_pct": 0.0,
+            "mdd_online_ms": 32.197061,
+            "mean_ms": 124.431854,
+            "median_ms": 113.872833,
+            "n": 2500,
+            "p95_ms": 161.63232
+          },
+          "S09": {
+            "application": "CameraCapturePipeline6",
+            "distributed_count": 0,
+            "distributed_pct": 0.0,
+            "mdd_online_ms": 12.743628,
+            "mean_ms": 46.211038,
+            "median_ms": 39.100949,
+            "n": 2500,
+            "p95_ms": 63.954433
+          }
+        },
+        "distributed_count": 0,
+        "distributed_fraction": 0.0,
+        "distributed_pct": 0.0,
+        "iota_mean": 0.777284,
+        "iota_median": 0.740648,
+        "max_ms": 200.991675,
+        "max_queue_work_ms": 113.44,
+        "mean_ms": 85.321446,
+        "median_ms": 111.810262,
+        "modes": {
+          "distributed": 0,
+          "fused": 5000
+        },
+        "n": 5000,
+        "p50_ms": 111.810262,
+        "p95_ms": 149.681763,
+        "p95_queue_ms": 149.681763,
+        "p95_wall_ms": 149.681763,
+        "reconcile_reverts": 0
+      },
+      "always_fuse_least_loaded_n1_p95_ms": 149.681763,
+      "always_fuse_p95_ms": 65779.626532,
+      "always_fuse_p95_queue_ms": 65779.626532,
+      "arrivals_per_s": 16.0,
+      "by_workload": {
+        "S08": {
+          "application": "SurveillanceCascade9",
+          "distributed_count": 947,
+          "distributed_pct": 37.88,
+          "mdd_online_ms": 32.197061,
+          "mean_ms": 173.091078,
+          "median_ms": 188.76116,
+          "n": 2500,
+          "p95_ms": 218.74617
+        },
+        "S09": {
+          "application": "CameraCapturePipeline6",
+          "distributed_count": 0,
+          "distributed_pct": 0.0,
+          "mdd_online_ms": 12.743628,
+          "mean_ms": 140.926839,
+          "median_ms": 144.280088,
+          "n": 2500,
+          "p95_ms": 233.386829
+        }
+      },
+      "delta_p95_ms": 65554.773439,
+      "distributed_pct": 18.94,
+      "fogbus6": {
+        "by_workload": {
+          "S08": {
+            "application": "SurveillanceCascade9",
+            "distributed_count": 947,
+            "distributed_pct": 37.88,
+            "mdd_online_ms": 32.197061,
+            "mean_ms": 173.091078,
+            "median_ms": 188.76116,
+            "n": 2500,
+            "p95_ms": 218.74617
+          },
+          "S09": {
+            "application": "CameraCapturePipeline6",
+            "distributed_count": 0,
+            "distributed_pct": 0.0,
+            "mdd_online_ms": 12.743628,
+            "mean_ms": 140.926839,
+            "median_ms": 144.280088,
+            "n": 2500,
+            "p95_ms": 233.386829
+          }
+        },
+        "distributed_count": 947,
+        "distributed_fraction": 0.1894,
+        "distributed_pct": 18.94,
+        "iota_mean": 0.867391,
+        "iota_median": 1.0,
+        "max_ms": 339.795675,
+        "max_queue_work_ms": 178.894313,
+        "mean_ms": 157.008959,
+        "median_ms": 165.281339,
+        "modes": {
+          "distributed": 947,
+          "fused": 4053
+        },
+        "n": 5000,
+        "p50_ms": 165.281339,
+        "p95_ms": 224.853093,
+        "p95_queue_ms": 224.853093,
+        "p95_wall_ms": 224.853093,
+        "reconcile_reverts": 2963
+      },
+      "fogbus6_distributed_pct": 18.94,
+      "fogbus6_p95_ms": 224.853093,
+      "fogbus6_p95_queue_ms": 224.853093,
+      "p95_ms": 224.853093,
+      "policies": {
+        "always_fuse": {
+          "by_workload": {
+            "S08": {
+              "application": "SurveillanceCascade9",
+              "distributed_count": 0,
+              "distributed_pct": 0.0,
+              "mdd_online_ms": 32.197061,
+              "mean_ms": 35457.618753,
+              "median_ms": 36183.840068,
+              "n": 2500,
+              "p95_ms": 65804.167745
+            },
+            "S09": {
+              "application": "CameraCapturePipeline6",
+              "distributed_count": 0,
+              "distributed_pct": 0.0,
+              "mdd_online_ms": 12.743628,
+              "mean_ms": 35408.65333,
+              "median_ms": 36121.32203,
+              "n": 2500,
+              "p95_ms": 65767.051408
+            }
+          },
+          "distributed_count": 0,
+          "distributed_fraction": 0.0,
+          "distributed_pct": 0.0,
+          "iota_mean": 1.0,
+          "iota_median": 1.0,
+          "max_ms": 67622.537053,
+          "max_queue_work_ms": 68108.73349,
+          "mean_ms": 35433.136042,
+          "median_ms": 36167.463501,
+          "modes": {
+            "distributed": 0,
+            "fused": 5000
+          },
+          "n": 5000,
+          "p50_ms": 36167.463501,
+          "p95_ms": 65779.626532,
+          "p95_queue_ms": 65779.626532,
+          "p95_wall_ms": 65779.626532,
+          "reconcile_reverts": 0
+        },
+        "always_fuse_fastest_pinned": {
+          "by_workload": {
+            "S08": {
+              "application": "SurveillanceCascade9",
+              "distributed_count": 0,
+              "distributed_pct": 0.0,
+              "mdd_online_ms": 32.197061,
+              "mean_ms": 35457.618753,
+              "median_ms": 36183.840068,
+              "n": 2500,
+              "p95_ms": 65804.167745
+            },
+            "S09": {
+              "application": "CameraCapturePipeline6",
+              "distributed_count": 0,
+              "distributed_pct": 0.0,
+              "mdd_online_ms": 12.743628,
+              "mean_ms": 35408.65333,
+              "median_ms": 36121.32203,
+              "n": 2500,
+              "p95_ms": 65767.051408
+            }
+          },
+          "distributed_count": 0,
+          "distributed_fraction": 0.0,
+          "distributed_pct": 0.0,
+          "iota_mean": 1.0,
+          "iota_median": 1.0,
+          "max_ms": 67622.537053,
+          "max_queue_work_ms": 68108.73349,
+          "mean_ms": 35433.136042,
+          "median_ms": 36167.463501,
+          "modes": {
+            "distributed": 0,
+            "fused": 5000
+          },
+          "n": 5000,
+          "p50_ms": 36167.463501,
+          "p95_ms": 65779.626532,
+          "p95_queue_ms": 65779.626532,
+          "p95_wall_ms": 65779.626532,
+          "reconcile_reverts": 0
+        },
+        "always_fuse_least_loaded_n1": {
+          "by_workload": {
+            "S08": {
+              "application": "SurveillanceCascade9",
+              "distributed_count": 0,
+              "distributed_pct": 0.0,
+              "mdd_online_ms": 32.197061,
+              "mean_ms": 124.431854,
+              "median_ms": 113.872833,
+              "n": 2500,
+              "p95_ms": 161.63232
+            },
+            "S09": {
+              "application": "CameraCapturePipeline6",
+              "distributed_count": 0,
+              "distributed_pct": 0.0,
+              "mdd_online_ms": 12.743628,
+              "mean_ms": 46.211038,
+              "median_ms": 39.100949,
+              "n": 2500,
+              "p95_ms": 63.954433
+            }
+          },
+          "distributed_count": 0,
+          "distributed_fraction": 0.0,
+          "distributed_pct": 0.0,
+          "iota_mean": 0.777284,
+          "iota_median": 0.740648,
+          "max_ms": 200.991675,
+          "max_queue_work_ms": 113.44,
+          "mean_ms": 85.321446,
+          "median_ms": 111.810262,
+          "modes": {
+            "distributed": 0,
+            "fused": 5000
+          },
+          "n": 5000,
+          "p50_ms": 111.810262,
+          "p95_ms": 149.681763,
+          "p95_queue_ms": 149.681763,
+          "p95_wall_ms": 149.681763,
+          "reconcile_reverts": 0
+        },
+        "fogbus6": {
+          "by_workload": {
+            "S08": {
+              "application": "SurveillanceCascade9",
+              "distributed_count": 947,
+              "distributed_pct": 37.88,
+              "mdd_online_ms": 32.197061,
+              "mean_ms": 173.091078,
+              "median_ms": 188.76116,
+              "n": 2500,
+              "p95_ms": 218.74617
+            },
+            "S09": {
+              "application": "CameraCapturePipeline6",
+              "distributed_count": 0,
+              "distributed_pct": 0.0,
+              "mdd_online_ms": 12.743628,
+              "mean_ms": 140.926839,
+              "median_ms": 144.280088,
+              "n": 2500,
+              "p95_ms": 233.386829
+            }
+          },
+          "distributed_count": 947,
+          "distributed_fraction": 0.1894,
+          "distributed_pct": 18.94,
+          "iota_mean": 0.867391,
+          "iota_median": 1.0,
+          "max_ms": 339.795675,
+          "max_queue_work_ms": 178.894313,
+          "mean_ms": 157.008959,
+          "median_ms": 165.281339,
+          "modes": {
+            "distributed": 947,
+            "fused": 4053
+          },
+          "n": 5000,
+          "p50_ms": 165.281339,
+          "p95_ms": 224.853093,
+          "p95_queue_ms": 224.853093,
+          "p95_wall_ms": 224.853093,
+          "reconcile_reverts": 2963
+        }
+      },
+      "rate_per_s": 16.0,
+      "requests": 5000
+    },
+    {
+      "always_fuse": {
+        "by_workload": {
+          "S08": {
+            "application": "SurveillanceCascade9",
+            "distributed_count": 0,
+            "distributed_pct": 0.0,
+            "mdd_online_ms": 32.197061,
+            "mean_ms": 86346.757685,
+            "median_ms": 86766.673372,
+            "n": 2500,
+            "p95_ms": 162906.035327
+          },
+          "S09": {
+            "application": "CameraCapturePipeline6",
+            "distributed_count": 0,
+            "distributed_pct": 0.0,
+            "mdd_online_ms": 12.743628,
+            "mean_ms": 86276.82898,
+            "median_ms": 86695.376859,
+            "n": 2500,
+            "p95_ms": 162906.791926
+          }
+        },
+        "distributed_count": 0,
+        "distributed_fraction": 0.0,
+        "distributed_pct": 0.0,
+        "iota_mean": 1.0,
+        "iota_median": 1.0,
+        "max_ms": 170438.875626,
+        "max_queue_work_ms": 171699.988993,
+        "mean_ms": 86311.793332,
+        "median_ms": 86740.292601,
+        "modes": {
+          "distributed": 0,
+          "fused": 5000
+        },
+        "n": 5000,
+        "p50_ms": 86740.292601,
+        "p95_ms": 162906.791926,
+        "p95_queue_ms": 162906.791926,
+        "p95_wall_ms": 162906.791926,
+        "reconcile_reverts": 0
+      },
+      "always_fuse_fastest_pinned": {
+        "by_workload": {
+          "S08": {
+            "application": "SurveillanceCascade9",
+            "distributed_count": 0,
+            "distributed_pct": 0.0,
+            "mdd_online_ms": 32.197061,
+            "mean_ms": 86346.757685,
+            "median_ms": 86766.673372,
+            "n": 2500,
+            "p95_ms": 162906.035327
+          },
+          "S09": {
+            "application": "CameraCapturePipeline6",
+            "distributed_count": 0,
+            "distributed_pct": 0.0,
+            "mdd_online_ms": 12.743628,
+            "mean_ms": 86276.82898,
+            "median_ms": 86695.376859,
+            "n": 2500,
+            "p95_ms": 162906.791926
+          }
+        },
+        "distributed_count": 0,
+        "distributed_fraction": 0.0,
+        "distributed_pct": 0.0,
+        "iota_mean": 1.0,
+        "iota_median": 1.0,
+        "max_ms": 170438.875626,
+        "max_queue_work_ms": 171699.988993,
+        "mean_ms": 86311.793332,
+        "median_ms": 86740.292601,
+        "modes": {
+          "distributed": 0,
+          "fused": 5000
+        },
+        "n": 5000,
+        "p50_ms": 86740.292601,
+        "p95_ms": 162906.791926,
+        "p95_queue_ms": 162906.791926,
+        "p95_wall_ms": 162906.791926,
+        "reconcile_reverts": 0
+      },
+      "always_fuse_fastest_pinned_p95_ms": 162906.791926,
+      "always_fuse_least_loaded_n1": {
+        "by_workload": {
+          "S08": {
+            "application": "SurveillanceCascade9",
+            "distributed_count": 0,
+            "distributed_pct": 0.0,
+            "mdd_online_ms": 32.197061,
+            "mean_ms": 136.404921,
+            "median_ms": 131.293576,
+            "n": 2500,
+            "p95_ms": 188.606096
+          },
+          "S09": {
+            "application": "CameraCapturePipeline6",
+            "distributed_count": 0,
+            "distributed_pct": 0.0,
+            "mdd_online_ms": 12.743628,
+            "mean_ms": 52.773618,
+            "median_ms": 59.183005,
+            "n": 2500,
+            "p95_ms": 64.237492
+          }
+        },
+        "distributed_count": 0,
+        "distributed_fraction": 0.0,
+        "distributed_pct": 0.0,
+        "iota_mean": 0.68656,
+        "iota_median": 0.69428,
+        "max_ms": 239.484706,
+        "max_queue_work_ms": 132.506378,
+        "mean_ms": 94.589269,
+        "median_ms": 112.740037,
+        "modes": {
+          "distributed": 0,
+          "fused": 5000
+        },
+        "n": 5000,
+        "p50_ms": 112.740037,
+        "p95_ms": 175.570764,
+        "p95_queue_ms": 175.570764,
+        "p95_wall_ms": 175.570764,
+        "reconcile_reverts": 0
+      },
+      "always_fuse_least_loaded_n1_p95_ms": 175.570764,
+      "always_fuse_p95_ms": 162906.791926,
+      "always_fuse_p95_queue_ms": 162906.791926,
+      "arrivals_per_s": 24.0,
+      "by_workload": {
+        "S08": {
+          "application": "SurveillanceCascade9",
+          "distributed_count": 1564,
+          "distributed_pct": 62.56,
+          "mdd_online_ms": 32.197061,
+          "mean_ms": 193.287675,
+          "median_ms": 196.113162,
+          "n": 2500,
+          "p95_ms": 241.259948
+        },
+        "S09": {
+          "application": "CameraCapturePipeline6",
+          "distributed_count": 7,
+          "distributed_pct": 0.28,
+          "mdd_online_ms": 12.743628,
+          "mean_ms": 172.709507,
+          "median_ms": 174.438391,
+          "n": 2500,
+          "p95_ms": 257.241314
+        }
+      },
+      "delta_p95_ms": 162659.544022,
+      "distributed_pct": 31.42,
+      "fogbus6": {
+        "by_workload": {
+          "S08": {
+            "application": "SurveillanceCascade9",
+            "distributed_count": 1564,
+            "distributed_pct": 62.56,
+            "mdd_online_ms": 32.197061,
+            "mean_ms": 193.287675,
+            "median_ms": 196.113162,
+            "n": 2500,
+            "p95_ms": 241.259948
+          },
+          "S09": {
+            "application": "CameraCapturePipeline6",
+            "distributed_count": 7,
+            "distributed_pct": 0.28,
+            "mdd_online_ms": 12.743628,
+            "mean_ms": 172.709507,
+            "median_ms": 174.438391,
+            "n": 2500,
+            "p95_ms": 257.241314
+          }
+        },
+        "distributed_count": 1571,
+        "distributed_fraction": 0.3142,
+        "distributed_pct": 31.42,
+        "iota_mean": 0.754374,
+        "iota_median": 0.721816,
+        "max_ms": 389.21355,
+        "max_queue_work_ms": 201.445052,
+        "mean_ms": 182.998591,
+        "median_ms": 192.047814,
+        "modes": {
+          "distributed": 1571,
+          "fused": 3429
+        },
+        "n": 5000,
+        "p50_ms": 192.047814,
+        "p95_ms": 247.247904,
+        "p95_queue_ms": 247.247904,
+        "p95_wall_ms": 247.247904,
+        "reconcile_reverts": 3071
+      },
+      "fogbus6_distributed_pct": 31.42,
+      "fogbus6_p95_ms": 247.247904,
+      "fogbus6_p95_queue_ms": 247.247904,
+      "p95_ms": 247.247904,
+      "policies": {
+        "always_fuse": {
+          "by_workload": {
+            "S08": {
+              "application": "SurveillanceCascade9",
+              "distributed_count": 0,
+              "distributed_pct": 0.0,
+              "mdd_online_ms": 32.197061,
+              "mean_ms": 86346.757685,
+              "median_ms": 86766.673372,
+              "n": 2500,
+              "p95_ms": 162906.035327
+            },
+            "S09": {
+              "application": "CameraCapturePipeline6",
+              "distributed_count": 0,
+              "distributed_pct": 0.0,
+              "mdd_online_ms": 12.743628,
+              "mean_ms": 86276.82898,
+              "median_ms": 86695.376859,
+              "n": 2500,
+              "p95_ms": 162906.791926
+            }
+          },
+          "distributed_count": 0,
+          "distributed_fraction": 0.0,
+          "distributed_pct": 0.0,
+          "iota_mean": 1.0,
+          "iota_median": 1.0,
+          "max_ms": 170438.875626,
+          "max_queue_work_ms": 171699.988993,
+          "mean_ms": 86311.793332,
+          "median_ms": 86740.292601,
+          "modes": {
+            "distributed": 0,
+            "fused": 5000
+          },
+          "n": 5000,
+          "p50_ms": 86740.292601,
+          "p95_ms": 162906.791926,
+          "p95_queue_ms": 162906.791926,
+          "p95_wall_ms": 162906.791926,
+          "reconcile_reverts": 0
+        },
+        "always_fuse_fastest_pinned": {
+          "by_workload": {
+            "S08": {
+              "application": "SurveillanceCascade9",
+              "distributed_count": 0,
+              "distributed_pct": 0.0,
+              "mdd_online_ms": 32.197061,
+              "mean_ms": 86346.757685,
+              "median_ms": 86766.673372,
+              "n": 2500,
+              "p95_ms": 162906.035327
+            },
+            "S09": {
+              "application": "CameraCapturePipeline6",
+              "distributed_count": 0,
+              "distributed_pct": 0.0,
+              "mdd_online_ms": 12.743628,
+              "mean_ms": 86276.82898,
+              "median_ms": 86695.376859,
+              "n": 2500,
+              "p95_ms": 162906.791926
+            }
+          },
+          "distributed_count": 0,
+          "distributed_fraction": 0.0,
+          "distributed_pct": 0.0,
+          "iota_mean": 1.0,
+          "iota_median": 1.0,
+          "max_ms": 170438.875626,
+          "max_queue_work_ms": 171699.988993,
+          "mean_ms": 86311.793332,
+          "median_ms": 86740.292601,
+          "modes": {
+            "distributed": 0,
+            "fused": 5000
+          },
+          "n": 5000,
+          "p50_ms": 86740.292601,
+          "p95_ms": 162906.791926,
+          "p95_queue_ms": 162906.791926,
+          "p95_wall_ms": 162906.791926,
+          "reconcile_reverts": 0
+        },
+        "always_fuse_least_loaded_n1": {
+          "by_workload": {
+            "S08": {
+              "application": "SurveillanceCascade9",
+              "distributed_count": 0,
+              "distributed_pct": 0.0,
+              "mdd_online_ms": 32.197061,
+              "mean_ms": 136.404921,
+              "median_ms": 131.293576,
+              "n": 2500,
+              "p95_ms": 188.606096
+            },
+            "S09": {
+              "application": "CameraCapturePipeline6",
+              "distributed_count": 0,
+              "distributed_pct": 0.0,
+              "mdd_online_ms": 12.743628,
+              "mean_ms": 52.773618,
+              "median_ms": 59.183005,
+              "n": 2500,
+              "p95_ms": 64.237492
+            }
+          },
+          "distributed_count": 0,
+          "distributed_fraction": 0.0,
+          "distributed_pct": 0.0,
+          "iota_mean": 0.68656,
+          "iota_median": 0.69428,
+          "max_ms": 239.484706,
+          "max_queue_work_ms": 132.506378,
+          "mean_ms": 94.589269,
+          "median_ms": 112.740037,
+          "modes": {
+            "distributed": 0,
+            "fused": 5000
+          },
+          "n": 5000,
+          "p50_ms": 112.740037,
+          "p95_ms": 175.570764,
+          "p95_queue_ms": 175.570764,
+          "p95_wall_ms": 175.570764,
+          "reconcile_reverts": 0
+        },
+        "fogbus6": {
+          "by_workload": {
+            "S08": {
+              "application": "SurveillanceCascade9",
+              "distributed_count": 1564,
+              "distributed_pct": 62.56,
+              "mdd_online_ms": 32.197061,
+              "mean_ms": 193.287675,
+              "median_ms": 196.113162,
+              "n": 2500,
+              "p95_ms": 241.259948
+            },
+            "S09": {
+              "application": "CameraCapturePipeline6",
+              "distributed_count": 7,
+              "distributed_pct": 0.28,
+              "mdd_online_ms": 12.743628,
+              "mean_ms": 172.709507,
+              "median_ms": 174.438391,
+              "n": 2500,
+              "p95_ms": 257.241314
+            }
+          },
+          "distributed_count": 1571,
+          "distributed_fraction": 0.3142,
+          "distributed_pct": 31.42,
+          "iota_mean": 0.754374,
+          "iota_median": 0.721816,
+          "max_ms": 389.21355,
+          "max_queue_work_ms": 201.445052,
+          "mean_ms": 182.998591,
+          "median_ms": 192.047814,
+          "modes": {
+            "distributed": 1571,
+            "fused": 3429
+          },
+          "n": 5000,
+          "p50_ms": 192.047814,
+          "p95_ms": 247.247904,
+          "p95_queue_ms": 247.247904,
+          "p95_wall_ms": 247.247904,
+          "reconcile_reverts": 3071
+        }
+      },
+      "rate_per_s": 24.0,
+      "requests": 5000
+    },
+    {
+      "always_fuse": {
+        "by_workload": {
+          "S08": {
+            "application": "SurveillanceCascade9",
+            "distributed_count": 0,
+            "distributed_pct": 0.0,
+            "mdd_online_ms": 32.197061,
+            "mean_ms": 111791.327151,
+            "median_ms": 112087.458948,
+            "n": 2500,
+            "p95_ms": 211505.03944
+          },
+          "S09": {
+            "application": "CameraCapturePipeline6",
+            "distributed_count": 0,
+            "distributed_pct": 0.0,
+            "mdd_online_ms": 12.743628,
+            "mean_ms": 111710.916805,
+            "median_ms": 112024.827714,
+            "n": 2500,
+            "p95_ms": 211480.006416
+          }
+        },
+        "distributed_count": 0,
+        "distributed_fraction": 0.0,
+        "distributed_pct": 0.0,
+        "iota_mean": 1.0,
+        "iota_median": 1.0,
+        "max_ms": 221854.031227,
+        "max_queue_work_ms": 223495.616745,
+        "mean_ms": 111751.121978,
+        "median_ms": 112042.34706,
+        "modes": {
+          "distributed": 0,
+          "fused": 5000
+        },
+        "n": 5000,
+        "p50_ms": 112042.34706,
+        "p95_ms": 211500.251431,
+        "p95_queue_ms": 211500.251431,
+        "p95_wall_ms": 211500.251431,
+        "reconcile_reverts": 0
+      },
+      "always_fuse_fastest_pinned": {
+        "by_workload": {
+          "S08": {
+            "application": "SurveillanceCascade9",
+            "distributed_count": 0,
+            "distributed_pct": 0.0,
+            "mdd_online_ms": 32.197061,
+            "mean_ms": 111791.327151,
+            "median_ms": 112087.458948,
+            "n": 2500,
+            "p95_ms": 211505.03944
+          },
+          "S09": {
+            "application": "CameraCapturePipeline6",
+            "distributed_count": 0,
+            "distributed_pct": 0.0,
+            "mdd_online_ms": 12.743628,
+            "mean_ms": 111710.916805,
+            "median_ms": 112024.827714,
+            "n": 2500,
+            "p95_ms": 211480.006416
+          }
+        },
+        "distributed_count": 0,
+        "distributed_fraction": 0.0,
+        "distributed_pct": 0.0,
+        "iota_mean": 1.0,
+        "iota_median": 1.0,
+        "max_ms": 221854.031227,
+        "max_queue_work_ms": 223495.616745,
+        "mean_ms": 111751.121978,
+        "median_ms": 112042.34706,
+        "modes": {
+          "distributed": 0,
+          "fused": 5000
+        },
+        "n": 5000,
+        "p50_ms": 112042.34706,
+        "p95_ms": 211500.251431,
+        "p95_queue_ms": 211500.251431,
+        "p95_wall_ms": 211500.251431,
+        "reconcile_reverts": 0
+      },
+      "always_fuse_fastest_pinned_p95_ms": 211500.251431,
+      "always_fuse_least_loaded_n1": {
+        "by_workload": {
+          "S08": {
+            "application": "SurveillanceCascade9",
+            "distributed_count": 0,
+            "distributed_pct": 0.0,
+            "mdd_online_ms": 32.197061,
+            "mean_ms": 149.019092,
+            "median_ms": 146.096453,
+            "n": 2500,
+            "p95_ms": 191.050052
+          },
+          "S09": {
+            "application": "CameraCapturePipeline6",
+            "distributed_count": 0,
+            "distributed_pct": 0.0,
+            "mdd_online_ms": 12.743628,
+            "mean_ms": 59.01368,
+            "median_ms": 63.694588,
+            "n": 2500,
+            "p95_ms": 66.046332
+          }
+        },
+        "distributed_count": 0,
+        "distributed_fraction": 0.0,
+        "distributed_pct": 0.0,
+        "iota_mean": 0.599132,
+        "iota_median": 0.578008,
+        "max_ms": 275.033908,
+        "max_queue_work_ms": 145.268156,
+        "mean_ms": 104.016386,
+        "median_ms": 112.740037,
+        "modes": {
+          "distributed": 0,
+          "fused": 5000
+        },
+        "n": 5000,
+        "p50_ms": 112.740037,
+        "p95_ms": 189.448595,
+        "p95_queue_ms": 189.448595,
+        "p95_wall_ms": 189.448595,
+        "reconcile_reverts": 0
+      },
+      "always_fuse_least_loaded_n1_p95_ms": 189.448595,
+      "always_fuse_p95_ms": 211500.251431,
+      "always_fuse_p95_queue_ms": 211500.251431,
+      "arrivals_per_s": 32.0,
+      "by_workload": {
+        "S08": {
+          "application": "SurveillanceCascade9",
+          "distributed_count": 1960,
+          "distributed_pct": 78.4,
+          "mdd_online_ms": 32.197061,
+          "mean_ms": 208.269019,
+          "median_ms": 202.12936,
+          "n": 2500,
+          "p95_ms": 273.220026
+        },
+        "S09": {
+          "application": "CameraCapturePipeline6",
+          "distributed_count": 45,
+          "distributed_pct": 1.8,
+          "mdd_online_ms": 12.743628,
+          "mean_ms": 202.358521,
+          "median_ms": 198.837954,
+          "n": 2500,
+          "p95_ms": 306.563555
+        }
+      },
+      "delta_p95_ms": 211208.921022,
+      "distributed_pct": 40.1,
+      "fogbus6": {
+        "by_workload": {
+          "S08": {
+            "application": "SurveillanceCascade9",
+            "distributed_count": 1960,
+            "distributed_pct": 78.4,
+            "mdd_online_ms": 32.197061,
+            "mean_ms": 208.269019,
+            "median_ms": 202.12936,
+            "n": 2500,
+            "p95_ms": 273.220026
+          },
+          "S09": {
+            "application": "CameraCapturePipeline6",
+            "distributed_count": 45,
+            "distributed_pct": 1.8,
+            "mdd_online_ms": 12.743628,
+            "mean_ms": 202.358521,
+            "median_ms": 198.837954,
+            "n": 2500,
+            "p95_ms": 306.563555
+          }
+        },
+        "distributed_count": 2005,
+        "distributed_fraction": 0.401,
+        "distributed_pct": 40.1,
+        "iota_mean": 0.657921,
+        "iota_median": 0.582166,
+        "max_ms": 479.154834,
+        "max_queue_work_ms": 203.523302,
+        "mean_ms": 205.31377,
+        "median_ms": 200.462423,
+        "modes": {
+          "distributed": 2005,
+          "fused": 2995
+        },
+        "n": 5000,
+        "p50_ms": 200.462423,
+        "p95_ms": 291.330409,
+        "p95_queue_ms": 291.330409,
+        "p95_wall_ms": 291.330409,
+        "reconcile_reverts": 2923
+      },
+      "fogbus6_distributed_pct": 40.1,
+      "fogbus6_p95_ms": 291.330409,
+      "fogbus6_p95_queue_ms": 291.330409,
+      "p95_ms": 291.330409,
+      "policies": {
+        "always_fuse": {
+          "by_workload": {
+            "S08": {
+              "application": "SurveillanceCascade9",
+              "distributed_count": 0,
+              "distributed_pct": 0.0,
+              "mdd_online_ms": 32.197061,
+              "mean_ms": 111791.327151,
+              "median_ms": 112087.458948,
+              "n": 2500,
+              "p95_ms": 211505.03944
+            },
+            "S09": {
+              "application": "CameraCapturePipeline6",
+              "distributed_count": 0,
+              "distributed_pct": 0.0,
+              "mdd_online_ms": 12.743628,
+              "mean_ms": 111710.916805,
+              "median_ms": 112024.827714,
+              "n": 2500,
+              "p95_ms": 211480.006416
+            }
+          },
+          "distributed_count": 0,
+          "distributed_fraction": 0.0,
+          "distributed_pct": 0.0,
+          "iota_mean": 1.0,
+          "iota_median": 1.0,
+          "max_ms": 221854.031227,
+          "max_queue_work_ms": 223495.616745,
+          "mean_ms": 111751.121978,
+          "median_ms": 112042.34706,
+          "modes": {
+            "distributed": 0,
+            "fused": 5000
+          },
+          "n": 5000,
+          "p50_ms": 112042.34706,
+          "p95_ms": 211500.251431,
+          "p95_queue_ms": 211500.251431,
+          "p95_wall_ms": 211500.251431,
+          "reconcile_reverts": 0
+        },
+        "always_fuse_fastest_pinned": {
+          "by_workload": {
+            "S08": {
+              "application": "SurveillanceCascade9",
+              "distributed_count": 0,
+              "distributed_pct": 0.0,
+              "mdd_online_ms": 32.197061,
+              "mean_ms": 111791.327151,
+              "median_ms": 112087.458948,
+              "n": 2500,
+              "p95_ms": 211505.03944
+            },
+            "S09": {
+              "application": "CameraCapturePipeline6",
+              "distributed_count": 0,
+              "distributed_pct": 0.0,
+              "mdd_online_ms": 12.743628,
+              "mean_ms": 111710.916805,
+              "median_ms": 112024.827714,
+              "n": 2500,
+              "p95_ms": 211480.006416
+            }
+          },
+          "distributed_count": 0,
+          "distributed_fraction": 0.0,
+          "distributed_pct": 0.0,
+          "iota_mean": 1.0,
+          "iota_median": 1.0,
+          "max_ms": 221854.031227,
+          "max_queue_work_ms": 223495.616745,
+          "mean_ms": 111751.121978,
+          "median_ms": 112042.34706,
+          "modes": {
+            "distributed": 0,
+            "fused": 5000
+          },
+          "n": 5000,
+          "p50_ms": 112042.34706,
+          "p95_ms": 211500.251431,
+          "p95_queue_ms": 211500.251431,
+          "p95_wall_ms": 211500.251431,
+          "reconcile_reverts": 0
+        },
+        "always_fuse_least_loaded_n1": {
+          "by_workload": {
+            "S08": {
+              "application": "SurveillanceCascade9",
+              "distributed_count": 0,
+              "distributed_pct": 0.0,
+              "mdd_online_ms": 32.197061,
+              "mean_ms": 149.019092,
+              "median_ms": 146.096453,
+              "n": 2500,
+              "p95_ms": 191.050052
+            },
+            "S09": {
+              "application": "CameraCapturePipeline6",
+              "distributed_count": 0,
+              "distributed_pct": 0.0,
+              "mdd_online_ms": 12.743628,
+              "mean_ms": 59.01368,
+              "median_ms": 63.694588,
+              "n": 2500,
+              "p95_ms": 66.046332
+            }
+          },
+          "distributed_count": 0,
+          "distributed_fraction": 0.0,
+          "distributed_pct": 0.0,
+          "iota_mean": 0.599132,
+          "iota_median": 0.578008,
+          "max_ms": 275.033908,
+          "max_queue_work_ms": 145.268156,
+          "mean_ms": 104.016386,
+          "median_ms": 112.740037,
+          "modes": {
+            "distributed": 0,
+            "fused": 5000
+          },
+          "n": 5000,
+          "p50_ms": 112.740037,
+          "p95_ms": 189.448595,
+          "p95_queue_ms": 189.448595,
+          "p95_wall_ms": 189.448595,
+          "reconcile_reverts": 0
+        },
+        "fogbus6": {
+          "by_workload": {
+            "S08": {
+              "application": "SurveillanceCascade9",
+              "distributed_count": 1960,
+              "distributed_pct": 78.4,
+              "mdd_online_ms": 32.197061,
+              "mean_ms": 208.269019,
+              "median_ms": 202.12936,
+              "n": 2500,
+              "p95_ms": 273.220026
+            },
+            "S09": {
+              "application": "CameraCapturePipeline6",
+              "distributed_count": 45,
+              "distributed_pct": 1.8,
+              "mdd_online_ms": 12.743628,
+              "mean_ms": 202.358521,
+              "median_ms": 198.837954,
+              "n": 2500,
+              "p95_ms": 306.563555
+            }
+          },
+          "distributed_count": 2005,
+          "distributed_fraction": 0.401,
+          "distributed_pct": 40.1,
+          "iota_mean": 0.657921,
+          "iota_median": 0.582166,
+          "max_ms": 479.154834,
+          "max_queue_work_ms": 203.523302,
+          "mean_ms": 205.31377,
+          "median_ms": 200.462423,
+          "modes": {
+            "distributed": 2005,
+            "fused": 2995
+          },
+          "n": 5000,
+          "p50_ms": 200.462423,
+          "p95_ms": 291.330409,
+          "p95_queue_ms": 291.330409,
+          "p95_wall_ms": 291.330409,
+          "reconcile_reverts": 2923
+        }
+      },
+      "rate_per_s": 32.0,
+      "requests": 5000
+    },
+    {
+      "always_fuse": {
+        "by_workload": {
+          "S08": {
+            "application": "SurveillanceCascade9",
+            "distributed_count": 0,
+            "distributed_pct": 0.0,
+            "mdd_online_ms": 32.197061,
+            "mean_ms": 127058.068831,
+            "median_ms": 127289.460712,
+            "n": 2500,
+            "p95_ms": 240664.441908
+          },
+          "S09": {
+            "application": "CameraCapturePipeline6",
+            "distributed_count": 0,
+            "distributed_pct": 0.0,
+            "mdd_online_ms": 12.743628,
+            "mean_ms": 126971.369499,
+            "median_ms": 127222.498227,
+            "n": 2500,
+            "p95_ms": 240622.044434
+          }
+        },
+        "distributed_count": 0,
+        "distributed_fraction": 0.0,
+        "distributed_pct": 0.0,
+        "iota_mean": 1.0,
+        "iota_median": 1.0,
+        "max_ms": 252703.124587,
+        "max_queue_work_ms": 254572.993396,
+        "mean_ms": 127014.719165,
+        "median_ms": 127242.185674,
+        "modes": {
+          "distributed": 0,
+          "fused": 5000
+        },
+        "n": 5000,
+        "p50_ms": 127242.185674,
+        "p95_ms": 240659.492948,
+        "p95_queue_ms": 240659.492948,
+        "p95_wall_ms": 240659.492948,
+        "reconcile_reverts": 0
+      },
+      "always_fuse_fastest_pinned": {
+        "by_workload": {
+          "S08": {
+            "application": "SurveillanceCascade9",
+            "distributed_count": 0,
+            "distributed_pct": 0.0,
+            "mdd_online_ms": 32.197061,
+            "mean_ms": 127058.068831,
+            "median_ms": 127289.460712,
+            "n": 2500,
+            "p95_ms": 240664.441908
+          },
+          "S09": {
+            "application": "CameraCapturePipeline6",
+            "distributed_count": 0,
+            "distributed_pct": 0.0,
+            "mdd_online_ms": 12.743628,
+            "mean_ms": 126971.369499,
+            "median_ms": 127222.498227,
+            "n": 2500,
+            "p95_ms": 240622.044434
+          }
+        },
+        "distributed_count": 0,
+        "distributed_fraction": 0.0,
+        "distributed_pct": 0.0,
+        "iota_mean": 1.0,
+        "iota_median": 1.0,
+        "max_ms": 252703.124587,
+        "max_queue_work_ms": 254572.993396,
+        "mean_ms": 127014.719165,
+        "median_ms": 127242.185674,
+        "modes": {
+          "distributed": 0,
+          "fused": 5000
+        },
+        "n": 5000,
+        "p50_ms": 127242.185674,
+        "p95_ms": 240659.492948,
+        "p95_queue_ms": 240659.492948,
+        "p95_wall_ms": 240659.492948,
+        "reconcile_reverts": 0
+      },
+      "always_fuse_fastest_pinned_p95_ms": 240659.492948,
+      "always_fuse_least_loaded_n1": {
+        "by_workload": {
+          "S08": {
+            "application": "SurveillanceCascade9",
+            "distributed_count": 0,
+            "distributed_pct": 0.0,
+            "mdd_online_ms": 32.197061,
+            "mean_ms": 164.674727,
+            "median_ms": 165.673485,
+            "n": 2500,
+            "p95_ms": 216.135751
+          },
+          "S09": {
+            "application": "CameraCapturePipeline6",
+            "distributed_count": 0,
+            "distributed_pct": 0.0,
+            "mdd_online_ms": 12.743628,
+            "mean_ms": 66.484626,
+            "median_ms": 63.954433,
+            "n": 2500,
+            "p95_ms": 98.993133
+          }
+        },
+        "distributed_count": 0,
+        "distributed_fraction": 0.0,
+        "distributed_pct": 0.0,
+        "iota_mean": 0.519866,
+        "iota_median": 0.498421,
+        "max_ms": 308.225039,
+        "max_queue_work_ms": 179.25612,
+        "mean_ms": 115.579677,
+        "median_ms": 112.740037,
+        "modes": {
+          "distributed": 0,
+          "fused": 5000
+        },
+        "n": 5000,
+        "p50_ms": 112.740037,
+        "p95_ms": 199.308599,
+        "p95_queue_ms": 199.308599,
+        "p95_wall_ms": 199.308599,
+        "reconcile_reverts": 0
+      },
+      "always_fuse_least_loaded_n1_p95_ms": 199.308599,
+      "always_fuse_p95_ms": 240659.492948,
+      "always_fuse_p95_queue_ms": 240659.492948,
+      "arrivals_per_s": 40.0,
+      "by_workload": {
+        "S08": {
+          "application": "SurveillanceCascade9",
+          "distributed_count": 2200,
+          "distributed_pct": 88.0,
+          "mdd_online_ms": 32.197061,
+          "mean_ms": 223.621408,
+          "median_ms": 211.319368,
+          "n": 2500,
+          "p95_ms": 328.86218
+        },
+        "S09": {
+          "application": "CameraCapturePipeline6",
+          "distributed_count": 131,
+          "distributed_pct": 5.24,
+          "mdd_online_ms": 12.743628,
+          "mean_ms": 235.915775,
+          "median_ms": 233.346542,
+          "n": 2500,
+          "p95_ms": 350.587097
+        }
+      },
+      "delta_p95_ms": 240315.133577,
+      "distributed_pct": 46.62,
+      "fogbus6": {
+        "by_workload": {
+          "S08": {
+            "application": "SurveillanceCascade9",
+            "distributed_count": 2200,
+            "distributed_pct": 88.0,
+            "mdd_online_ms": 32.197061,
+            "mean_ms": 223.621408,
+            "median_ms": 211.319368,
+            "n": 2500,
+            "p95_ms": 328.86218
+          },
+          "S09": {
+            "application": "CameraCapturePipeline6",
+            "distributed_count": 131,
+            "distributed_pct": 5.24,
+            "mdd_online_ms": 12.743628,
+            "mean_ms": 235.915775,
+            "median_ms": 233.346542,
+            "n": 2500,
+            "p95_ms": 350.587097
+          }
+        },
+        "distributed_count": 2331,
+        "distributed_fraction": 0.4662,
+        "distributed_pct": 46.62,
+        "iota_mean": 0.579812,
+        "iota_median": 0.534075,
+        "max_ms": 468.591919,
+        "max_queue_work_ms": 180.401242,
+        "mean_ms": 229.768592,
+        "median_ms": 214.411569,
+        "modes": {
+          "distributed": 2331,
+          "fused": 2669
+        },
+        "n": 5000,
+        "p50_ms": 214.411569,
+        "p95_ms": 344.359371,
+        "p95_queue_ms": 344.359371,
+        "p95_wall_ms": 344.359371,
+        "reconcile_reverts": 2642
+      },
+      "fogbus6_distributed_pct": 46.62,
+      "fogbus6_p95_ms": 344.359371,
+      "fogbus6_p95_queue_ms": 344.359371,
+      "p95_ms": 344.359371,
+      "policies": {
+        "always_fuse": {
+          "by_workload": {
+            "S08": {
+              "application": "SurveillanceCascade9",
+              "distributed_count": 0,
+              "distributed_pct": 0.0,
+              "mdd_online_ms": 32.197061,
+              "mean_ms": 127058.068831,
+              "median_ms": 127289.460712,
+              "n": 2500,
+              "p95_ms": 240664.441908
+            },
+            "S09": {
+              "application": "CameraCapturePipeline6",
+              "distributed_count": 0,
+              "distributed_pct": 0.0,
+              "mdd_online_ms": 12.743628,
+              "mean_ms": 126971.369499,
+              "median_ms": 127222.498227,
+              "n": 2500,
+              "p95_ms": 240622.044434
+            }
+          },
+          "distributed_count": 0,
+          "distributed_fraction": 0.0,
+          "distributed_pct": 0.0,
+          "iota_mean": 1.0,
+          "iota_median": 1.0,
+          "max_ms": 252703.124587,
+          "max_queue_work_ms": 254572.993396,
+          "mean_ms": 127014.719165,
+          "median_ms": 127242.185674,
+          "modes": {
+            "distributed": 0,
+            "fused": 5000
+          },
+          "n": 5000,
+          "p50_ms": 127242.185674,
+          "p95_ms": 240659.492948,
+          "p95_queue_ms": 240659.492948,
+          "p95_wall_ms": 240659.492948,
+          "reconcile_reverts": 0
+        },
+        "always_fuse_fastest_pinned": {
+          "by_workload": {
+            "S08": {
+              "application": "SurveillanceCascade9",
+              "distributed_count": 0,
+              "distributed_pct": 0.0,
+              "mdd_online_ms": 32.197061,
+              "mean_ms": 127058.068831,
+              "median_ms": 127289.460712,
+              "n": 2500,
+              "p95_ms": 240664.441908
+            },
+            "S09": {
+              "application": "CameraCapturePipeline6",
+              "distributed_count": 0,
+              "distributed_pct": 0.0,
+              "mdd_online_ms": 12.743628,
+              "mean_ms": 126971.369499,
+              "median_ms": 127222.498227,
+              "n": 2500,
+              "p95_ms": 240622.044434
+            }
+          },
+          "distributed_count": 0,
+          "distributed_fraction": 0.0,
+          "distributed_pct": 0.0,
+          "iota_mean": 1.0,
+          "iota_median": 1.0,
+          "max_ms": 252703.124587,
+          "max_queue_work_ms": 254572.993396,
+          "mean_ms": 127014.719165,
+          "median_ms": 127242.185674,
+          "modes": {
+            "distributed": 0,
+            "fused": 5000
+          },
+          "n": 5000,
+          "p50_ms": 127242.185674,
+          "p95_ms": 240659.492948,
+          "p95_queue_ms": 240659.492948,
+          "p95_wall_ms": 240659.492948,
+          "reconcile_reverts": 0
+        },
+        "always_fuse_least_loaded_n1": {
+          "by_workload": {
+            "S08": {
+              "application": "SurveillanceCascade9",
+              "distributed_count": 0,
+              "distributed_pct": 0.0,
+              "mdd_online_ms": 32.197061,
+              "mean_ms": 164.674727,
+              "median_ms": 165.673485,
+              "n": 2500,
+              "p95_ms": 216.135751
+            },
+            "S09": {
+              "application": "CameraCapturePipeline6",
+              "distributed_count": 0,
+              "distributed_pct": 0.0,
+              "mdd_online_ms": 12.743628,
+              "mean_ms": 66.484626,
+              "median_ms": 63.954433,
+              "n": 2500,
+              "p95_ms": 98.993133
+            }
+          },
+          "distributed_count": 0,
+          "distributed_fraction": 0.0,
+          "distributed_pct": 0.0,
+          "iota_mean": 0.519866,
+          "iota_median": 0.498421,
+          "max_ms": 308.225039,
+          "max_queue_work_ms": 179.25612,
+          "mean_ms": 115.579677,
+          "median_ms": 112.740037,
+          "modes": {
+            "distributed": 0,
+            "fused": 5000
+          },
+          "n": 5000,
+          "p50_ms": 112.740037,
+          "p95_ms": 199.308599,
+          "p95_queue_ms": 199.308599,
+          "p95_wall_ms": 199.308599,
+          "reconcile_reverts": 0
+        },
+        "fogbus6": {
+          "by_workload": {
+            "S08": {
+              "application": "SurveillanceCascade9",
+              "distributed_count": 2200,
+              "distributed_pct": 88.0,
+              "mdd_online_ms": 32.197061,
+              "mean_ms": 223.621408,
+              "median_ms": 211.319368,
+              "n": 2500,
+              "p95_ms": 328.86218
+            },
+            "S09": {
+              "application": "CameraCapturePipeline6",
+              "distributed_count": 131,
+              "distributed_pct": 5.24,
+              "mdd_online_ms": 12.743628,
+              "mean_ms": 235.915775,
+              "median_ms": 233.346542,
+              "n": 2500,
+              "p95_ms": 350.587097
+            }
+          },
+          "distributed_count": 2331,
+          "distributed_fraction": 0.4662,
+          "distributed_pct": 46.62,
+          "iota_mean": 0.579812,
+          "iota_median": 0.534075,
+          "max_ms": 468.591919,
+          "max_queue_work_ms": 180.401242,
+          "mean_ms": 229.768592,
+          "median_ms": 214.411569,
+          "modes": {
+            "distributed": 2331,
+            "fused": 2669
+          },
+          "n": 5000,
+          "p50_ms": 214.411569,
+          "p95_ms": 344.359371,
+          "p95_queue_ms": 344.359371,
+          "p95_wall_ms": 344.359371,
+          "reconcile_reverts": 2642
+        }
+      },
+      "rate_per_s": 40.0,
+      "requests": 5000
+    }
+  ],
+  "summary": {
+    "always_fuse_fastest_pinned_p95_ms": [
+      112.740037,
+      112.740037,
+      133.123239,
+      173.791155,
+      312.012405,
+      1196.225734,
+      65779.626532,
+      162906.791926,
+      211500.251431,
+      240659.492948
+    ],
+    "always_fuse_least_loaded_n1_p95_ms": [
+      112.740037,
+      112.740037,
+      112.740037,
+      113.872833,
+      128.282861,
+      141.342472,
+      149.681763,
+      175.570764,
+      189.448595,
+      199.308599
+    ],
+    "always_fuse_p95_ms": [
+      112.740037,
+      112.740037,
+      133.123239,
+      173.791155,
+      312.012405,
+      1196.225734,
+      65779.626532,
+      162906.791926,
+      211500.251431,
+      240659.492948
+    ],
+    "delta_p95_ms": [
+      0.0,
+      0.0,
+      0.13331,
+      5.858899,
+      106.862524,
+      980.29281,
+      65554.773439,
+      162659.544022,
+      211208.921022,
+      240315.133577
+    ],
+    "fogbus6_distributed_pct": [
+      0.0,
+      0.0,
+      0.18,
+      0.86,
+      5.4,
+      11.82,
+      18.94,
+      31.42,
+      40.1,
+      46.62
+    ],
+    "fogbus6_p95_ms": [
+      112.740037,
+      112.740037,
+      132.989929,
+      167.932256,
+      205.149881,
+      215.932924,
+      224.853093,
+      247.247904,
+      291.330409,
+      344.359371
+    ],
+    "rates_per_s": [
+      0.5,
+      1.0,
+      2.0,
+      4.0,
+      8.0,
+      12.0,
+      16.0,
+      24.0,
+      32.0,
+      40.0
+    ]
+  }
+}

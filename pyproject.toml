@@ -1,0 +1,120 @@
+[project]
+name = "fogbus6"
+version = "1.0.0"
+description = "FogBus6: An Orchestration Framework for DAG Task Placement with Admission Control and Security Shielding in the Edge-Fog-Cloud Continuum"
+readme = "README.md"
+license = {file = "LICENSE"}
+authors = [
+    {name = "Qifan Deng"},
+    {name = "Zhiyu Wang"},
+    {name = "Rajkumar Buyya"},
+]
+requires-python = ">=3.11"
+dependencies = [
+    # Runtime deps needed to import the framework headlessly and run its tests.
+    #
+    # Intentionally excluded:
+    #   cx-Oracle   -  no installable wheel on this platform; tests use
+    #                tests/stubs/cx_Oracle.py (its connect() is runtime-only).
+    #   torch       -  optional [drl] extra (not required for core unit tests).
+    "docker>=5.0",
+    "python-dotenv>=0.19",
+    "mysql-connector-python>=8.0",
+    "iperf3>=0.1.11",
+    "pythonping>=1.1",
+    "cryptography>=42",
+    "psutil>=5.9",
+    "numpy>=2.0",
+    "requests>=2.26",
+    "opencv-python-headless>=4.5",   # user-component imports need cv2
+]
+
+[project.optional-dependencies]
+drl = [
+    "torch>=2.5",
+]
+experiments = [
+    "matplotlib>=3.8",
+    "scipy>=1.11",
+    "onnxruntime>=1.17",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "pytest-cov>=4",
+    "matplotlib>=3.8", # only containers/graph.py (standalone analysis tool)
+    "ruff>=0.16.1",
+    "pre-commit>=4",
+]
+
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["fogbus6_core*"]
+
+[tool.setuptools.package-data]
+"fogbus6_core.continuum" = ["*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "experiments/tests"]
+addopts = "-q"
+pythonpath = ["containers/master/sources", "tests/stubs", "containers/user/sources"]
+
+[tool.ruff]
+line-length = 80
+target-version = "py311"
+exclude = [
+    "containers/SIEM/agent/sources",             # vendored agent, not framework code
+    "containers/database",                        # MariaDB setup helper (bash-style python)
+    "containers/*.py",                            # standalone analysis tools (experiment.py, graph.py, ...)
+    "demo",
+    "scripts",
+    "containers/*/sources/**/test*.py",           # legacy in-source test scripts
+]
+
+[tool.ruff.lint]
+# Google Python Style Guide-aligned subset, scoped to what is safely
+# enforceable on this legacy codebase.
+#
+# Enabled:
+#   E   pycodestyle errors (E501 is left to `ruff format`; explanatory
+#       docstrings and comments may exceed 80 columns)
+#   F   pyflakes (unused imports/names, undefined names)
+#   I   import order (isort)
+#   UP  modern Python 3.12 idioms (pyupgrade)
+#   B   bug-prone patterns (flake8-bugbear)
+#
+# Deliberately NOT enabled:
+#   N2xx naming rules   -  FogBus6 preserves FogBus2's camelCase identifiers
+#                        (~3500 function/argument/local symbols). Enforcing
+#                        snake_case would be a breaking rename, out of scope
+#                        for a lint gate.
+#   D   docstrings       -  legacy modules are under-documented; enforcing now
+#                        would drown out real findings.
+#   ANN annotations      -  types are partially annotated; full enforcement is a
+#                        separate effort.
+#   A formatter is configured: `ruff format` (Google-aligned 80-column,
+#   double quotes) runs in the pre-commit hook.
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]
+
+[tool.ruff.format]
+# Google Python Style Guide: 80-column (inherited from [tool.ruff].line-length)
+# and double-quoted strings.
+quote-style = "double"
+
+[tool.ruff.lint.per-file-ignores]
+# Package __init__.py files re-export their public API (e.g.
+# `from .foo import Bar`), so "unused" imports and redefinitions there are the
+# intended idiom, not mistakes.
+"__init__.py" = ["F401", "F811"]
+# hostProfiles value objects intentionally construct their empty defaults in
+# the signature (e.g. `cpu: CPU = CPU()`). ruff format relocates a noqa that
+# trails the final argument onto the closing-paren line, so the exception is
+# declared at file level instead of per line.
+"shared/sources/utils/types/hostProfiles/*.py" = ["B008"]
+# Standalone experiment drivers configure sys.path before importing fogbus6_core.
+"experiments/**/*.py" = ["E402", "B007", "B023", "B904", "B905", "F841"]

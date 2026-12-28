@@ -1,0 +1,57 @@
+FogBus6
+Copyright 2026 Qifan Deng, Zhiyu Wang, and Rajkumar Buyya
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+Author-generated experiment results, configurations, and execution traces are
+licensed under CC BY 4.0 (see LICENSE-DATA).
+
+This repository also redistributes unmodified third-party public benchmark
+workflow traces and test assets for reproducible evaluation. Those files remain
+governed by their respective upstream licenses and attribution terms:
+
+1. WfCommons WfInstances / Pegasus Workflow Instances
+   - Path: experiments/fogbus6/data/public_traces/wfcommons_pegasus/
+   - Upstream: WfCommons WfInstances (https://github.com/wfcommons/WfInstances)
+   - License: GNU Lesser General Public License v3.0 (LGPL-3.0)
+   - Reference: T. Coleman, H. Casanova, L. Pottier, M. Kaushik, E. Deelman,
+     and R. Ferreira da Silva, "WfCommons: A Framework for Enabling Scientific
+     Workflow Research and Development," Future Generation Computer Systems,
+     vol. 128, pp. 16-27, 2022.
+
+2. Alibaba Cluster Trace v2018 DAG Subset
+   - Paths:
+     experiments/fogbus6/data/public_traces/alibaba_v2018_dags.json
+     fogbus6_core/continuum/alibaba_live_20.json
+   - Upstream: Alibaba Cluster Trace Program v2018
+     (https://github.com/alibaba/clusterdata)
+   - License: Alibaba Cluster Trace Program terms of use.
+
+3. PhysioNet MIT-BIH Arrhythmia Database v1.0.0 (excerpt records)
+   - Path: containers/taskExecutor/sources/utils/taskExecutor/tasks/public_assets/mitbih_ecg/
+   - Upstream: https://physionet.org/content/mitdb/1.0.0/
+   - License: Open Data Commons Attribution License v1.0 (ODC-By 1.0)
+   - Reference: G. B. Moody and R. G. Mark, "The impact of the MIT-BIH
+     Arrhythmia Database," IEEE Engineering in Medicine and Biology Magazine,
+     vol. 20, no. 3, pp. 45-50, 2001; A. L. Goldberger et al., "PhysioBank,
+     PhysioToolkit, and PhysioNet: Components of a New Research Resource for
+     Complex Physiologic Signals," Circulation, vol. 101, no. 23, pp.
+     e215-e220, 2000.
+
+4. ONNX Model Zoo MobileNetV2 (`mobilenetv2-12.onnx`)
+   - Path: containers/taskExecutor/sources/utils/taskExecutor/tasks/public_assets/defog_vision/mobilenetv2-12.onnx
+   - Upstream: ONNX Model Zoo (https://github.com/onnx/models)
+   - License: Apache License, Version 2.0.
+
+5. OpenCV 4.x Sample Images and MS COCO 2017 Sample Images
+   - OpenCV samples:
+     containers/taskExecutor/sources/utils/taskExecutor/tasks/public_assets/defog_vision/opencv_*.jpg
+     Upstream: OpenCV 4.x samples (https://github.com/opencv/opencv)
+     License: Apache License, Version 2.0.
+   - MS COCO 2017 samples:
+     containers/taskExecutor/sources/utils/taskExecutor/tasks/public_assets/defog_vision/street_bus_coco.jpg
+     containers/taskExecutor/sources/utils/taskExecutor/tasks/public_assets/defog_vision/street_zidane_coco.jpg
+     Upstream: Common Objects in Context (COCO, https://cocodataset.org/)
+     License: COCO Terms of Use / respective Flickr Creative Commons licenses
+     of the underlying photographs.
+     Reference: T.-Y. Lin et al., "Microsoft COCO: Common Objects in Context,"
+     ECCV 2014.

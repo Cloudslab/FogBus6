@@ -1,0 +1,4908 @@
+{
+  "experiment": "tailnet_24actor_matrix",
+  "captured_utc": "2026-12-24T20:12:09+00:00",
+  "hosts": [
+    {
+      "name": "master",
+      "tier": "cloud"
+    },
+    {
+      "name": "cloud1",
+      "tier": "cloud"
+    },
+    {
+      "name": "cloud2",
+      "tier": "cloud"
+    },
+    {
+      "name": "cloud3",
+      "tier": "cloud"
+    },
+    {
+      "name": "cloud4",
+      "tier": "cloud"
+    },
+    {
+      "name": "cloud5",
+      "tier": "cloud"
+    },
+    {
+      "name": "cloud6",
+      "tier": "cloud"
+    },
+    {
+      "name": "cloud7",
+      "tier": "cloud"
+    },
+    {
+      "name": "cloud8",
+      "tier": "cloud"
+    },
+    {
+      "name": "fog1",
+      "tier": "fog"
+    },
+    {
+      "name": "fog2",
+      "tier": "fog"
+    },
+    {
+      "name": "fog3",
+      "tier": "fog"
+    },
+    {
+      "name": "fog4",
+      "tier": "fog"
+    },
+    {
+      "name": "fog5",
+      "tier": "fog"
+    },
+    {
+      "name": "fog6",
+      "tier": "fog"
+    },
+    {
+      "name": "fog7",
+      "tier": "fog"
+    },
+    {
+      "name": "fog8",
+      "tier": "fog"
+    },
+    {
+      "name": "edge1",
+      "tier": "edge"
+    },
+    {
+      "name": "edge2",
+      "tier": "edge"
+    },
+    {
+      "name": "edge3",
+      "tier": "edge"
+    },
+    {
+      "name": "edge4",
+      "tier": "edge"
+    },
+    {
+      "name": "edge5",
+      "tier": "edge"
+    },
+    {
+      "name": "edge6",
+      "tier": "edge"
+    },
+    {
+      "name": "edge7",
+      "tier": "edge"
+    },
+    {
+      "name": "edge8",
+      "tier": "edge"
+    }
+  ],
+  "pairs": [
+    {
+      "src": "cloud1",
+      "dst": "master",
+      "src_tier": "cloud",
+      "dst_tier": "cloud",
+      "rtt_ms": 13.321,
+      "one_way_ms": 6.66
+    },
+    {
+      "src": "cloud1",
+      "dst": "cloud2",
+      "src_tier": "cloud",
+      "dst_tier": "cloud",
+      "rtt_ms": 23.575,
+      "one_way_ms": 11.787
+    },
+    {
+      "src": "cloud1",
+      "dst": "cloud3",
+      "src_tier": "cloud",
+      "dst_tier": "cloud",
+      "rtt_ms": 24.106,
+      "one_way_ms": 12.053
+    },
+    {
+      "src": "cloud1",
+      "dst": "cloud4",
+      "src_tier": "cloud",
+      "dst_tier": "cloud",
+      "rtt_ms": 23.051,
+      "one_way_ms": 11.525
+    },
+    {
+      "src": "cloud1",
+      "dst": "cloud5",
+      "src_tier": "cloud",
+      "dst_tier": "cloud",
+      "rtt_ms": 0.6,
+      "one_way_ms": 0.3
+    },
+    {
+      "src": "cloud1",
+      "dst": "cloud6",
+      "src_tier": "cloud",
+      "dst_tier": "cloud",
+      "rtt_ms": 21.912,
+      "one_way_ms": 10.956
+    },
+    {
+      "src": "cloud1",
+      "dst": "cloud7",
+      "src_tier": "cloud",
+      "dst_tier": "cloud",
+      "rtt_ms": 21.468,
+      "one_way_ms": 10.734
+    },
+    {
+      "src": "cloud1",
+      "dst": "cloud8",
+      "src_tier": "cloud",
+      "dst_tier": "cloud",
+      "rtt_ms": 22.969,
+      "one_way_ms": 11.485
+    },
+    {
+      "src": "cloud1",
+      "dst": "fog1",
+      "src_tier": "cloud",
+      "dst_tier": "fog",
+      "rtt_ms": 12.088,
+      "one_way_ms": 6.044
+    },
+    {
+      "src": "cloud1",
+      "dst": "fog2",
+      "src_tier": "cloud",
+      "dst_tier": "fog",
+      "rtt_ms": 12.084,
+      "one_way_ms": 6.042
+    },
+    {
+      "src": "cloud1",
+      "dst": "fog3",
+      "src_tier": "cloud",
+      "dst_tier": "fog",
+      "rtt_ms": 11.728,
+      "one_way_ms": 5.864
+    },
+    {
+      "src": "cloud1",
+      "dst": "fog4",
+      "src_tier": "cloud",
+      "dst_tier": "fog",
+      "rtt_ms": 12.45,
+      "one_way_ms": 6.225
+    },
+    {
+      "src": "cloud1",
+      "dst": "fog5",
+      "src_tier": "cloud",
+      "dst_tier": "fog",
+      "rtt_ms": 12.147,
+      "one_way_ms": 6.074
+    },
+    {
+      "src": "cloud1",
+      "dst": "fog6",
+      "src_tier": "cloud",
+      "dst_tier": "fog",
+      "rtt_ms": 13.701,
+      "one_way_ms": 6.851
+    },
+    {
+      "src": "cloud1",
+      "dst": "fog7",
+      "src_tier": "cloud",
+      "dst_tier": "fog",
+      "rtt_ms": 11.562,
+      "one_way_ms": 5.781
+    },
+    {
+      "src": "cloud1",
+      "dst": "fog8",
+      "src_tier": "cloud",
+      "dst_tier": "fog",
+      "rtt_ms": 11.406,
+      "one_way_ms": 5.703
+    },
+    {
+      "src": "cloud1",
+      "dst": "edge1",
+      "src_tier": "cloud",
+      "dst_tier": "edge",
+      "rtt_ms": 12.695,
+      "one_way_ms": 6.348
+    },
+    {
+      "src": "cloud1",
+      "dst": "edge2",
+      "src_tier": "cloud",
+      "dst_tier": "edge",
+      "rtt_ms": 13.412,
+      "one_way_ms": 6.706
+    },
+    {
+      "src": "cloud1",
+      "dst": "edge3",
+      "src_tier": "cloud",
+      "dst_tier": "edge",
+      "rtt_ms": 12.772,
+      "one_way_ms": 6.386
+    },
+    {
+      "src": "cloud1",
+      "dst": "edge4",
+      "src_tier": "cloud",
+      "dst_tier": "edge",
+      "rtt_ms": 12.677,
+      "one_way_ms": 6.338
+    },
+    {
+      "src": "cloud1",
+      "dst": "edge5",
+      "src_tier": "cloud",
+      "dst_tier": "edge",
+      "rtt_ms": 14.417,
+      "one_way_ms": 7.208
+    },
+    {
+      "src": "cloud1",
+      "dst": "edge6",
+      "src_tier": "cloud",
+      "dst_tier": "edge",
+      "rtt_ms": 13.033,
+      "one_way_ms": 6.516
+    },
+    {
+      "src": "cloud1",
+      "dst": "edge7",
+      "src_tier": "cloud",
+      "dst_tier": "edge",
+      "rtt_ms": 11.917,
+      "one_way_ms": 5.958
+    },
+    {
+      "src": "cloud1",
+      "dst": "edge8",
+      "src_tier": "cloud",
+      "dst_tier": "edge",
+      "rtt_ms": 11.877,
+      "one_way_ms": 5.939
+    },
+    {
+      "src": "cloud2",
+      "dst": "master",
+      "src_tier": "cloud",
+      "dst_tier": "cloud",
+      "rtt_ms": 12.432,
+      "one_way_ms": 6.216
+    },
+    {
+      "src": "cloud2",
+      "dst": "cloud1",
+      "src_tier": "cloud",
+      "dst_tier": "cloud",
+      "rtt_ms": 23.117,
+      "one_way_ms": 11.559
+    },
+    {
+      "src": "cloud2",
+      "dst": "cloud3",
+      "src_tier": "cloud",
+      "dst_tier": "cloud",
+      "rtt_ms": 23.732,
+      "one_way_ms": 11.866
+    },
+    {
+      "src": "cloud2",
+      "dst": "cloud4",
+      "src_tier": "cloud",
+      "dst_tier": "cloud",
+      "rtt_ms": 23.315,
+      "one_way_ms": 11.658
+    },
+    {
+      "src": "cloud2",
+      "dst": "cloud5",
+      "src_tier": "cloud",
+      "dst_tier": "cloud",
+      "rtt_ms": 23.148,
+      "one_way_ms": 11.574
+    },
+    {
+      "src": "cloud2",
+      "dst": "cloud6",
+      "src_tier": "cloud",
+      "dst_tier": "cloud",
+      "rtt_ms": 0.6,
+      "one_way_ms": 0.3
+    },
+    {
+      "src": "cloud2",
+      "dst": "cloud7",
+      "src_tier": "cloud",
+      "dst_tier": "cloud",
+      "rtt_ms": 22.982,
+      "one_way_ms": 11.491
+    },
+    {
+      "src": "cloud2",
+      "dst": "cloud8",
+      "src_tier": "cloud",
+      "dst_tier": "cloud",
+      "rtt_ms": 21.644,
+      "one_way_ms": 10.822
+    },
+    {
+      "src": "cloud2",
+      "dst": "fog1",
+      "src_tier": "cloud",
+      "dst_tier": "fog",
+      "rtt_ms": 11.082,
+      "one_way_ms": 5.541
+    },
+    {
+      "src": "cloud2",
+      "dst": "fog2",
+      "src_tier": "cloud",
+      "dst_tier": "fog",
+      "rtt_ms": 12.221,
+      "one_way_ms": 6.111
+    },
+    {
+      "src": "cloud2",
+      "dst": "fog3",
+      "src_tier": "cloud",
+      "dst_tier": "fog",
+      "rtt_ms": 12.571,
+      "one_way_ms": 6.285
+    },
+    {
+      "src": "cloud2",
+      "dst": "fog4",
+      "src_tier": "cloud",
+      "dst_tier": "fog",
+      "rtt_ms": 12.005,
+      "one_way_ms": 6.003
+    },
+    {
+      "src": "cloud2",
+      "dst": "fog5",
+      "src_tier": "cloud",
+      "dst_tier": "fog",
+      "rtt_ms": 12.358,
+      "one_way_ms": 6.179
+    },
+    {
+      "src": "cloud2",
+      "dst": "fog6",
+      "src_tier": "cloud",
+      "dst_tier": "fog",
+      "rtt_ms": 12.095,
+      "one_way_ms": 6.048
+    },
+    {
+      "src": "cloud2",
+      "dst": "fog7",
+      "src_tier": "cloud",
+      "dst_tier": "fog",
+      "rtt_ms": 12.121,
+      "one_way_ms": 6.061
+    },
+    {
+      "src": "cloud2",
+      "dst": "fog8",
+      "src_tier": "cloud",
+      "dst_tier": "fog",
+      "rtt_ms": 11.414,
+      "one_way_ms": 5.707
+    },
+    {
+      "src": "cloud2",
+      "dst": "edge1",
+      "src_tier": "cloud",
+      "dst_tier": "edge",
+      "rtt_ms": 13.158,
+      "one_way_ms": 6.579
+    },
+    {
+      "src": "cloud2",
+      "dst": "edge2",
+      "src_tier": "cloud",
+      "dst_tier": "edge",
+      "rtt_ms": 13.794,
+      "one_way_ms": 6.897
+    },
+    {
+      "src": "cloud2",
+      "dst": "edge3",
+      "src_tier": "cloud",
+      "dst_tier": "edge",
+      "rtt_ms": 12.334,
+      "one_way_ms": 6.167
+    },
+    {
+      "src": "cloud2",
+      "dst": "edge4",
+      "src_tier": "cloud",
+      "dst_tier": "edge",
+      "rtt_ms": 13.409,
+      "one_way_ms": 6.705
+    },
+    {
+      "src": "cloud2",
+      "dst": "edge5",
+      "src_tier": "cloud",
+      "dst_tier": "edge",
+      "rtt_ms": 13.501,
+      "one_way_ms": 6.75
+    },
+    {
+      "src": "cloud2",
+      "dst": "edge6",
+      "src_tier": "cloud",
+      "dst_tier": "edge",
+      "rtt_ms": 15.011,
+      "one_way_ms": 7.505
+    },
+    {
+      "src": "cloud2",
+      "dst": "edge7",
+      "src_tier": "cloud",
+      "dst_tier": "edge",
+      "rtt_ms": 13.722,
+      "one_way_ms": 6.861
+    },
+    {
+      "src": "cloud2",
+      "dst": "edge8",
+      "src_tier": "cloud",
+      "dst_tier": "edge",
+      "rtt_ms": 13.227,
+      "one_way_ms": 6.614
+    },
+    {
+      "src": "cloud3",
+      "dst": "master",
+      "src_tier": "cloud",
+      "dst_tier": "cloud",
+      "rtt_ms": 11.101,
+      "one_way_ms": 5.551
+    },
+    {
+      "src": "cloud3",
+      "dst": "cloud1",
+      "src_tier": "cloud",
+      "dst_tier": "cloud",
+      "rtt_ms": 23.233,
+      "one_way_ms": 11.617
+    },
+    {
+      "src": "cloud3",
+      "dst": "cloud2",
+      "src_tier": "cloud",
+      "dst_tier": "cloud",
+      "rtt_ms": 24.509,
+      "one_way_ms": 12.255
+    },
+    {
+      "src": "cloud3",
+      "dst": "cloud4",
+      "src_tier": "cloud",
+      "dst_tier": "cloud",
+      "rtt_ms": 23.115,
+      "one_way_ms": 11.557
+    },
+    {
+      "src": "cloud3",
+      "dst": "cloud5",
+      "src_tier": "cloud",
+      "dst_tier": "cloud",
+      "rtt_ms": 25.463,
+      "one_way_ms": 12.732
+    },
+    {
+      "src": "cloud3",
+      "dst": "cloud6",
+      "src_tier": "cloud",
+      "dst_tier": "cloud",
+      "rtt_ms": 20.511,
+      "one_way_ms": 10.255
+    },
+    {
+      "src": "cloud3",
+      "dst": "cloud7",
+      "src_tier": "cloud",
+      "dst_tier": "cloud",
+      "rtt_ms": 0.6,
+      "one_way_ms": 0.3
+    },
+    {
+      "src": "cloud3",
+      "dst": "cloud8",
+      "src_tier": "cloud",
+      "dst_tier": "cloud",
+      "rtt_ms": 23.163,
+      "one_way_ms": 11.582
+    },
+    {
+      "src": "cloud3",
+      "dst": "fog1",
+      "src_tier": "cloud",
+      "dst_tier": "fog",
+      "rtt_ms": 11.036,
+      "one_way_ms": 5.518
+    },
+    {
+      "src": "cloud3",
+      "dst": "fog2",
+      "src_tier": "cloud",
+      "dst_tier": "fog",
+      "rtt_ms": 12.381,
+      "one_way_ms": 6.191
+    },
+    {
+      "src": "cloud3",
+      "dst": "fog3",
+      "src_tier": "cloud",
+      "dst_tier": "fog",
+      "rtt_ms": 12.466,
+      "one_way_ms": 6.233
+    },
+    {
+      "src": "cloud3",
+      "dst": "fog4",
+      "src_tier": "cloud",
+      "dst_tier": "fog",
+      "rtt_ms": 12.807,
+      "one_way_ms": 6.404
+    },
+    {
+      "src": "cloud3",
+      "dst": "fog5",
+      "src_tier": "cloud",
+      "dst_tier": "fog",
+      "rtt_ms": 11.886,
+      "one_way_ms": 5.943
+    },
+    {
+      "src": "cloud3",
+      "dst": "fog6",
+      "src_tier": "cloud",
+      "dst_tier": "fog",
+      "rtt_ms": 12.462,
+      "one_way_ms": 6.231
+    },
+    {
+      "src": "cloud3",
+      "dst": "fog7",
+      "src_tier": "cloud",
+      "dst_tier": "fog",
+      "rtt_ms": 12.255,
+      "one_way_ms": 6.128
+    },
+    {
+      "src": "cloud3",
+      "dst": "fog8",
+      "src_tier": "cloud",
+      "dst_tier": "fog",
+      "rtt_ms": 11.609,
+      "one_way_ms": 5.804
+    },
+    {
+      "src": "cloud3",
+      "dst": "edge1",
+      "src_tier": "cloud",
+      "dst_tier": "edge",
+      "rtt_ms": 13.633,
+      "one_way_ms": 6.816
+    },
+    {
+      "src": "cloud3",
+      "dst": "edge2",
+      "src_tier": "cloud",
+      "dst_tier": "edge",
+      "rtt_ms": 13.158,
+      "one_way_ms": 6.579
+    },
+    {
+      "src": "cloud3",
+      "dst": "edge3",
+      "src_tier": "cloud",
+      "dst_tier": "edge",
+      "rtt_ms": 12.147,
+      "one_way_ms": 6.074
+    },
+    {
+      "src": "cloud3",
+      "dst": "edge4",
+      "src_tier": "cloud",
+      "dst_tier": "edge",
+      "rtt_ms": 11.87,
+      "one_way_ms": 5.935
+    },
+    {
+      "src": "cloud3",
+      "dst": "edge5",
+      "src_tier": "cloud",
+      "dst_tier": "edge",
+      "rtt_ms": 13.858,
+      "one_way_ms": 6.929
+    },
+    {
+      "src": "cloud3",
+      "dst": "edge6",
+      "src_tier": "cloud",
+      "dst_tier": "edge",
+      "rtt_ms": 12.538,
+      "one_way_ms": 6.269
+    },
+    {
+      "src": "cloud3",
+      "dst": "edge7",
+      "src_tier": "cloud",
+      "dst_tier": "edge",
+      "rtt_ms": 12.961,
+      "one_way_ms": 6.481
+    },
+    {
+      "src": "cloud3",
+      "dst": "edge8",
+      "src_tier": "cloud",
+      "dst_tier": "edge",
+      "rtt_ms": 12.311,
+      "one_way_ms": 6.155
+    },
+    {
+      "src": "cloud4",
+      "dst": "master",
+      "src_tier": "cloud",
+      "dst_tier": "cloud",
+      "rtt_ms": 13.876,
+      "one_way_ms": 6.938
+    },
+    {
+      "src": "cloud4",
+      "dst": "cloud1",
+      "src_tier": "cloud",
+      "dst_tier": "cloud",
+      "rtt_ms": 25.222,
+      "one_way_ms": 12.611
+    },
+    {
+      "src": "cloud4",
+      "dst": "cloud2",
+      "src_tier": "cloud",
+      "dst_tier": "cloud",
+      "rtt_ms": 24.502,
+      "one_way_ms": 12.251
+    },
+    {
+      "src": "cloud4",
+      "dst": "cloud3",
+      "src_tier": "cloud",
+      "dst_tier": "cloud",
+      "rtt_ms": 22.785,
+      "one_way_ms": 11.393
+    },
+    {
+      "src": "cloud4",
+      "dst": "cloud5",
+      "src_tier": "cloud",
+      "dst_tier": "cloud",
+      "rtt_ms": 23.895,
+      "one_way_ms": 11.947
+    },
+    {
+      "src": "cloud4",
+      "dst": "cloud6",
+      "src_tier": "cloud",
+      "dst_tier": "cloud",
+      "rtt_ms": 21.409,
+      "one_way_ms": 10.704
+    },
+    {
+      "src": "cloud4",
+      "dst": "cloud7",
+      "src_tier": "cloud",
+      "dst_tier": "cloud",
+      "rtt_ms": 22.989,
+      "one_way_ms": 11.495
+    },
+    {
+      "src": "cloud4",
+      "dst": "cloud8",
+      "src_tier": "cloud",
+      "dst_tier": "cloud",
+      "rtt_ms": 0.6,
+      "one_way_ms": 0.3
+    },
+    {
+      "src": "cloud4",
+      "dst": "fog1",
+      "src_tier": "cloud",
+      "dst_tier": "fog",
+      "rtt_ms": 11.345,
+      "one_way_ms": 5.673
+    },
+    {
+      "src": "cloud4",
+      "dst": "fog2",
+      "src_tier": "cloud",
+      "dst_tier": "fog",
+      "rtt_ms": 11.938,
+      "one_way_ms": 5.969
+    },
+    {
+      "src": "cloud4",
+      "dst": "fog3",
+      "src_tier": "cloud",
+      "dst_tier": "fog",
+      "rtt_ms": 12.837,
+      "one_way_ms": 6.418
+    },
+    {
+      "src": "cloud4",
+      "dst": "fog4",
+      "src_tier": "cloud",
+      "dst_tier": "fog",
+      "rtt_ms": 13.191,
+      "one_way_ms": 6.596
+    },
+    {
+      "src": "cloud4",
+      "dst": "fog5",
+      "src_tier": "cloud",
+      "dst_tier": "fog",
+      "rtt_ms": 11.34,
+      "one_way_ms": 5.67
+    },
+    {
+      "src": "cloud4",
+      "dst": "fog6",
+      "src_tier": "cloud",
+      "dst_tier": "fog",
+      "rtt_ms": 11.9,
+      "one_way_ms": 5.95
+    },
+    {
+      "src": "cloud4",
+      "dst": "fog7",
+      "src_tier": "cloud",
+      "dst_tier": "fog",
+      "rtt_ms": 10.783,
+      "one_way_ms": 5.391
+    },
+    {
+      "src": "cloud4",
+      "dst": "fog8",
+      "src_tier": "cloud",
+      "dst_tier": "fog",
+      "rtt_ms": 12.037,
+      "one_way_ms": 6.019
+    },
+    {
+      "src": "cloud4",
+      "dst": "edge1",
+      "src_tier": "cloud",
+      "dst_tier": "edge",
+      "rtt_ms": 14.462,
+      "one_way_ms": 7.231
+    },
+    {
+      "src": "cloud4",
+      "dst": "edge2",
+      "src_tier": "cloud",
+      "dst_tier": "edge",
+      "rtt_ms": 14.565,
+      "one_way_ms": 7.282
+    },
+    {
+      "src": "cloud4",
+      "dst": "edge3",
+      "src_tier": "cloud",
+      "dst_tier": "edge",
+      "rtt_ms": 13.209,
+      "one_way_ms": 6.604
+    },
+    {
+      "src": "cloud4",
+      "dst": "edge4",
+      "src_tier": "cloud",
+      "dst_tier": "edge",
+      "rtt_ms": 12.473,
+      "one_way_ms": 6.237
+    },
+    {
+      "src": "cloud4",
+      "dst": "edge5",
+      "src_tier": "cloud",
+      "dst_tier": "edge",
+      "rtt_ms": 13.222,
+      "one_way_ms": 6.611
+    },
+    {
+      "src": "cloud4",
+      "dst": "edge6",
+      "src_tier": "cloud",
+      "dst_tier": "edge",
+      "rtt_ms": 12.447,
+      "one_way_ms": 6.223
+    },
+    {
+      "src": "cloud4",
+      "dst": "edge7",
+      "src_tier": "cloud",
+      "dst_tier": "edge",
+      "rtt_ms": 12.738,
+      "one_way_ms": 6.369
+    },
+    {
+      "src": "cloud4",
+      "dst": "edge8",
+      "src_tier": "cloud",
+      "dst_tier": "edge",
+      "rtt_ms": 11.818,
+      "one_way_ms": 5.909
+    },
+    {
+      "src": "cloud5",
+      "dst": "master",
+      "src_tier": "cloud",
+      "dst_tier": "cloud",
+      "rtt_ms": 11.917,
+      "one_way_ms": 5.958
+    },
+    {
+      "src": "cloud5",
+      "dst": "cloud1",
+      "src_tier": "cloud",
+      "dst_tier": "cloud",
+      "rtt_ms": 0.6,
+      "one_way_ms": 0.3
+    },
+    {
+      "src": "cloud5",
+      "dst": "cloud2",
+      "src_tier": "cloud",
+      "dst_tier": "cloud",
+      "rtt_ms": 23.428,
+      "one_way_ms": 11.714
+    },
+    {
+      "src": "cloud5",
+      "dst": "cloud3",
+      "src_tier": "cloud",
+      "dst_tier": "cloud",
+      "rtt_ms": 22.248,
+      "one_way_ms": 11.124
+    },
+    {
+      "src": "cloud5",
+      "dst": "cloud4",
+      "src_tier": "cloud",
+      "dst_tier": "cloud",
+      "rtt_ms": 23.361,
+      "one_way_ms": 11.681
+    },
+    {
+      "src": "cloud5",
+      "dst": "cloud6",
+      "src_tier": "cloud",
+      "dst_tier": "cloud",
+      "rtt_ms": 21.791,
+      "one_way_ms": 10.896
+    },
+    {
+      "src": "cloud5",
+      "dst": "cloud7",
+      "src_tier": "cloud",
+      "dst_tier": "cloud",
+      "rtt_ms": 23.45,
+      "one_way_ms": 11.725
+    },
+    {
+      "src": "cloud5",
+      "dst": "cloud8",
+      "src_tier": "cloud",
+      "dst_tier": "cloud",
+      "rtt_ms": 23.351,
+      "one_way_ms": 11.675
+    },
+    {
+      "src": "cloud5",
+      "dst": "fog1",
+      "src_tier": "cloud",
+      "dst_tier": "fog",
+      "rtt_ms": 12.24,
+      "one_way_ms": 6.12
+    },
+    {
+      "src": "cloud5",
+      "dst": "fog2",
+      "src_tier": "cloud",
+      "dst_tier": "fog",
+      "rtt_ms": 11.567,
+      "one_way_ms": 5.784
+    },
+    {
+      "src": "cloud5",
+      "dst": "fog3",
+      "src_tier": "cloud",
+      "dst_tier": "fog",
+      "rtt_ms": 11.003,
+      "one_way_ms": 5.502
+    },
+    {
+      "src": "cloud5",
+      "dst": "fog4",
+      "src_tier": "cloud",
+      "dst_tier": "fog",
+      "rtt_ms": 11.567,
+      "one_way_ms": 5.784
+    },
+    {
+      "src": "cloud5",
+      "dst": "fog5",
+      "src_tier": "cloud",
+      "dst_tier": "fog",
+      "rtt_ms": 11.195,
+      "one_way_ms": 5.598
+    },
+    {
+      "src": "cloud5",
+      "dst": "fog6",
+      "src_tier": "cloud",
+      "dst_tier": "fog",
+      "rtt_ms": 11.657,
+      "one_way_ms": 5.829
+    },
+    {
+      "src": "cloud5",
+      "dst": "fog7",
+      "src_tier": "cloud",
+      "dst_tier": "fog",
+      "rtt_ms": 10.723,
+      "one_way_ms": 5.362
+    },
+    {
+      "src": "cloud5",
+      "dst": "fog8",
+      "src_tier": "cloud",
+      "dst_tier": "fog",
+      "rtt_ms": 12.107,
+      "one_way_ms": 6.053
+    },
+    {
+      "src": "cloud5",
+      "dst": "edge1",
+      "src_tier": "cloud",
+      "dst_tier": "edge",
+      "rtt_ms": 13.059,
+      "one_way_ms": 6.529
+    },
+    {
+      "src": "cloud5",
+      "dst": "edge2",
+      "src_tier": "cloud",
+      "dst_tier": "edge",
+      "rtt_ms": 12.761,
+      "one_way_ms": 6.38
+    },
+    {
+      "src": "cloud5",
+      "dst": "edge3",
+      "src_tier": "cloud",
+      "dst_tier": "edge",
+      "rtt_ms": 11.428,
+      "one_way_ms": 5.714
+    },
+    {
+      "src": "cloud5",
+      "dst": "edge4",
+      "src_tier": "cloud",
+      "dst_tier": "edge",
+      "rtt_ms": 12.986,
+      "one_way_ms": 6.493
+    },
+    {
+      "src": "cloud5",
+      "dst": "edge5",
+      "src_tier": "cloud",
+      "dst_tier": "edge",
+      "rtt_ms": 11.782,
+      "one_way_ms": 5.891
+    },
+    {
+      "src": "cloud5",
+      "dst": "edge6",
+      "src_tier": "cloud",
+      "dst_tier": "edge",
+      "rtt_ms": 13.565,
+      "one_way_ms": 6.782
+    },
+    {
+      "src": "cloud5",
+      "dst": "edge7",
+      "src_tier": "cloud",
+      "dst_tier": "edge",
+      "rtt_ms": 12.332,
+      "one_way_ms": 6.166
+    },
+    {
+      "src": "cloud5",
+      "dst": "edge8",
+      "src_tier": "cloud",
+      "dst_tier": "edge",
+      "rtt_ms": 10.323,
+      "one_way_ms": 5.162
+    },
+    {
+      "src": "cloud6",
+      "dst": "master",
+      "src_tier": "cloud",
+      "dst_tier": "cloud",
+      "rtt_ms": 12.106,
+      "one_way_ms": 6.053
+    },
+    {
+      "src": "cloud6",
+      "dst": "cloud1",
+      "src_tier": "cloud",
+      "dst_tier": "cloud",
+      "rtt_ms": 22.842,
+      "one_way_ms": 11.421
+    },
+    {
+      "src": "cloud6",
+      "dst": "cloud2",
+      "src_tier": "cloud",
+      "dst_tier": "cloud",
+      "rtt_ms": 0.6,
+      "one_way_ms": 0.3
+    },
+    {
+      "src": "cloud6",
+      "dst": "cloud3",
+      "src_tier": "cloud",
+      "dst_tier": "cloud",
+      "rtt_ms": 23.79,
+      "one_way_ms": 11.895
+    },
+    {
+      "src": "cloud6",
+      "dst": "cloud4",
+      "src_tier": "cloud",
+      "dst_tier": "cloud",
+      "rtt_ms": 23.517,
+      "one_way_ms": 11.758
+    },
+    {
+      "src": "cloud6",
+      "dst": "cloud5",
+      "src_tier": "cloud",
+      "dst_tier": "cloud",
+      "rtt_ms": 22.799,
+      "one_way_ms": 11.399
+    },
+    {
+      "src": "cloud6",
+      "dst": "cloud7",
+      "src_tier": "cloud",
+      "dst_tier": "cloud",
+      "rtt_ms": 22.932,
+      "one_way_ms": 11.466
+    },
+    {
+      "src": "cloud6",
+      "dst": "cloud8",
+      "src_tier": "cloud",
+      "dst_tier": "cloud",
+      "rtt_ms": 22.76,
+      "one_way_ms": 11.38
+    },
+    {
+      "src": "cloud6",
+      "dst": "fog1",
+      "src_tier": "cloud",
+      "dst_tier": "fog",
+      "rtt_ms": 13.414,
+      "one_way_ms": 6.707
+    },
+    {
+      "src": "cloud6",
+      "dst": "fog2",
+      "src_tier": "cloud",
+      "dst_tier": "fog",
+      "rtt_ms": 12.03,
+      "one_way_ms": 6.015
+    },
+    {
+      "src": "cloud6",
+      "dst": "fog3",
+      "src_tier": "cloud",
+      "dst_tier": "fog",
+      "rtt_ms": 11.914,
+      "one_way_ms": 5.957
+    },
+    {
+      "src": "cloud6",
+      "dst": "fog4",
+      "src_tier": "cloud",
+      "dst_tier": "fog",
+      "rtt_ms": 12.456,
+      "one_way_ms": 6.228
+    },
+    {
+      "src": "cloud6",
+      "dst": "fog5",
+      "src_tier": "cloud",
+      "dst_tier": "fog",
+      "rtt_ms": 11.772,
+      "one_way_ms": 5.886
+    },
+    {
+      "src": "cloud6",
+      "dst": "fog6",
+      "src_tier": "cloud",
+      "dst_tier": "fog",
+      "rtt_ms": 12.289,
+      "one_way_ms": 6.144
+    },
+    {
+      "src": "cloud6",
+      "dst": "fog7",
+      "src_tier": "cloud",
+      "dst_tier": "fog",
+      "rtt_ms": 13.049,
+      "one_way_ms": 6.524
+    },
+    {
+      "src": "cloud6",
+      "dst": "fog8",
+      "src_tier": "cloud",
+      "dst_tier": "fog",
+      "rtt_ms": 12.087,
+      "one_way_ms": 6.043
+    },
+    {
+      "src": "cloud6",
+      "dst": "edge1",
+      "src_tier": "cloud",
+      "dst_tier": "edge",
+      "rtt_ms": 14.086,
+      "one_way_ms": 7.043
+    },
+    {
+      "src": "cloud6",
+      "dst": "edge2",
+      "src_tier": "cloud",
+      "dst_tier": "edge",
+      "rtt_ms": 13.34,
+      "one_way_ms": 6.67
+    },
+    {
+      "src": "cloud6",
+      "dst": "edge3",
+      "src_tier": "cloud",
+      "dst_tier": "edge",
+      "rtt_ms": 11.549,
+      "one_way_ms": 5.774
+    },
+    {
+      "src": "cloud6",
+      "dst": "edge4",
+      "src_tier": "cloud",
+      "dst_tier": "edge",
+      "rtt_ms": 12.991,
+      "one_way_ms": 6.495
+    },
+    {
+      "src": "cloud6",
+      "dst": "edge5",
+      "src_tier": "cloud",
+      "dst_tier": "edge",
+      "rtt_ms": 12.904,
+      "one_way_ms": 6.452
+    },
+    {
+      "src": "cloud6",
+      "dst": "edge6",
+      "src_tier": "cloud",
+      "dst_tier": "edge",
+      "rtt_ms": 13.311,
+      "one_way_ms": 6.655
+    },
+    {
+      "src": "cloud6",
+      "dst": "edge7",
+      "src_tier": "cloud",
+      "dst_tier": "edge",
+      "rtt_ms": 12.558,
+      "one_way_ms": 6.279
+    },
+    {
+      "src": "cloud6",
+      "dst": "edge8",
+      "src_tier": "cloud",
+      "dst_tier": "edge",
+      "rtt_ms": 11.929,
+      "one_way_ms": 5.965
+    },
+    {
+      "src": "cloud7",
+      "dst": "master",
+      "src_tier": "cloud",
+      "dst_tier": "cloud",
+      "rtt_ms": 11.489,
+      "one_way_ms": 5.745
+    },
+    {
+      "src": "cloud7",
+      "dst": "cloud1",
+      "src_tier": "cloud",
+      "dst_tier": "cloud",
+      "rtt_ms": 22.628,
+      "one_way_ms": 11.314
+    },
+    {
+      "src": "cloud7",
+      "dst": "cloud2",
+      "src_tier": "cloud",
+      "dst_tier": "cloud",
+      "rtt_ms": 22.676,
+      "one_way_ms": 11.338
+    },
+    {
+      "src": "cloud7",
+      "dst": "cloud3",
+      "src_tier": "cloud",
+      "dst_tier": "cloud",
+      "rtt_ms": 0.6,
+      "one_way_ms": 0.3
+    },
+    {
+      "src": "cloud7",
+      "dst": "cloud4",
+      "src_tier": "cloud",
+      "dst_tier": "cloud",
+      "rtt_ms": 23.152,
+      "one_way_ms": 11.576
+    },
+    {
+      "src": "cloud7",
+      "dst": "cloud5",
+      "src_tier": "cloud",
+      "dst_tier": "cloud",
+      "rtt_ms": 21.251,
+      "one_way_ms": 10.626
+    },
+    {
+      "src": "cloud7",
+      "dst": "cloud6",
+      "src_tier": "cloud",
+      "dst_tier": "cloud",
+      "rtt_ms": 23.276,
+      "one_way_ms": 11.638
+    },
+    {
+      "src": "cloud7",
+      "dst": "cloud8",
+      "src_tier": "cloud",
+      "dst_tier": "cloud",
+      "rtt_ms": 24.205,
+      "one_way_ms": 12.102
+    },
+    {
+      "src": "cloud7",
+      "dst": "fog1",
+      "src_tier": "cloud",
+      "dst_tier": "fog",
+      "rtt_ms": 10.719,
+      "one_way_ms": 5.359
+    },
+    {
+      "src": "cloud7",
+      "dst": "fog2",
+      "src_tier": "cloud",
+      "dst_tier": "fog",
+      "rtt_ms": 11.809,
+      "one_way_ms": 5.904
+    },
+    {
+      "src": "cloud7",
+      "dst": "fog3",
+      "src_tier": "cloud",
+      "dst_tier": "fog",
+      "rtt_ms": 11.228,
+      "one_way_ms": 5.614
+    },
+    {
+      "src": "cloud7",
+      "dst": "fog4",
+      "src_tier": "cloud",
+      "dst_tier": "fog",
+      "rtt_ms": 10.489,
+      "one_way_ms": 5.245
+    },
+    {
+      "src": "cloud7",
+      "dst": "fog5",
+      "src_tier": "cloud",
+      "dst_tier": "fog",
+      "rtt_ms": 11.272,
+      "one_way_ms": 5.636
+    },
+    {
+      "src": "cloud7",
+      "dst": "fog6",
+      "src_tier": "cloud",
+      "dst_tier": "fog",
+      "rtt_ms": 11.26,
+      "one_way_ms": 5.63
+    },
+    {
+      "src": "cloud7",
+      "dst": "fog7",
+      "src_tier": "cloud",
+      "dst_tier": "fog",
+      "rtt_ms": 12.792,
+      "one_way_ms": 6.396
+    },
+    {
+      "src": "cloud7",
+      "dst": "fog8",
+      "src_tier": "cloud",
+      "dst_tier": "fog",
+      "rtt_ms": 12.334,
+      "one_way_ms": 6.167
+    },
+    {
+      "src": "cloud7",
+      "dst": "edge1",
+      "src_tier": "cloud",
+      "dst_tier": "edge",
+      "rtt_ms": 14.67,
+      "one_way_ms": 7.335
+    },
+    {
+      "src": "cloud7",
+      "dst": "edge2",
+      "src_tier": "cloud",
+      "dst_tier": "edge",
+      "rtt_ms": 11.537,
+      "one_way_ms": 5.769
+    },
+    {
+      "src": "cloud7",
+      "dst": "edge3",
+      "src_tier": "cloud",
+      "dst_tier": "edge",
+      "rtt_ms": 11.56,
+      "one_way_ms": 5.78
+    },
+    {
+      "src": "cloud7",
+      "dst": "edge4",
+      "src_tier": "cloud",
+      "dst_tier": "edge",
+      "rtt_ms": 11.254,
+      "one_way_ms": 5.627
+    },
+    {
+      "src": "cloud7",
+      "dst": "edge5",
+      "src_tier": "cloud",
+      "dst_tier": "edge",
+      "rtt_ms": 13.671,
+      "one_way_ms": 6.835
+    },
+    {
+      "src": "cloud7",
+      "dst": "edge6",
+      "src_tier": "cloud",
+      "dst_tier": "edge",
+      "rtt_ms": 14.091,
+      "one_way_ms": 7.045
+    },
+    {
+      "src": "cloud7",
+      "dst": "edge7",
+      "src_tier": "cloud",
+      "dst_tier": "edge",
+      "rtt_ms": 12.912,
+      "one_way_ms": 6.456
+    },
+    {
+      "src": "cloud7",
+      "dst": "edge8",
+      "src_tier": "cloud",
+      "dst_tier": "edge",
+      "rtt_ms": 11.679,
+      "one_way_ms": 5.84
+    },
+    {
+      "src": "cloud8",
+      "dst": "master",
+      "src_tier": "cloud",
+      "dst_tier": "cloud",
+      "rtt_ms": 11.927,
+      "one_way_ms": 5.963
+    },
+    {
+      "src": "cloud8",
+      "dst": "cloud1",
+      "src_tier": "cloud",
+      "dst_tier": "cloud",
+      "rtt_ms": 21.584,
+      "one_way_ms": 10.792
+    },
+    {
+      "src": "cloud8",
+      "dst": "cloud2",
+      "src_tier": "cloud",
+      "dst_tier": "cloud",
+      "rtt_ms": 23.328,
+      "one_way_ms": 11.664
+    },
+    {
+      "src": "cloud8",
+      "dst": "cloud3",
+      "src_tier": "cloud",
+      "dst_tier": "cloud",
+      "rtt_ms": 22.08,
+      "one_way_ms": 11.04
+    },
+    {
+      "src": "cloud8",
+      "dst": "cloud4",
+      "src_tier": "cloud",
+      "dst_tier": "cloud",
+      "rtt_ms": 0.6,
+      "one_way_ms": 0.3
+    },
+    {
+      "src": "cloud8",
+      "dst": "cloud5",
+      "src_tier": "cloud",
+      "dst_tier": "cloud",
+      "rtt_ms": 22.033,
+      "one_way_ms": 11.017
+    },
+    {
+      "src": "cloud8",
+      "dst": "cloud6",
+      "src_tier": "cloud",
+      "dst_tier": "cloud",
+      "rtt_ms": 21.779,
+      "one_way_ms": 10.889
+    },
+    {
+      "src": "cloud8",
+      "dst": "cloud7",
+      "src_tier": "cloud",
+      "dst_tier": "cloud",
+      "rtt_ms": 24.365,
+      "one_way_ms": 12.182
+    },
+    {
+      "src": "cloud8",
+      "dst": "fog1",
+      "src_tier": "cloud",
+      "dst_tier": "fog",
+      "rtt_ms": 11.301,
+      "one_way_ms": 5.651
+    },
+    {
+      "src": "cloud8",
+      "dst": "fog2",
+      "src_tier": "cloud",
+      "dst_tier": "fog",
+      "rtt_ms": 11.897,
+      "one_way_ms": 5.949
+    },
+    {
+      "src": "cloud8",
+      "dst": "fog3",
+      "src_tier": "cloud",
+      "dst_tier": "fog",
+      "rtt_ms": 12.016,
+      "one_way_ms": 6.008
+    },
+    {
+      "src": "cloud8",
+      "dst": "fog4",
+      "src_tier": "cloud",
+      "dst_tier": "fog",
+      "rtt_ms": 11.915,
+      "one_way_ms": 5.957
+    },
+    {
+      "src": "cloud8",
+      "dst": "fog5",
+      "src_tier": "cloud",
+      "dst_tier": "fog",
+      "rtt_ms": 11.976,
+      "one_way_ms": 5.988
+    },
+    {
+      "src": "cloud8",
+      "dst": "fog6",
+      "src_tier": "cloud",
+      "dst_tier": "fog",
+      "rtt_ms": 13.013,
+      "one_way_ms": 6.506
+    },
+    {
+      "src": "cloud8",
+      "dst": "fog7",
+      "src_tier": "cloud",
+      "dst_tier": "fog",
+      "rtt_ms": 11.896,
+      "one_way_ms": 5.948
+    },
+    {
+      "src": "cloud8",
+      "dst": "fog8",
+      "src_tier": "cloud",
+      "dst_tier": "fog",
+      "rtt_ms": 12.464,
+      "one_way_ms": 6.232
+    },
+    {
+      "src": "cloud8",
+      "dst": "edge1",
+      "src_tier": "cloud",
+      "dst_tier": "edge",
+      "rtt_ms": 13.852,
+      "one_way_ms": 6.926
+    },
+    {
+      "src": "cloud8",
+      "dst": "edge2",
+      "src_tier": "cloud",
+      "dst_tier": "edge",
+      "rtt_ms": 12.287,
+      "one_way_ms": 6.144
+    },
+    {
+      "src": "cloud8",
+      "dst": "edge3",
+      "src_tier": "cloud",
+      "dst_tier": "edge",
+      "rtt_ms": 12.632,
+      "one_way_ms": 6.316
+    },
+    {
+      "src": "cloud8",
+      "dst": "edge4",
+      "src_tier": "cloud",
+      "dst_tier": "edge",
+      "rtt_ms": 11.363,
+      "one_way_ms": 5.681
+    },
+    {
+      "src": "cloud8",
+      "dst": "edge5",
+      "src_tier": "cloud",
+      "dst_tier": "edge",
+      "rtt_ms": 13.307,
+      "one_way_ms": 6.654
+    },
+    {
+      "src": "cloud8",
+      "dst": "edge6",
+      "src_tier": "cloud",
+      "dst_tier": "edge",
+      "rtt_ms": 12.784,
+      "one_way_ms": 6.392
+    },
+    {
+      "src": "cloud8",
+      "dst": "edge7",
+      "src_tier": "cloud",
+      "dst_tier": "edge",
+      "rtt_ms": 12.12,
+      "one_way_ms": 6.06
+    },
+    {
+      "src": "cloud8",
+      "dst": "edge8",
+      "src_tier": "cloud",
+      "dst_tier": "edge",
+      "rtt_ms": 13.975,
+      "one_way_ms": 6.987
+    },
+    {
+      "src": "edge1",
+      "dst": "master",
+      "src_tier": "edge",
+      "dst_tier": "cloud",
+      "rtt_ms": 1.635,
+      "one_way_ms": 0.818
+    },
+    {
+      "src": "edge1",
+      "dst": "cloud1",
+      "src_tier": "edge",
+      "dst_tier": "cloud",
+      "rtt_ms": 11.211,
+      "one_way_ms": 5.606
+    },
+    {
+      "src": "edge1",
+      "dst": "cloud2",
+      "src_tier": "edge",
+      "dst_tier": "cloud",
+      "rtt_ms": 12.963,
+      "one_way_ms": 6.481
+    },
+    {
+      "src": "edge1",
+      "dst": "cloud3",
+      "src_tier": "edge",
+      "dst_tier": "cloud",
+      "rtt_ms": 12.434,
+      "one_way_ms": 6.217
+    },
+    {
+      "src": "edge1",
+      "dst": "cloud4",
+      "src_tier": "edge",
+      "dst_tier": "cloud",
+      "rtt_ms": 13.089,
+      "one_way_ms": 6.545
+    },
+    {
+      "src": "edge1",
+      "dst": "cloud5",
+      "src_tier": "edge",
+      "dst_tier": "cloud",
+      "rtt_ms": 12.654,
+      "one_way_ms": 6.327
+    },
+    {
+      "src": "edge1",
+      "dst": "cloud6",
+      "src_tier": "edge",
+      "dst_tier": "cloud",
+      "rtt_ms": 11.9,
+      "one_way_ms": 5.95
+    },
+    {
+      "src": "edge1",
+      "dst": "cloud7",
+      "src_tier": "edge",
+      "dst_tier": "cloud",
+      "rtt_ms": 14.337,
+      "one_way_ms": 7.168
+    },
+    {
+      "src": "edge1",
+      "dst": "cloud8",
+      "src_tier": "edge",
+      "dst_tier": "cloud",
+      "rtt_ms": 11.639,
+      "one_way_ms": 5.819
+    },
+    {
+      "src": "edge1",
+      "dst": "fog1",
+      "src_tier": "edge",
+      "dst_tier": "fog",
+      "rtt_ms": 1.353,
+      "one_way_ms": 0.676
+    },
+    {
+      "src": "edge1",
+      "dst": "fog2",
+      "src_tier": "edge",
+      "dst_tier": "fog",
+      "rtt_ms": 1.555,
+      "one_way_ms": 0.777
+    },
+    {
+      "src": "edge1",
+      "dst": "fog3",
+      "src_tier": "edge",
+      "dst_tier": "fog",
+      "rtt_ms": 1.537,
+      "one_way_ms": 0.768
+    },
+    {
+      "src": "edge1",
+      "dst": "fog4",
+      "src_tier": "edge",
+      "dst_tier": "fog",
+      "rtt_ms": 1.661,
+      "one_way_ms": 0.831
+    },
+    {
+      "src": "edge1",
+      "dst": "fog5",
+      "src_tier": "edge",
+      "dst_tier": "fog",
+      "rtt_ms": 1.46,
+      "one_way_ms": 0.73
+    },
+    {
+      "src": "edge1",
+      "dst": "fog6",
+      "src_tier": "edge",
+      "dst_tier": "fog",
+      "rtt_ms": 1.347,
+      "one_way_ms": 0.673
+    },
+    {
+      "src": "edge1",
+      "dst": "fog7",
+      "src_tier": "edge",
+      "dst_tier": "fog",
+      "rtt_ms": 1.476,
+      "one_way_ms": 0.738
+    },
+    {
+      "src": "edge1",
+      "dst": "fog8",
+      "src_tier": "edge",
+      "dst_tier": "fog",
+      "rtt_ms": 1.517,
+      "one_way_ms": 0.758
+    },
+    {
+      "src": "edge1",
+      "dst": "edge2",
+      "src_tier": "edge",
+      "dst_tier": "edge",
+      "rtt_ms": 3.802,
+      "one_way_ms": 1.901
+    },
+    {
+      "src": "edge1",
+      "dst": "edge3",
+      "src_tier": "edge",
+      "dst_tier": "edge",
+      "rtt_ms": 1.105,
+      "one_way_ms": 0.552
+    },
+    {
+      "src": "edge1",
+      "dst": "edge4",
+      "src_tier": "edge",
+      "dst_tier": "edge",
+      "rtt_ms": 1.078,
+      "one_way_ms": 0.539
+    },
+    {
+      "src": "edge1",
+      "dst": "edge5",
+      "src_tier": "edge",
+      "dst_tier": "edge",
+      "rtt_ms": 1.76,
+      "one_way_ms": 0.88
+    },
+    {
+      "src": "edge1",
+      "dst": "edge6",
+      "src_tier": "edge",
+      "dst_tier": "edge",
+      "rtt_ms": 1.648,
+      "one_way_ms": 0.824
+    },
+    {
+      "src": "edge1",
+      "dst": "edge7",
+      "src_tier": "edge",
+      "dst_tier": "edge",
+      "rtt_ms": 1.134,
+      "one_way_ms": 0.567
+    },
+    {
+      "src": "edge1",
+      "dst": "edge8",
+      "src_tier": "edge",
+      "dst_tier": "edge",
+      "rtt_ms": 1.146,
+      "one_way_ms": 0.573
+    },
+    {
+      "src": "edge2",
+      "dst": "master",
+      "src_tier": "edge",
+      "dst_tier": "cloud",
+      "rtt_ms": 2.629,
+      "one_way_ms": 1.315
+    },
+    {
+      "src": "edge2",
+      "dst": "cloud1",
+      "src_tier": "edge",
+      "dst_tier": "cloud",
+      "rtt_ms": 12.368,
+      "one_way_ms": 6.184
+    },
+    {
+      "src": "edge2",
+      "dst": "cloud2",
+      "src_tier": "edge",
+      "dst_tier": "cloud",
+      "rtt_ms": 11.772,
+      "one_way_ms": 5.886
+    },
+    {
+      "src": "edge2",
+      "dst": "cloud3",
+      "src_tier": "edge",
+      "dst_tier": "cloud",
+      "rtt_ms": 12.143,
+      "one_way_ms": 6.072
+    },
+    {
+      "src": "edge2",
+      "dst": "cloud4",
+      "src_tier": "edge",
+      "dst_tier": "cloud",
+      "rtt_ms": 11.764,
+      "one_way_ms": 5.882
+    },
+    {
+      "src": "edge2",
+      "dst": "cloud5",
+      "src_tier": "edge",
+      "dst_tier": "cloud",
+      "rtt_ms": 13.122,
+      "one_way_ms": 6.561
+    },
+    {
+      "src": "edge2",
+      "dst": "cloud6",
+      "src_tier": "edge",
+      "dst_tier": "cloud",
+      "rtt_ms": 13.544,
+      "one_way_ms": 6.772
+    },
+    {
+      "src": "edge2",
+      "dst": "cloud7",
+      "src_tier": "edge",
+      "dst_tier": "cloud",
+      "rtt_ms": 12.075,
+      "one_way_ms": 6.037
+    },
+    {
+      "src": "edge2",
+      "dst": "cloud8",
+      "src_tier": "edge",
+      "dst_tier": "cloud",
+      "rtt_ms": 11.755,
+      "one_way_ms": 5.878
+    },
+    {
+      "src": "edge2",
+      "dst": "fog1",
+      "src_tier": "edge",
+      "dst_tier": "fog",
+      "rtt_ms": 1.472,
+      "one_way_ms": 0.736
+    },
+    {
+      "src": "edge2",
+      "dst": "fog2",
+      "src_tier": "edge",
+      "dst_tier": "fog",
+      "rtt_ms": 1.327,
+      "one_way_ms": 0.663
+    },
+    {
+      "src": "edge2",
+      "dst": "fog3",
+      "src_tier": "edge",
+      "dst_tier": "fog",
+      "rtt_ms": 1.306,
+      "one_way_ms": 0.653
+    },
+    {
+      "src": "edge2",
+      "dst": "fog4",
+      "src_tier": "edge",
+      "dst_tier": "fog",
+      "rtt_ms": 1.279,
+      "one_way_ms": 0.639
+    },
+    {
+      "src": "edge2",
+      "dst": "fog5",
+      "src_tier": "edge",
+      "dst_tier": "fog",
+      "rtt_ms": 1.29,
+      "one_way_ms": 0.645
+    },
+    {
+      "src": "edge2",
+      "dst": "fog6",
+      "src_tier": "edge",
+      "dst_tier": "fog",
+      "rtt_ms": 1.27,
+      "one_way_ms": 0.635
+    },
+    {
+      "src": "edge2",
+      "dst": "fog7",
+      "src_tier": "edge",
+      "dst_tier": "fog",
+      "rtt_ms": 1.246,
+      "one_way_ms": 0.623
+    },
+    {
+      "src": "edge2",
+      "dst": "fog8",
+      "src_tier": "edge",
+      "dst_tier": "fog",
+      "rtt_ms": 1.314,
+      "one_way_ms": 0.657
+    },
+    {
+      "src": "edge2",
+      "dst": "edge1",
+      "src_tier": "edge",
+      "dst_tier": "edge",
+      "rtt_ms": 1.5,
+      "one_way_ms": 0.75
+    },
+    {
+      "src": "edge2",
+      "dst": "edge3",
+      "src_tier": "edge",
+      "dst_tier": "edge",
+      "rtt_ms": 1.044,
+      "one_way_ms": 0.522
+    },
+    {
+      "src": "edge2",
+      "dst": "edge4",
+      "src_tier": "edge",
+      "dst_tier": "edge",
+      "rtt_ms": 1.208,
+      "one_way_ms": 0.604
+    },
+    {
+      "src": "edge2",
+      "dst": "edge5",
+      "src_tier": "edge",
+      "dst_tier": "edge",
+      "rtt_ms": 1.752,
+      "one_way_ms": 0.876
+    },
+    {
+      "src": "edge2",
+      "dst": "edge6",
+      "src_tier": "edge",
+      "dst_tier": "edge",
+      "rtt_ms": 1.634,
+      "one_way_ms": 0.817
+    },
+    {
+      "src": "edge2",
+      "dst": "edge7",
+      "src_tier": "edge",
+      "dst_tier": "edge",
+      "rtt_ms": 1.145,
+      "one_way_ms": 0.573
+    },
+    {
+      "src": "edge2",
+      "dst": "edge8",
+      "src_tier": "edge",
+      "dst_tier": "edge",
+      "rtt_ms": 1.076,
+      "one_way_ms": 0.538
+    },
+    {
+      "src": "edge3",
+      "dst": "master",
+      "src_tier": "edge",
+      "dst_tier": "cloud",
+      "rtt_ms": 1.607,
+      "one_way_ms": 0.803
+    },
+    {
+      "src": "edge3",
+      "dst": "cloud1",
+      "src_tier": "edge",
+      "dst_tier": "cloud",
+      "rtt_ms": 11.988,
+      "one_way_ms": 5.994
+    },
+    {
+      "src": "edge3",
+      "dst": "cloud2",
+      "src_tier": "edge",
+      "dst_tier": "cloud",
+      "rtt_ms": 12.052,
+      "one_way_ms": 6.026
+    },
+    {
+      "src": "edge3",
+      "dst": "cloud3",
+      "src_tier": "edge",
+      "dst_tier": "cloud",
+      "rtt_ms": 12.277,
+      "one_way_ms": 6.138
+    },
+    {
+      "src": "edge3",
+      "dst": "cloud4",
+      "src_tier": "edge",
+      "dst_tier": "cloud",
+      "rtt_ms": 12.852,
+      "one_way_ms": 6.426
+    },
+    {
+      "src": "edge3",
+      "dst": "cloud5",
+      "src_tier": "edge",
+      "dst_tier": "cloud",
+      "rtt_ms": 12.267,
+      "one_way_ms": 6.133
+    },
+    {
+      "src": "edge3",
+      "dst": "cloud6",
+      "src_tier": "edge",
+      "dst_tier": "cloud",
+      "rtt_ms": 12.551,
+      "one_way_ms": 6.276
+    },
+    {
+      "src": "edge3",
+      "dst": "cloud7",
+      "src_tier": "edge",
+      "dst_tier": "cloud",
+      "rtt_ms": 13.455,
+      "one_way_ms": 6.728
+    },
+    {
+      "src": "edge3",
+      "dst": "cloud8",
+      "src_tier": "edge",
+      "dst_tier": "cloud",
+      "rtt_ms": 12.506,
+      "one_way_ms": 6.253
+    },
+    {
+      "src": "edge3",
+      "dst": "fog1",
+      "src_tier": "edge",
+      "dst_tier": "fog",
+      "rtt_ms": 1.458,
+      "one_way_ms": 0.729
+    },
+    {
+      "src": "edge3",
+      "dst": "fog2",
+      "src_tier": "edge",
+      "dst_tier": "fog",
+      "rtt_ms": 1.367,
+      "one_way_ms": 0.683
+    },
+    {
+      "src": "edge3",
+      "dst": "fog3",
+      "src_tier": "edge",
+      "dst_tier": "fog",
+      "rtt_ms": 1.563,
+      "one_way_ms": 0.781
+    },
+    {
+      "src": "edge3",
+      "dst": "fog4",
+      "src_tier": "edge",
+      "dst_tier": "fog",
+      "rtt_ms": 1.462,
+      "one_way_ms": 0.731
+    },
+    {
+      "src": "edge3",
+      "dst": "fog5",
+      "src_tier": "edge",
+      "dst_tier": "fog",
+      "rtt_ms": 1.494,
+      "one_way_ms": 0.747
+    },
+    {
+      "src": "edge3",
+      "dst": "fog6",
+      "src_tier": "edge",
+      "dst_tier": "fog",
+      "rtt_ms": 1.408,
+      "one_way_ms": 0.704
+    },
+    {
+      "src": "edge3",
+      "dst": "fog7",
+      "src_tier": "edge",
+      "dst_tier": "fog",
+      "rtt_ms": 1.593,
+      "one_way_ms": 0.796
+    },
+    {
+      "src": "edge3",
+      "dst": "fog8",
+      "src_tier": "edge",
+      "dst_tier": "fog",
+      "rtt_ms": 1.576,
+      "one_way_ms": 0.788
+    },
+    {
+      "src": "edge3",
+      "dst": "edge1",
+      "src_tier": "edge",
+      "dst_tier": "edge",
+      "rtt_ms": 3.376,
+      "one_way_ms": 1.688
+    },
+    {
+      "src": "edge3",
+      "dst": "edge2",
+      "src_tier": "edge",
+      "dst_tier": "edge",
+      "rtt_ms": 2.69,
+      "one_way_ms": 1.345
+    },
+    {
+      "src": "edge3",
+      "dst": "edge4",
+      "src_tier": "edge",
+      "dst_tier": "edge",
+      "rtt_ms": 1.509,
+      "one_way_ms": 0.754
+    },
+    {
+      "src": "edge3",
+      "dst": "edge5",
+      "src_tier": "edge",
+      "dst_tier": "edge",
+      "rtt_ms": 3.254,
+      "one_way_ms": 1.627
+    },
+    {
+      "src": "edge3",
+      "dst": "edge6",
+      "src_tier": "edge",
+      "dst_tier": "edge",
+      "rtt_ms": 1.749,
+      "one_way_ms": 0.875
+    },
+    {
+      "src": "edge3",
+      "dst": "edge7",
+      "src_tier": "edge",
+      "dst_tier": "edge",
+      "rtt_ms": 0.543,
+      "one_way_ms": 0.272
+    },
+    {
+      "src": "edge3",
+      "dst": "edge8",
+      "src_tier": "edge",
+      "dst_tier": "edge",
+      "rtt_ms": 0.5,
+      "one_way_ms": 0.25
+    },
+    {
+      "src": "edge4",
+      "dst": "master",
+      "src_tier": "edge",
+      "dst_tier": "cloud",
+      "rtt_ms": 2.181,
+      "one_way_ms": 1.091
+    },
+    {
+      "src": "edge4",
+      "dst": "cloud1",
+      "src_tier": "edge",
+      "dst_tier": "cloud",
+      "rtt_ms": 11.559,
+      "one_way_ms": 5.779
+    },
+    {
+      "src": "edge4",
+      "dst": "cloud2",
+      "src_tier": "edge",
+      "dst_tier": "cloud",
+      "rtt_ms": 12.59,
+      "one_way_ms": 6.295
+    },
+    {
+      "src": "edge4",
+      "dst": "cloud3",
+      "src_tier": "edge",
+      "dst_tier": "cloud",
+      "rtt_ms": 12.877,
+      "one_way_ms": 6.439
+    },
+    {
+      "src": "edge4",
+      "dst": "cloud4",
+      "src_tier": "edge",
+      "dst_tier": "cloud",
+      "rtt_ms": 12.267,
+      "one_way_ms": 6.133
+    },
+    {
+      "src": "edge4",
+      "dst": "cloud5",
+      "src_tier": "edge",
+      "dst_tier": "cloud",
+      "rtt_ms": 12.303,
+      "one_way_ms": 6.152
+    },
+    {
+      "src": "edge4",
+      "dst": "cloud6",
+      "src_tier": "edge",
+      "dst_tier": "cloud",
+      "rtt_ms": 11.519,
+      "one_way_ms": 5.76
+    },
+    {
+      "src": "edge4",
+      "dst": "cloud7",
+      "src_tier": "edge",
+      "dst_tier": "cloud",
+      "rtt_ms": 11.901,
+      "one_way_ms": 5.95
+    },
+    {
+      "src": "edge4",
+      "dst": "cloud8",
+      "src_tier": "edge",
+      "dst_tier": "cloud",
+      "rtt_ms": 12.075,
+      "one_way_ms": 6.037
+    },
+    {
+      "src": "edge4",
+      "dst": "fog1",
+      "src_tier": "edge",
+      "dst_tier": "fog",
+      "rtt_ms": 1.413,
+      "one_way_ms": 0.707
+    },
+    {
+      "src": "edge4",
+      "dst": "fog2",
+      "src_tier": "edge",
+      "dst_tier": "fog",
+      "rtt_ms": 1.514,
+      "one_way_ms": 0.757
+    },
+    {
+      "src": "edge4",
+      "dst": "fog3",
+      "src_tier": "edge",
+      "dst_tier": "fog",
+      "rtt_ms": 1.514,
+      "one_way_ms": 0.757
+    },
+    {
+      "src": "edge4",
+      "dst": "fog4",
+      "src_tier": "edge",
+      "dst_tier": "fog",
+      "rtt_ms": 1.587,
+      "one_way_ms": 0.793
+    },
+    {
+      "src": "edge4",
+      "dst": "fog5",
+      "src_tier": "edge",
+      "dst_tier": "fog",
+      "rtt_ms": 1.703,
+      "one_way_ms": 0.852
+    },
+    {
+      "src": "edge4",
+      "dst": "fog6",
+      "src_tier": "edge",
+      "dst_tier": "fog",
+      "rtt_ms": 1.422,
+      "one_way_ms": 0.711
+    },
+    {
+      "src": "edge4",
+      "dst": "fog7",
+      "src_tier": "edge",
+      "dst_tier": "fog",
+      "rtt_ms": 1.574,
+      "one_way_ms": 0.787
+    },
+    {
+      "src": "edge4",
+      "dst": "fog8",
+      "src_tier": "edge",
+      "dst_tier": "fog",
+      "rtt_ms": 1.331,
+      "one_way_ms": 0.665
+    },
+    {
+      "src": "edge4",
+      "dst": "edge1",
+      "src_tier": "edge",
+      "dst_tier": "edge",
+      "rtt_ms": 3.131,
+      "one_way_ms": 1.565
+    },
+    {
+      "src": "edge4",
+      "dst": "edge2",
+      "src_tier": "edge",
+      "dst_tier": "edge",
+      "rtt_ms": 2.692,
+      "one_way_ms": 1.346
+    },
+    {
+      "src": "edge4",
+      "dst": "edge3",
+      "src_tier": "edge",
+      "dst_tier": "edge",
+      "rtt_ms": 0.618,
+      "one_way_ms": 0.309
+    },
+    {
+      "src": "edge4",
+      "dst": "edge5",
+      "src_tier": "edge",
+      "dst_tier": "edge",
+      "rtt_ms": 2.469,
+      "one_way_ms": 1.234
+    },
+    {
+      "src": "edge4",
+      "dst": "edge6",
+      "src_tier": "edge",
+      "dst_tier": "edge",
+      "rtt_ms": 3.152,
+      "one_way_ms": 1.576
+    },
+    {
+      "src": "edge4",
+      "dst": "edge7",
+      "src_tier": "edge",
+      "dst_tier": "edge",
+      "rtt_ms": 0.549,
+      "one_way_ms": 0.275
+    },
+    {
+      "src": "edge4",
+      "dst": "edge8",
+      "src_tier": "edge",
+      "dst_tier": "edge",
+      "rtt_ms": 0.473,
+      "one_way_ms": 0.236
+    },
+    {
+      "src": "edge5",
+      "dst": "master",
+      "src_tier": "edge",
+      "dst_tier": "cloud",
+      "rtt_ms": 1.696,
+      "one_way_ms": 0.848
+    },
+    {
+      "src": "edge5",
+      "dst": "cloud1",
+      "src_tier": "edge",
+      "dst_tier": "cloud",
+      "rtt_ms": 12.312,
+      "one_way_ms": 6.156
+    },
+    {
+      "src": "edge5",
+      "dst": "cloud2",
+      "src_tier": "edge",
+      "dst_tier": "cloud",
+      "rtt_ms": 12.597,
+      "one_way_ms": 6.298
+    },
+    {
+      "src": "edge5",
+      "dst": "cloud3",
+      "src_tier": "edge",
+      "dst_tier": "cloud",
+      "rtt_ms": 12.542,
+      "one_way_ms": 6.271
+    },
+    {
+      "src": "edge5",
+      "dst": "cloud4",
+      "src_tier": "edge",
+      "dst_tier": "cloud",
+      "rtt_ms": 12.098,
+      "one_way_ms": 6.049
+    },
+    {
+      "src": "edge5",
+      "dst": "cloud5",
+      "src_tier": "edge",
+      "dst_tier": "cloud",
+      "rtt_ms": 12.896,
+      "one_way_ms": 6.448
+    },
+    {
+      "src": "edge5",
+      "dst": "cloud6",
+      "src_tier": "edge",
+      "dst_tier": "cloud",
+      "rtt_ms": 12.952,
+      "one_way_ms": 6.476
+    },
+    {
+      "src": "edge5",
+      "dst": "cloud7",
+      "src_tier": "edge",
+      "dst_tier": "cloud",
+      "rtt_ms": 12.389,
+      "one_way_ms": 6.194
+    },
+    {
+      "src": "edge5",
+      "dst": "cloud8",
+      "src_tier": "edge",
+      "dst_tier": "cloud",
+      "rtt_ms": 12.313,
+      "one_way_ms": 6.157
+    },
+    {
+      "src": "edge5",
+      "dst": "fog1",
+      "src_tier": "edge",
+      "dst_tier": "fog",
+      "rtt_ms": 1.444,
+      "one_way_ms": 0.722
+    },
+    {
+      "src": "edge5",
+      "dst": "fog2",
+      "src_tier": "edge",
+      "dst_tier": "fog",
+      "rtt_ms": 1.537,
+      "one_way_ms": 0.768
+    },
+    {
+      "src": "edge5",
+      "dst": "fog3",
+      "src_tier": "edge",
+      "dst_tier": "fog",
+      "rtt_ms": 1.554,
+      "one_way_ms": 0.777
+    },
+    {
+      "src": "edge5",
+      "dst": "fog4",
+      "src_tier": "edge",
+      "dst_tier": "fog",
+      "rtt_ms": 1.545,
+      "one_way_ms": 0.772
+    },
+    {
+      "src": "edge5",
+      "dst": "fog5",
+      "src_tier": "edge",
+      "dst_tier": "fog",
+      "rtt_ms": 1.444,
+      "one_way_ms": 0.722
+    },
+    {
+      "src": "edge5",
+      "dst": "fog6",
+      "src_tier": "edge",
+      "dst_tier": "fog",
+      "rtt_ms": 1.404,
+      "one_way_ms": 0.702
+    },
+    {
+      "src": "edge5",
+      "dst": "fog7",
+      "src_tier": "edge",
+      "dst_tier": "fog",
+      "rtt_ms": 1.435,
+      "one_way_ms": 0.718
+    },
+    {
+      "src": "edge5",
+      "dst": "fog8",
+      "src_tier": "edge",
+      "dst_tier": "fog",
+      "rtt_ms": 1.626,
+      "one_way_ms": 0.813
+    },
+    {
+      "src": "edge5",
+      "dst": "edge1",
+      "src_tier": "edge",
+      "dst_tier": "edge",
+      "rtt_ms": 4.349,
+      "one_way_ms": 2.175
+    },
+    {
+      "src": "edge5",
+      "dst": "edge2",
+      "src_tier": "edge",
+      "dst_tier": "edge",
+      "rtt_ms": 4.508,
+      "one_way_ms": 2.254
+    },
+    {
+      "src": "edge5",
+      "dst": "edge3",
+      "src_tier": "edge",
+      "dst_tier": "edge",
+      "rtt_ms": 1.12,
+      "one_way_ms": 0.56
+    },
+    {
+      "src": "edge5",
+      "dst": "edge4",
+      "src_tier": "edge",
+      "dst_tier": "edge",
+      "rtt_ms": 1.022,
+      "one_way_ms": 0.511
+    },
+    {
+      "src": "edge5",
+      "dst": "edge6",
+      "src_tier": "edge",
+      "dst_tier": "edge",
+      "rtt_ms": 1.788,
+      "one_way_ms": 0.894
+    },
+    {
+      "src": "edge5",
+      "dst": "edge7",
+      "src_tier": "edge",
+      "dst_tier": "edge",
+      "rtt_ms": 1.155,
+      "one_way_ms": 0.578
+    },
+    {
+      "src": "edge5",
+      "dst": "edge8",
+      "src_tier": "edge",
+      "dst_tier": "edge",
+      "rtt_ms": 1.162,
+      "one_way_ms": 0.581
+    },
+    {
+      "src": "edge6",
+      "dst": "master",
+      "src_tier": "edge",
+      "dst_tier": "cloud",
+      "rtt_ms": 1.777,
+      "one_way_ms": 0.888
+    },
+    {
+      "src": "edge6",
+      "dst": "cloud1",
+      "src_tier": "edge",
+      "dst_tier": "cloud",
+      "rtt_ms": 13.24,
+      "one_way_ms": 6.62
+    },
+    {
+      "src": "edge6",
+      "dst": "cloud2",
+      "src_tier": "edge",
+      "dst_tier": "cloud",
+      "rtt_ms": 13.481,
+      "one_way_ms": 6.74
+    },
+    {
+      "src": "edge6",
+      "dst": "cloud3",
+      "src_tier": "edge",
+      "dst_tier": "cloud",
+      "rtt_ms": 12.537,
+      "one_way_ms": 6.269
+    },
+    {
+      "src": "edge6",
+      "dst": "cloud4",
+      "src_tier": "edge",
+      "dst_tier": "cloud",
+      "rtt_ms": 12.789,
+      "one_way_ms": 6.394
+    },
+    {
+      "src": "edge6",
+      "dst": "cloud5",
+      "src_tier": "edge",
+      "dst_tier": "cloud",
+      "rtt_ms": 11.556,
+      "one_way_ms": 5.778
+    },
+    {
+      "src": "edge6",
+      "dst": "cloud6",
+      "src_tier": "edge",
+      "dst_tier": "cloud",
+      "rtt_ms": 11.877,
+      "one_way_ms": 5.939
+    },
+    {
+      "src": "edge6",
+      "dst": "cloud7",
+      "src_tier": "edge",
+      "dst_tier": "cloud",
+      "rtt_ms": 12.285,
+      "one_way_ms": 6.143
+    },
+    {
+      "src": "edge6",
+      "dst": "cloud8",
+      "src_tier": "edge",
+      "dst_tier": "cloud",
+      "rtt_ms": 11.828,
+      "one_way_ms": 5.914
+    },
+    {
+      "src": "edge6",
+      "dst": "fog1",
+      "src_tier": "edge",
+      "dst_tier": "fog",
+      "rtt_ms": 1.519,
+      "one_way_ms": 0.759
+    },
+    {
+      "src": "edge6",
+      "dst": "fog2",
+      "src_tier": "edge",
+      "dst_tier": "fog",
+      "rtt_ms": 1.492,
+      "one_way_ms": 0.746
+    },
+    {
+      "src": "edge6",
+      "dst": "fog3",
+      "src_tier": "edge",
+      "dst_tier": "fog",
+      "rtt_ms": 1.396,
+      "one_way_ms": 0.698
+    },
+    {
+      "src": "edge6",
+      "dst": "fog4",
+      "src_tier": "edge",
+      "dst_tier": "fog",
+      "rtt_ms": 1.588,
+      "one_way_ms": 0.794
+    },
+    {
+      "src": "edge6",
+      "dst": "fog5",
+      "src_tier": "edge",
+      "dst_tier": "fog",
+      "rtt_ms": 1.427,
+      "one_way_ms": 0.714
+    },
+    {
+      "src": "edge6",
+      "dst": "fog6",
+      "src_tier": "edge",
+      "dst_tier": "fog",
+      "rtt_ms": 1.376,
+      "one_way_ms": 0.688
+    },
+    {
+      "src": "edge6",
+      "dst": "fog7",
+      "src_tier": "edge",
+      "dst_tier": "fog",
+      "rtt_ms": 1.558,
+      "one_way_ms": 0.779
+    },
+    {
+      "src": "edge6",
+      "dst": "fog8",
+      "src_tier": "edge",
+      "dst_tier": "fog",
+      "rtt_ms": 1.496,
+      "one_way_ms": 0.748
+    },
+    {
+      "src": "edge6",
+      "dst": "edge1",
+      "src_tier": "edge",
+      "dst_tier": "edge",
+      "rtt_ms": 3.635,
+      "one_way_ms": 1.817
+    },
+    {
+      "src": "edge6",
+      "dst": "edge2",
+      "src_tier": "edge",
+      "dst_tier": "edge",
+      "rtt_ms": 3.41,
+      "one_way_ms": 1.705
+    },
+    {
+      "src": "edge6",
+      "dst": "edge3",
+      "src_tier": "edge",
+      "dst_tier": "edge",
+      "rtt_ms": 3.353,
+      "one_way_ms": 1.677
+    },
+    {
+      "src": "edge6",
+      "dst": "edge4",
+      "src_tier": "edge",
+      "dst_tier": "edge",
+      "rtt_ms": 0.994,
+      "one_way_ms": 0.497
+    },
+    {
+      "src": "edge6",
+      "dst": "edge5",
+      "src_tier": "edge",
+      "dst_tier": "edge",
+      "rtt_ms": 4.324,
+      "one_way_ms": 2.162
+    },
+    {
+      "src": "edge6",
+      "dst": "edge7",
+      "src_tier": "edge",
+      "dst_tier": "edge",
+      "rtt_ms": 1.153,
+      "one_way_ms": 0.577
+    },
+    {
+      "src": "edge6",
+      "dst": "edge8",
+      "src_tier": "edge",
+      "dst_tier": "edge",
+      "rtt_ms": 1.216,
+      "one_way_ms": 0.608
+    },
+    {
+      "src": "edge7",
+      "dst": "master",
+      "src_tier": "edge",
+      "dst_tier": "cloud",
+      "rtt_ms": 1.946,
+      "one_way_ms": 0.973
+    },
+    {
+      "src": "edge7",
+      "dst": "cloud1",
+      "src_tier": "edge",
+      "dst_tier": "cloud",
+      "rtt_ms": 12.106,
+      "one_way_ms": 6.053
+    },
+    {
+      "src": "edge7",
+      "dst": "cloud2",
+      "src_tier": "edge",
+      "dst_tier": "cloud",
+      "rtt_ms": 12.898,
+      "one_way_ms": 6.449
+    },
+    {
+      "src": "edge7",
+      "dst": "cloud3",
+      "src_tier": "edge",
+      "dst_tier": "cloud",
+      "rtt_ms": 11.553,
+      "one_way_ms": 5.777
+    },
+    {
+      "src": "edge7",
+      "dst": "cloud4",
+      "src_tier": "edge",
+      "dst_tier": "cloud",
+      "rtt_ms": 11.587,
+      "one_way_ms": 5.793
+    },
+    {
+      "src": "edge7",
+      "dst": "cloud5",
+      "src_tier": "edge",
+      "dst_tier": "cloud",
+      "rtt_ms": 11.99,
+      "one_way_ms": 5.995
+    },
+    {
+      "src": "edge7",
+      "dst": "cloud6",
+      "src_tier": "edge",
+      "dst_tier": "cloud",
+      "rtt_ms": 12.007,
+      "one_way_ms": 6.003
+    },
+    {
+      "src": "edge7",
+      "dst": "cloud7",
+      "src_tier": "edge",
+      "dst_tier": "cloud",
+      "rtt_ms": 11.284,
+      "one_way_ms": 5.642
+    },
+    {
+      "src": "edge7",
+      "dst": "cloud8",
+      "src_tier": "edge",
+      "dst_tier": "cloud",
+      "rtt_ms": 12.502,
+      "one_way_ms": 6.251
+    },
+    {
+      "src": "edge7",
+      "dst": "fog1",
+      "src_tier": "edge",
+      "dst_tier": "fog",
+      "rtt_ms": 1.745,
+      "one_way_ms": 0.873
+    },
+    {
+      "src": "edge7",
+      "dst": "fog2",
+      "src_tier": "edge",
+      "dst_tier": "fog",
+      "rtt_ms": 1.531,
+      "one_way_ms": 0.765
+    },
+    {
+      "src": "edge7",
+      "dst": "fog3",
+      "src_tier": "edge",
+      "dst_tier": "fog",
+      "rtt_ms": 1.438,
+      "one_way_ms": 0.719
+    },
+    {
+      "src": "edge7",
+      "dst": "fog4",
+      "src_tier": "edge",
+      "dst_tier": "fog",
+      "rtt_ms": 1.711,
+      "one_way_ms": 0.856
+    },
+    {
+      "src": "edge7",
+      "dst": "fog5",
+      "src_tier": "edge",
+      "dst_tier": "fog",
+      "rtt_ms": 1.477,
+      "one_way_ms": 0.739
+    },
+    {
+      "src": "edge7",
+      "dst": "fog6",
+      "src_tier": "edge",
+      "dst_tier": "fog",
+      "rtt_ms": 1.535,
+      "one_way_ms": 0.767
+    },
+    {
+      "src": "edge7",
+      "dst": "fog7",
+      "src_tier": "edge",
+      "dst_tier": "fog",
+      "rtt_ms": 1.908,
+      "one_way_ms": 0.954
+    },
+    {
+      "src": "edge7",
+      "dst": "fog8",
+      "src_tier": "edge",
+      "dst_tier": "fog",
+      "rtt_ms": 1.247,
+      "one_way_ms": 0.624
+    },
+    {
+      "src": "edge7",
+      "dst": "edge1",
+      "src_tier": "edge",
+      "dst_tier": "edge",
+      "rtt_ms": 3.664,
+      "one_way_ms": 1.832
+    },
+    {
+      "src": "edge7",
+      "dst": "edge2",
+      "src_tier": "edge",
+      "dst_tier": "edge",
+      "rtt_ms": 3.063,
+      "one_way_ms": 1.532
+    },
+    {
+      "src": "edge7",
+      "dst": "edge3",
+      "src_tier": "edge",
+      "dst_tier": "edge",
+      "rtt_ms": 1.643,
+      "one_way_ms": 0.822
+    },
+    {
+      "src": "edge7",
+      "dst": "edge4",
+      "src_tier": "edge",
+      "dst_tier": "edge",
+      "rtt_ms": 1.623,
+      "one_way_ms": 0.811
+    },
+    {
+      "src": "edge7",
+      "dst": "edge5",
+      "src_tier": "edge",
+      "dst_tier": "edge",
+      "rtt_ms": 3.316,
+      "one_way_ms": 1.658
+    },
+    {
+      "src": "edge7",
+      "dst": "edge6",
+      "src_tier": "edge",
+      "dst_tier": "edge",
+      "rtt_ms": 3.281,
+      "one_way_ms": 1.641
+    },
+    {
+      "src": "edge7",
+      "dst": "edge8",
+      "src_tier": "edge",
+      "dst_tier": "edge",
+      "rtt_ms": 1.441,
+      "one_way_ms": 0.721
+    },
+    {
+      "src": "edge8",
+      "dst": "master",
+      "src_tier": "edge",
+      "dst_tier": "cloud",
+      "rtt_ms": 1.748,
+      "one_way_ms": 0.874
+    },
+    {
+      "src": "edge8",
+      "dst": "cloud1",
+      "src_tier": "edge",
+      "dst_tier": "cloud",
+      "rtt_ms": 12.402,
+      "one_way_ms": 6.201
+    },
+    {
+      "src": "edge8",
+      "dst": "cloud2",
+      "src_tier": "edge",
+      "dst_tier": "cloud",
+      "rtt_ms": 12.573,
+      "one_way_ms": 6.287
+    },
+    {
+      "src": "edge8",
+      "dst": "cloud3",
+      "src_tier": "edge",
+      "dst_tier": "cloud",
+      "rtt_ms": 13.256,
+      "one_way_ms": 6.628
+    },
+    {
+      "src": "edge8",
+      "dst": "cloud4",
+      "src_tier": "edge",
+      "dst_tier": "cloud",
+      "rtt_ms": 12.072,
+      "one_way_ms": 6.036
+    },
+    {
+      "src": "edge8",
+      "dst": "cloud5",
+      "src_tier": "edge",
+      "dst_tier": "cloud",
+      "rtt_ms": 12.521,
+      "one_way_ms": 6.261
+    },
+    {
+      "src": "edge8",
+      "dst": "cloud6",
+      "src_tier": "edge",
+      "dst_tier": "cloud",
+      "rtt_ms": 12.234,
+      "one_way_ms": 6.117
+    },
+    {
+      "src": "edge8",
+      "dst": "cloud7",
+      "src_tier": "edge",
+      "dst_tier": "cloud",
+      "rtt_ms": 13.035,
+      "one_way_ms": 6.518
+    },
+    {
+      "src": "edge8",
+      "dst": "cloud8",
+      "src_tier": "edge",
+      "dst_tier": "cloud",
+      "rtt_ms": 12.937,
+      "one_way_ms": 6.468
+    },
+    {
+      "src": "edge8",
+      "dst": "fog1",
+      "src_tier": "edge",
+      "dst_tier": "fog",
+      "rtt_ms": 1.388,
+      "one_way_ms": 0.694
+    },
+    {
+      "src": "edge8",
+      "dst": "fog2",
+      "src_tier": "edge",
+      "dst_tier": "fog",
+      "rtt_ms": 1.348,
+      "one_way_ms": 0.674
+    },
+    {
+      "src": "edge8",
+      "dst": "fog3",
+      "src_tier": "edge",
+      "dst_tier": "fog",
+      "rtt_ms": 1.478,
+      "one_way_ms": 0.739
+    },
+    {
+      "src": "edge8",
+      "dst": "fog4",
+      "src_tier": "edge",
+      "dst_tier": "fog",
+      "rtt_ms": 1.563,
+      "one_way_ms": 0.781
+    },
+    {
+      "src": "edge8",
+      "dst": "fog5",
+      "src_tier": "edge",
+      "dst_tier": "fog",
+      "rtt_ms": 1.549,
+      "one_way_ms": 0.774
+    },
+    {
+      "src": "edge8",
+      "dst": "fog6",
+      "src_tier": "edge",
+      "dst_tier": "fog",
+      "rtt_ms": 1.473,
+      "one_way_ms": 0.737
+    },
+    {
+      "src": "edge8",
+      "dst": "fog7",
+      "src_tier": "edge",
+      "dst_tier": "fog",
+      "rtt_ms": 1.37,
+      "one_way_ms": 0.685
+    },
+    {
+      "src": "edge8",
+      "dst": "fog8",
+      "src_tier": "edge",
+      "dst_tier": "fog",
+      "rtt_ms": 1.366,
+      "one_way_ms": 0.683
+    },
+    {
+      "src": "edge8",
+      "dst": "edge1",
+      "src_tier": "edge",
+      "dst_tier": "edge",
+      "rtt_ms": 3.14,
+      "one_way_ms": 1.57
+    },
+    {
+      "src": "edge8",
+      "dst": "edge2",
+      "src_tier": "edge",
+      "dst_tier": "edge",
+      "rtt_ms": 2.655,
+      "one_way_ms": 1.327
+    },
+    {
+      "src": "edge8",
+      "dst": "edge3",
+      "src_tier": "edge",
+      "dst_tier": "edge",
+      "rtt_ms": 1.568,
+      "one_way_ms": 0.784
+    },
+    {
+      "src": "edge8",
+      "dst": "edge4",
+      "src_tier": "edge",
+      "dst_tier": "edge",
+      "rtt_ms": 1.556,
+      "one_way_ms": 0.778
+    },
+    {
+      "src": "edge8",
+      "dst": "edge5",
+      "src_tier": "edge",
+      "dst_tier": "edge",
+      "rtt_ms": 2.559,
+      "one_way_ms": 1.28
+    },
+    {
+      "src": "edge8",
+      "dst": "edge6",
+      "src_tier": "edge",
+      "dst_tier": "edge",
+      "rtt_ms": 2.428,
+      "one_way_ms": 1.214
+    },
+    {
+      "src": "edge8",
+      "dst": "edge7",
+      "src_tier": "edge",
+      "dst_tier": "edge",
+      "rtt_ms": 0.432,
+      "one_way_ms": 0.216
+    },
+    {
+      "src": "fog1",
+      "dst": "master",
+      "src_tier": "fog",
+      "dst_tier": "cloud",
+      "rtt_ms": 0.496,
+      "one_way_ms": 0.248
+    },
+    {
+      "src": "fog1",
+      "dst": "cloud1",
+      "src_tier": "fog",
+      "dst_tier": "cloud",
+      "rtt_ms": 11.67,
+      "one_way_ms": 5.835
+    },
+    {
+      "src": "fog1",
+      "dst": "cloud2",
+      "src_tier": "fog",
+      "dst_tier": "cloud",
+      "rtt_ms": 11.917,
+      "one_way_ms": 5.958
+    },
+    {
+      "src": "fog1",
+      "dst": "cloud3",
+      "src_tier": "fog",
+      "dst_tier": "cloud",
+      "rtt_ms": 10.666,
+      "one_way_ms": 5.333
+    },
+    {
+      "src": "fog1",
+      "dst": "cloud4",
+      "src_tier": "fog",
+      "dst_tier": "cloud",
+      "rtt_ms": 11.43,
+      "one_way_ms": 5.715
+    },
+    {
+      "src": "fog1",
+      "dst": "cloud5",
+      "src_tier": "fog",
+      "dst_tier": "cloud",
+      "rtt_ms": 11.553,
+      "one_way_ms": 5.777
+    },
+    {
+      "src": "fog1",
+      "dst": "cloud6",
+      "src_tier": "fog",
+      "dst_tier": "cloud",
+      "rtt_ms": 12.96,
+      "one_way_ms": 6.48
+    },
+    {
+      "src": "fog1",
+      "dst": "cloud7",
+      "src_tier": "fog",
+      "dst_tier": "cloud",
+      "rtt_ms": 10.884,
+      "one_way_ms": 5.442
+    },
+    {
+      "src": "fog1",
+      "dst": "cloud8",
+      "src_tier": "fog",
+      "dst_tier": "cloud",
+      "rtt_ms": 12.126,
+      "one_way_ms": 6.063
+    },
+    {
+      "src": "fog1",
+      "dst": "fog2",
+      "src_tier": "fog",
+      "dst_tier": "fog",
+      "rtt_ms": 0.381,
+      "one_way_ms": 0.191
+    },
+    {
+      "src": "fog1",
+      "dst": "fog3",
+      "src_tier": "fog",
+      "dst_tier": "fog",
+      "rtt_ms": 0.333,
+      "one_way_ms": 0.167
+    },
+    {
+      "src": "fog1",
+      "dst": "fog4",
+      "src_tier": "fog",
+      "dst_tier": "fog",
+      "rtt_ms": 0.551,
+      "one_way_ms": 0.276
+    },
+    {
+      "src": "fog1",
+      "dst": "fog5",
+      "src_tier": "fog",
+      "dst_tier": "fog",
+      "rtt_ms": 0.413,
+      "one_way_ms": 0.206
+    },
+    {
+      "src": "fog1",
+      "dst": "fog6",
+      "src_tier": "fog",
+      "dst_tier": "fog",
+      "rtt_ms": 0.519,
+      "one_way_ms": 0.26
+    },
+    {
+      "src": "fog1",
+      "dst": "fog7",
+      "src_tier": "fog",
+      "dst_tier": "fog",
+      "rtt_ms": 0.209,
+      "one_way_ms": 0.104
+    },
+    {
+      "src": "fog1",
+      "dst": "fog8",
+      "src_tier": "fog",
+      "dst_tier": "fog",
+      "rtt_ms": 0.239,
+      "one_way_ms": 0.119
+    },
+    {
+      "src": "fog1",
+      "dst": "edge1",
+      "src_tier": "fog",
+      "dst_tier": "edge",
+      "rtt_ms": 2.089,
+      "one_way_ms": 1.044
+    },
+    {
+      "src": "fog1",
+      "dst": "edge2",
+      "src_tier": "fog",
+      "dst_tier": "edge",
+      "rtt_ms": 1.674,
+      "one_way_ms": 0.837
+    },
+    {
+      "src": "fog1",
+      "dst": "edge3",
+      "src_tier": "fog",
+      "dst_tier": "edge",
+      "rtt_ms": 0.935,
+      "one_way_ms": 0.468
+    },
+    {
+      "src": "fog1",
+      "dst": "edge4",
+      "src_tier": "fog",
+      "dst_tier": "edge",
+      "rtt_ms": 0.925,
+      "one_way_ms": 0.463
+    },
+    {
+      "src": "fog1",
+      "dst": "edge5",
+      "src_tier": "fog",
+      "dst_tier": "edge",
+      "rtt_ms": 1.401,
+      "one_way_ms": 0.701
+    },
+    {
+      "src": "fog1",
+      "dst": "edge6",
+      "src_tier": "fog",
+      "dst_tier": "edge",
+      "rtt_ms": 1.424,
+      "one_way_ms": 0.712
+    },
+    {
+      "src": "fog1",
+      "dst": "edge7",
+      "src_tier": "fog",
+      "dst_tier": "edge",
+      "rtt_ms": 0.906,
+      "one_way_ms": 0.453
+    },
+    {
+      "src": "fog1",
+      "dst": "edge8",
+      "src_tier": "fog",
+      "dst_tier": "edge",
+      "rtt_ms": 0.974,
+      "one_way_ms": 0.487
+    },
+    {
+      "src": "fog2",
+      "dst": "master",
+      "src_tier": "fog",
+      "dst_tier": "cloud",
+      "rtt_ms": 0.484,
+      "one_way_ms": 0.242
+    },
+    {
+      "src": "fog2",
+      "dst": "cloud1",
+      "src_tier": "fog",
+      "dst_tier": "cloud",
+      "rtt_ms": 11.631,
+      "one_way_ms": 5.816
+    },
+    {
+      "src": "fog2",
+      "dst": "cloud2",
+      "src_tier": "fog",
+      "dst_tier": "cloud",
+      "rtt_ms": 11.961,
+      "one_way_ms": 5.981
+    },
+    {
+      "src": "fog2",
+      "dst": "cloud3",
+      "src_tier": "fog",
+      "dst_tier": "cloud",
+      "rtt_ms": 12.546,
+      "one_way_ms": 6.273
+    },
+    {
+      "src": "fog2",
+      "dst": "cloud4",
+      "src_tier": "fog",
+      "dst_tier": "cloud",
+      "rtt_ms": 11.537,
+      "one_way_ms": 5.769
+    },
+    {
+      "src": "fog2",
+      "dst": "cloud5",
+      "src_tier": "fog",
+      "dst_tier": "cloud",
+      "rtt_ms": 10.971,
+      "one_way_ms": 5.486
+    },
+    {
+      "src": "fog2",
+      "dst": "cloud6",
+      "src_tier": "fog",
+      "dst_tier": "cloud",
+      "rtt_ms": 11.263,
+      "one_way_ms": 5.631
+    },
+    {
+      "src": "fog2",
+      "dst": "cloud7",
+      "src_tier": "fog",
+      "dst_tier": "cloud",
+      "rtt_ms": 11.889,
+      "one_way_ms": 5.944
+    },
+    {
+      "src": "fog2",
+      "dst": "cloud8",
+      "src_tier": "fog",
+      "dst_tier": "cloud",
+      "rtt_ms": 11.29,
+      "one_way_ms": 5.645
+    },
+    {
+      "src": "fog2",
+      "dst": "fog1",
+      "src_tier": "fog",
+      "dst_tier": "fog",
+      "rtt_ms": 0.418,
+      "one_way_ms": 0.209
+    },
+    {
+      "src": "fog2",
+      "dst": "fog3",
+      "src_tier": "fog",
+      "dst_tier": "fog",
+      "rtt_ms": 0.269,
+      "one_way_ms": 0.135
+    },
+    {
+      "src": "fog2",
+      "dst": "fog4",
+      "src_tier": "fog",
+      "dst_tier": "fog",
+      "rtt_ms": 0.37,
+      "one_way_ms": 0.185
+    },
+    {
+      "src": "fog2",
+      "dst": "fog5",
+      "src_tier": "fog",
+      "dst_tier": "fog",
+      "rtt_ms": 0.444,
+      "one_way_ms": 0.222
+    },
+    {
+      "src": "fog2",
+      "dst": "fog6",
+      "src_tier": "fog",
+      "dst_tier": "fog",
+      "rtt_ms": 0.358,
+      "one_way_ms": 0.179
+    },
+    {
+      "src": "fog2",
+      "dst": "fog7",
+      "src_tier": "fog",
+      "dst_tier": "fog",
+      "rtt_ms": 0.173,
+      "one_way_ms": 0.086
+    },
+    {
+      "src": "fog2",
+      "dst": "fog8",
+      "src_tier": "fog",
+      "dst_tier": "fog",
+      "rtt_ms": 0.16,
+      "one_way_ms": 0.08
+    },
+    {
+      "src": "fog2",
+      "dst": "edge1",
+      "src_tier": "fog",
+      "dst_tier": "edge",
+      "rtt_ms": 1.722,
+      "one_way_ms": 0.861
+    },
+    {
+      "src": "fog2",
+      "dst": "edge2",
+      "src_tier": "fog",
+      "dst_tier": "edge",
+      "rtt_ms": 1.295,
+      "one_way_ms": 0.647
+    },
+    {
+      "src": "fog2",
+      "dst": "edge3",
+      "src_tier": "fog",
+      "dst_tier": "edge",
+      "rtt_ms": 0.787,
+      "one_way_ms": 0.394
+    },
+    {
+      "src": "fog2",
+      "dst": "edge4",
+      "src_tier": "fog",
+      "dst_tier": "edge",
+      "rtt_ms": 0.779,
+      "one_way_ms": 0.39
+    },
+    {
+      "src": "fog2",
+      "dst": "edge5",
+      "src_tier": "fog",
+      "dst_tier": "edge",
+      "rtt_ms": 1.382,
+      "one_way_ms": 0.691
+    },
+    {
+      "src": "fog2",
+      "dst": "edge6",
+      "src_tier": "fog",
+      "dst_tier": "edge",
+      "rtt_ms": 1.282,
+      "one_way_ms": 0.641
+    },
+    {
+      "src": "fog2",
+      "dst": "edge7",
+      "src_tier": "fog",
+      "dst_tier": "edge",
+      "rtt_ms": 0.864,
+      "one_way_ms": 0.432
+    },
+    {
+      "src": "fog2",
+      "dst": "edge8",
+      "src_tier": "fog",
+      "dst_tier": "edge",
+      "rtt_ms": 0.838,
+      "one_way_ms": 0.419
+    },
+    {
+      "src": "fog3",
+      "dst": "master",
+      "src_tier": "fog",
+      "dst_tier": "cloud",
+      "rtt_ms": 0.715,
+      "one_way_ms": 0.357
+    },
+    {
+      "src": "fog3",
+      "dst": "cloud1",
+      "src_tier": "fog",
+      "dst_tier": "cloud",
+      "rtt_ms": 10.28,
+      "one_way_ms": 5.14
+    },
+    {
+      "src": "fog3",
+      "dst": "cloud2",
+      "src_tier": "fog",
+      "dst_tier": "cloud",
+      "rtt_ms": 13.519,
+      "one_way_ms": 6.76
+    },
+    {
+      "src": "fog3",
+      "dst": "cloud3",
+      "src_tier": "fog",
+      "dst_tier": "cloud",
+      "rtt_ms": 11.862,
+      "one_way_ms": 5.931
+    },
+    {
+      "src": "fog3",
+      "dst": "cloud4",
+      "src_tier": "fog",
+      "dst_tier": "cloud",
+      "rtt_ms": 12.269,
+      "one_way_ms": 6.135
+    },
+    {
+      "src": "fog3",
+      "dst": "cloud5",
+      "src_tier": "fog",
+      "dst_tier": "cloud",
+      "rtt_ms": 11.422,
+      "one_way_ms": 5.711
+    },
+    {
+      "src": "fog3",
+      "dst": "cloud6",
+      "src_tier": "fog",
+      "dst_tier": "cloud",
+      "rtt_ms": 10.355,
+      "one_way_ms": 5.178
+    },
+    {
+      "src": "fog3",
+      "dst": "cloud7",
+      "src_tier": "fog",
+      "dst_tier": "cloud",
+      "rtt_ms": 11.452,
+      "one_way_ms": 5.726
+    },
+    {
+      "src": "fog3",
+      "dst": "cloud8",
+      "src_tier": "fog",
+      "dst_tier": "cloud",
+      "rtt_ms": 11.926,
+      "one_way_ms": 5.963
+    },
+    {
+      "src": "fog3",
+      "dst": "fog1",
+      "src_tier": "fog",
+      "dst_tier": "fog",
+      "rtt_ms": 0.492,
+      "one_way_ms": 0.246
+    },
+    {
+      "src": "fog3",
+      "dst": "fog2",
+      "src_tier": "fog",
+      "dst_tier": "fog",
+      "rtt_ms": 0.28,
+      "one_way_ms": 0.14
+    },
+    {
+      "src": "fog3",
+      "dst": "fog4",
+      "src_tier": "fog",
+      "dst_tier": "fog",
+      "rtt_ms": 0.584,
+      "one_way_ms": 0.292
+    },
+    {
+      "src": "fog3",
+      "dst": "fog5",
+      "src_tier": "fog",
+      "dst_tier": "fog",
+      "rtt_ms": 0.315,
+      "one_way_ms": 0.158
+    },
+    {
+      "src": "fog3",
+      "dst": "fog6",
+      "src_tier": "fog",
+      "dst_tier": "fog",
+      "rtt_ms": 0.443,
+      "one_way_ms": 0.222
+    },
+    {
+      "src": "fog3",
+      "dst": "fog7",
+      "src_tier": "fog",
+      "dst_tier": "fog",
+      "rtt_ms": 0.132,
+      "one_way_ms": 0.066
+    },
+    {
+      "src": "fog3",
+      "dst": "fog8",
+      "src_tier": "fog",
+      "dst_tier": "fog",
+      "rtt_ms": 0.167,
+      "one_way_ms": 0.084
+    },
+    {
+      "src": "fog3",
+      "dst": "edge1",
+      "src_tier": "fog",
+      "dst_tier": "edge",
+      "rtt_ms": 1.703,
+      "one_way_ms": 0.852
+    },
+    {
+      "src": "fog3",
+      "dst": "edge2",
+      "src_tier": "fog",
+      "dst_tier": "edge",
+      "rtt_ms": 1.537,
+      "one_way_ms": 0.768
+    },
+    {
+      "src": "fog3",
+      "dst": "edge3",
+      "src_tier": "fog",
+      "dst_tier": "edge",
+      "rtt_ms": 0.767,
+      "one_way_ms": 0.384
+    },
+    {
+      "src": "fog3",
+      "dst": "edge4",
+      "src_tier": "fog",
+      "dst_tier": "edge",
+      "rtt_ms": 0.775,
+      "one_way_ms": 0.388
+    },
+    {
+      "src": "fog3",
+      "dst": "edge5",
+      "src_tier": "fog",
+      "dst_tier": "edge",
+      "rtt_ms": 1.256,
+      "one_way_ms": 0.628
+    },
+    {
+      "src": "fog3",
+      "dst": "edge6",
+      "src_tier": "fog",
+      "dst_tier": "edge",
+      "rtt_ms": 1.34,
+      "one_way_ms": 0.67
+    },
+    {
+      "src": "fog3",
+      "dst": "edge7",
+      "src_tier": "fog",
+      "dst_tier": "edge",
+      "rtt_ms": 0.853,
+      "one_way_ms": 0.426
+    },
+    {
+      "src": "fog3",
+      "dst": "edge8",
+      "src_tier": "fog",
+      "dst_tier": "edge",
+      "rtt_ms": 0.807,
+      "one_way_ms": 0.404
+    },
+    {
+      "src": "fog4",
+      "dst": "master",
+      "src_tier": "fog",
+      "dst_tier": "cloud",
+      "rtt_ms": 0.748,
+      "one_way_ms": 0.374
+    },
+    {
+      "src": "fog4",
+      "dst": "cloud1",
+      "src_tier": "fog",
+      "dst_tier": "cloud",
+      "rtt_ms": 12.244,
+      "one_way_ms": 6.122
+    },
+    {
+      "src": "fog4",
+      "dst": "cloud2",
+      "src_tier": "fog",
+      "dst_tier": "cloud",
+      "rtt_ms": 11.479,
+      "one_way_ms": 5.739
+    },
+    {
+      "src": "fog4",
+      "dst": "cloud3",
+      "src_tier": "fog",
+      "dst_tier": "cloud",
+      "rtt_ms": 11.86,
+      "one_way_ms": 5.93
+    },
+    {
+      "src": "fog4",
+      "dst": "cloud4",
+      "src_tier": "fog",
+      "dst_tier": "cloud",
+      "rtt_ms": 10.928,
+      "one_way_ms": 5.464
+    },
+    {
+      "src": "fog4",
+      "dst": "cloud5",
+      "src_tier": "fog",
+      "dst_tier": "cloud",
+      "rtt_ms": 11.964,
+      "one_way_ms": 5.982
+    },
+    {
+      "src": "fog4",
+      "dst": "cloud6",
+      "src_tier": "fog",
+      "dst_tier": "cloud",
+      "rtt_ms": 10.815,
+      "one_way_ms": 5.407
+    },
+    {
+      "src": "fog4",
+      "dst": "cloud7",
+      "src_tier": "fog",
+      "dst_tier": "cloud",
+      "rtt_ms": 11.015,
+      "one_way_ms": 5.508
+    },
+    {
+      "src": "fog4",
+      "dst": "cloud8",
+      "src_tier": "fog",
+      "dst_tier": "cloud",
+      "rtt_ms": 12.028,
+      "one_way_ms": 6.014
+    },
+    {
+      "src": "fog4",
+      "dst": "fog1",
+      "src_tier": "fog",
+      "dst_tier": "fog",
+      "rtt_ms": 0.7,
+      "one_way_ms": 0.35
+    },
+    {
+      "src": "fog4",
+      "dst": "fog2",
+      "src_tier": "fog",
+      "dst_tier": "fog",
+      "rtt_ms": 0.621,
+      "one_way_ms": 0.31
+    },
+    {
+      "src": "fog4",
+      "dst": "fog3",
+      "src_tier": "fog",
+      "dst_tier": "fog",
+      "rtt_ms": 0.482,
+      "one_way_ms": 0.241
+    },
+    {
+      "src": "fog4",
+      "dst": "fog5",
+      "src_tier": "fog",
+      "dst_tier": "fog",
+      "rtt_ms": 0.4,
+      "one_way_ms": 0.2
+    },
+    {
+      "src": "fog4",
+      "dst": "fog6",
+      "src_tier": "fog",
+      "dst_tier": "fog",
+      "rtt_ms": 0.492,
+      "one_way_ms": 0.246
+    },
+    {
+      "src": "fog4",
+      "dst": "fog7",
+      "src_tier": "fog",
+      "dst_tier": "fog",
+      "rtt_ms": 0.247,
+      "one_way_ms": 0.123
+    },
+    {
+      "src": "fog4",
+      "dst": "fog8",
+      "src_tier": "fog",
+      "dst_tier": "fog",
+      "rtt_ms": 0.179,
+      "one_way_ms": 0.089
+    },
+    {
+      "src": "fog4",
+      "dst": "edge1",
+      "src_tier": "fog",
+      "dst_tier": "edge",
+      "rtt_ms": 2.02,
+      "one_way_ms": 1.01
+    },
+    {
+      "src": "fog4",
+      "dst": "edge2",
+      "src_tier": "fog",
+      "dst_tier": "edge",
+      "rtt_ms": 1.484,
+      "one_way_ms": 0.742
+    },
+    {
+      "src": "fog4",
+      "dst": "edge3",
+      "src_tier": "fog",
+      "dst_tier": "edge",
+      "rtt_ms": 0.802,
+      "one_way_ms": 0.401
+    },
+    {
+      "src": "fog4",
+      "dst": "edge4",
+      "src_tier": "fog",
+      "dst_tier": "edge",
+      "rtt_ms": 0.796,
+      "one_way_ms": 0.398
+    },
+    {
+      "src": "fog4",
+      "dst": "edge5",
+      "src_tier": "fog",
+      "dst_tier": "edge",
+      "rtt_ms": 1.283,
+      "one_way_ms": 0.641
+    },
+    {
+      "src": "fog4",
+      "dst": "edge6",
+      "src_tier": "fog",
+      "dst_tier": "edge",
+      "rtt_ms": 1.384,
+      "one_way_ms": 0.692
+    },
+    {
+      "src": "fog4",
+      "dst": "edge7",
+      "src_tier": "fog",
+      "dst_tier": "edge",
+      "rtt_ms": 0.865,
+      "one_way_ms": 0.432
+    },
+    {
+      "src": "fog4",
+      "dst": "edge8",
+      "src_tier": "fog",
+      "dst_tier": "edge",
+      "rtt_ms": 0.861,
+      "one_way_ms": 0.43
+    },
+    {
+      "src": "fog5",
+      "dst": "master",
+      "src_tier": "fog",
+      "dst_tier": "cloud",
+      "rtt_ms": 0.563,
+      "one_way_ms": 0.281
+    },
+    {
+      "src": "fog5",
+      "dst": "cloud1",
+      "src_tier": "fog",
+      "dst_tier": "cloud",
+      "rtt_ms": 12.218,
+      "one_way_ms": 6.109
+    },
+    {
+      "src": "fog5",
+      "dst": "cloud2",
+      "src_tier": "fog",
+      "dst_tier": "cloud",
+      "rtt_ms": 11.411,
+      "one_way_ms": 5.705
+    },
+    {
+      "src": "fog5",
+      "dst": "cloud3",
+      "src_tier": "fog",
+      "dst_tier": "cloud",
+      "rtt_ms": 11.457,
+      "one_way_ms": 5.729
+    },
+    {
+      "src": "fog5",
+      "dst": "cloud4",
+      "src_tier": "fog",
+      "dst_tier": "cloud",
+      "rtt_ms": 11.918,
+      "one_way_ms": 5.959
+    },
+    {
+      "src": "fog5",
+      "dst": "cloud5",
+      "src_tier": "fog",
+      "dst_tier": "cloud",
+      "rtt_ms": 11.132,
+      "one_way_ms": 5.566
+    },
+    {
+      "src": "fog5",
+      "dst": "cloud6",
+      "src_tier": "fog",
+      "dst_tier": "cloud",
+      "rtt_ms": 11.096,
+      "one_way_ms": 5.548
+    },
+    {
+      "src": "fog5",
+      "dst": "cloud7",
+      "src_tier": "fog",
+      "dst_tier": "cloud",
+      "rtt_ms": 11.456,
+      "one_way_ms": 5.728
+    },
+    {
+      "src": "fog5",
+      "dst": "cloud8",
+      "src_tier": "fog",
+      "dst_tier": "cloud",
+      "rtt_ms": 10.059,
+      "one_way_ms": 5.029
+    },
+    {
+      "src": "fog5",
+      "dst": "fog1",
+      "src_tier": "fog",
+      "dst_tier": "fog",
+      "rtt_ms": 0.176,
+      "one_way_ms": 0.088
+    },
+    {
+      "src": "fog5",
+      "dst": "fog2",
+      "src_tier": "fog",
+      "dst_tier": "fog",
+      "rtt_ms": 0.176,
+      "one_way_ms": 0.088
+    },
+    {
+      "src": "fog5",
+      "dst": "fog3",
+      "src_tier": "fog",
+      "dst_tier": "fog",
+      "rtt_ms": 0.163,
+      "one_way_ms": 0.082
+    },
+    {
+      "src": "fog5",
+      "dst": "fog4",
+      "src_tier": "fog",
+      "dst_tier": "fog",
+      "rtt_ms": 0.201,
+      "one_way_ms": 0.101
+    },
+    {
+      "src": "fog5",
+      "dst": "fog6",
+      "src_tier": "fog",
+      "dst_tier": "fog",
+      "rtt_ms": 0.132,
+      "one_way_ms": 0.066
+    },
+    {
+      "src": "fog5",
+      "dst": "fog7",
+      "src_tier": "fog",
+      "dst_tier": "fog",
+      "rtt_ms": 0.6,
+      "one_way_ms": 0.3
+    },
+    {
+      "src": "fog5",
+      "dst": "fog8",
+      "src_tier": "fog",
+      "dst_tier": "fog",
+      "rtt_ms": 0.116,
+      "one_way_ms": 0.058
+    },
+    {
+      "src": "fog5",
+      "dst": "edge1",
+      "src_tier": "fog",
+      "dst_tier": "edge",
+      "rtt_ms": 1.416,
+      "one_way_ms": 0.708
+    },
+    {
+      "src": "fog5",
+      "dst": "edge2",
+      "src_tier": "fog",
+      "dst_tier": "edge",
+      "rtt_ms": 1.448,
+      "one_way_ms": 0.724
+    },
+    {
+      "src": "fog5",
+      "dst": "edge3",
+      "src_tier": "fog",
+      "dst_tier": "edge",
+      "rtt_ms": 2.203,
+      "one_way_ms": 1.101
+    },
+    {
+      "src": "fog5",
+      "dst": "edge4",
+      "src_tier": "fog",
+      "dst_tier": "edge",
+      "rtt_ms": 0.806,
+      "one_way_ms": 0.403
+    },
+    {
+      "src": "fog5",
+      "dst": "edge5",
+      "src_tier": "fog",
+      "dst_tier": "edge",
+      "rtt_ms": 1.249,
+      "one_way_ms": 0.625
+    },
+    {
+      "src": "fog5",
+      "dst": "edge6",
+      "src_tier": "fog",
+      "dst_tier": "edge",
+      "rtt_ms": 1.292,
+      "one_way_ms": 0.646
+    },
+    {
+      "src": "fog5",
+      "dst": "edge7",
+      "src_tier": "fog",
+      "dst_tier": "edge",
+      "rtt_ms": 0.816,
+      "one_way_ms": 0.408
+    },
+    {
+      "src": "fog5",
+      "dst": "edge8",
+      "src_tier": "fog",
+      "dst_tier": "edge",
+      "rtt_ms": 0.856,
+      "one_way_ms": 0.428
+    },
+    {
+      "src": "fog6",
+      "dst": "master",
+      "src_tier": "fog",
+      "dst_tier": "cloud",
+      "rtt_ms": 0.895,
+      "one_way_ms": 0.448
+    },
+    {
+      "src": "fog6",
+      "dst": "cloud1",
+      "src_tier": "fog",
+      "dst_tier": "cloud",
+      "rtt_ms": 12.255,
+      "one_way_ms": 6.128
+    },
+    {
+      "src": "fog6",
+      "dst": "cloud2",
+      "src_tier": "fog",
+      "dst_tier": "cloud",
+      "rtt_ms": 12.215,
+      "one_way_ms": 6.107
+    },
+    {
+      "src": "fog6",
+      "dst": "cloud3",
+      "src_tier": "fog",
+      "dst_tier": "cloud",
+      "rtt_ms": 10.857,
+      "one_way_ms": 5.428
+    },
+    {
+      "src": "fog6",
+      "dst": "cloud4",
+      "src_tier": "fog",
+      "dst_tier": "cloud",
+      "rtt_ms": 11.759,
+      "one_way_ms": 5.88
+    },
+    {
+      "src": "fog6",
+      "dst": "cloud5",
+      "src_tier": "fog",
+      "dst_tier": "cloud",
+      "rtt_ms": 9.57,
+      "one_way_ms": 4.785
+    },
+    {
+      "src": "fog6",
+      "dst": "cloud6",
+      "src_tier": "fog",
+      "dst_tier": "cloud",
+      "rtt_ms": 10.646,
+      "one_way_ms": 5.323
+    },
+    {
+      "src": "fog6",
+      "dst": "cloud7",
+      "src_tier": "fog",
+      "dst_tier": "cloud",
+      "rtt_ms": 11.037,
+      "one_way_ms": 5.519
+    },
+    {
+      "src": "fog6",
+      "dst": "cloud8",
+      "src_tier": "fog",
+      "dst_tier": "cloud",
+      "rtt_ms": 11.191,
+      "one_way_ms": 5.596
+    },
+    {
+      "src": "fog6",
+      "dst": "fog1",
+      "src_tier": "fog",
+      "dst_tier": "fog",
+      "rtt_ms": 0.743,
+      "one_way_ms": 0.371
+    },
+    {
+      "src": "fog6",
+      "dst": "fog2",
+      "src_tier": "fog",
+      "dst_tier": "fog",
+      "rtt_ms": 0.738,
+      "one_way_ms": 0.369
+    },
+    {
+      "src": "fog6",
+      "dst": "fog3",
+      "src_tier": "fog",
+      "dst_tier": "fog",
+      "rtt_ms": 0.792,
+      "one_way_ms": 0.396
+    },
+    {
+      "src": "fog6",
+      "dst": "fog4",
+      "src_tier": "fog",
+      "dst_tier": "fog",
+      "rtt_ms": 0.848,
+      "one_way_ms": 0.424
+    },
+    {
+      "src": "fog6",
+      "dst": "fog5",
+      "src_tier": "fog",
+      "dst_tier": "fog",
+      "rtt_ms": 0.362,
+      "one_way_ms": 0.181
+    },
+    {
+      "src": "fog6",
+      "dst": "fog7",
+      "src_tier": "fog",
+      "dst_tier": "fog",
+      "rtt_ms": 0.114,
+      "one_way_ms": 0.057
+    },
+    {
+      "src": "fog6",
+      "dst": "fog8",
+      "src_tier": "fog",
+      "dst_tier": "fog",
+      "rtt_ms": 0.6,
+      "one_way_ms": 0.3
+    },
+    {
+      "src": "fog6",
+      "dst": "edge1",
+      "src_tier": "fog",
+      "dst_tier": "edge",
+      "rtt_ms": 2.531,
+      "one_way_ms": 1.266
+    },
+    {
+      "src": "fog6",
+      "dst": "edge2",
+      "src_tier": "fog",
+      "dst_tier": "edge",
+      "rtt_ms": 1.674,
+      "one_way_ms": 0.837
+    },
+    {
+      "src": "fog6",
+      "dst": "edge3",
+      "src_tier": "fog",
+      "dst_tier": "edge",
+      "rtt_ms": 0.913,
+      "one_way_ms": 0.457
+    },
+    {
+      "src": "fog6",
+      "dst": "edge4",
+      "src_tier": "fog",
+      "dst_tier": "edge",
+      "rtt_ms": 0.848,
+      "one_way_ms": 0.424
+    },
+    {
+      "src": "fog6",
+      "dst": "edge5",
+      "src_tier": "fog",
+      "dst_tier": "edge",
+      "rtt_ms": 1.523,
+      "one_way_ms": 0.761
+    },
+    {
+      "src": "fog6",
+      "dst": "edge6",
+      "src_tier": "fog",
+      "dst_tier": "edge",
+      "rtt_ms": 1.583,
+      "one_way_ms": 0.791
+    },
+    {
+      "src": "fog6",
+      "dst": "edge7",
+      "src_tier": "fog",
+      "dst_tier": "edge",
+      "rtt_ms": 0.902,
+      "one_way_ms": 0.451
+    },
+    {
+      "src": "fog6",
+      "dst": "edge8",
+      "src_tier": "fog",
+      "dst_tier": "edge",
+      "rtt_ms": 0.945,
+      "one_way_ms": 0.472
+    },
+    {
+      "src": "fog7",
+      "dst": "master",
+      "src_tier": "fog",
+      "dst_tier": "cloud",
+      "rtt_ms": 0.627,
+      "one_way_ms": 0.314
+    },
+    {
+      "src": "fog7",
+      "dst": "cloud1",
+      "src_tier": "fog",
+      "dst_tier": "cloud",
+      "rtt_ms": 11.512,
+      "one_way_ms": 5.756
+    },
+    {
+      "src": "fog7",
+      "dst": "cloud2",
+      "src_tier": "fog",
+      "dst_tier": "cloud",
+      "rtt_ms": 11.116,
+      "one_way_ms": 5.558
+    },
+    {
+      "src": "fog7",
+      "dst": "cloud3",
+      "src_tier": "fog",
+      "dst_tier": "cloud",
+      "rtt_ms": 10.933,
+      "one_way_ms": 5.466
+    },
+    {
+      "src": "fog7",
+      "dst": "cloud4",
+      "src_tier": "fog",
+      "dst_tier": "cloud",
+      "rtt_ms": 9.777,
+      "one_way_ms": 4.888
+    },
+    {
+      "src": "fog7",
+      "dst": "cloud5",
+      "src_tier": "fog",
+      "dst_tier": "cloud",
+      "rtt_ms": 10.331,
+      "one_way_ms": 5.165
+    },
+    {
+      "src": "fog7",
+      "dst": "cloud6",
+      "src_tier": "fog",
+      "dst_tier": "cloud",
+      "rtt_ms": 11.443,
+      "one_way_ms": 5.721
+    },
+    {
+      "src": "fog7",
+      "dst": "cloud7",
+      "src_tier": "fog",
+      "dst_tier": "cloud",
+      "rtt_ms": 10.833,
+      "one_way_ms": 5.417
+    },
+    {
+      "src": "fog7",
+      "dst": "cloud8",
+      "src_tier": "fog",
+      "dst_tier": "cloud",
+      "rtt_ms": 10.895,
+      "one_way_ms": 5.447
+    },
+    {
+      "src": "fog7",
+      "dst": "fog1",
+      "src_tier": "fog",
+      "dst_tier": "fog",
+      "rtt_ms": 0.503,
+      "one_way_ms": 0.252
+    },
+    {
+      "src": "fog7",
+      "dst": "fog2",
+      "src_tier": "fog",
+      "dst_tier": "fog",
+      "rtt_ms": 0.496,
+      "one_way_ms": 0.248
+    },
+    {
+      "src": "fog7",
+      "dst": "fog3",
+      "src_tier": "fog",
+      "dst_tier": "fog",
+      "rtt_ms": 0.585,
+      "one_way_ms": 0.292
+    },
+    {
+      "src": "fog7",
+      "dst": "fog4",
+      "src_tier": "fog",
+      "dst_tier": "fog",
+      "rtt_ms": 0.566,
+      "one_way_ms": 0.283
+    },
+    {
+      "src": "fog7",
+      "dst": "fog5",
+      "src_tier": "fog",
+      "dst_tier": "fog",
+      "rtt_ms": 0.6,
+      "one_way_ms": 0.3
+    },
+    {
+      "src": "fog7",
+      "dst": "fog6",
+      "src_tier": "fog",
+      "dst_tier": "fog",
+      "rtt_ms": 0.277,
+      "one_way_ms": 0.139
+    },
+    {
+      "src": "fog7",
+      "dst": "fog8",
+      "src_tier": "fog",
+      "dst_tier": "fog",
+      "rtt_ms": 0.126,
+      "one_way_ms": 0.063
+    },
+    {
+      "src": "fog7",
+      "dst": "edge1",
+      "src_tier": "fog",
+      "dst_tier": "edge",
+      "rtt_ms": 1.871,
+      "one_way_ms": 0.935
+    },
+    {
+      "src": "fog7",
+      "dst": "edge2",
+      "src_tier": "fog",
+      "dst_tier": "edge",
+      "rtt_ms": 1.454,
+      "one_way_ms": 0.727
+    },
+    {
+      "src": "fog7",
+      "dst": "edge3",
+      "src_tier": "fog",
+      "dst_tier": "edge",
+      "rtt_ms": 0.954,
+      "one_way_ms": 0.477
+    },
+    {
+      "src": "fog7",
+      "dst": "edge4",
+      "src_tier": "fog",
+      "dst_tier": "edge",
+      "rtt_ms": 0.865,
+      "one_way_ms": 0.432
+    },
+    {
+      "src": "fog7",
+      "dst": "edge5",
+      "src_tier": "fog",
+      "dst_tier": "edge",
+      "rtt_ms": 1.431,
+      "one_way_ms": 0.716
+    },
+    {
+      "src": "fog7",
+      "dst": "edge6",
+      "src_tier": "fog",
+      "dst_tier": "edge",
+      "rtt_ms": 1.457,
+      "one_way_ms": 0.729
+    },
+    {
+      "src": "fog7",
+      "dst": "edge7",
+      "src_tier": "fog",
+      "dst_tier": "edge",
+      "rtt_ms": 0.975,
+      "one_way_ms": 0.487
+    },
+    {
+      "src": "fog7",
+      "dst": "edge8",
+      "src_tier": "fog",
+      "dst_tier": "edge",
+      "rtt_ms": 0.902,
+      "one_way_ms": 0.451
+    },
+    {
+      "src": "fog8",
+      "dst": "master",
+      "src_tier": "fog",
+      "dst_tier": "cloud",
+      "rtt_ms": 0.271,
+      "one_way_ms": 0.136
+    },
+    {
+      "src": "fog8",
+      "dst": "cloud1",
+      "src_tier": "fog",
+      "dst_tier": "cloud",
+      "rtt_ms": 10.544,
+      "one_way_ms": 5.272
+    },
+    {
+      "src": "fog8",
+      "dst": "cloud2",
+      "src_tier": "fog",
+      "dst_tier": "cloud",
+      "rtt_ms": 11.55,
+      "one_way_ms": 5.775
+    },
+    {
+      "src": "fog8",
+      "dst": "cloud3",
+      "src_tier": "fog",
+      "dst_tier": "cloud",
+      "rtt_ms": 12.322,
+      "one_way_ms": 6.161
+    },
+    {
+      "src": "fog8",
+      "dst": "cloud4",
+      "src_tier": "fog",
+      "dst_tier": "cloud",
+      "rtt_ms": 11.922,
+      "one_way_ms": 5.961
+    },
+    {
+      "src": "fog8",
+      "dst": "cloud5",
+      "src_tier": "fog",
+      "dst_tier": "cloud",
+      "rtt_ms": 12.156,
+      "one_way_ms": 6.078
+    },
+    {
+      "src": "fog8",
+      "dst": "cloud6",
+      "src_tier": "fog",
+      "dst_tier": "cloud",
+      "rtt_ms": 10.848,
+      "one_way_ms": 5.424
+    },
+    {
+      "src": "fog8",
+      "dst": "cloud7",
+      "src_tier": "fog",
+      "dst_tier": "cloud",
+      "rtt_ms": 11.924,
+      "one_way_ms": 5.962
+    },
+    {
+      "src": "fog8",
+      "dst": "cloud8",
+      "src_tier": "fog",
+      "dst_tier": "cloud",
+      "rtt_ms": 10.26,
+      "one_way_ms": 5.13
+    },
+    {
+      "src": "fog8",
+      "dst": "fog1",
+      "src_tier": "fog",
+      "dst_tier": "fog",
+      "rtt_ms": 0.18,
+      "one_way_ms": 0.09
+    },
+    {
+      "src": "fog8",
+      "dst": "fog2",
+      "src_tier": "fog",
+      "dst_tier": "fog",
+      "rtt_ms": 0.167,
+      "one_way_ms": 0.084
+    },
+    {
+      "src": "fog8",
+      "dst": "fog3",
+      "src_tier": "fog",
+      "dst_tier": "fog",
+      "rtt_ms": 0.181,
+      "one_way_ms": 0.09
+    },
+    {
+      "src": "fog8",
+      "dst": "fog4",
+      "src_tier": "fog",
+      "dst_tier": "fog",
+      "rtt_ms": 0.181,
+      "one_way_ms": 0.09
+    },
+    {
+      "src": "fog8",
+      "dst": "fog5",
+      "src_tier": "fog",
+      "dst_tier": "fog",
+      "rtt_ms": 0.112,
+      "one_way_ms": 0.056
+    },
+    {
+      "src": "fog8",
+      "dst": "fog6",
+      "src_tier": "fog",
+      "dst_tier": "fog",
+      "rtt_ms": 0.6,
+      "one_way_ms": 0.3
+    },
+    {
+      "src": "fog8",
+      "dst": "fog7",
+      "src_tier": "fog",
+      "dst_tier": "fog",
+      "rtt_ms": 0.117,
+      "one_way_ms": 0.059
+    },
+    {
+      "src": "fog8",
+      "dst": "edge1",
+      "src_tier": "fog",
+      "dst_tier": "edge",
+      "rtt_ms": 1.429,
+      "one_way_ms": 0.715
+    },
+    {
+      "src": "fog8",
+      "dst": "edge2",
+      "src_tier": "fog",
+      "dst_tier": "edge",
+      "rtt_ms": 1.35,
+      "one_way_ms": 0.675
+    },
+    {
+      "src": "fog8",
+      "dst": "edge3",
+      "src_tier": "fog",
+      "dst_tier": "edge",
+      "rtt_ms": 1.681,
+      "one_way_ms": 0.841
+    },
+    {
+      "src": "fog8",
+      "dst": "edge4",
+      "src_tier": "fog",
+      "dst_tier": "edge",
+      "rtt_ms": 0.81,
+      "one_way_ms": 0.405
+    },
+    {
+      "src": "fog8",
+      "dst": "edge5",
+      "src_tier": "fog",
+      "dst_tier": "edge",
+      "rtt_ms": 1.809,
+      "one_way_ms": 0.904
+    },
+    {
+      "src": "fog8",
+      "dst": "edge6",
+      "src_tier": "fog",
+      "dst_tier": "edge",
+      "rtt_ms": 1.383,
+      "one_way_ms": 0.692
+    },
+    {
+      "src": "fog8",
+      "dst": "edge7",
+      "src_tier": "fog",
+      "dst_tier": "edge",
+      "rtt_ms": 0.796,
+      "one_way_ms": 0.398
+    },
+    {
+      "src": "fog8",
+      "dst": "edge8",
+      "src_tier": "fog",
+      "dst_tier": "edge",
+      "rtt_ms": 0.75,
+      "one_way_ms": 0.375
+    },
+    {
+      "src": "master",
+      "dst": "cloud1",
+      "src_tier": "cloud",
+      "dst_tier": "cloud",
+      "rtt_ms": 12.106,
+      "one_way_ms": 6.053
+    },
+    {
+      "src": "master",
+      "dst": "cloud2",
+      "src_tier": "cloud",
+      "dst_tier": "cloud",
+      "rtt_ms": 10.423,
+      "one_way_ms": 5.212
+    },
+    {
+      "src": "master",
+      "dst": "cloud3",
+      "src_tier": "cloud",
+      "dst_tier": "cloud",
+      "rtt_ms": 12.201,
+      "one_way_ms": 6.101
+    },
+    {
+      "src": "master",
+      "dst": "cloud4",
+      "src_tier": "cloud",
+      "dst_tier": "cloud",
+      "rtt_ms": 12.423,
+      "one_way_ms": 6.212
+    },
+    {
+      "src": "master",
+      "dst": "cloud5",
+      "src_tier": "cloud",
+      "dst_tier": "cloud",
+      "rtt_ms": 11.92,
+      "one_way_ms": 5.96
+    },
+    {
+      "src": "master",
+      "dst": "cloud6",
+      "src_tier": "cloud",
+      "dst_tier": "cloud",
+      "rtt_ms": 11.484,
+      "one_way_ms": 5.742
+    },
+    {
+      "src": "master",
+      "dst": "cloud7",
+      "src_tier": "cloud",
+      "dst_tier": "cloud",
+      "rtt_ms": 11.517,
+      "one_way_ms": 5.758
+    },
+    {
+      "src": "master",
+      "dst": "cloud8",
+      "src_tier": "cloud",
+      "dst_tier": "cloud",
+      "rtt_ms": 10.916,
+      "one_way_ms": 5.458
+    },
+    {
+      "src": "master",
+      "dst": "fog1",
+      "src_tier": "cloud",
+      "dst_tier": "fog",
+      "rtt_ms": 0.572,
+      "one_way_ms": 0.286
+    },
+    {
+      "src": "master",
+      "dst": "fog2",
+      "src_tier": "cloud",
+      "dst_tier": "fog",
+      "rtt_ms": 0.515,
+      "one_way_ms": 0.258
+    },
+    {
+      "src": "master",
+      "dst": "fog3",
+      "src_tier": "cloud",
+      "dst_tier": "fog",
+      "rtt_ms": 0.727,
+      "one_way_ms": 0.363
+    },
+    {
+      "src": "master",
+      "dst": "fog4",
+      "src_tier": "cloud",
+      "dst_tier": "fog",
+      "rtt_ms": 0.635,
+      "one_way_ms": 0.318
+    },
+    {
+      "src": "master",
+      "dst": "fog5",
+      "src_tier": "cloud",
+      "dst_tier": "fog",
+      "rtt_ms": 0.818,
+      "one_way_ms": 0.409
+    },
+    {
+      "src": "master",
+      "dst": "fog6",
+      "src_tier": "cloud",
+      "dst_tier": "fog",
+      "rtt_ms": 0.819,
+      "one_way_ms": 0.409
+    },
+    {
+      "src": "master",
+      "dst": "fog7",
+      "src_tier": "cloud",
+      "dst_tier": "fog",
+      "rtt_ms": 0.268,
+      "one_way_ms": 0.134
+    },
+    {
+      "src": "master",
+      "dst": "fog8",
+      "src_tier": "cloud",
+      "dst_tier": "fog",
+      "rtt_ms": 0.253,
+      "one_way_ms": 0.127
+    },
+    {
+      "src": "master",
+      "dst": "edge1",
+      "src_tier": "cloud",
+      "dst_tier": "edge",
+      "rtt_ms": 2.063,
+      "one_way_ms": 1.032
+    },
+    {
+      "src": "master",
+      "dst": "edge2",
+      "src_tier": "cloud",
+      "dst_tier": "edge",
+      "rtt_ms": 1.489,
+      "one_way_ms": 0.745
+    },
+    {
+      "src": "master",
+      "dst": "edge3",
+      "src_tier": "cloud",
+      "dst_tier": "edge",
+      "rtt_ms": 2.235,
+      "one_way_ms": 1.117
+    },
+    {
+      "src": "master",
+      "dst": "edge4",
+      "src_tier": "cloud",
+      "dst_tier": "edge",
+      "rtt_ms": 0.876,
+      "one_way_ms": 0.438
+    },
+    {
+      "src": "master",
+      "dst": "edge5",
+      "src_tier": "cloud",
+      "dst_tier": "edge",
+      "rtt_ms": 1.342,
+      "one_way_ms": 0.671
+    },
+    {
+      "src": "master",
+      "dst": "edge6",
+      "src_tier": "cloud",
+      "dst_tier": "edge",
+      "rtt_ms": 1.617,
+      "one_way_ms": 0.808
+    },
+    {
+      "src": "master",
+      "dst": "edge7",
+      "src_tier": "cloud",
+      "dst_tier": "edge",
+      "rtt_ms": 0.922,
+      "one_way_ms": 0.461
+    },
+    {
+      "src": "master",
+      "dst": "edge8",
+      "src_tier": "cloud",
+      "dst_tier": "edge",
+      "rtt_ms": 0.951,
+      "one_way_ms": 0.475
+    }
+  ]
+}

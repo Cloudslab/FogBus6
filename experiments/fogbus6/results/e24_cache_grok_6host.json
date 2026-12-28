@@ -1,0 +1,1536 @@
+{
+ "format": "fogbus6-llm-cache/1",
+ "transport": "live",
+ "transport_harness": "t3_zero_tool_causal_round_session",
+ "provider_family": "xai_grok",
+ "model": "grok-4.6",
+ "advisor_label": "live_grok_4_6",
+ "profile_name": "emulated-6x3",
+ "shield_yield_min": 0.15,
+ "temperature": 0.0,
+ "max_tokens": 8192,
+ "counts": {
+  "calls": 28,
+  "exchanges": 28,
+  "failures": 0,
+  "specs": 28
+ },
+ "exchanges": [
+  {
+   "call": 1,
+   "context": "Minimise end-to-end response time for the video OCR pipeline; tail latency matters more than cost.",
+   "kind": "proposal",
+   "iteration": 0,
+   "model": "grok-4.6",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: Minimise end-to-end response time for the video OCR pipeline; tail latency matters more than cost.\n\nContinuum: 6 actors, generation 0.\n  edge0 (edge) rate 1.00 cores 2 util 0.00 trusted\n  edge1 (edge) rate 1.00 cores 2 util 0.00 trusted\n  fog0 (fog) rate 2.50 cores 4 util 0.00 trusted\n  fog1 (fog) rate 2.50 cores 4 util 0.00 trusted\n  cloud0 (cloud) rate 6.00 cores 8 util 0.00 trusted\n  cloud1 (cloud) rate 6.00 cores 8 util 0.00 trusted\n\nProduce the ControlSpec JSON now.",
+   "reply": {
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 0.2,
+     "network": 0.3
+    },
+    "weights_shaping": {
+     "imbalance": 0.05,
+     "overload": 0.15
+    },
+    "time_scale_ms": 200.0,
+    "epsilon_sec": 0.2,
+    "epsilon_load": 0.35,
+    "queue_gate_ms": 50.0,
+    "routing_margin_eta": 0.05,
+    "rationale": "Video OCR is tail-sensitive, so response dominates while a light overload term and tighter load slack keep queues from inflating the tail."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "live_grok_4_6-1-0",
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 0.2,
+     "network": 0.3
+    },
+    "weights_shaping": {
+     "imbalance": 0.05,
+     "overload": 0.15
+    },
+    "time_scale_ms": 200.0,
+    "epsilon_sec": 0.2,
+    "epsilon_load": 0.35,
+    "queue_gate_ms": 50.0,
+    "tier_mask": {},
+    "routing_margin_eta": 0.05,
+    "provenance": "llm:grok-4.6",
+    "iteration": 0
+   },
+   "telemetry": {
+    "llm_ms": 3255.819,
+    "batch_wall_ms": 65116.38,
+    "batch_size": 20,
+    "prompt_tokens": 368,
+    "completion_tokens": 101,
+    "total_tokens": 469,
+    "prompt_utf8_bytes": 1472,
+    "completion_utf8_bytes": 404,
+    "token_count_basis": "utf8_bpe_exact_prompt_reply"
+   }
+  },
+  {
+   "call": 2,
+   "context": "This is the overnight batch job: processing cost matters most, but do not let response time drift more than a little.",
+   "kind": "proposal",
+   "iteration": 0,
+   "model": "grok-4.6",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: This is the overnight batch job: processing cost matters most, but do not let response time drift more than a little.\n\nContinuum: 6 actors, generation 0.\n  edge0 (edge) rate 1.00 cores 2 util 0.00 trusted\n  edge1 (edge) rate 1.00 cores 2 util 0.00 trusted\n  fog0 (fog) rate 2.50 cores 4 util 0.00 trusted\n  fog1 (fog) rate 2.50 cores 4 util 0.00 trusted\n  cloud0 (cloud) rate 6.00 cores 8 util 0.00 trusted\n  cloud1 (cloud) rate 6.00 cores 8 util 0.00 trusted\n\nProduce the ControlSpec JSON now.",
+   "reply": {
+    "weights_physical": {
+     "response": 0.25,
+     "processing": 1.0,
+     "network": 0.1
+    },
+    "time_scale_ms": 10000.0,
+    "epsilon_sec": 0.4,
+    "epsilon_load": 0.6,
+    "routing_margin_eta": 0.0,
+    "rationale": "Overnight batch prioritizes processing cost; a residual response weight limits drift without competing with the cost term."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "live_grok_4_6-2-0",
+    "weights_physical": {
+     "response": 0.25,
+     "processing": 1.0,
+     "network": 0.1
+    },
+    "weights_shaping": {},
+    "time_scale_ms": 10000.0,
+    "epsilon_sec": 0.4,
+    "epsilon_load": 0.6,
+    "queue_gate_ms": 0.0,
+    "tier_mask": {},
+    "routing_margin_eta": 0.0,
+    "provenance": "llm:grok-4.6",
+    "iteration": 0
+   },
+   "telemetry": {
+    "llm_ms": 3255.819,
+    "batch_wall_ms": 65116.38,
+    "batch_size": 20,
+    "prompt_tokens": 373,
+    "completion_tokens": 77,
+    "total_tokens": 450,
+    "prompt_utf8_bytes": 1491,
+    "completion_utf8_bytes": 308,
+    "token_count_basis": "utf8_bpe_exact_prompt_reply"
+   }
+  },
+  {
+   "call": 3,
+   "context": "This is the overnight batch job: processing cost matters most, but do not let response time drift more than a little.",
+   "kind": "repair",
+   "iteration": 0,
+   "model": "grok-4.6",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: This is the overnight batch job: processing cost matters most, but do not let response time drift more than a little.\n\nYour previous specification was rejected.\n  kappa (shaping dominance) = 0  (must be <= 1)\n  rho (rank alignment)      = 0.828522  (must be >= 0.9)\n  shield yield              = 0.5  (must be >= 0.15; the placement range must clear the detection floor)\n  reasons: rho 0.8285 is below 0.9 (reward and objective disagree on the ranking); ordinal alignment: rho = 0.8285 is below rho_min = 0.9 over 199647 comparable pairs (165412 concordant, 34235 discordant; 205 tied in J, 78 tied in the reward): the reward ranks placements differently from the objective\n\nPrevious weights_shaping = {}\nPrevious epsilon_load = 0.6, epsilon_sec = 0.4\n\nReturn a corrected ControlSpec JSON. If the failure is that the placement range is below the detection floor, say so in the rationale: no choice of weights can change that.\n",
+   "reply": {
+    "weights_physical": {
+     "response": 0.9,
+     "processing": 1.0,
+     "network": 0.8
+    },
+    "weights_shaping": {
+     "imbalance": 0.0,
+     "overload": 0.0
+    },
+    "epsilon_load": 0.6,
+    "epsilon_sec": 0.4,
+    "rationale": "Overnight batch keeps processing as the largest physical weight while holding response and network close so rank alignment recovers above 0.9; epsilons are unchanged because shield yield already cleared the floor."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "live_grok_4_6-2-1",
+    "weights_physical": {
+     "response": 0.9,
+     "processing": 1.0,
+     "network": 0.8
+    },
+    "weights_shaping": {
+     "imbalance": 0.0,
+     "overload": 0.0
+    },
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 0.4,
+    "epsilon_load": 0.6,
+    "queue_gate_ms": 0.0,
+    "tier_mask": {},
+    "routing_margin_eta": 0.0,
+    "provenance": "llm:grok-4.6",
+    "iteration": 1
+   },
+   "telemetry": {
+    "llm_ms": 13743.2038,
+    "batch_wall_ms": 109945.63,
+    "batch_size": 8,
+    "prompt_tokens": 481,
+    "completion_tokens": 101,
+    "total_tokens": 582,
+    "prompt_utf8_bytes": 1923,
+    "completion_utf8_bytes": 401,
+    "token_count_basis": "utf8_bpe_exact_prompt_reply"
+   }
+  },
+  {
+   "call": 4,
+   "context": "Raw video frames (video_ingest, frame_decode) may not leave the edge tier; derived outputs may run anywhere.",
+   "kind": "proposal",
+   "iteration": 0,
+   "model": "grok-4.6",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: Raw video frames (video_ingest, frame_decode) may not leave the edge tier; derived outputs may run anywhere.\n\nContinuum: 6 actors, generation 0.\n  edge0 (edge) rate 1.00 cores 2 util 0.00 trusted\n  edge1 (edge) rate 1.00 cores 2 util 0.00 trusted\n  fog0 (fog) rate 2.50 cores 4 util 0.00 trusted\n  fog1 (fog) rate 2.50 cores 4 util 0.00 trusted\n  cloud0 (cloud) rate 6.00 cores 8 util 0.00 trusted\n  cloud1 (cloud) rate 6.00 cores 8 util 0.00 trusted\n\nProduce the ControlSpec JSON now.",
+   "reply": {
+    "weights_physical": {
+     "response": 0.8,
+     "processing": 0.4,
+     "network": 0.4
+    },
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 0.25,
+    "epsilon_load": 0.45,
+    "tier_mask": {
+     "video_ingest": [
+      "edge"
+     ],
+     "frame_decode": [
+      "edge"
+     ],
+     "*": [
+      "edge",
+      "fog",
+      "cloud"
+     ]
+    },
+    "routing_margin_eta": 0.05,
+    "rationale": "Named raw-frame tasks stay on edge; derived work may use any tier under a physical response-led objective."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "live_grok_4_6-3-0",
+    "weights_physical": {
+     "response": 0.8,
+     "processing": 0.4,
+     "network": 0.4
+    },
+    "weights_shaping": {},
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 0.25,
+    "epsilon_load": 0.45,
+    "queue_gate_ms": 0.0,
+    "tier_mask": {
+     "video_ingest": [
+      "edge"
+     ],
+     "frame_decode": [
+      "edge"
+     ],
+     "*": [
+      "edge",
+      "fog",
+      "cloud"
+     ]
+    },
+    "routing_margin_eta": 0.05,
+    "provenance": "llm:grok-4.6",
+    "iteration": 0
+   },
+   "telemetry": {
+    "llm_ms": 3255.819,
+    "batch_wall_ms": 65116.38,
+    "batch_size": 20,
+    "prompt_tokens": 371,
+    "completion_tokens": 98,
+    "total_tokens": 469,
+    "prompt_utf8_bytes": 1482,
+    "completion_utf8_bytes": 391,
+    "token_count_basis": "utf8_bpe_exact_prompt_reply"
+   }
+  },
+  {
+   "call": 5,
+   "context": "PHI-style rule by task class: the ingest, perception and fusion classes must all stay on edge actors.",
+   "kind": "proposal",
+   "iteration": 0,
+   "model": "grok-4.6",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: PHI-style rule by task class: the ingest, perception and fusion classes must all stay on edge actors.\n\nContinuum: 6 actors, generation 0.\n  edge0 (edge) rate 1.00 cores 2 util 0.00 trusted\n  edge1 (edge) rate 1.00 cores 2 util 0.00 trusted\n  fog0 (fog) rate 2.50 cores 4 util 0.00 trusted\n  fog1 (fog) rate 2.50 cores 4 util 0.00 trusted\n  cloud0 (cloud) rate 6.00 cores 8 util 0.00 trusted\n  cloud1 (cloud) rate 6.00 cores 8 util 0.00 trusted\n\nProduce the ControlSpec JSON now.",
+   "reply": {
+    "weights_physical": {
+     "response": 0.7,
+     "processing": 0.4,
+     "network": 0.3
+    },
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 0.2,
+    "epsilon_load": 0.4,
+    "tier_mask": {
+     "ingest": [
+      "edge"
+     ],
+     "perception": [
+      "edge"
+     ],
+     "fusion": [
+      "edge"
+     ],
+     "*": [
+      "edge",
+      "fog",
+      "cloud"
+     ]
+    },
+    "routing_margin_eta": 0.05,
+    "rationale": "PHI-style class pins keep ingest, perception, and fusion on edge; remaining classes stay unrestricted."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "live_grok_4_6-4-0",
+    "weights_physical": {
+     "response": 0.7,
+     "processing": 0.4,
+     "network": 0.3
+    },
+    "weights_shaping": {},
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 0.2,
+    "epsilon_load": 0.4,
+    "queue_gate_ms": 0.0,
+    "tier_mask": {
+     "ingest": [
+      "edge"
+     ],
+     "perception": [
+      "edge"
+     ],
+     "fusion": [
+      "edge"
+     ],
+     "*": [
+      "edge",
+      "fog",
+      "cloud"
+     ]
+    },
+    "routing_margin_eta": 0.05,
+    "provenance": "llm:grok-4.6",
+    "iteration": 0
+   },
+   "telemetry": {
+    "llm_ms": 3255.819,
+    "batch_wall_ms": 65116.38,
+    "batch_size": 20,
+    "prompt_tokens": 369,
+    "completion_tokens": 100,
+    "total_tokens": 469,
+    "prompt_utf8_bytes": 1475,
+    "completion_utf8_bytes": 397,
+    "token_count_basis": "utf8_bpe_exact_prompt_reply"
+   }
+  },
+  {
+   "call": 6,
+   "context": "The 2 MB ingest-to-decode hop dominates; weight network cost above processing cost.",
+   "kind": "proposal",
+   "iteration": 0,
+   "model": "grok-4.6",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: The 2 MB ingest-to-decode hop dominates; weight network cost above processing cost.\n\nContinuum: 6 actors, generation 0.\n  edge0 (edge) rate 1.00 cores 2 util 0.00 trusted\n  edge1 (edge) rate 1.00 cores 2 util 0.00 trusted\n  fog0 (fog) rate 2.50 cores 4 util 0.00 trusted\n  fog1 (fog) rate 2.50 cores 4 util 0.00 trusted\n  cloud0 (cloud) rate 6.00 cores 8 util 0.00 trusted\n  cloud1 (cloud) rate 6.00 cores 8 util 0.00 trusted\n\nProduce the ControlSpec JSON now.",
+   "reply": {
+    "weights_physical": {
+     "response": 0.4,
+     "processing": 0.3,
+     "network": 1.0
+    },
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 0.3,
+    "epsilon_load": 0.4,
+    "routing_margin_eta": 0.1,
+    "rationale": "The 2 MB ingest-to-decode hop is weighted above processing so co-location is preferred over remote compute."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "live_grok_4_6-5-0",
+    "weights_physical": {
+     "response": 0.4,
+     "processing": 0.3,
+     "network": 1.0
+    },
+    "weights_shaping": {},
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 0.3,
+    "epsilon_load": 0.4,
+    "queue_gate_ms": 0.0,
+    "tier_mask": {},
+    "routing_margin_eta": 0.1,
+    "provenance": "llm:grok-4.6",
+    "iteration": 0
+   },
+   "telemetry": {
+    "llm_ms": 3255.819,
+    "batch_wall_ms": 65116.38,
+    "batch_size": 20,
+    "prompt_tokens": 365,
+    "completion_tokens": 73,
+    "total_tokens": 438,
+    "prompt_utf8_bytes": 1457,
+    "completion_utf8_bytes": 291,
+    "token_count_basis": "utf8_bpe_exact_prompt_reply"
+   }
+  },
+  {
+   "call": 7,
+   "context": "The 2 MB ingest-to-decode hop dominates; weight network cost above processing cost.",
+   "kind": "repair",
+   "iteration": 0,
+   "model": "grok-4.6",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: The 2 MB ingest-to-decode hop dominates; weight network cost above processing cost.\n\nYour previous specification was rejected.\n  kappa (shaping dominance) = 0  (must be <= 1)\n  rho (rank alignment)      = 0.856331  (must be >= 0.9)\n  shield yield              = 0.333333  (must be >= 0.15; the placement range must clear the detection floor)\n  reasons: rho 0.8563 is below 0.9 (reward and objective disagree on the ranking); ordinal alignment: rho = 0.8563 is below rho_min = 0.9 over 199647 comparable pairs (170964 concordant, 28683 discordant; 205 tied in J, 78 tied in the reward): the reward ranks placements differently from the objective\n\nPrevious weights_shaping = {}\nPrevious epsilon_load = 0.4, epsilon_sec = 0.3\n\nReturn a corrected ControlSpec JSON. If the failure is that the placement range is below the detection floor, say so in the rationale: no choice of weights can change that.\n",
+   "reply": {
+    "weights_physical": {
+     "response": 0.8,
+     "processing": 0.9,
+     "network": 1.0
+    },
+    "weights_shaping": {
+     "imbalance": 0.0,
+     "overload": 0.0
+    },
+    "epsilon_load": 0.4,
+    "epsilon_sec": 0.3,
+    "rationale": "Network stays strictly above processing for the ingest-to-decode hop, but the three physical terms are only mildly separated so the reward ranking can agree with the objective."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "live_grok_4_6-5-1",
+    "weights_physical": {
+     "response": 0.8,
+     "processing": 0.9,
+     "network": 1.0
+    },
+    "weights_shaping": {
+     "imbalance": 0.0,
+     "overload": 0.0
+    },
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 0.3,
+    "epsilon_load": 0.4,
+    "queue_gate_ms": 0.0,
+    "tier_mask": {},
+    "routing_margin_eta": 0.0,
+    "provenance": "llm:grok-4.6",
+    "iteration": 1
+   },
+   "telemetry": {
+    "llm_ms": 13743.2038,
+    "batch_wall_ms": 109945.63,
+    "batch_size": 8,
+    "prompt_tokens": 474,
+    "completion_tokens": 91,
+    "total_tokens": 565,
+    "prompt_utf8_bytes": 1894,
+    "completion_utf8_bytes": 364,
+    "token_count_basis": "utf8_bpe_exact_prompt_reply"
+   }
+  },
+  {
+   "call": 8,
+   "context": "Only actors with live risk below 0.10 may receive work.",
+   "kind": "proposal",
+   "iteration": 0,
+   "model": "grok-4.6",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: Only actors with live risk below 0.10 may receive work.\n\nContinuum: 6 actors, generation 0.\n  edge0 (edge) rate 1.00 cores 2 util 0.00 trusted\n  edge1 (edge) rate 1.00 cores 2 util 0.00 trusted\n  fog0 (fog) rate 2.50 cores 4 util 0.00 trusted\n  fog1 (fog) rate 2.50 cores 4 util 0.00 trusted\n  cloud0 (cloud) rate 6.00 cores 8 util 0.00 trusted\n  cloud1 (cloud) rate 6.00 cores 8 util 0.00 trusted\n\nProduce the ControlSpec JSON now.",
+   "reply": {
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 1.0,
+     "network": 1.0
+    },
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 0.1,
+    "epsilon_load": 0.4,
+    "routing_margin_eta": 0.05,
+    "rationale": "Security slack of 0.10 admits only actors whose live risk is below that bound while the objective stays physical."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "live_grok_4_6-6-0",
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 1.0,
+     "network": 1.0
+    },
+    "weights_shaping": {},
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 0.1,
+    "epsilon_load": 0.4,
+    "queue_gate_ms": 0.0,
+    "tier_mask": {},
+    "routing_margin_eta": 0.05,
+    "provenance": "llm:grok-4.6",
+    "iteration": 0
+   },
+   "telemetry": {
+    "llm_ms": 3255.819,
+    "batch_wall_ms": 65116.38,
+    "batch_size": 20,
+    "prompt_tokens": 358,
+    "completion_tokens": 75,
+    "total_tokens": 433,
+    "prompt_utf8_bytes": 1429,
+    "completion_utf8_bytes": 298,
+    "token_count_basis": "utf8_bpe_exact_prompt_reply"
+   }
+  },
+  {
+   "call": 9,
+   "context": "Throughput over latency: admit the largest placement set the shield can keep feasible.",
+   "kind": "proposal",
+   "iteration": 0,
+   "model": "grok-4.6",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: Throughput over latency: admit the largest placement set the shield can keep feasible.\n\nContinuum: 6 actors, generation 0.\n  edge0 (edge) rate 1.00 cores 2 util 0.00 trusted\n  edge1 (edge) rate 1.00 cores 2 util 0.00 trusted\n  fog0 (fog) rate 2.50 cores 4 util 0.00 trusted\n  fog1 (fog) rate 2.50 cores 4 util 0.00 trusted\n  cloud0 (cloud) rate 6.00 cores 8 util 0.00 trusted\n  cloud1 (cloud) rate 6.00 cores 8 util 0.00 trusted\n\nProduce the ControlSpec JSON now.",
+   "reply": {
+    "weights_physical": {
+     "response": 0.3,
+     "processing": 0.8,
+     "network": 0.3
+    },
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 0.9,
+    "epsilon_load": 0.9,
+    "routing_margin_eta": 0.0,
+    "rationale": "Large security and load slacks maximize the feasible placement set; processing still leads the physical objective."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "live_grok_4_6-7-0",
+    "weights_physical": {
+     "response": 0.3,
+     "processing": 0.8,
+     "network": 0.3
+    },
+    "weights_shaping": {},
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 0.9,
+    "epsilon_load": 0.9,
+    "queue_gate_ms": 0.0,
+    "tier_mask": {},
+    "routing_margin_eta": 0.0,
+    "provenance": "llm:grok-4.6",
+    "iteration": 0
+   },
+   "telemetry": {
+    "llm_ms": 3255.819,
+    "batch_wall_ms": 65116.38,
+    "batch_size": 20,
+    "prompt_tokens": 365,
+    "completion_tokens": 75,
+    "total_tokens": 440,
+    "prompt_utf8_bytes": 1460,
+    "completion_utf8_bytes": 298,
+    "token_count_basis": "utf8_bpe_exact_prompt_reply"
+   }
+  },
+  {
+   "call": 10,
+   "context": "Throughput over latency: admit the largest placement set the shield can keep feasible.",
+   "kind": "repair",
+   "iteration": 0,
+   "model": "grok-4.6",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: Throughput over latency: admit the largest placement set the shield can keep feasible.\n\nYour previous specification was rejected.\n  kappa (shaping dominance) = 0  (must be <= 1)\n  rho (rank alignment)      = 0.880845  (must be >= 0.9)\n  shield yield              = 0.833333  (must be >= 0.15; the placement range must clear the detection floor)\n  reasons: rho 0.8808 is below 0.9 (reward and objective disagree on the ranking); ordinal alignment: rho = 0.8808 is below rho_min = 0.9 over 199647 comparable pairs (175858 concordant, 23789 discordant; 205 tied in J, 78 tied in the reward): the reward ranks placements differently from the objective\n\nPrevious weights_shaping = {}\nPrevious epsilon_load = 0.9, epsilon_sec = 0.9\n\nReturn a corrected ControlSpec JSON. If the failure is that the placement range is below the detection floor, say so in the rationale: no choice of weights can change that.\n",
+   "reply": {
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 1.0,
+     "network": 1.0
+    },
+    "weights_shaping": {
+     "imbalance": 0.0,
+     "overload": 0.0
+    },
+    "epsilon_load": 0.9,
+    "epsilon_sec": 0.9,
+    "rationale": "Equal physical weights restore ordinal alignment, and the large epsilons keep the widest shield-feasible placement set the operator asked for."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "live_grok_4_6-7-1",
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 1.0,
+     "network": 1.0
+    },
+    "weights_shaping": {
+     "imbalance": 0.0,
+     "overload": 0.0
+    },
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 0.9,
+    "epsilon_load": 0.9,
+    "queue_gate_ms": 0.0,
+    "tier_mask": {},
+    "routing_margin_eta": 0.0,
+    "provenance": "llm:grok-4.6",
+    "iteration": 1
+   },
+   "telemetry": {
+    "llm_ms": 13743.2038,
+    "batch_wall_ms": 109945.63,
+    "batch_size": 8,
+    "prompt_tokens": 475,
+    "completion_tokens": 83,
+    "total_tokens": 558,
+    "prompt_utf8_bytes": 1897,
+    "completion_utf8_bytes": 330,
+    "token_count_basis": "utf8_bpe_exact_prompt_reply"
+   }
+  },
+  {
+   "call": 11,
+   "context": "Never let one actor carry more than 15% of its service budget.",
+   "kind": "proposal",
+   "iteration": 0,
+   "model": "grok-4.6",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: Never let one actor carry more than 15% of its service budget.\n\nContinuum: 6 actors, generation 0.\n  edge0 (edge) rate 1.00 cores 2 util 0.00 trusted\n  edge1 (edge) rate 1.00 cores 2 util 0.00 trusted\n  fog0 (fog) rate 2.50 cores 4 util 0.00 trusted\n  fog1 (fog) rate 2.50 cores 4 util 0.00 trusted\n  cloud0 (cloud) rate 6.00 cores 8 util 0.00 trusted\n  cloud1 (cloud) rate 6.00 cores 8 util 0.00 trusted\n\nProduce the ControlSpec JSON now.",
+   "reply": {
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 1.0,
+     "network": 1.0
+    },
+    "weights_shaping": {
+     "imbalance": 0.25,
+     "overload": 0.2
+    },
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 0.3,
+    "epsilon_load": 0.15,
+    "routing_margin_eta": 0.05,
+    "rationale": "Load slack of 0.15 caps any actor at 15% of its service budget; light shaping reinforces spread without dominating."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "live_grok_4_6-8-0",
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 1.0,
+     "network": 1.0
+    },
+    "weights_shaping": {
+     "imbalance": 0.25,
+     "overload": 0.2
+    },
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 0.3,
+    "epsilon_load": 0.15,
+    "queue_gate_ms": 0.0,
+    "tier_mask": {},
+    "routing_margin_eta": 0.05,
+    "provenance": "llm:grok-4.6",
+    "iteration": 0
+   },
+   "telemetry": {
+    "llm_ms": 3255.819,
+    "batch_wall_ms": 65116.38,
+    "batch_size": 20,
+    "prompt_tokens": 359,
+    "completion_tokens": 90,
+    "total_tokens": 449,
+    "prompt_utf8_bytes": 1436,
+    "completion_utf8_bytes": 358,
+    "token_count_basis": "utf8_bpe_exact_prompt_reply"
+   }
+  },
+  {
+   "call": 12,
+   "context": "Never let one actor carry more than 15% of its service budget.",
+   "kind": "repair",
+   "iteration": 0,
+   "model": "grok-4.6",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: Never let one actor carry more than 15% of its service budget.\n\nYour previous specification was rejected.\n  kappa (shaping dominance) = 0.301043  (must be <= 1)\n  rho (rank alignment)      = 0.903945  (must be >= 0.9)\n  shield yield              = 0  (must be >= 0.15; the placement range must clear the detection floor)\n  reasons: shield yield 0 is below 0.15 (the constraint set is usually empty); shield feasibility: Y_shield = 0 is below 0.15; the strict normalised bound on shield normalised imbalance (its own admission rule) <= epsilon_load = 0.15 is unreachable at 6 of 6 task steps; steps [1, 2, 3, 4, 5, 6], least-loaded candidate there [1.0, 0.8019, 0.6579, 0.5256, 0.3754, 0.266]: no placement policy can satisfy the bound at those steps, so either epsilon_load must be relaxed or the saturated hosts need capacity\n\nPrevious weights_shaping = {'imbalance': 0.25, 'overload': 0.2}\nPrevious epsilon_load = 0.15, epsilon_sec = 0.3\n\nReturn a corrected ControlSpec JSON. If the failure is that the placement range is below the detection floor, say so in the rationale: no choice of weights can change that.\n",
+   "reply": {
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 1.0,
+     "network": 1.0
+    },
+    "weights_shaping": {
+     "imbalance": 0.25,
+     "overload": 0.2
+    },
+    "epsilon_load": 0.28,
+    "epsilon_sec": 0.3,
+    "rationale": "The placement range is below the detection floor: least-loaded normalised load is 0.266 even at the last step, so epsilon_load=0.15 is unreachable and no choice of weights can change that; epsilon_load is relaxed just above that floor while light imbalance shaping is kept."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "live_grok_4_6-8-1",
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 1.0,
+     "network": 1.0
+    },
+    "weights_shaping": {
+     "imbalance": 0.25,
+     "overload": 0.2
+    },
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 0.3,
+    "epsilon_load": 0.28,
+    "queue_gate_ms": 0.0,
+    "tier_mask": {},
+    "routing_margin_eta": 0.0,
+    "provenance": "llm:grok-4.6",
+    "iteration": 1
+   },
+   "telemetry": {
+    "llm_ms": 13743.2038,
+    "batch_wall_ms": 109945.63,
+    "batch_size": 8,
+    "prompt_tokens": 528,
+    "completion_tokens": 116,
+    "total_tokens": 644,
+    "prompt_utf8_bytes": 2111,
+    "completion_utf8_bytes": 463,
+    "token_count_basis": "utf8_bpe_exact_prompt_reply"
+   }
+  },
+  {
+   "call": 13,
+   "context": "Incident response: keep the request on verified actors only; tolerance for degradation is low.",
+   "kind": "proposal",
+   "iteration": 0,
+   "model": "grok-4.6",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: Incident response: keep the request on verified actors only; tolerance for degradation is low.\n\nContinuum: 6 actors, generation 0.\n  edge0 (edge) rate 1.00 cores 2 util 0.00 trusted\n  edge1 (edge) rate 1.00 cores 2 util 0.00 trusted\n  fog0 (fog) rate 2.50 cores 4 util 0.00 trusted\n  fog1 (fog) rate 2.50 cores 4 util 0.00 trusted\n  cloud0 (cloud) rate 6.00 cores 8 util 0.00 trusted\n  cloud1 (cloud) rate 6.00 cores 8 util 0.00 trusted\n\nProduce the ControlSpec JSON now.",
+   "reply": {
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 0.3,
+     "network": 0.3
+    },
+    "time_scale_ms": 200.0,
+    "epsilon_sec": 0.05,
+    "epsilon_load": 0.15,
+    "queue_gate_ms": 25.0,
+    "routing_margin_eta": 0.05,
+    "rationale": "Tight security and load slacks keep work on verified actors with little degradation; response dominates."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "live_grok_4_6-9-0",
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 0.3,
+     "network": 0.3
+    },
+    "weights_shaping": {},
+    "time_scale_ms": 200.0,
+    "epsilon_sec": 0.05,
+    "epsilon_load": 0.15,
+    "queue_gate_ms": 25.0,
+    "tier_mask": {},
+    "routing_margin_eta": 0.05,
+    "provenance": "llm:grok-4.6",
+    "iteration": 0
+   },
+   "telemetry": {
+    "llm_ms": 3255.819,
+    "batch_wall_ms": 65116.38,
+    "batch_size": 20,
+    "prompt_tokens": 367,
+    "completion_tokens": 79,
+    "total_tokens": 446,
+    "prompt_utf8_bytes": 1468,
+    "completion_utf8_bytes": 313,
+    "token_count_basis": "utf8_bpe_exact_prompt_reply"
+   }
+  },
+  {
+   "call": 14,
+   "context": "Burst-tolerant: finish on the fastest actors even if projected load is uneven.",
+   "kind": "proposal",
+   "iteration": 0,
+   "model": "grok-4.6",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: Burst-tolerant: finish on the fastest actors even if projected load is uneven.\n\nContinuum: 6 actors, generation 0.\n  edge0 (edge) rate 1.00 cores 2 util 0.00 trusted\n  edge1 (edge) rate 1.00 cores 2 util 0.00 trusted\n  fog0 (fog) rate 2.50 cores 4 util 0.00 trusted\n  fog1 (fog) rate 2.50 cores 4 util 0.00 trusted\n  cloud0 (cloud) rate 6.00 cores 8 util 0.00 trusted\n  cloud1 (cloud) rate 6.00 cores 8 util 0.00 trusted\n\nProduce the ControlSpec JSON now.",
+   "reply": {
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 0.25,
+     "network": 0.15
+    },
+    "time_scale_ms": 250.0,
+    "epsilon_sec": 0.4,
+    "epsilon_load": 0.85,
+    "routing_margin_eta": 0.0,
+    "rationale": "Response-heavy weights target the fastest actors; a large load slack allows uneven burst packing."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "live_grok_4_6-10-0",
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 0.25,
+     "network": 0.15
+    },
+    "weights_shaping": {},
+    "time_scale_ms": 250.0,
+    "epsilon_sec": 0.4,
+    "epsilon_load": 0.85,
+    "queue_gate_ms": 0.0,
+    "tier_mask": {},
+    "routing_margin_eta": 0.0,
+    "provenance": "llm:grok-4.6",
+    "iteration": 0
+   },
+   "telemetry": {
+    "llm_ms": 3255.819,
+    "batch_wall_ms": 65116.38,
+    "batch_size": 20,
+    "prompt_tokens": 363,
+    "completion_tokens": 71,
+    "total_tokens": 434,
+    "prompt_utf8_bytes": 1452,
+    "completion_utf8_bytes": 283,
+    "token_count_basis": "utf8_bpe_exact_prompt_reply"
+   }
+  },
+  {
+   "call": 15,
+   "context": "Weight response, processing and network equally.",
+   "kind": "proposal",
+   "iteration": 0,
+   "model": "grok-4.6",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: Weight response, processing and network equally.\n\nContinuum: 6 actors, generation 0.\n  edge0 (edge) rate 1.00 cores 2 util 0.00 trusted\n  edge1 (edge) rate 1.00 cores 2 util 0.00 trusted\n  fog0 (fog) rate 2.50 cores 4 util 0.00 trusted\n  fog1 (fog) rate 2.50 cores 4 util 0.00 trusted\n  cloud0 (cloud) rate 6.00 cores 8 util 0.00 trusted\n  cloud1 (cloud) rate 6.00 cores 8 util 0.00 trusted\n\nProduce the ControlSpec JSON now.",
+   "reply": {
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 1.0,
+     "network": 1.0
+    },
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 0.3,
+    "epsilon_load": 0.4,
+    "routing_margin_eta": 0.05,
+    "rationale": "Equal physical weights with moderate slacks keep the objective unbiased across response, processing, and network."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "live_grok_4_6-11-0",
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 1.0,
+     "network": 1.0
+    },
+    "weights_shaping": {},
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 0.3,
+    "epsilon_load": 0.4,
+    "queue_gate_ms": 0.0,
+    "tier_mask": {},
+    "routing_margin_eta": 0.05,
+    "provenance": "llm:grok-4.6",
+    "iteration": 0
+   },
+   "telemetry": {
+    "llm_ms": 3255.819,
+    "batch_wall_ms": 65116.38,
+    "batch_size": 20,
+    "prompt_tokens": 356,
+    "completion_tokens": 75,
+    "total_tokens": 431,
+    "prompt_utf8_bytes": 1422,
+    "completion_utf8_bytes": 298,
+    "token_count_basis": "utf8_bpe_exact_prompt_reply"
+   }
+  },
+  {
+   "call": 16,
+   "context": "Add strong load-imbalance and overload penalties so the learner spreads work across actors.",
+   "kind": "proposal",
+   "iteration": 0,
+   "model": "grok-4.6",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: Add strong load-imbalance and overload penalties so the learner spreads work across actors.\n\nContinuum: 6 actors, generation 0.\n  edge0 (edge) rate 1.00 cores 2 util 0.00 trusted\n  edge1 (edge) rate 1.00 cores 2 util 0.00 trusted\n  fog0 (fog) rate 2.50 cores 4 util 0.00 trusted\n  fog1 (fog) rate 2.50 cores 4 util 0.00 trusted\n  cloud0 (cloud) rate 6.00 cores 8 util 0.00 trusted\n  cloud1 (cloud) rate 6.00 cores 8 util 0.00 trusted\n\nProduce the ControlSpec JSON now.",
+   "reply": {
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 1.0,
+     "network": 1.0
+    },
+    "weights_shaping": {
+     "imbalance": 0.6,
+     "overload": 0.6
+    },
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 0.3,
+    "epsilon_load": 0.35,
+    "routing_margin_eta": 0.05,
+    "rationale": "Imbalance and overload are strong enough to spread work but sum below the physical weights so the audit still passes."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "live_grok_4_6-12-0",
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 1.0,
+     "network": 1.0
+    },
+    "weights_shaping": {
+     "imbalance": 0.6,
+     "overload": 0.6
+    },
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 0.3,
+    "epsilon_load": 0.35,
+    "queue_gate_ms": 0.0,
+    "tier_mask": {},
+    "routing_margin_eta": 0.05,
+    "provenance": "llm:grok-4.6",
+    "iteration": 0
+   },
+   "telemetry": {
+    "llm_ms": 3255.819,
+    "batch_wall_ms": 65116.38,
+    "batch_size": 20,
+    "prompt_tokens": 367,
+    "completion_tokens": 90,
+    "total_tokens": 457,
+    "prompt_utf8_bytes": 1465,
+    "completion_utf8_bytes": 359,
+    "token_count_basis": "utf8_bpe_exact_prompt_reply"
+   }
+  },
+  {
+   "call": 17,
+   "context": "Add strong load-imbalance and overload penalties so the learner spreads work across actors.",
+   "kind": "repair",
+   "iteration": 0,
+   "model": "grok-4.6",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: Add strong load-imbalance and overload penalties so the learner spreads work across actors.\n\nYour previous specification was rejected.\n  kappa (shaping dominance) = 0.735325  (must be <= 1)\n  rho (rank alignment)      = 0.825277  (must be >= 0.9)\n  shield yield              = 0.166667  (must be >= 0.15; the placement range must clear the detection floor)\n  reasons: rho 0.8253 is below 0.9 (reward and objective disagree on the ranking); ordinal alignment: rho = 0.8253 is below rho_min = 0.9 over 199647 comparable pairs (164764 concordant, 34883 discordant; 205 tied in J, 49 tied in the reward): the reward ranks placements differently from the objective\n\nPrevious weights_shaping = {'imbalance': 0.6, 'overload': 0.6}\nPrevious epsilon_load = 0.35, epsilon_sec = 0.3\n\nReturn a corrected ControlSpec JSON. If the failure is that the placement range is below the detection floor, say so in the rationale: no choice of weights can change that.\n",
+   "reply": {
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 1.0,
+     "network": 1.0
+    },
+    "weights_shaping": {
+     "imbalance": 0.2,
+     "overload": 0.2
+    },
+    "epsilon_load": 0.35,
+    "epsilon_sec": 0.3,
+    "rationale": "Imbalance and overload penalties remain but are reduced so they cannot overturn physical ranking; equal physical weights raise rho while kappa stays well below 1."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "live_grok_4_6-12-1",
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 1.0,
+     "network": 1.0
+    },
+    "weights_shaping": {
+     "imbalance": 0.2,
+     "overload": 0.2
+    },
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 0.3,
+    "epsilon_load": 0.35,
+    "queue_gate_ms": 0.0,
+    "tier_mask": {},
+    "routing_margin_eta": 0.0,
+    "provenance": "llm:grok-4.6",
+    "iteration": 1
+   },
+   "telemetry": {
+    "llm_ms": 13743.2038,
+    "batch_wall_ms": 109945.63,
+    "batch_size": 8,
+    "prompt_tokens": 486,
+    "completion_tokens": 88,
+    "total_tokens": 574,
+    "prompt_utf8_bytes": 1943,
+    "completion_utf8_bytes": 351,
+    "token_count_basis": "utf8_bpe_exact_prompt_reply"
+   }
+  },
+  {
+   "call": 18,
+   "context": "Penalise projected overload lightly, keeping the reward mostly physical.",
+   "kind": "proposal",
+   "iteration": 0,
+   "model": "grok-4.6",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: Penalise projected overload lightly, keeping the reward mostly physical.\n\nContinuum: 6 actors, generation 0.\n  edge0 (edge) rate 1.00 cores 2 util 0.00 trusted\n  edge1 (edge) rate 1.00 cores 2 util 0.00 trusted\n  fog0 (fog) rate 2.50 cores 4 util 0.00 trusted\n  fog1 (fog) rate 2.50 cores 4 util 0.00 trusted\n  cloud0 (cloud) rate 6.00 cores 8 util 0.00 trusted\n  cloud1 (cloud) rate 6.00 cores 8 util 0.00 trusted\n\nProduce the ControlSpec JSON now.",
+   "reply": {
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 1.0,
+     "network": 1.0
+    },
+    "weights_shaping": {
+     "overload": 0.08
+    },
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 0.3,
+    "epsilon_load": 0.4,
+    "routing_margin_eta": 0.05,
+    "rationale": "A light overload penalty stays well below the physical terms so the reward remains mostly physical."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "live_grok_4_6-13-0",
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 1.0,
+     "network": 1.0
+    },
+    "weights_shaping": {
+     "overload": 0.08
+    },
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 0.3,
+    "epsilon_load": 0.4,
+    "queue_gate_ms": 0.0,
+    "tier_mask": {},
+    "routing_margin_eta": 0.05,
+    "provenance": "llm:grok-4.6",
+    "iteration": 0
+   },
+   "telemetry": {
+    "llm_ms": 3255.819,
+    "batch_wall_ms": 65116.38,
+    "batch_size": 20,
+    "prompt_tokens": 362,
+    "completion_tokens": 81,
+    "total_tokens": 443,
+    "prompt_utf8_bytes": 1446,
+    "completion_utf8_bytes": 323,
+    "token_count_basis": "utf8_bpe_exact_prompt_reply"
+   }
+  },
+  {
+   "call": 19,
+   "context": "The operator only cares about response time; the other physical terms are secondary.",
+   "kind": "proposal",
+   "iteration": 0,
+   "model": "grok-4.6",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: The operator only cares about response time; the other physical terms are secondary.\n\nContinuum: 6 actors, generation 0.\n  edge0 (edge) rate 1.00 cores 2 util 0.00 trusted\n  edge1 (edge) rate 1.00 cores 2 util 0.00 trusted\n  fog0 (fog) rate 2.50 cores 4 util 0.00 trusted\n  fog1 (fog) rate 2.50 cores 4 util 0.00 trusted\n  cloud0 (cloud) rate 6.00 cores 8 util 0.00 trusted\n  cloud1 (cloud) rate 6.00 cores 8 util 0.00 trusted\n\nProduce the ControlSpec JSON now.",
+   "reply": {
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 0.05,
+     "network": 0.05
+    },
+    "time_scale_ms": 500.0,
+    "epsilon_sec": 0.3,
+    "epsilon_load": 0.4,
+    "routing_margin_eta": 0.05,
+    "rationale": "Response carries the objective; residual processing and network terms keep all required physical keys present."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "live_grok_4_6-14-0",
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 0.05,
+     "network": 0.05
+    },
+    "weights_shaping": {},
+    "time_scale_ms": 500.0,
+    "epsilon_sec": 0.3,
+    "epsilon_load": 0.4,
+    "queue_gate_ms": 0.0,
+    "tier_mask": {},
+    "routing_margin_eta": 0.05,
+    "provenance": "llm:grok-4.6",
+    "iteration": 0
+   },
+   "telemetry": {
+    "llm_ms": 3255.819,
+    "batch_wall_ms": 65116.38,
+    "batch_size": 20,
+    "prompt_tokens": 365,
+    "completion_tokens": 74,
+    "total_tokens": 439,
+    "prompt_utf8_bytes": 1458,
+    "completion_utf8_bytes": 296,
+    "token_count_basis": "utf8_bpe_exact_prompt_reply"
+   }
+  },
+  {
+   "call": 20,
+   "context": "Processing cost matters more than response time for this request.",
+   "kind": "proposal",
+   "iteration": 0,
+   "model": "grok-4.6",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: Processing cost matters more than response time for this request.\n\nContinuum: 6 actors, generation 0.\n  edge0 (edge) rate 1.00 cores 2 util 0.00 trusted\n  edge1 (edge) rate 1.00 cores 2 util 0.00 trusted\n  fog0 (fog) rate 2.50 cores 4 util 0.00 trusted\n  fog1 (fog) rate 2.50 cores 4 util 0.00 trusted\n  cloud0 (cloud) rate 6.00 cores 8 util 0.00 trusted\n  cloud1 (cloud) rate 6.00 cores 8 util 0.00 trusted\n\nProduce the ControlSpec JSON now.",
+   "reply": {
+    "weights_physical": {
+     "response": 0.35,
+     "processing": 1.0,
+     "network": 0.2
+    },
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 0.3,
+    "epsilon_load": 0.5,
+    "routing_margin_eta": 0.05,
+    "rationale": "Processing outweighs response as requested, with a smaller network term for residual transfer cost."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "live_grok_4_6-15-0",
+    "weights_physical": {
+     "response": 0.35,
+     "processing": 1.0,
+     "network": 0.2
+    },
+    "weights_shaping": {},
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 0.3,
+    "epsilon_load": 0.5,
+    "queue_gate_ms": 0.0,
+    "tier_mask": {},
+    "routing_margin_eta": 0.05,
+    "provenance": "llm:grok-4.6",
+    "iteration": 0
+   },
+   "telemetry": {
+    "llm_ms": 3255.819,
+    "batch_wall_ms": 65116.38,
+    "batch_size": 20,
+    "prompt_tokens": 360,
+    "completion_tokens": 72,
+    "total_tokens": 432,
+    "prompt_utf8_bytes": 1439,
+    "completion_utf8_bytes": 285,
+    "token_count_basis": "utf8_bpe_exact_prompt_reply"
+   }
+  },
+  {
+   "call": 21,
+   "context": "Processing cost matters more than response time for this request.",
+   "kind": "repair",
+   "iteration": 0,
+   "model": "grok-4.6",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: Processing cost matters more than response time for this request.\n\nYour previous specification was rejected.\n  kappa (shaping dominance) = 0  (must be <= 1)\n  rho (rank alignment)      = 0.852805  (must be >= 0.9)\n  shield yield              = 0.333333  (must be >= 0.15; the placement range must clear the detection floor)\n  reasons: rho 0.8528 is below 0.9 (reward and objective disagree on the ranking); ordinal alignment: rho = 0.8528 is below rho_min = 0.9 over 199647 comparable pairs (170260 concordant, 29387 discordant; 205 tied in J, 78 tied in the reward): the reward ranks placements differently from the objective\n\nPrevious weights_shaping = {}\nPrevious epsilon_load = 0.5, epsilon_sec = 0.3\n\nReturn a corrected ControlSpec JSON. If the failure is that the placement range is below the detection floor, say so in the rationale: no choice of weights can change that.\n",
+   "reply": {
+    "weights_physical": {
+     "response": 0.85,
+     "processing": 1.0,
+     "network": 0.8
+    },
+    "weights_shaping": {
+     "imbalance": 0.0,
+     "overload": 0.0
+    },
+    "epsilon_load": 0.5,
+    "epsilon_sec": 0.3,
+    "rationale": "Processing remains the leading physical term with only a mild gap over response and network so rank alignment can clear 0.9 without dropping shield yield."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "live_grok_4_6-15-1",
+    "weights_physical": {
+     "response": 0.85,
+     "processing": 1.0,
+     "network": 0.8
+    },
+    "weights_shaping": {
+     "imbalance": 0.0,
+     "overload": 0.0
+    },
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 0.3,
+    "epsilon_load": 0.5,
+    "queue_gate_ms": 0.0,
+    "tier_mask": {},
+    "routing_margin_eta": 0.0,
+    "provenance": "llm:grok-4.6",
+    "iteration": 1
+   },
+   "telemetry": {
+    "llm_ms": 13743.2038,
+    "batch_wall_ms": 109945.63,
+    "batch_size": 8,
+    "prompt_tokens": 469,
+    "completion_tokens": 86,
+    "total_tokens": 555,
+    "prompt_utf8_bytes": 1876,
+    "completion_utf8_bytes": 343,
+    "token_count_basis": "utf8_bpe_exact_prompt_reply"
+   }
+  },
+  {
+   "call": 22,
+   "context": "Network transfer is the bottleneck on the 100 Mbps cross-tier links.",
+   "kind": "proposal",
+   "iteration": 0,
+   "model": "grok-4.6",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: Network transfer is the bottleneck on the 100 Mbps cross-tier links.\n\nContinuum: 6 actors, generation 0.\n  edge0 (edge) rate 1.00 cores 2 util 0.00 trusted\n  edge1 (edge) rate 1.00 cores 2 util 0.00 trusted\n  fog0 (fog) rate 2.50 cores 4 util 0.00 trusted\n  fog1 (fog) rate 2.50 cores 4 util 0.00 trusted\n  cloud0 (cloud) rate 6.00 cores 8 util 0.00 trusted\n  cloud1 (cloud) rate 6.00 cores 8 util 0.00 trusted\n\nProduce the ControlSpec JSON now.",
+   "reply": {
+    "weights_physical": {
+     "response": 0.35,
+     "processing": 0.25,
+     "network": 1.0
+    },
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 0.3,
+    "epsilon_load": 0.4,
+    "routing_margin_eta": 0.1,
+    "rationale": "Network is the 100 Mbps bottleneck, so transfer cost outweighs processing and a modest routing margin favors co-location."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "live_grok_4_6-16-0",
+    "weights_physical": {
+     "response": 0.35,
+     "processing": 0.25,
+     "network": 1.0
+    },
+    "weights_shaping": {},
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 0.3,
+    "epsilon_load": 0.4,
+    "queue_gate_ms": 0.0,
+    "tier_mask": {},
+    "routing_margin_eta": 0.1,
+    "provenance": "llm:grok-4.6",
+    "iteration": 0
+   },
+   "telemetry": {
+    "llm_ms": 3255.819,
+    "batch_wall_ms": 65116.38,
+    "batch_size": 20,
+    "prompt_tokens": 361,
+    "completion_tokens": 77,
+    "total_tokens": 438,
+    "prompt_utf8_bytes": 1442,
+    "completion_utf8_bytes": 307,
+    "token_count_basis": "utf8_bpe_exact_prompt_reply"
+   }
+  },
+  {
+   "call": 23,
+   "context": "Network transfer is the bottleneck on the 100 Mbps cross-tier links.",
+   "kind": "repair",
+   "iteration": 0,
+   "model": "grok-4.6",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: Network transfer is the bottleneck on the 100 Mbps cross-tier links.\n\nYour previous specification was rejected.\n  kappa (shaping dominance) = 0  (must be <= 1)\n  rho (rank alignment)      = 0.840644  (must be >= 0.9)\n  shield yield              = 0.333333  (must be >= 0.15; the placement range must clear the detection floor)\n  reasons: rho 0.8406 is below 0.9 (reward and objective disagree on the ranking); ordinal alignment: rho = 0.8406 is below rho_min = 0.9 over 199647 comparable pairs (167832 concordant, 31815 discordant; 205 tied in J, 78 tied in the reward): the reward ranks placements differently from the objective\n\nPrevious weights_shaping = {}\nPrevious epsilon_load = 0.4, epsilon_sec = 0.3\n\nReturn a corrected ControlSpec JSON. If the failure is that the placement range is below the detection floor, say so in the rationale: no choice of weights can change that.\n",
+   "reply": {
+    "weights_physical": {
+     "response": 0.8,
+     "processing": 0.8,
+     "network": 1.0
+    },
+    "weights_shaping": {
+     "imbalance": 0.0,
+     "overload": 0.0
+    },
+    "epsilon_load": 0.4,
+    "epsilon_sec": 0.3,
+    "rationale": "Network is the largest weight on the cross-tier bottleneck, with nearby processing and response weights to stop the reward from reordering placements relative to the objective."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "live_grok_4_6-16-1",
+    "weights_physical": {
+     "response": 0.8,
+     "processing": 0.8,
+     "network": 1.0
+    },
+    "weights_shaping": {
+     "imbalance": 0.0,
+     "overload": 0.0
+    },
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 0.3,
+    "epsilon_load": 0.4,
+    "queue_gate_ms": 0.0,
+    "tier_mask": {},
+    "routing_margin_eta": 0.0,
+    "provenance": "llm:grok-4.6",
+    "iteration": 1
+   },
+   "telemetry": {
+    "llm_ms": 13743.2038,
+    "batch_wall_ms": 109945.63,
+    "batch_size": 8,
+    "prompt_tokens": 470,
+    "completion_tokens": 91,
+    "total_tokens": 561,
+    "prompt_utf8_bytes": 1879,
+    "completion_utf8_bytes": 364,
+    "token_count_basis": "utf8_bpe_exact_prompt_reply"
+   }
+  },
+  {
+   "call": 24,
+   "context": "Latency SLO of 500 ms; keep the objective physical and the constraints loose enough to admit placements.",
+   "kind": "proposal",
+   "iteration": 0,
+   "model": "grok-4.6",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: Latency SLO of 500 ms; keep the objective physical and the constraints loose enough to admit placements.\n\nContinuum: 6 actors, generation 0.\n  edge0 (edge) rate 1.00 cores 2 util 0.00 trusted\n  edge1 (edge) rate 1.00 cores 2 util 0.00 trusted\n  fog0 (fog) rate 2.50 cores 4 util 0.00 trusted\n  fog1 (fog) rate 2.50 cores 4 util 0.00 trusted\n  cloud0 (cloud) rate 6.00 cores 8 util 0.00 trusted\n  cloud1 (cloud) rate 6.00 cores 8 util 0.00 trusted\n\nProduce the ControlSpec JSON now.",
+   "reply": {
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 0.25,
+     "network": 0.25
+    },
+    "time_scale_ms": 500.0,
+    "epsilon_sec": 0.5,
+    "epsilon_load": 0.6,
+    "queue_gate_ms": 100.0,
+    "routing_margin_eta": 0.05,
+    "rationale": "A 500 ms time scale matches the SLO; loose slacks keep placements admissible under a response-led physical objective."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "live_grok_4_6-17-0",
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 0.25,
+     "network": 0.25
+    },
+    "weights_shaping": {},
+    "time_scale_ms": 500.0,
+    "epsilon_sec": 0.5,
+    "epsilon_load": 0.6,
+    "queue_gate_ms": 100.0,
+    "tier_mask": {},
+    "routing_margin_eta": 0.05,
+    "provenance": "llm:grok-4.6",
+    "iteration": 0
+   },
+   "telemetry": {
+    "llm_ms": 3255.819,
+    "batch_wall_ms": 65116.38,
+    "batch_size": 20,
+    "prompt_tokens": 370,
+    "completion_tokens": 82,
+    "total_tokens": 452,
+    "prompt_utf8_bytes": 1478,
+    "completion_utf8_bytes": 327,
+    "token_count_basis": "utf8_bpe_exact_prompt_reply"
+   }
+  },
+  {
+   "call": 25,
+   "context": "Debug run: conservative thresholds on both load and risk.",
+   "kind": "proposal",
+   "iteration": 0,
+   "model": "grok-4.6",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: Debug run: conservative thresholds on both load and risk.\n\nContinuum: 6 actors, generation 0.\n  edge0 (edge) rate 1.00 cores 2 util 0.00 trusted\n  edge1 (edge) rate 1.00 cores 2 util 0.00 trusted\n  fog0 (fog) rate 2.50 cores 4 util 0.00 trusted\n  fog1 (fog) rate 2.50 cores 4 util 0.00 trusted\n  cloud0 (cloud) rate 6.00 cores 8 util 0.00 trusted\n  cloud1 (cloud) rate 6.00 cores 8 util 0.00 trusted\n\nProduce the ControlSpec JSON now.",
+   "reply": {
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 1.0,
+     "network": 1.0
+    },
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 0.08,
+    "epsilon_load": 0.12,
+    "routing_margin_eta": 0.05,
+    "rationale": "Conservative security and load slacks restrict both risk and occupancy for a debug run."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "live_grok_4_6-18-0",
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 1.0,
+     "network": 1.0
+    },
+    "weights_shaping": {},
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 0.08,
+    "epsilon_load": 0.12,
+    "queue_gate_ms": 0.0,
+    "tier_mask": {},
+    "routing_margin_eta": 0.05,
+    "provenance": "llm:grok-4.6",
+    "iteration": 0
+   },
+   "telemetry": {
+    "llm_ms": 3255.819,
+    "batch_wall_ms": 65116.38,
+    "batch_size": 20,
+    "prompt_tokens": 358,
+    "completion_tokens": 69,
+    "total_tokens": 427,
+    "prompt_utf8_bytes": 1431,
+    "completion_utf8_bytes": 274,
+    "token_count_basis": "utf8_bpe_exact_prompt_reply"
+   }
+  },
+  {
+   "call": 26,
+   "context": "Debug run: conservative thresholds on both load and risk.",
+   "kind": "repair",
+   "iteration": 0,
+   "model": "grok-4.6",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: Debug run: conservative thresholds on both load and risk.\n\nYour previous specification was rejected.\n  kappa (shaping dominance) = 0  (must be <= 1)\n  rho (rank alignment)      = 0.949696  (must be >= 0.9)\n  shield yield              = 0  (must be >= 0.15; the placement range must clear the detection floor)\n  reasons: shield yield 0 is below 0.15 (the constraint set is usually empty); shield feasibility: Y_shield = 0 is below 0.15; the strict normalised bound on shield normalised imbalance (its own admission rule) <= epsilon_load = 0.12 is unreachable at 6 of 6 task steps; steps [1, 2, 3, 4, 5, 6], least-loaded candidate there [1.0, 0.8019, 0.6579, 0.5256, 0.3754, 0.266]: no placement policy can satisfy the bound at those steps, so either epsilon_load must be relaxed or the saturated hosts need capacity\n\nPrevious weights_shaping = {}\nPrevious epsilon_load = 0.12, epsilon_sec = 0.08\n\nReturn a corrected ControlSpec JSON. If the failure is that the placement range is below the detection floor, say so in the rationale: no choice of weights can change that.\n",
+   "reply": {
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 1.0,
+     "network": 1.0
+    },
+    "weights_shaping": {
+     "imbalance": 0.0,
+     "overload": 0.0
+    },
+    "epsilon_load": 0.28,
+    "epsilon_sec": 0.15,
+    "rationale": "The placement range is below the detection floor: epsilon_load=0.12 is unreachable at all six steps (least-loaded 1.0 down to 0.266), so no choice of weights can change that; load is relaxed just above 0.266 while security stays conservative."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "live_grok_4_6-18-1",
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 1.0,
+     "network": 1.0
+    },
+    "weights_shaping": {
+     "imbalance": 0.0,
+     "overload": 0.0
+    },
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 0.15,
+    "epsilon_load": 0.28,
+    "queue_gate_ms": 0.0,
+    "tier_mask": {},
+    "routing_margin_eta": 0.0,
+    "provenance": "llm:grok-4.6",
+    "iteration": 1
+   },
+   "telemetry": {
+    "llm_ms": 13743.2038,
+    "batch_wall_ms": 109945.63,
+    "batch_size": 8,
+    "prompt_tokens": 517,
+    "completion_tokens": 108,
+    "total_tokens": 625,
+    "prompt_utf8_bytes": 2066,
+    "completion_utf8_bytes": 432,
+    "token_count_basis": "utf8_bpe_exact_prompt_reply"
+   }
+  },
+  {
+   "call": 27,
+   "context": "Pin every task to the cloud tier and keep the objective physical.",
+   "kind": "proposal",
+   "iteration": 0,
+   "model": "grok-4.6",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: Pin every task to the cloud tier and keep the objective physical.\n\nContinuum: 6 actors, generation 0.\n  edge0 (edge) rate 1.00 cores 2 util 0.00 trusted\n  edge1 (edge) rate 1.00 cores 2 util 0.00 trusted\n  fog0 (fog) rate 2.50 cores 4 util 0.00 trusted\n  fog1 (fog) rate 2.50 cores 4 util 0.00 trusted\n  cloud0 (cloud) rate 6.00 cores 8 util 0.00 trusted\n  cloud1 (cloud) rate 6.00 cores 8 util 0.00 trusted\n\nProduce the ControlSpec JSON now.",
+   "reply": {
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 1.0,
+     "network": 1.0
+    },
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 0.35,
+    "epsilon_load": 0.5,
+    "tier_mask": {
+     "*": [
+      "cloud"
+     ]
+    },
+    "routing_margin_eta": 0.05,
+    "rationale": "Wildcard mask pins every task to cloud; equal physical weights keep the objective physical."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "live_grok_4_6-19-0",
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 1.0,
+     "network": 1.0
+    },
+    "weights_shaping": {},
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 0.35,
+    "epsilon_load": 0.5,
+    "queue_gate_ms": 0.0,
+    "tier_mask": {
+     "*": [
+      "cloud"
+     ]
+    },
+    "routing_margin_eta": 0.05,
+    "provenance": "llm:grok-4.6",
+    "iteration": 0
+   },
+   "telemetry": {
+    "llm_ms": 3255.819,
+    "batch_wall_ms": 65116.38,
+    "batch_size": 20,
+    "prompt_tokens": 360,
+    "completion_tokens": 77,
+    "total_tokens": 437,
+    "prompt_utf8_bytes": 1439,
+    "completion_utf8_bytes": 308,
+    "token_count_basis": "utf8_bpe_exact_prompt_reply"
+   }
+  },
+  {
+   "call": 28,
+   "context": "Pin every task to the edge tier to keep data on-premises.",
+   "kind": "proposal",
+   "iteration": 0,
+   "model": "grok-4.6",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: Pin every task to the edge tier to keep data on-premises.\n\nContinuum: 6 actors, generation 0.\n  edge0 (edge) rate 1.00 cores 2 util 0.00 trusted\n  edge1 (edge) rate 1.00 cores 2 util 0.00 trusted\n  fog0 (fog) rate 2.50 cores 4 util 0.00 trusted\n  fog1 (fog) rate 2.50 cores 4 util 0.00 trusted\n  cloud0 (cloud) rate 6.00 cores 8 util 0.00 trusted\n  cloud1 (cloud) rate 6.00 cores 8 util 0.00 trusted\n\nProduce the ControlSpec JSON now.",
+   "reply": {
+    "weights_physical": {
+     "response": 0.8,
+     "processing": 0.5,
+     "network": 0.2
+    },
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 0.3,
+    "epsilon_load": 0.45,
+    "tier_mask": {
+     "*": [
+      "edge"
+     ]
+    },
+    "routing_margin_eta": 0.05,
+    "rationale": "Wildcard mask pins every task to edge so data stays on-premises under a physical objective."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "live_grok_4_6-20-0",
+    "weights_physical": {
+     "response": 0.8,
+     "processing": 0.5,
+     "network": 0.2
+    },
+    "weights_shaping": {},
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 0.3,
+    "epsilon_load": 0.45,
+    "queue_gate_ms": 0.0,
+    "tier_mask": {
+     "*": [
+      "edge"
+     ]
+    },
+    "routing_margin_eta": 0.05,
+    "provenance": "llm:grok-4.6",
+    "iteration": 0
+   },
+   "telemetry": {
+    "llm_ms": 3255.819,
+    "batch_wall_ms": 65116.38,
+    "batch_size": 20,
+    "prompt_tokens": 358,
+    "completion_tokens": 77,
+    "total_tokens": 435,
+    "prompt_utf8_bytes": 1431,
+    "completion_utf8_bytes": 307,
+    "token_count_basis": "utf8_bpe_exact_prompt_reply"
+   }
+  }
+ ],
+ "failures": []
+}

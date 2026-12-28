@@ -1,0 +1,16 @@
+[run]
+# Vendored/unreachable-in-unit-tests code is omitted from the coverage gate.
+# These are not our logic (vendored ML) or cannot run headlessly (integration,
+# OS-level, demo harness).
+omit =
+    containers/taskExecutor/sources/utils/taskExecutor/tasks/yolov7/*
+    containers/*/sources/utils/master/tests/*
+    containers/SIEM/agent/sources/*
+    # Legacy test scripts shipped inside source trees (testMysqlDB.py,
+    # testProfilers.py): standalone DB/network probes, not production code.
+    containers/*/sources/**/test*.py
+    demo/*
+    scripts/*
+    wip/*
+    baseline/*
+    tests/*

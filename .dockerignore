@@ -1,0 +1,39 @@
+# Build context is the repo root (module compose files use context: ../..).
+# Only containers/*/sources and shared/sources are COPY'd by the module
+# Dockerfiles; everything else just bloats the context.
+.git
+.venv
+.pytest_cache
+.ruff_cache
+output
+demo
+wip
+baseline
+tests
+scripts
+docs
+images
+hosts
+*.md
+*.sh
+**/__pycache__
+**/*.pyc
+**/.DS_Store
+
+# Secrets never belong in an image layer. Docker reads only this root file for
+# the module builds (their context is the repo root), so the per-module
+# containers/*/sources/.dockerignore files are dead: the master sources tree
+# carries an untracked .env and generated server.key/server.crt, and
+# `COPY containers/master/sources/ /workplace` would otherwise bake them into
+# the image --- and `docker push` would publish them.
+.env
+.env.*
+**/.env
+**/.env.*
+**/*.env
+*.key
+**/*.key
+*.crt
+**/*.crt
+*.pem
+**/*.pem

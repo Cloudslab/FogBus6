@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use FogBus6 in your research, please cite this software using the metadata below."
+title: "FogBus6: An Orchestration Framework for DAG Task Placement with Admission Control and Security Shielding in the Edge-Fog-Cloud Continuum"
+type: software
+version: "1.0.0"
+date-released: "2026-12-30"
+license: Apache-2.0
+repository-code: "https://github.com/Cloudslab/FogBus6"
+authors:
+  - family-names: "Deng"
+    given-names: "Qifan"
+    affiliation: "Quantum Cloud Computing and Distributed Systems (qCLOUDS) Lab, School of Computing and Information Systems, The University of Melbourne"
+  - family-names: "Wang"
+    given-names: "Zhiyu"
+    affiliation: "Quantum Cloud Computing and Distributed Systems (qCLOUDS) Lab, School of Computing and Information Systems, The University of Melbourne"
+  - family-names: "Buyya"
+    given-names: "Rajkumar"
+    affiliation: "Quantum Cloud Computing and Distributed Systems (qCLOUDS) Lab, School of Computing and Information Systems, The University of Melbourne"
+keywords:
+  - edge-fog-cloud continuum
+  - DAG task scheduling
+  - admission control
+  - digital twin
+  - reinforcement learning
+  - container security

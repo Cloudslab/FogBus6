@@ -1,0 +1,4177 @@
+{
+  "experiment": "continuum_24actor_profile",
+  "captured_utc": "2026-12-24T20:12:09+00:00",
+  "name": "3site-24actor-continuum",
+  "provenance": "live",
+  "tier_speeds": {
+    "cloud": 0.8002,
+    "fog": 1.2094,
+    "edge": 0.393
+  },
+  "comm_ms": {
+    "same_host": 0.0,
+    "same_tier": 0.606,
+    "edge_fog": 0.71,
+    "cloud": 6.046
+  },
+  "profile": {
+    "name": "3site-24actor-continuum",
+    "provenance": "live",
+    "hosts": [
+      {
+        "host": "cloud1",
+        "host_id": "cloud1",
+        "ip": "198.51.100.11",
+        "tier": "cloud",
+        "mu": 0.7895,
+        "service_rate": 0.7895,
+        "quota": 4.0,
+        "cores_assumed": 4,
+        "capacity_ms": 4000.0,
+        "bodies_calibrated": 48
+      },
+      {
+        "host": "cloud2",
+        "host_id": "cloud2",
+        "ip": "198.51.100.10",
+        "tier": "cloud",
+        "mu": 0.8445,
+        "service_rate": 0.8445,
+        "quota": 4.0,
+        "cores_assumed": 4,
+        "capacity_ms": 4000.0,
+        "bodies_calibrated": 48
+      },
+      {
+        "host": "cloud3",
+        "host_id": "cloud3",
+        "ip": "198.51.100.14",
+        "tier": "cloud",
+        "mu": 0.7462,
+        "service_rate": 0.7462,
+        "quota": 4.0,
+        "cores_assumed": 4,
+        "capacity_ms": 4000.0,
+        "bodies_calibrated": 48
+      },
+      {
+        "host": "cloud4",
+        "host_id": "cloud4",
+        "ip": "198.51.100.19",
+        "tier": "cloud",
+        "mu": 0.7553,
+        "service_rate": 0.7553,
+        "quota": 4.0,
+        "cores_assumed": 4,
+        "capacity_ms": 4000.0,
+        "bodies_calibrated": 48
+      },
+      {
+        "host": "cloud5",
+        "host_id": "cloud5",
+        "ip": "198.51.100.11",
+        "tier": "cloud",
+        "mu": 0.9286,
+        "service_rate": 0.9286,
+        "quota": 4.0,
+        "cores_assumed": 4,
+        "capacity_ms": 4000.0,
+        "bodies_calibrated": 48
+      },
+      {
+        "host": "cloud6",
+        "host_id": "cloud6",
+        "ip": "198.51.100.10",
+        "tier": "cloud",
+        "mu": 0.7332,
+        "service_rate": 0.7332,
+        "quota": 4.0,
+        "cores_assumed": 4,
+        "capacity_ms": 4000.0,
+        "bodies_calibrated": 48
+      },
+      {
+        "host": "cloud7",
+        "host_id": "cloud7",
+        "ip": "198.51.100.14",
+        "tier": "cloud",
+        "mu": 0.7876,
+        "service_rate": 0.7876,
+        "quota": 4.0,
+        "cores_assumed": 4,
+        "capacity_ms": 4000.0,
+        "bodies_calibrated": 48
+      },
+      {
+        "host": "cloud8",
+        "host_id": "cloud8",
+        "ip": "198.51.100.19",
+        "tier": "cloud",
+        "mu": 0.8164,
+        "service_rate": 0.8164,
+        "quota": 4.0,
+        "cores_assumed": 4,
+        "capacity_ms": 4000.0,
+        "bodies_calibrated": 48
+      },
+      {
+        "host": "fog1",
+        "host_id": "fog1",
+        "ip": "198.51.100.15",
+        "tier": "fog",
+        "mu": 0.9847,
+        "service_rate": 0.9847,
+        "quota": 2.0,
+        "cores_assumed": 4,
+        "capacity_ms": 2000.0,
+        "bodies_calibrated": 48
+      },
+      {
+        "host": "fog2",
+        "host_id": "fog2",
+        "ip": "198.51.100.13",
+        "tier": "fog",
+        "mu": 1.0102,
+        "service_rate": 1.0102,
+        "quota": 2.0,
+        "cores_assumed": 4,
+        "capacity_ms": 2000.0,
+        "bodies_calibrated": 48
+      },
+      {
+        "host": "fog3",
+        "host_id": "fog3",
+        "ip": "198.51.100.18",
+        "tier": "fog",
+        "mu": 1.0057,
+        "service_rate": 1.0057,
+        "quota": 2.0,
+        "cores_assumed": 4,
+        "capacity_ms": 2000.0,
+        "bodies_calibrated": 48
+      },
+      {
+        "host": "fog4",
+        "host_id": "fog4",
+        "ip": "198.51.100.20",
+        "tier": "fog",
+        "mu": 0.9904,
+        "service_rate": 0.9904,
+        "quota": 2.0,
+        "cores_assumed": 4,
+        "capacity_ms": 2000.0,
+        "bodies_calibrated": 48
+      },
+      {
+        "host": "fog5",
+        "host_id": "fog5",
+        "ip": "198.51.100.12",
+        "tier": "fog",
+        "mu": 1.4198,
+        "service_rate": 1.4198,
+        "quota": 2.0,
+        "cores_assumed": 4,
+        "capacity_ms": 2000.0,
+        "bodies_calibrated": 48
+      },
+      {
+        "host": "fog6",
+        "host_id": "fog6",
+        "ip": "198.51.100.16",
+        "tier": "fog",
+        "mu": 1.4298,
+        "service_rate": 1.4298,
+        "quota": 2.0,
+        "cores_assumed": 4,
+        "capacity_ms": 2000.0,
+        "bodies_calibrated": 48
+      },
+      {
+        "host": "fog7",
+        "host_id": "fog7",
+        "ip": "198.51.100.12",
+        "tier": "fog",
+        "mu": 1.408,
+        "service_rate": 1.408,
+        "quota": 2.0,
+        "cores_assumed": 4,
+        "capacity_ms": 2000.0,
+        "bodies_calibrated": 48
+      },
+      {
+        "host": "fog8",
+        "host_id": "fog8",
+        "ip": "198.51.100.16",
+        "tier": "fog",
+        "mu": 1.4265,
+        "service_rate": 1.4265,
+        "quota": 2.0,
+        "cores_assumed": 4,
+        "capacity_ms": 2000.0,
+        "bodies_calibrated": 48
+      },
+      {
+        "host": "edge1",
+        "host_id": "edge1",
+        "ip": "203.0.113.11",
+        "tier": "edge",
+        "mu": 0.1692,
+        "service_rate": 0.1692,
+        "quota": 0.5,
+        "cores_assumed": 4,
+        "capacity_ms": 500.0,
+        "bodies_calibrated": 48
+      },
+      {
+        "host": "edge2",
+        "host_id": "edge2",
+        "ip": "203.0.113.15",
+        "tier": "edge",
+        "mu": 0.1675,
+        "service_rate": 0.1675,
+        "quota": 0.5,
+        "cores_assumed": 4,
+        "capacity_ms": 500.0,
+        "bodies_calibrated": 48
+      },
+      {
+        "host": "edge3",
+        "host_id": "edge3",
+        "ip": "203.0.113.12",
+        "tier": "edge",
+        "mu": 0.6045,
+        "service_rate": 0.6045,
+        "quota": 0.5,
+        "cores_assumed": 4,
+        "capacity_ms": 500.0,
+        "bodies_calibrated": 48
+      },
+      {
+        "host": "edge4",
+        "host_id": "edge4",
+        "ip": "203.0.113.23",
+        "tier": "edge",
+        "mu": 0.6259,
+        "service_rate": 0.6259,
+        "quota": 0.5,
+        "cores_assumed": 4,
+        "capacity_ms": 500.0,
+        "bodies_calibrated": 48
+      },
+      {
+        "host": "edge5",
+        "host_id": "edge5",
+        "ip": "203.0.113.14",
+        "tier": "edge",
+        "mu": 0.1677,
+        "service_rate": 0.1677,
+        "quota": 1.0,
+        "cores_assumed": 4,
+        "capacity_ms": 1000.0,
+        "bodies_calibrated": 48
+      },
+      {
+        "host": "edge6",
+        "host_id": "edge6",
+        "ip": "203.0.113.10",
+        "tier": "edge",
+        "mu": 0.1917,
+        "service_rate": 0.1917,
+        "quota": 1.0,
+        "cores_assumed": 4,
+        "capacity_ms": 1000.0,
+        "bodies_calibrated": 48
+      },
+      {
+        "host": "edge7",
+        "host_id": "edge7",
+        "ip": "203.0.113.18",
+        "tier": "edge",
+        "mu": 0.6091,
+        "service_rate": 0.6091,
+        "quota": 1.0,
+        "cores_assumed": 4,
+        "capacity_ms": 1000.0,
+        "bodies_calibrated": 48
+      },
+      {
+        "host": "edge8",
+        "host_id": "edge8",
+        "ip": "203.0.113.20",
+        "tier": "edge",
+        "mu": 0.6085,
+        "service_rate": 0.6085,
+        "quota": 1.0,
+        "cores_assumed": 4,
+        "capacity_ms": 1000.0,
+        "bodies_calibrated": 48
+      }
+    ],
+    "links": [
+      {
+        "src": "cloud1",
+        "dst": "cloud2",
+        "latency_ms": 11.787,
+        "rtt_ms": 23.575,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud1",
+        "dst": "cloud3",
+        "latency_ms": 12.053,
+        "rtt_ms": 24.106,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud1",
+        "dst": "cloud4",
+        "latency_ms": 11.525,
+        "rtt_ms": 23.051,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud1",
+        "dst": "cloud5",
+        "latency_ms": 0.3,
+        "rtt_ms": 0.6,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud1",
+        "dst": "cloud6",
+        "latency_ms": 10.956,
+        "rtt_ms": 21.912,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud1",
+        "dst": "cloud7",
+        "latency_ms": 10.734,
+        "rtt_ms": 21.468,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud1",
+        "dst": "cloud8",
+        "latency_ms": 11.485,
+        "rtt_ms": 22.969,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud1",
+        "dst": "fog1",
+        "latency_ms": 6.044,
+        "rtt_ms": 12.088,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud1",
+        "dst": "fog2",
+        "latency_ms": 6.042,
+        "rtt_ms": 12.084,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud1",
+        "dst": "fog3",
+        "latency_ms": 5.864,
+        "rtt_ms": 11.728,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud1",
+        "dst": "fog4",
+        "latency_ms": 6.225,
+        "rtt_ms": 12.45,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud1",
+        "dst": "fog5",
+        "latency_ms": 6.074,
+        "rtt_ms": 12.147,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud1",
+        "dst": "fog6",
+        "latency_ms": 6.851,
+        "rtt_ms": 13.701,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud1",
+        "dst": "fog7",
+        "latency_ms": 5.781,
+        "rtt_ms": 11.562,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud1",
+        "dst": "fog8",
+        "latency_ms": 5.703,
+        "rtt_ms": 11.406,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud1",
+        "dst": "edge1",
+        "latency_ms": 6.348,
+        "rtt_ms": 12.695,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud1",
+        "dst": "edge2",
+        "latency_ms": 6.706,
+        "rtt_ms": 13.412,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud1",
+        "dst": "edge3",
+        "latency_ms": 6.386,
+        "rtt_ms": 12.772,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud1",
+        "dst": "edge4",
+        "latency_ms": 6.338,
+        "rtt_ms": 12.677,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud1",
+        "dst": "edge5",
+        "latency_ms": 7.208,
+        "rtt_ms": 14.417,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud1",
+        "dst": "edge6",
+        "latency_ms": 6.516,
+        "rtt_ms": 13.033,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud1",
+        "dst": "edge7",
+        "latency_ms": 5.958,
+        "rtt_ms": 11.917,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud1",
+        "dst": "edge8",
+        "latency_ms": 5.939,
+        "rtt_ms": 11.877,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud2",
+        "dst": "cloud1",
+        "latency_ms": 11.559,
+        "rtt_ms": 23.117,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud2",
+        "dst": "cloud3",
+        "latency_ms": 11.866,
+        "rtt_ms": 23.732,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud2",
+        "dst": "cloud4",
+        "latency_ms": 11.658,
+        "rtt_ms": 23.315,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud2",
+        "dst": "cloud5",
+        "latency_ms": 11.574,
+        "rtt_ms": 23.148,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud2",
+        "dst": "cloud6",
+        "latency_ms": 0.3,
+        "rtt_ms": 0.6,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud2",
+        "dst": "cloud7",
+        "latency_ms": 11.491,
+        "rtt_ms": 22.982,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud2",
+        "dst": "cloud8",
+        "latency_ms": 10.822,
+        "rtt_ms": 21.644,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud2",
+        "dst": "fog1",
+        "latency_ms": 5.541,
+        "rtt_ms": 11.082,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud2",
+        "dst": "fog2",
+        "latency_ms": 6.111,
+        "rtt_ms": 12.221,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud2",
+        "dst": "fog3",
+        "latency_ms": 6.285,
+        "rtt_ms": 12.571,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud2",
+        "dst": "fog4",
+        "latency_ms": 6.003,
+        "rtt_ms": 12.005,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud2",
+        "dst": "fog5",
+        "latency_ms": 6.179,
+        "rtt_ms": 12.358,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud2",
+        "dst": "fog6",
+        "latency_ms": 6.048,
+        "rtt_ms": 12.095,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud2",
+        "dst": "fog7",
+        "latency_ms": 6.061,
+        "rtt_ms": 12.121,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud2",
+        "dst": "fog8",
+        "latency_ms": 5.707,
+        "rtt_ms": 11.414,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud2",
+        "dst": "edge1",
+        "latency_ms": 6.579,
+        "rtt_ms": 13.158,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud2",
+        "dst": "edge2",
+        "latency_ms": 6.897,
+        "rtt_ms": 13.794,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud2",
+        "dst": "edge3",
+        "latency_ms": 6.167,
+        "rtt_ms": 12.334,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud2",
+        "dst": "edge4",
+        "latency_ms": 6.705,
+        "rtt_ms": 13.409,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud2",
+        "dst": "edge5",
+        "latency_ms": 6.75,
+        "rtt_ms": 13.501,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud2",
+        "dst": "edge6",
+        "latency_ms": 7.505,
+        "rtt_ms": 15.011,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud2",
+        "dst": "edge7",
+        "latency_ms": 6.861,
+        "rtt_ms": 13.722,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud2",
+        "dst": "edge8",
+        "latency_ms": 6.614,
+        "rtt_ms": 13.227,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud3",
+        "dst": "cloud1",
+        "latency_ms": 11.617,
+        "rtt_ms": 23.233,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud3",
+        "dst": "cloud2",
+        "latency_ms": 12.255,
+        "rtt_ms": 24.509,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud3",
+        "dst": "cloud4",
+        "latency_ms": 11.557,
+        "rtt_ms": 23.115,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud3",
+        "dst": "cloud5",
+        "latency_ms": 12.732,
+        "rtt_ms": 25.463,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud3",
+        "dst": "cloud6",
+        "latency_ms": 10.255,
+        "rtt_ms": 20.511,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud3",
+        "dst": "cloud7",
+        "latency_ms": 0.3,
+        "rtt_ms": 0.6,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud3",
+        "dst": "cloud8",
+        "latency_ms": 11.582,
+        "rtt_ms": 23.163,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud3",
+        "dst": "fog1",
+        "latency_ms": 5.518,
+        "rtt_ms": 11.036,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud3",
+        "dst": "fog2",
+        "latency_ms": 6.191,
+        "rtt_ms": 12.381,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud3",
+        "dst": "fog3",
+        "latency_ms": 6.233,
+        "rtt_ms": 12.466,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud3",
+        "dst": "fog4",
+        "latency_ms": 6.404,
+        "rtt_ms": 12.807,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud3",
+        "dst": "fog5",
+        "latency_ms": 5.943,
+        "rtt_ms": 11.886,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud3",
+        "dst": "fog6",
+        "latency_ms": 6.231,
+        "rtt_ms": 12.462,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud3",
+        "dst": "fog7",
+        "latency_ms": 6.128,
+        "rtt_ms": 12.255,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud3",
+        "dst": "fog8",
+        "latency_ms": 5.804,
+        "rtt_ms": 11.609,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud3",
+        "dst": "edge1",
+        "latency_ms": 6.816,
+        "rtt_ms": 13.633,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud3",
+        "dst": "edge2",
+        "latency_ms": 6.579,
+        "rtt_ms": 13.158,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud3",
+        "dst": "edge3",
+        "latency_ms": 6.074,
+        "rtt_ms": 12.147,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud3",
+        "dst": "edge4",
+        "latency_ms": 5.935,
+        "rtt_ms": 11.87,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud3",
+        "dst": "edge5",
+        "latency_ms": 6.929,
+        "rtt_ms": 13.858,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud3",
+        "dst": "edge6",
+        "latency_ms": 6.269,
+        "rtt_ms": 12.538,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud3",
+        "dst": "edge7",
+        "latency_ms": 6.481,
+        "rtt_ms": 12.961,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud3",
+        "dst": "edge8",
+        "latency_ms": 6.155,
+        "rtt_ms": 12.311,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud4",
+        "dst": "cloud1",
+        "latency_ms": 12.611,
+        "rtt_ms": 25.222,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud4",
+        "dst": "cloud2",
+        "latency_ms": 12.251,
+        "rtt_ms": 24.502,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud4",
+        "dst": "cloud3",
+        "latency_ms": 11.393,
+        "rtt_ms": 22.785,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud4",
+        "dst": "cloud5",
+        "latency_ms": 11.947,
+        "rtt_ms": 23.895,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud4",
+        "dst": "cloud6",
+        "latency_ms": 10.704,
+        "rtt_ms": 21.409,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud4",
+        "dst": "cloud7",
+        "latency_ms": 11.495,
+        "rtt_ms": 22.989,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud4",
+        "dst": "cloud8",
+        "latency_ms": 0.3,
+        "rtt_ms": 0.6,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud4",
+        "dst": "fog1",
+        "latency_ms": 5.673,
+        "rtt_ms": 11.345,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud4",
+        "dst": "fog2",
+        "latency_ms": 5.969,
+        "rtt_ms": 11.938,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud4",
+        "dst": "fog3",
+        "latency_ms": 6.418,
+        "rtt_ms": 12.837,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud4",
+        "dst": "fog4",
+        "latency_ms": 6.596,
+        "rtt_ms": 13.191,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud4",
+        "dst": "fog5",
+        "latency_ms": 5.67,
+        "rtt_ms": 11.34,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud4",
+        "dst": "fog6",
+        "latency_ms": 5.95,
+        "rtt_ms": 11.9,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud4",
+        "dst": "fog7",
+        "latency_ms": 5.391,
+        "rtt_ms": 10.783,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud4",
+        "dst": "fog8",
+        "latency_ms": 6.019,
+        "rtt_ms": 12.037,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud4",
+        "dst": "edge1",
+        "latency_ms": 7.231,
+        "rtt_ms": 14.462,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud4",
+        "dst": "edge2",
+        "latency_ms": 7.282,
+        "rtt_ms": 14.565,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud4",
+        "dst": "edge3",
+        "latency_ms": 6.604,
+        "rtt_ms": 13.209,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud4",
+        "dst": "edge4",
+        "latency_ms": 6.237,
+        "rtt_ms": 12.473,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud4",
+        "dst": "edge5",
+        "latency_ms": 6.611,
+        "rtt_ms": 13.222,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud4",
+        "dst": "edge6",
+        "latency_ms": 6.223,
+        "rtt_ms": 12.447,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud4",
+        "dst": "edge7",
+        "latency_ms": 6.369,
+        "rtt_ms": 12.738,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud4",
+        "dst": "edge8",
+        "latency_ms": 5.909,
+        "rtt_ms": 11.818,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud5",
+        "dst": "cloud1",
+        "latency_ms": 0.3,
+        "rtt_ms": 0.6,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud5",
+        "dst": "cloud2",
+        "latency_ms": 11.714,
+        "rtt_ms": 23.428,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud5",
+        "dst": "cloud3",
+        "latency_ms": 11.124,
+        "rtt_ms": 22.248,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud5",
+        "dst": "cloud4",
+        "latency_ms": 11.681,
+        "rtt_ms": 23.361,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud5",
+        "dst": "cloud6",
+        "latency_ms": 10.896,
+        "rtt_ms": 21.791,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud5",
+        "dst": "cloud7",
+        "latency_ms": 11.725,
+        "rtt_ms": 23.45,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud5",
+        "dst": "cloud8",
+        "latency_ms": 11.675,
+        "rtt_ms": 23.351,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud5",
+        "dst": "fog1",
+        "latency_ms": 6.12,
+        "rtt_ms": 12.24,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud5",
+        "dst": "fog2",
+        "latency_ms": 5.784,
+        "rtt_ms": 11.567,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud5",
+        "dst": "fog3",
+        "latency_ms": 5.502,
+        "rtt_ms": 11.003,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud5",
+        "dst": "fog4",
+        "latency_ms": 5.784,
+        "rtt_ms": 11.567,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud5",
+        "dst": "fog5",
+        "latency_ms": 5.598,
+        "rtt_ms": 11.195,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud5",
+        "dst": "fog6",
+        "latency_ms": 5.829,
+        "rtt_ms": 11.657,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud5",
+        "dst": "fog7",
+        "latency_ms": 5.362,
+        "rtt_ms": 10.723,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud5",
+        "dst": "fog8",
+        "latency_ms": 6.053,
+        "rtt_ms": 12.107,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud5",
+        "dst": "edge1",
+        "latency_ms": 6.529,
+        "rtt_ms": 13.059,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud5",
+        "dst": "edge2",
+        "latency_ms": 6.38,
+        "rtt_ms": 12.761,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud5",
+        "dst": "edge3",
+        "latency_ms": 5.714,
+        "rtt_ms": 11.428,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud5",
+        "dst": "edge4",
+        "latency_ms": 6.493,
+        "rtt_ms": 12.986,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud5",
+        "dst": "edge5",
+        "latency_ms": 5.891,
+        "rtt_ms": 11.782,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud5",
+        "dst": "edge6",
+        "latency_ms": 6.782,
+        "rtt_ms": 13.565,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud5",
+        "dst": "edge7",
+        "latency_ms": 6.166,
+        "rtt_ms": 12.332,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud5",
+        "dst": "edge8",
+        "latency_ms": 5.162,
+        "rtt_ms": 10.323,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud6",
+        "dst": "cloud1",
+        "latency_ms": 11.421,
+        "rtt_ms": 22.842,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud6",
+        "dst": "cloud2",
+        "latency_ms": 0.3,
+        "rtt_ms": 0.6,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud6",
+        "dst": "cloud3",
+        "latency_ms": 11.895,
+        "rtt_ms": 23.79,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud6",
+        "dst": "cloud4",
+        "latency_ms": 11.758,
+        "rtt_ms": 23.517,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud6",
+        "dst": "cloud5",
+        "latency_ms": 11.399,
+        "rtt_ms": 22.799,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud6",
+        "dst": "cloud7",
+        "latency_ms": 11.466,
+        "rtt_ms": 22.932,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud6",
+        "dst": "cloud8",
+        "latency_ms": 11.38,
+        "rtt_ms": 22.76,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud6",
+        "dst": "fog1",
+        "latency_ms": 6.707,
+        "rtt_ms": 13.414,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud6",
+        "dst": "fog2",
+        "latency_ms": 6.015,
+        "rtt_ms": 12.03,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud6",
+        "dst": "fog3",
+        "latency_ms": 5.957,
+        "rtt_ms": 11.914,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud6",
+        "dst": "fog4",
+        "latency_ms": 6.228,
+        "rtt_ms": 12.456,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud6",
+        "dst": "fog5",
+        "latency_ms": 5.886,
+        "rtt_ms": 11.772,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud6",
+        "dst": "fog6",
+        "latency_ms": 6.144,
+        "rtt_ms": 12.289,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud6",
+        "dst": "fog7",
+        "latency_ms": 6.524,
+        "rtt_ms": 13.049,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud6",
+        "dst": "fog8",
+        "latency_ms": 6.043,
+        "rtt_ms": 12.087,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud6",
+        "dst": "edge1",
+        "latency_ms": 7.043,
+        "rtt_ms": 14.086,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud6",
+        "dst": "edge2",
+        "latency_ms": 6.67,
+        "rtt_ms": 13.34,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud6",
+        "dst": "edge3",
+        "latency_ms": 5.774,
+        "rtt_ms": 11.549,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud6",
+        "dst": "edge4",
+        "latency_ms": 6.495,
+        "rtt_ms": 12.991,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud6",
+        "dst": "edge5",
+        "latency_ms": 6.452,
+        "rtt_ms": 12.904,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud6",
+        "dst": "edge6",
+        "latency_ms": 6.655,
+        "rtt_ms": 13.311,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud6",
+        "dst": "edge7",
+        "latency_ms": 6.279,
+        "rtt_ms": 12.558,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud6",
+        "dst": "edge8",
+        "latency_ms": 5.965,
+        "rtt_ms": 11.929,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud7",
+        "dst": "cloud1",
+        "latency_ms": 11.314,
+        "rtt_ms": 22.628,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud7",
+        "dst": "cloud2",
+        "latency_ms": 11.338,
+        "rtt_ms": 22.676,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud7",
+        "dst": "cloud3",
+        "latency_ms": 0.3,
+        "rtt_ms": 0.6,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud7",
+        "dst": "cloud4",
+        "latency_ms": 11.576,
+        "rtt_ms": 23.152,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud7",
+        "dst": "cloud5",
+        "latency_ms": 10.626,
+        "rtt_ms": 21.251,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud7",
+        "dst": "cloud6",
+        "latency_ms": 11.638,
+        "rtt_ms": 23.276,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud7",
+        "dst": "cloud8",
+        "latency_ms": 12.102,
+        "rtt_ms": 24.205,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud7",
+        "dst": "fog1",
+        "latency_ms": 5.359,
+        "rtt_ms": 10.719,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud7",
+        "dst": "fog2",
+        "latency_ms": 5.904,
+        "rtt_ms": 11.809,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud7",
+        "dst": "fog3",
+        "latency_ms": 5.614,
+        "rtt_ms": 11.228,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud7",
+        "dst": "fog4",
+        "latency_ms": 5.245,
+        "rtt_ms": 10.489,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud7",
+        "dst": "fog5",
+        "latency_ms": 5.636,
+        "rtt_ms": 11.272,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud7",
+        "dst": "fog6",
+        "latency_ms": 5.63,
+        "rtt_ms": 11.26,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud7",
+        "dst": "fog7",
+        "latency_ms": 6.396,
+        "rtt_ms": 12.792,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud7",
+        "dst": "fog8",
+        "latency_ms": 6.167,
+        "rtt_ms": 12.334,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud7",
+        "dst": "edge1",
+        "latency_ms": 7.335,
+        "rtt_ms": 14.67,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud7",
+        "dst": "edge2",
+        "latency_ms": 5.769,
+        "rtt_ms": 11.537,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud7",
+        "dst": "edge3",
+        "latency_ms": 5.78,
+        "rtt_ms": 11.56,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud7",
+        "dst": "edge4",
+        "latency_ms": 5.627,
+        "rtt_ms": 11.254,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud7",
+        "dst": "edge5",
+        "latency_ms": 6.835,
+        "rtt_ms": 13.671,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud7",
+        "dst": "edge6",
+        "latency_ms": 7.045,
+        "rtt_ms": 14.091,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud7",
+        "dst": "edge7",
+        "latency_ms": 6.456,
+        "rtt_ms": 12.912,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud7",
+        "dst": "edge8",
+        "latency_ms": 5.84,
+        "rtt_ms": 11.679,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud8",
+        "dst": "cloud1",
+        "latency_ms": 10.792,
+        "rtt_ms": 21.584,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud8",
+        "dst": "cloud2",
+        "latency_ms": 11.664,
+        "rtt_ms": 23.328,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud8",
+        "dst": "cloud3",
+        "latency_ms": 11.04,
+        "rtt_ms": 22.08,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud8",
+        "dst": "cloud4",
+        "latency_ms": 0.3,
+        "rtt_ms": 0.6,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud8",
+        "dst": "cloud5",
+        "latency_ms": 11.017,
+        "rtt_ms": 22.033,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud8",
+        "dst": "cloud6",
+        "latency_ms": 10.889,
+        "rtt_ms": 21.779,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud8",
+        "dst": "cloud7",
+        "latency_ms": 12.182,
+        "rtt_ms": 24.365,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud8",
+        "dst": "fog1",
+        "latency_ms": 5.651,
+        "rtt_ms": 11.301,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud8",
+        "dst": "fog2",
+        "latency_ms": 5.949,
+        "rtt_ms": 11.897,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud8",
+        "dst": "fog3",
+        "latency_ms": 6.008,
+        "rtt_ms": 12.016,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud8",
+        "dst": "fog4",
+        "latency_ms": 5.957,
+        "rtt_ms": 11.915,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud8",
+        "dst": "fog5",
+        "latency_ms": 5.988,
+        "rtt_ms": 11.976,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud8",
+        "dst": "fog6",
+        "latency_ms": 6.506,
+        "rtt_ms": 13.013,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud8",
+        "dst": "fog7",
+        "latency_ms": 5.948,
+        "rtt_ms": 11.896,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud8",
+        "dst": "fog8",
+        "latency_ms": 6.232,
+        "rtt_ms": 12.464,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud8",
+        "dst": "edge1",
+        "latency_ms": 6.926,
+        "rtt_ms": 13.852,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud8",
+        "dst": "edge2",
+        "latency_ms": 6.144,
+        "rtt_ms": 12.287,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud8",
+        "dst": "edge3",
+        "latency_ms": 6.316,
+        "rtt_ms": 12.632,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud8",
+        "dst": "edge4",
+        "latency_ms": 5.681,
+        "rtt_ms": 11.363,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud8",
+        "dst": "edge5",
+        "latency_ms": 6.654,
+        "rtt_ms": 13.307,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud8",
+        "dst": "edge6",
+        "latency_ms": 6.392,
+        "rtt_ms": 12.784,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud8",
+        "dst": "edge7",
+        "latency_ms": 6.06,
+        "rtt_ms": 12.12,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "cloud8",
+        "dst": "edge8",
+        "latency_ms": 6.987,
+        "rtt_ms": 13.975,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog1",
+        "dst": "cloud1",
+        "latency_ms": 5.835,
+        "rtt_ms": 11.67,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog1",
+        "dst": "cloud2",
+        "latency_ms": 5.958,
+        "rtt_ms": 11.917,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog1",
+        "dst": "cloud3",
+        "latency_ms": 5.333,
+        "rtt_ms": 10.666,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog1",
+        "dst": "cloud4",
+        "latency_ms": 5.715,
+        "rtt_ms": 11.43,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog1",
+        "dst": "cloud5",
+        "latency_ms": 5.777,
+        "rtt_ms": 11.553,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog1",
+        "dst": "cloud6",
+        "latency_ms": 6.48,
+        "rtt_ms": 12.96,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog1",
+        "dst": "cloud7",
+        "latency_ms": 5.442,
+        "rtt_ms": 10.884,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog1",
+        "dst": "cloud8",
+        "latency_ms": 6.063,
+        "rtt_ms": 12.126,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog1",
+        "dst": "fog2",
+        "latency_ms": 0.191,
+        "rtt_ms": 0.381,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog1",
+        "dst": "fog3",
+        "latency_ms": 0.167,
+        "rtt_ms": 0.333,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog1",
+        "dst": "fog4",
+        "latency_ms": 0.276,
+        "rtt_ms": 0.551,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog1",
+        "dst": "fog5",
+        "latency_ms": 0.206,
+        "rtt_ms": 0.413,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog1",
+        "dst": "fog6",
+        "latency_ms": 0.26,
+        "rtt_ms": 0.519,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog1",
+        "dst": "fog7",
+        "latency_ms": 0.104,
+        "rtt_ms": 0.209,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog1",
+        "dst": "fog8",
+        "latency_ms": 0.119,
+        "rtt_ms": 0.239,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog1",
+        "dst": "edge1",
+        "latency_ms": 1.044,
+        "rtt_ms": 2.089,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog1",
+        "dst": "edge2",
+        "latency_ms": 0.837,
+        "rtt_ms": 1.674,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog1",
+        "dst": "edge3",
+        "latency_ms": 0.468,
+        "rtt_ms": 0.935,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog1",
+        "dst": "edge4",
+        "latency_ms": 0.463,
+        "rtt_ms": 0.925,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog1",
+        "dst": "edge5",
+        "latency_ms": 0.701,
+        "rtt_ms": 1.401,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog1",
+        "dst": "edge6",
+        "latency_ms": 0.712,
+        "rtt_ms": 1.424,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog1",
+        "dst": "edge7",
+        "latency_ms": 0.453,
+        "rtt_ms": 0.906,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog1",
+        "dst": "edge8",
+        "latency_ms": 0.487,
+        "rtt_ms": 0.974,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog2",
+        "dst": "cloud1",
+        "latency_ms": 5.816,
+        "rtt_ms": 11.631,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog2",
+        "dst": "cloud2",
+        "latency_ms": 5.981,
+        "rtt_ms": 11.961,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog2",
+        "dst": "cloud3",
+        "latency_ms": 6.273,
+        "rtt_ms": 12.546,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog2",
+        "dst": "cloud4",
+        "latency_ms": 5.769,
+        "rtt_ms": 11.537,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog2",
+        "dst": "cloud5",
+        "latency_ms": 5.486,
+        "rtt_ms": 10.971,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog2",
+        "dst": "cloud6",
+        "latency_ms": 5.631,
+        "rtt_ms": 11.263,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog2",
+        "dst": "cloud7",
+        "latency_ms": 5.944,
+        "rtt_ms": 11.889,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog2",
+        "dst": "cloud8",
+        "latency_ms": 5.645,
+        "rtt_ms": 11.29,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog2",
+        "dst": "fog1",
+        "latency_ms": 0.209,
+        "rtt_ms": 0.418,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog2",
+        "dst": "fog3",
+        "latency_ms": 0.135,
+        "rtt_ms": 0.269,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog2",
+        "dst": "fog4",
+        "latency_ms": 0.185,
+        "rtt_ms": 0.37,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog2",
+        "dst": "fog5",
+        "latency_ms": 0.222,
+        "rtt_ms": 0.444,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog2",
+        "dst": "fog6",
+        "latency_ms": 0.179,
+        "rtt_ms": 0.358,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog2",
+        "dst": "fog7",
+        "latency_ms": 0.086,
+        "rtt_ms": 0.173,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog2",
+        "dst": "fog8",
+        "latency_ms": 0.08,
+        "rtt_ms": 0.16,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog2",
+        "dst": "edge1",
+        "latency_ms": 0.861,
+        "rtt_ms": 1.722,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog2",
+        "dst": "edge2",
+        "latency_ms": 0.647,
+        "rtt_ms": 1.295,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog2",
+        "dst": "edge3",
+        "latency_ms": 0.394,
+        "rtt_ms": 0.787,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog2",
+        "dst": "edge4",
+        "latency_ms": 0.39,
+        "rtt_ms": 0.779,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog2",
+        "dst": "edge5",
+        "latency_ms": 0.691,
+        "rtt_ms": 1.382,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog2",
+        "dst": "edge6",
+        "latency_ms": 0.641,
+        "rtt_ms": 1.282,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog2",
+        "dst": "edge7",
+        "latency_ms": 0.432,
+        "rtt_ms": 0.864,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog2",
+        "dst": "edge8",
+        "latency_ms": 0.419,
+        "rtt_ms": 0.838,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog3",
+        "dst": "cloud1",
+        "latency_ms": 5.14,
+        "rtt_ms": 10.28,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog3",
+        "dst": "cloud2",
+        "latency_ms": 6.76,
+        "rtt_ms": 13.519,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog3",
+        "dst": "cloud3",
+        "latency_ms": 5.931,
+        "rtt_ms": 11.862,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog3",
+        "dst": "cloud4",
+        "latency_ms": 6.135,
+        "rtt_ms": 12.269,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog3",
+        "dst": "cloud5",
+        "latency_ms": 5.711,
+        "rtt_ms": 11.422,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog3",
+        "dst": "cloud6",
+        "latency_ms": 5.178,
+        "rtt_ms": 10.355,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog3",
+        "dst": "cloud7",
+        "latency_ms": 5.726,
+        "rtt_ms": 11.452,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog3",
+        "dst": "cloud8",
+        "latency_ms": 5.963,
+        "rtt_ms": 11.926,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog3",
+        "dst": "fog1",
+        "latency_ms": 0.246,
+        "rtt_ms": 0.492,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog3",
+        "dst": "fog2",
+        "latency_ms": 0.14,
+        "rtt_ms": 0.28,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog3",
+        "dst": "fog4",
+        "latency_ms": 0.292,
+        "rtt_ms": 0.584,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog3",
+        "dst": "fog5",
+        "latency_ms": 0.158,
+        "rtt_ms": 0.315,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog3",
+        "dst": "fog6",
+        "latency_ms": 0.222,
+        "rtt_ms": 0.443,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog3",
+        "dst": "fog7",
+        "latency_ms": 0.066,
+        "rtt_ms": 0.132,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog3",
+        "dst": "fog8",
+        "latency_ms": 0.084,
+        "rtt_ms": 0.167,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog3",
+        "dst": "edge1",
+        "latency_ms": 0.852,
+        "rtt_ms": 1.703,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog3",
+        "dst": "edge2",
+        "latency_ms": 0.768,
+        "rtt_ms": 1.537,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog3",
+        "dst": "edge3",
+        "latency_ms": 0.384,
+        "rtt_ms": 0.767,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog3",
+        "dst": "edge4",
+        "latency_ms": 0.388,
+        "rtt_ms": 0.775,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog3",
+        "dst": "edge5",
+        "latency_ms": 0.628,
+        "rtt_ms": 1.256,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog3",
+        "dst": "edge6",
+        "latency_ms": 0.67,
+        "rtt_ms": 1.34,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog3",
+        "dst": "edge7",
+        "latency_ms": 0.426,
+        "rtt_ms": 0.853,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog3",
+        "dst": "edge8",
+        "latency_ms": 0.404,
+        "rtt_ms": 0.807,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog4",
+        "dst": "cloud1",
+        "latency_ms": 6.122,
+        "rtt_ms": 12.244,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog4",
+        "dst": "cloud2",
+        "latency_ms": 5.739,
+        "rtt_ms": 11.479,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog4",
+        "dst": "cloud3",
+        "latency_ms": 5.93,
+        "rtt_ms": 11.86,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog4",
+        "dst": "cloud4",
+        "latency_ms": 5.464,
+        "rtt_ms": 10.928,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog4",
+        "dst": "cloud5",
+        "latency_ms": 5.982,
+        "rtt_ms": 11.964,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog4",
+        "dst": "cloud6",
+        "latency_ms": 5.407,
+        "rtt_ms": 10.815,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog4",
+        "dst": "cloud7",
+        "latency_ms": 5.508,
+        "rtt_ms": 11.015,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog4",
+        "dst": "cloud8",
+        "latency_ms": 6.014,
+        "rtt_ms": 12.028,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog4",
+        "dst": "fog1",
+        "latency_ms": 0.35,
+        "rtt_ms": 0.7,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog4",
+        "dst": "fog2",
+        "latency_ms": 0.31,
+        "rtt_ms": 0.621,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog4",
+        "dst": "fog3",
+        "latency_ms": 0.241,
+        "rtt_ms": 0.482,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog4",
+        "dst": "fog5",
+        "latency_ms": 0.2,
+        "rtt_ms": 0.4,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog4",
+        "dst": "fog6",
+        "latency_ms": 0.246,
+        "rtt_ms": 0.492,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog4",
+        "dst": "fog7",
+        "latency_ms": 0.123,
+        "rtt_ms": 0.247,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog4",
+        "dst": "fog8",
+        "latency_ms": 0.089,
+        "rtt_ms": 0.179,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog4",
+        "dst": "edge1",
+        "latency_ms": 1.01,
+        "rtt_ms": 2.02,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog4",
+        "dst": "edge2",
+        "latency_ms": 0.742,
+        "rtt_ms": 1.484,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog4",
+        "dst": "edge3",
+        "latency_ms": 0.401,
+        "rtt_ms": 0.802,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog4",
+        "dst": "edge4",
+        "latency_ms": 0.398,
+        "rtt_ms": 0.796,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog4",
+        "dst": "edge5",
+        "latency_ms": 0.641,
+        "rtt_ms": 1.283,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog4",
+        "dst": "edge6",
+        "latency_ms": 0.692,
+        "rtt_ms": 1.384,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog4",
+        "dst": "edge7",
+        "latency_ms": 0.432,
+        "rtt_ms": 0.865,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog4",
+        "dst": "edge8",
+        "latency_ms": 0.43,
+        "rtt_ms": 0.861,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog5",
+        "dst": "cloud1",
+        "latency_ms": 6.109,
+        "rtt_ms": 12.218,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog5",
+        "dst": "cloud2",
+        "latency_ms": 5.705,
+        "rtt_ms": 11.411,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog5",
+        "dst": "cloud3",
+        "latency_ms": 5.729,
+        "rtt_ms": 11.457,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog5",
+        "dst": "cloud4",
+        "latency_ms": 5.959,
+        "rtt_ms": 11.918,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog5",
+        "dst": "cloud5",
+        "latency_ms": 5.566,
+        "rtt_ms": 11.132,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog5",
+        "dst": "cloud6",
+        "latency_ms": 5.548,
+        "rtt_ms": 11.096,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog5",
+        "dst": "cloud7",
+        "latency_ms": 5.728,
+        "rtt_ms": 11.456,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog5",
+        "dst": "cloud8",
+        "latency_ms": 5.029,
+        "rtt_ms": 10.059,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog5",
+        "dst": "fog1",
+        "latency_ms": 0.088,
+        "rtt_ms": 0.176,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog5",
+        "dst": "fog2",
+        "latency_ms": 0.088,
+        "rtt_ms": 0.176,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog5",
+        "dst": "fog3",
+        "latency_ms": 0.082,
+        "rtt_ms": 0.163,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog5",
+        "dst": "fog4",
+        "latency_ms": 0.101,
+        "rtt_ms": 0.201,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog5",
+        "dst": "fog6",
+        "latency_ms": 0.066,
+        "rtt_ms": 0.132,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog5",
+        "dst": "fog7",
+        "latency_ms": 0.3,
+        "rtt_ms": 0.6,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog5",
+        "dst": "fog8",
+        "latency_ms": 0.058,
+        "rtt_ms": 0.116,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog5",
+        "dst": "edge1",
+        "latency_ms": 0.708,
+        "rtt_ms": 1.416,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog5",
+        "dst": "edge2",
+        "latency_ms": 0.724,
+        "rtt_ms": 1.448,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog5",
+        "dst": "edge3",
+        "latency_ms": 1.101,
+        "rtt_ms": 2.203,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog5",
+        "dst": "edge4",
+        "latency_ms": 0.403,
+        "rtt_ms": 0.806,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog5",
+        "dst": "edge5",
+        "latency_ms": 0.625,
+        "rtt_ms": 1.249,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog5",
+        "dst": "edge6",
+        "latency_ms": 0.646,
+        "rtt_ms": 1.292,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog5",
+        "dst": "edge7",
+        "latency_ms": 0.408,
+        "rtt_ms": 0.816,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog5",
+        "dst": "edge8",
+        "latency_ms": 0.428,
+        "rtt_ms": 0.856,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog6",
+        "dst": "cloud1",
+        "latency_ms": 6.128,
+        "rtt_ms": 12.255,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog6",
+        "dst": "cloud2",
+        "latency_ms": 6.107,
+        "rtt_ms": 12.215,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog6",
+        "dst": "cloud3",
+        "latency_ms": 5.428,
+        "rtt_ms": 10.857,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog6",
+        "dst": "cloud4",
+        "latency_ms": 5.88,
+        "rtt_ms": 11.759,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog6",
+        "dst": "cloud5",
+        "latency_ms": 4.785,
+        "rtt_ms": 9.57,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog6",
+        "dst": "cloud6",
+        "latency_ms": 5.323,
+        "rtt_ms": 10.646,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog6",
+        "dst": "cloud7",
+        "latency_ms": 5.519,
+        "rtt_ms": 11.037,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog6",
+        "dst": "cloud8",
+        "latency_ms": 5.596,
+        "rtt_ms": 11.191,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog6",
+        "dst": "fog1",
+        "latency_ms": 0.371,
+        "rtt_ms": 0.743,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog6",
+        "dst": "fog2",
+        "latency_ms": 0.369,
+        "rtt_ms": 0.738,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog6",
+        "dst": "fog3",
+        "latency_ms": 0.396,
+        "rtt_ms": 0.792,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog6",
+        "dst": "fog4",
+        "latency_ms": 0.424,
+        "rtt_ms": 0.848,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog6",
+        "dst": "fog5",
+        "latency_ms": 0.181,
+        "rtt_ms": 0.362,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog6",
+        "dst": "fog7",
+        "latency_ms": 0.057,
+        "rtt_ms": 0.114,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog6",
+        "dst": "fog8",
+        "latency_ms": 0.3,
+        "rtt_ms": 0.6,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog6",
+        "dst": "edge1",
+        "latency_ms": 1.266,
+        "rtt_ms": 2.531,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog6",
+        "dst": "edge2",
+        "latency_ms": 0.837,
+        "rtt_ms": 1.674,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog6",
+        "dst": "edge3",
+        "latency_ms": 0.457,
+        "rtt_ms": 0.913,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog6",
+        "dst": "edge4",
+        "latency_ms": 0.424,
+        "rtt_ms": 0.848,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog6",
+        "dst": "edge5",
+        "latency_ms": 0.761,
+        "rtt_ms": 1.523,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog6",
+        "dst": "edge6",
+        "latency_ms": 0.791,
+        "rtt_ms": 1.583,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog6",
+        "dst": "edge7",
+        "latency_ms": 0.451,
+        "rtt_ms": 0.902,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog6",
+        "dst": "edge8",
+        "latency_ms": 0.472,
+        "rtt_ms": 0.945,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog7",
+        "dst": "cloud1",
+        "latency_ms": 5.756,
+        "rtt_ms": 11.512,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog7",
+        "dst": "cloud2",
+        "latency_ms": 5.558,
+        "rtt_ms": 11.116,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog7",
+        "dst": "cloud3",
+        "latency_ms": 5.466,
+        "rtt_ms": 10.933,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog7",
+        "dst": "cloud4",
+        "latency_ms": 4.888,
+        "rtt_ms": 9.777,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog7",
+        "dst": "cloud5",
+        "latency_ms": 5.165,
+        "rtt_ms": 10.331,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog7",
+        "dst": "cloud6",
+        "latency_ms": 5.721,
+        "rtt_ms": 11.443,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog7",
+        "dst": "cloud7",
+        "latency_ms": 5.417,
+        "rtt_ms": 10.833,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog7",
+        "dst": "cloud8",
+        "latency_ms": 5.447,
+        "rtt_ms": 10.895,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog7",
+        "dst": "fog1",
+        "latency_ms": 0.252,
+        "rtt_ms": 0.503,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog7",
+        "dst": "fog2",
+        "latency_ms": 0.248,
+        "rtt_ms": 0.496,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog7",
+        "dst": "fog3",
+        "latency_ms": 0.292,
+        "rtt_ms": 0.585,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog7",
+        "dst": "fog4",
+        "latency_ms": 0.283,
+        "rtt_ms": 0.566,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog7",
+        "dst": "fog5",
+        "latency_ms": 0.3,
+        "rtt_ms": 0.6,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog7",
+        "dst": "fog6",
+        "latency_ms": 0.139,
+        "rtt_ms": 0.277,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog7",
+        "dst": "fog8",
+        "latency_ms": 0.063,
+        "rtt_ms": 0.126,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog7",
+        "dst": "edge1",
+        "latency_ms": 0.935,
+        "rtt_ms": 1.871,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog7",
+        "dst": "edge2",
+        "latency_ms": 0.727,
+        "rtt_ms": 1.454,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog7",
+        "dst": "edge3",
+        "latency_ms": 0.477,
+        "rtt_ms": 0.954,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog7",
+        "dst": "edge4",
+        "latency_ms": 0.432,
+        "rtt_ms": 0.865,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog7",
+        "dst": "edge5",
+        "latency_ms": 0.716,
+        "rtt_ms": 1.431,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog7",
+        "dst": "edge6",
+        "latency_ms": 0.729,
+        "rtt_ms": 1.457,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog7",
+        "dst": "edge7",
+        "latency_ms": 0.487,
+        "rtt_ms": 0.975,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog7",
+        "dst": "edge8",
+        "latency_ms": 0.451,
+        "rtt_ms": 0.902,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog8",
+        "dst": "cloud1",
+        "latency_ms": 5.272,
+        "rtt_ms": 10.544,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog8",
+        "dst": "cloud2",
+        "latency_ms": 5.775,
+        "rtt_ms": 11.55,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog8",
+        "dst": "cloud3",
+        "latency_ms": 6.161,
+        "rtt_ms": 12.322,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog8",
+        "dst": "cloud4",
+        "latency_ms": 5.961,
+        "rtt_ms": 11.922,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog8",
+        "dst": "cloud5",
+        "latency_ms": 6.078,
+        "rtt_ms": 12.156,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog8",
+        "dst": "cloud6",
+        "latency_ms": 5.424,
+        "rtt_ms": 10.848,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog8",
+        "dst": "cloud7",
+        "latency_ms": 5.962,
+        "rtt_ms": 11.924,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog8",
+        "dst": "cloud8",
+        "latency_ms": 5.13,
+        "rtt_ms": 10.26,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog8",
+        "dst": "fog1",
+        "latency_ms": 0.09,
+        "rtt_ms": 0.18,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog8",
+        "dst": "fog2",
+        "latency_ms": 0.084,
+        "rtt_ms": 0.167,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog8",
+        "dst": "fog3",
+        "latency_ms": 0.09,
+        "rtt_ms": 0.181,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog8",
+        "dst": "fog4",
+        "latency_ms": 0.09,
+        "rtt_ms": 0.181,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog8",
+        "dst": "fog5",
+        "latency_ms": 0.056,
+        "rtt_ms": 0.112,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog8",
+        "dst": "fog6",
+        "latency_ms": 0.3,
+        "rtt_ms": 0.6,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog8",
+        "dst": "fog7",
+        "latency_ms": 0.059,
+        "rtt_ms": 0.117,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog8",
+        "dst": "edge1",
+        "latency_ms": 0.715,
+        "rtt_ms": 1.429,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog8",
+        "dst": "edge2",
+        "latency_ms": 0.675,
+        "rtt_ms": 1.35,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog8",
+        "dst": "edge3",
+        "latency_ms": 0.841,
+        "rtt_ms": 1.681,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog8",
+        "dst": "edge4",
+        "latency_ms": 0.405,
+        "rtt_ms": 0.81,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog8",
+        "dst": "edge5",
+        "latency_ms": 0.904,
+        "rtt_ms": 1.809,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog8",
+        "dst": "edge6",
+        "latency_ms": 0.692,
+        "rtt_ms": 1.383,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog8",
+        "dst": "edge7",
+        "latency_ms": 0.398,
+        "rtt_ms": 0.796,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "fog8",
+        "dst": "edge8",
+        "latency_ms": 0.375,
+        "rtt_ms": 0.75,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge1",
+        "dst": "cloud1",
+        "latency_ms": 5.606,
+        "rtt_ms": 11.211,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge1",
+        "dst": "cloud2",
+        "latency_ms": 6.481,
+        "rtt_ms": 12.963,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge1",
+        "dst": "cloud3",
+        "latency_ms": 6.217,
+        "rtt_ms": 12.434,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge1",
+        "dst": "cloud4",
+        "latency_ms": 6.545,
+        "rtt_ms": 13.089,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge1",
+        "dst": "cloud5",
+        "latency_ms": 6.327,
+        "rtt_ms": 12.654,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge1",
+        "dst": "cloud6",
+        "latency_ms": 5.95,
+        "rtt_ms": 11.9,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge1",
+        "dst": "cloud7",
+        "latency_ms": 7.168,
+        "rtt_ms": 14.337,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge1",
+        "dst": "cloud8",
+        "latency_ms": 5.819,
+        "rtt_ms": 11.639,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge1",
+        "dst": "fog1",
+        "latency_ms": 0.676,
+        "rtt_ms": 1.353,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge1",
+        "dst": "fog2",
+        "latency_ms": 0.777,
+        "rtt_ms": 1.555,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge1",
+        "dst": "fog3",
+        "latency_ms": 0.768,
+        "rtt_ms": 1.537,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge1",
+        "dst": "fog4",
+        "latency_ms": 0.831,
+        "rtt_ms": 1.661,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge1",
+        "dst": "fog5",
+        "latency_ms": 0.73,
+        "rtt_ms": 1.46,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge1",
+        "dst": "fog6",
+        "latency_ms": 0.673,
+        "rtt_ms": 1.347,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge1",
+        "dst": "fog7",
+        "latency_ms": 0.738,
+        "rtt_ms": 1.476,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge1",
+        "dst": "fog8",
+        "latency_ms": 0.758,
+        "rtt_ms": 1.517,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge1",
+        "dst": "edge2",
+        "latency_ms": 1.901,
+        "rtt_ms": 3.802,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge1",
+        "dst": "edge3",
+        "latency_ms": 0.552,
+        "rtt_ms": 1.105,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge1",
+        "dst": "edge4",
+        "latency_ms": 0.539,
+        "rtt_ms": 1.078,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge1",
+        "dst": "edge5",
+        "latency_ms": 0.88,
+        "rtt_ms": 1.76,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge1",
+        "dst": "edge6",
+        "latency_ms": 0.824,
+        "rtt_ms": 1.648,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge1",
+        "dst": "edge7",
+        "latency_ms": 0.567,
+        "rtt_ms": 1.134,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge1",
+        "dst": "edge8",
+        "latency_ms": 0.573,
+        "rtt_ms": 1.146,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge2",
+        "dst": "cloud1",
+        "latency_ms": 6.184,
+        "rtt_ms": 12.368,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge2",
+        "dst": "cloud2",
+        "latency_ms": 5.886,
+        "rtt_ms": 11.772,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge2",
+        "dst": "cloud3",
+        "latency_ms": 6.072,
+        "rtt_ms": 12.143,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge2",
+        "dst": "cloud4",
+        "latency_ms": 5.882,
+        "rtt_ms": 11.764,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge2",
+        "dst": "cloud5",
+        "latency_ms": 6.561,
+        "rtt_ms": 13.122,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge2",
+        "dst": "cloud6",
+        "latency_ms": 6.772,
+        "rtt_ms": 13.544,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge2",
+        "dst": "cloud7",
+        "latency_ms": 6.037,
+        "rtt_ms": 12.075,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge2",
+        "dst": "cloud8",
+        "latency_ms": 5.878,
+        "rtt_ms": 11.755,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge2",
+        "dst": "fog1",
+        "latency_ms": 0.736,
+        "rtt_ms": 1.472,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge2",
+        "dst": "fog2",
+        "latency_ms": 0.663,
+        "rtt_ms": 1.327,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge2",
+        "dst": "fog3",
+        "latency_ms": 0.653,
+        "rtt_ms": 1.306,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge2",
+        "dst": "fog4",
+        "latency_ms": 0.639,
+        "rtt_ms": 1.279,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge2",
+        "dst": "fog5",
+        "latency_ms": 0.645,
+        "rtt_ms": 1.29,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge2",
+        "dst": "fog6",
+        "latency_ms": 0.635,
+        "rtt_ms": 1.27,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge2",
+        "dst": "fog7",
+        "latency_ms": 0.623,
+        "rtt_ms": 1.246,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge2",
+        "dst": "fog8",
+        "latency_ms": 0.657,
+        "rtt_ms": 1.314,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge2",
+        "dst": "edge1",
+        "latency_ms": 0.75,
+        "rtt_ms": 1.5,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge2",
+        "dst": "edge3",
+        "latency_ms": 0.522,
+        "rtt_ms": 1.044,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge2",
+        "dst": "edge4",
+        "latency_ms": 0.604,
+        "rtt_ms": 1.208,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge2",
+        "dst": "edge5",
+        "latency_ms": 0.876,
+        "rtt_ms": 1.752,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge2",
+        "dst": "edge6",
+        "latency_ms": 0.817,
+        "rtt_ms": 1.634,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge2",
+        "dst": "edge7",
+        "latency_ms": 0.573,
+        "rtt_ms": 1.145,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge2",
+        "dst": "edge8",
+        "latency_ms": 0.538,
+        "rtt_ms": 1.076,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge3",
+        "dst": "cloud1",
+        "latency_ms": 5.994,
+        "rtt_ms": 11.988,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge3",
+        "dst": "cloud2",
+        "latency_ms": 6.026,
+        "rtt_ms": 12.052,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge3",
+        "dst": "cloud3",
+        "latency_ms": 6.138,
+        "rtt_ms": 12.277,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge3",
+        "dst": "cloud4",
+        "latency_ms": 6.426,
+        "rtt_ms": 12.852,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge3",
+        "dst": "cloud5",
+        "latency_ms": 6.133,
+        "rtt_ms": 12.267,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge3",
+        "dst": "cloud6",
+        "latency_ms": 6.276,
+        "rtt_ms": 12.551,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge3",
+        "dst": "cloud7",
+        "latency_ms": 6.728,
+        "rtt_ms": 13.455,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge3",
+        "dst": "cloud8",
+        "latency_ms": 6.253,
+        "rtt_ms": 12.506,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge3",
+        "dst": "fog1",
+        "latency_ms": 0.729,
+        "rtt_ms": 1.458,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge3",
+        "dst": "fog2",
+        "latency_ms": 0.683,
+        "rtt_ms": 1.367,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge3",
+        "dst": "fog3",
+        "latency_ms": 0.781,
+        "rtt_ms": 1.563,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge3",
+        "dst": "fog4",
+        "latency_ms": 0.731,
+        "rtt_ms": 1.462,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge3",
+        "dst": "fog5",
+        "latency_ms": 0.747,
+        "rtt_ms": 1.494,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge3",
+        "dst": "fog6",
+        "latency_ms": 0.704,
+        "rtt_ms": 1.408,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge3",
+        "dst": "fog7",
+        "latency_ms": 0.796,
+        "rtt_ms": 1.593,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge3",
+        "dst": "fog8",
+        "latency_ms": 0.788,
+        "rtt_ms": 1.576,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge3",
+        "dst": "edge1",
+        "latency_ms": 1.688,
+        "rtt_ms": 3.376,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge3",
+        "dst": "edge2",
+        "latency_ms": 1.345,
+        "rtt_ms": 2.69,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge3",
+        "dst": "edge4",
+        "latency_ms": 0.754,
+        "rtt_ms": 1.509,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge3",
+        "dst": "edge5",
+        "latency_ms": 1.627,
+        "rtt_ms": 3.254,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge3",
+        "dst": "edge6",
+        "latency_ms": 0.875,
+        "rtt_ms": 1.749,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge3",
+        "dst": "edge7",
+        "latency_ms": 0.272,
+        "rtt_ms": 0.543,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge3",
+        "dst": "edge8",
+        "latency_ms": 0.25,
+        "rtt_ms": 0.5,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge4",
+        "dst": "cloud1",
+        "latency_ms": 5.779,
+        "rtt_ms": 11.559,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge4",
+        "dst": "cloud2",
+        "latency_ms": 6.295,
+        "rtt_ms": 12.59,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge4",
+        "dst": "cloud3",
+        "latency_ms": 6.439,
+        "rtt_ms": 12.877,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge4",
+        "dst": "cloud4",
+        "latency_ms": 6.133,
+        "rtt_ms": 12.267,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge4",
+        "dst": "cloud5",
+        "latency_ms": 6.152,
+        "rtt_ms": 12.303,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge4",
+        "dst": "cloud6",
+        "latency_ms": 5.76,
+        "rtt_ms": 11.519,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge4",
+        "dst": "cloud7",
+        "latency_ms": 5.95,
+        "rtt_ms": 11.901,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge4",
+        "dst": "cloud8",
+        "latency_ms": 6.037,
+        "rtt_ms": 12.075,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge4",
+        "dst": "fog1",
+        "latency_ms": 0.707,
+        "rtt_ms": 1.413,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge4",
+        "dst": "fog2",
+        "latency_ms": 0.757,
+        "rtt_ms": 1.514,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge4",
+        "dst": "fog3",
+        "latency_ms": 0.757,
+        "rtt_ms": 1.514,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge4",
+        "dst": "fog4",
+        "latency_ms": 0.793,
+        "rtt_ms": 1.587,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge4",
+        "dst": "fog5",
+        "latency_ms": 0.852,
+        "rtt_ms": 1.703,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge4",
+        "dst": "fog6",
+        "latency_ms": 0.711,
+        "rtt_ms": 1.422,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge4",
+        "dst": "fog7",
+        "latency_ms": 0.787,
+        "rtt_ms": 1.574,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge4",
+        "dst": "fog8",
+        "latency_ms": 0.665,
+        "rtt_ms": 1.331,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge4",
+        "dst": "edge1",
+        "latency_ms": 1.565,
+        "rtt_ms": 3.131,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge4",
+        "dst": "edge2",
+        "latency_ms": 1.346,
+        "rtt_ms": 2.692,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge4",
+        "dst": "edge3",
+        "latency_ms": 0.309,
+        "rtt_ms": 0.618,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge4",
+        "dst": "edge5",
+        "latency_ms": 1.234,
+        "rtt_ms": 2.469,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge4",
+        "dst": "edge6",
+        "latency_ms": 1.576,
+        "rtt_ms": 3.152,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge4",
+        "dst": "edge7",
+        "latency_ms": 0.275,
+        "rtt_ms": 0.549,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge4",
+        "dst": "edge8",
+        "latency_ms": 0.236,
+        "rtt_ms": 0.473,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge5",
+        "dst": "cloud1",
+        "latency_ms": 6.156,
+        "rtt_ms": 12.312,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge5",
+        "dst": "cloud2",
+        "latency_ms": 6.298,
+        "rtt_ms": 12.597,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge5",
+        "dst": "cloud3",
+        "latency_ms": 6.271,
+        "rtt_ms": 12.542,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge5",
+        "dst": "cloud4",
+        "latency_ms": 6.049,
+        "rtt_ms": 12.098,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge5",
+        "dst": "cloud5",
+        "latency_ms": 6.448,
+        "rtt_ms": 12.896,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge5",
+        "dst": "cloud6",
+        "latency_ms": 6.476,
+        "rtt_ms": 12.952,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge5",
+        "dst": "cloud7",
+        "latency_ms": 6.194,
+        "rtt_ms": 12.389,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge5",
+        "dst": "cloud8",
+        "latency_ms": 6.157,
+        "rtt_ms": 12.313,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge5",
+        "dst": "fog1",
+        "latency_ms": 0.722,
+        "rtt_ms": 1.444,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge5",
+        "dst": "fog2",
+        "latency_ms": 0.768,
+        "rtt_ms": 1.537,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge5",
+        "dst": "fog3",
+        "latency_ms": 0.777,
+        "rtt_ms": 1.554,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge5",
+        "dst": "fog4",
+        "latency_ms": 0.772,
+        "rtt_ms": 1.545,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge5",
+        "dst": "fog5",
+        "latency_ms": 0.722,
+        "rtt_ms": 1.444,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge5",
+        "dst": "fog6",
+        "latency_ms": 0.702,
+        "rtt_ms": 1.404,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge5",
+        "dst": "fog7",
+        "latency_ms": 0.718,
+        "rtt_ms": 1.435,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge5",
+        "dst": "fog8",
+        "latency_ms": 0.813,
+        "rtt_ms": 1.626,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge5",
+        "dst": "edge1",
+        "latency_ms": 2.175,
+        "rtt_ms": 4.349,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge5",
+        "dst": "edge2",
+        "latency_ms": 2.254,
+        "rtt_ms": 4.508,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge5",
+        "dst": "edge3",
+        "latency_ms": 0.56,
+        "rtt_ms": 1.12,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge5",
+        "dst": "edge4",
+        "latency_ms": 0.511,
+        "rtt_ms": 1.022,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge5",
+        "dst": "edge6",
+        "latency_ms": 0.894,
+        "rtt_ms": 1.788,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge5",
+        "dst": "edge7",
+        "latency_ms": 0.578,
+        "rtt_ms": 1.155,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge5",
+        "dst": "edge8",
+        "latency_ms": 0.581,
+        "rtt_ms": 1.162,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge6",
+        "dst": "cloud1",
+        "latency_ms": 6.62,
+        "rtt_ms": 13.24,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge6",
+        "dst": "cloud2",
+        "latency_ms": 6.74,
+        "rtt_ms": 13.481,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge6",
+        "dst": "cloud3",
+        "latency_ms": 6.269,
+        "rtt_ms": 12.537,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge6",
+        "dst": "cloud4",
+        "latency_ms": 6.394,
+        "rtt_ms": 12.789,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge6",
+        "dst": "cloud5",
+        "latency_ms": 5.778,
+        "rtt_ms": 11.556,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge6",
+        "dst": "cloud6",
+        "latency_ms": 5.939,
+        "rtt_ms": 11.877,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge6",
+        "dst": "cloud7",
+        "latency_ms": 6.143,
+        "rtt_ms": 12.285,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge6",
+        "dst": "cloud8",
+        "latency_ms": 5.914,
+        "rtt_ms": 11.828,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge6",
+        "dst": "fog1",
+        "latency_ms": 0.759,
+        "rtt_ms": 1.519,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge6",
+        "dst": "fog2",
+        "latency_ms": 0.746,
+        "rtt_ms": 1.492,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge6",
+        "dst": "fog3",
+        "latency_ms": 0.698,
+        "rtt_ms": 1.396,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge6",
+        "dst": "fog4",
+        "latency_ms": 0.794,
+        "rtt_ms": 1.588,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge6",
+        "dst": "fog5",
+        "latency_ms": 0.714,
+        "rtt_ms": 1.427,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge6",
+        "dst": "fog6",
+        "latency_ms": 0.688,
+        "rtt_ms": 1.376,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge6",
+        "dst": "fog7",
+        "latency_ms": 0.779,
+        "rtt_ms": 1.558,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge6",
+        "dst": "fog8",
+        "latency_ms": 0.748,
+        "rtt_ms": 1.496,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge6",
+        "dst": "edge1",
+        "latency_ms": 1.817,
+        "rtt_ms": 3.635,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge6",
+        "dst": "edge2",
+        "latency_ms": 1.705,
+        "rtt_ms": 3.41,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge6",
+        "dst": "edge3",
+        "latency_ms": 1.677,
+        "rtt_ms": 3.353,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge6",
+        "dst": "edge4",
+        "latency_ms": 0.497,
+        "rtt_ms": 0.994,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge6",
+        "dst": "edge5",
+        "latency_ms": 2.162,
+        "rtt_ms": 4.324,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge6",
+        "dst": "edge7",
+        "latency_ms": 0.577,
+        "rtt_ms": 1.153,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge6",
+        "dst": "edge8",
+        "latency_ms": 0.608,
+        "rtt_ms": 1.216,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge7",
+        "dst": "cloud1",
+        "latency_ms": 6.053,
+        "rtt_ms": 12.106,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge7",
+        "dst": "cloud2",
+        "latency_ms": 6.449,
+        "rtt_ms": 12.898,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge7",
+        "dst": "cloud3",
+        "latency_ms": 5.777,
+        "rtt_ms": 11.553,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge7",
+        "dst": "cloud4",
+        "latency_ms": 5.793,
+        "rtt_ms": 11.587,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge7",
+        "dst": "cloud5",
+        "latency_ms": 5.995,
+        "rtt_ms": 11.99,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge7",
+        "dst": "cloud6",
+        "latency_ms": 6.003,
+        "rtt_ms": 12.007,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge7",
+        "dst": "cloud7",
+        "latency_ms": 5.642,
+        "rtt_ms": 11.284,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge7",
+        "dst": "cloud8",
+        "latency_ms": 6.251,
+        "rtt_ms": 12.502,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge7",
+        "dst": "fog1",
+        "latency_ms": 0.873,
+        "rtt_ms": 1.745,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge7",
+        "dst": "fog2",
+        "latency_ms": 0.765,
+        "rtt_ms": 1.531,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge7",
+        "dst": "fog3",
+        "latency_ms": 0.719,
+        "rtt_ms": 1.438,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge7",
+        "dst": "fog4",
+        "latency_ms": 0.856,
+        "rtt_ms": 1.711,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge7",
+        "dst": "fog5",
+        "latency_ms": 0.739,
+        "rtt_ms": 1.477,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge7",
+        "dst": "fog6",
+        "latency_ms": 0.767,
+        "rtt_ms": 1.535,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge7",
+        "dst": "fog7",
+        "latency_ms": 0.954,
+        "rtt_ms": 1.908,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge7",
+        "dst": "fog8",
+        "latency_ms": 0.624,
+        "rtt_ms": 1.247,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge7",
+        "dst": "edge1",
+        "latency_ms": 1.832,
+        "rtt_ms": 3.664,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge7",
+        "dst": "edge2",
+        "latency_ms": 1.532,
+        "rtt_ms": 3.063,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge7",
+        "dst": "edge3",
+        "latency_ms": 0.822,
+        "rtt_ms": 1.643,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge7",
+        "dst": "edge4",
+        "latency_ms": 0.811,
+        "rtt_ms": 1.623,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge7",
+        "dst": "edge5",
+        "latency_ms": 1.658,
+        "rtt_ms": 3.316,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge7",
+        "dst": "edge6",
+        "latency_ms": 1.641,
+        "rtt_ms": 3.281,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge7",
+        "dst": "edge8",
+        "latency_ms": 0.721,
+        "rtt_ms": 1.441,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge8",
+        "dst": "cloud1",
+        "latency_ms": 6.201,
+        "rtt_ms": 12.402,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge8",
+        "dst": "cloud2",
+        "latency_ms": 6.287,
+        "rtt_ms": 12.573,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge8",
+        "dst": "cloud3",
+        "latency_ms": 6.628,
+        "rtt_ms": 13.256,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge8",
+        "dst": "cloud4",
+        "latency_ms": 6.036,
+        "rtt_ms": 12.072,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge8",
+        "dst": "cloud5",
+        "latency_ms": 6.261,
+        "rtt_ms": 12.521,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge8",
+        "dst": "cloud6",
+        "latency_ms": 6.117,
+        "rtt_ms": 12.234,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge8",
+        "dst": "cloud7",
+        "latency_ms": 6.518,
+        "rtt_ms": 13.035,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge8",
+        "dst": "cloud8",
+        "latency_ms": 6.468,
+        "rtt_ms": 12.937,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge8",
+        "dst": "fog1",
+        "latency_ms": 0.694,
+        "rtt_ms": 1.388,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge8",
+        "dst": "fog2",
+        "latency_ms": 0.674,
+        "rtt_ms": 1.348,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge8",
+        "dst": "fog3",
+        "latency_ms": 0.739,
+        "rtt_ms": 1.478,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge8",
+        "dst": "fog4",
+        "latency_ms": 0.781,
+        "rtt_ms": 1.563,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge8",
+        "dst": "fog5",
+        "latency_ms": 0.774,
+        "rtt_ms": 1.549,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge8",
+        "dst": "fog6",
+        "latency_ms": 0.737,
+        "rtt_ms": 1.473,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge8",
+        "dst": "fog7",
+        "latency_ms": 0.685,
+        "rtt_ms": 1.37,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge8",
+        "dst": "fog8",
+        "latency_ms": 0.683,
+        "rtt_ms": 1.366,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge8",
+        "dst": "edge1",
+        "latency_ms": 1.57,
+        "rtt_ms": 3.14,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge8",
+        "dst": "edge2",
+        "latency_ms": 1.327,
+        "rtt_ms": 2.655,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge8",
+        "dst": "edge3",
+        "latency_ms": 0.784,
+        "rtt_ms": 1.568,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge8",
+        "dst": "edge4",
+        "latency_ms": 0.778,
+        "rtt_ms": 1.556,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge8",
+        "dst": "edge5",
+        "latency_ms": 1.28,
+        "rtt_ms": 2.559,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge8",
+        "dst": "edge6",
+        "latency_ms": 1.214,
+        "rtt_ms": 2.428,
+        "bandwidth_bytes_per_ms": 125000.0
+      },
+      {
+        "src": "edge8",
+        "dst": "edge7",
+        "latency_ms": 0.216,
+        "rtt_ms": 0.432,
+        "bandwidth_bytes_per_ms": 125000.0
+      }
+    ]
+  }
+}

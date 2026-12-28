@@ -1,0 +1,1645 @@
+{
+  "design": {
+    "batch_requests": 30,
+    "fog1_cpu_quota": "200%",
+    "provenance": "live",
+    "requests": 15,
+    "session_application": "FusedCameraCapturePipeline6",
+    "target_host": "fog1",
+    "target_ip": "198.51.100.15",
+    "wait_timeout_s": 60,
+    "warmup": 2,
+    "wave_application": "FusedSurveillanceCascade9"
+  },
+  "experiment": "e20_wave_and_session_ablation",
+  "provenance": {
+    "argv": [
+      "--out",
+      "/workspace/fogbus6/experiments/fogbus6/results/e20_wave_and_session_ablation.json"
+    ],
+    "driver": "e20_wave_and_session_ablation.py",
+    "paper_commit": "8bd43b0",
+    "paper_dirty": true,
+    "platform": "Linux-6.1.0-49-amd64-x86_64-with-glibc2.36",
+    "python": "3.13.7",
+    "runtime_commit": "db04a12",
+    "runtime_dirty": true,
+    "timestamp": "2026-12-24T14:22:00+00:00"
+  },
+  "session_comparison": {
+    "event_driven_oneshot_setup_ms_median": 36.0,
+    "event_driven_oneshot_wall_ms_median": 94.0,
+    "legacy_oneshot_setup_ms_median": 2045.0,
+    "legacy_oneshot_wall_ms_median": 2101.0,
+    "persistent_batch_elapsed_ms_median": 64.7715,
+    "persistent_batch_steady_throughput_req_per_s": 15.5494,
+    "persistent_batch_throughput_req_per_s": 12.6488,
+    "setup_reduction_x": 56.81
+  },
+  "session_modes": {
+    "event_driven_oneshot": {
+      "application": "FusedCameraCapturePipeline6",
+      "failures": [],
+      "mode": "event_driven_oneshot",
+      "n_timed": 15,
+      "rows": [
+        {
+          "application": "FusedCameraCapturePipeline6",
+          "data_plane_ms": 56.0,
+          "mode": "event_driven_oneshot",
+          "ok": true,
+          "result": "2026-12-25T01:21:50.941000",
+          "sent": "2026-12-25T01:21:50.885000",
+          "setup_ms": 25.0,
+          "start": "2026-12-25T01:21:50.860000",
+          "total_ms": 81.0,
+          "trial": 0,
+          "warm": true
+        },
+        {
+          "application": "FusedCameraCapturePipeline6",
+          "data_plane_ms": 59.0,
+          "mode": "event_driven_oneshot",
+          "ok": true,
+          "result": "2026-12-25T01:21:51.403000",
+          "sent": "2026-12-25T01:21:51.344000",
+          "setup_ms": 33.0,
+          "start": "2026-12-25T01:21:51.311000",
+          "total_ms": 92.0,
+          "trial": 1,
+          "warm": true
+        },
+        {
+          "application": "FusedCameraCapturePipeline6",
+          "data_plane_ms": 56.0,
+          "mode": "event_driven_oneshot",
+          "ok": true,
+          "result": "2026-12-25T01:21:51.862000",
+          "sent": "2026-12-25T01:21:51.806000",
+          "setup_ms": 19.0,
+          "start": "2026-12-25T01:21:51.787000",
+          "total_ms": 75.0,
+          "trial": 2,
+          "warm": false
+        },
+        {
+          "application": "FusedCameraCapturePipeline6",
+          "data_plane_ms": 57.0,
+          "mode": "event_driven_oneshot",
+          "ok": true,
+          "result": "2026-12-25T01:21:52.322000",
+          "sent": "2026-12-25T01:21:52.265000",
+          "setup_ms": 36.0,
+          "start": "2026-12-25T01:21:52.229000",
+          "total_ms": 93.0,
+          "trial": 3,
+          "warm": false
+        },
+        {
+          "application": "FusedCameraCapturePipeline6",
+          "data_plane_ms": 62.0,
+          "mode": "event_driven_oneshot",
+          "ok": true,
+          "result": "2026-12-25T01:21:52.787000",
+          "sent": "2026-12-25T01:21:52.725000",
+          "setup_ms": 60.0,
+          "start": "2026-12-25T01:21:52.665000",
+          "total_ms": 122.0,
+          "trial": 4,
+          "warm": false
+        },
+        {
+          "application": "FusedCameraCapturePipeline6",
+          "data_plane_ms": 61.0,
+          "mode": "event_driven_oneshot",
+          "ok": true,
+          "result": "2026-12-25T01:21:53.251000",
+          "sent": "2026-12-25T01:21:53.190000",
+          "setup_ms": 35.0,
+          "start": "2026-12-25T01:21:53.155000",
+          "total_ms": 96.0,
+          "trial": 5,
+          "warm": false
+        },
+        {
+          "application": "FusedCameraCapturePipeline6",
+          "data_plane_ms": 56.0,
+          "mode": "event_driven_oneshot",
+          "ok": true,
+          "result": "2026-12-25T01:21:53.711000",
+          "sent": "2026-12-25T01:21:53.655000",
+          "setup_ms": 40.0,
+          "start": "2026-12-25T01:21:53.615000",
+          "total_ms": 96.0,
+          "trial": 6,
+          "warm": false
+        },
+        {
+          "application": "FusedCameraCapturePipeline6",
+          "data_plane_ms": 56.0,
+          "mode": "event_driven_oneshot",
+          "ok": true,
+          "result": "2026-12-25T01:21:54.170000",
+          "sent": "2026-12-25T01:21:54.114000",
+          "setup_ms": 64.0,
+          "start": "2026-12-25T01:21:54.050000",
+          "total_ms": 120.0,
+          "trial": 7,
+          "warm": false
+        },
+        {
+          "application": "FusedCameraCapturePipeline6",
+          "data_plane_ms": 56.0,
+          "mode": "event_driven_oneshot",
+          "ok": true,
+          "result": "2026-12-25T01:21:54.629000",
+          "sent": "2026-12-25T01:21:54.573000",
+          "setup_ms": 60.0,
+          "start": "2026-12-25T01:21:54.513000",
+          "total_ms": 116.0,
+          "trial": 8,
+          "warm": false
+        },
+        {
+          "application": "FusedCameraCapturePipeline6",
+          "data_plane_ms": 56.0,
+          "mode": "event_driven_oneshot",
+          "ok": true,
+          "result": "2026-12-25T01:21:55.111000",
+          "sent": "2026-12-25T01:21:55.055000",
+          "setup_ms": 33.0,
+          "start": "2026-12-25T01:21:55.022000",
+          "total_ms": 89.0,
+          "trial": 9,
+          "warm": false
+        },
+        {
+          "application": "FusedCameraCapturePipeline6",
+          "data_plane_ms": 57.0,
+          "mode": "event_driven_oneshot",
+          "ok": true,
+          "result": "2026-12-25T01:21:55.571000",
+          "sent": "2026-12-25T01:21:55.514000",
+          "setup_ms": 63.0,
+          "start": "2026-12-25T01:21:55.451000",
+          "total_ms": 120.0,
+          "trial": 10,
+          "warm": false
+        },
+        {
+          "application": "FusedCameraCapturePipeline6",
+          "data_plane_ms": 56.0,
+          "mode": "event_driven_oneshot",
+          "ok": true,
+          "result": "2026-12-25T01:21:55.970000",
+          "sent": "2026-12-25T01:21:55.914000",
+          "setup_ms": 19.0,
+          "start": "2026-12-25T01:21:55.895000",
+          "total_ms": 75.0,
+          "trial": 11,
+          "warm": false
+        },
+        {
+          "application": "FusedCameraCapturePipeline6",
+          "data_plane_ms": 56.0,
+          "mode": "event_driven_oneshot",
+          "ok": true,
+          "result": "2026-12-25T01:21:56.429000",
+          "sent": "2026-12-25T01:21:56.373000",
+          "setup_ms": 26.0,
+          "start": "2026-12-25T01:21:56.347000",
+          "total_ms": 82.0,
+          "trial": 12,
+          "warm": false
+        },
+        {
+          "application": "FusedCameraCapturePipeline6",
+          "data_plane_ms": 56.0,
+          "mode": "event_driven_oneshot",
+          "ok": true,
+          "result": "2026-12-25T01:21:56.888000",
+          "sent": "2026-12-25T01:21:56.832000",
+          "setup_ms": 44.0,
+          "start": "2026-12-25T01:21:56.788000",
+          "total_ms": 100.0,
+          "trial": 13,
+          "warm": false
+        },
+        {
+          "application": "FusedCameraCapturePipeline6",
+          "data_plane_ms": 56.0,
+          "mode": "event_driven_oneshot",
+          "ok": true,
+          "result": "2026-12-25T01:21:57.347000",
+          "sent": "2026-12-25T01:21:57.291000",
+          "setup_ms": 38.0,
+          "start": "2026-12-25T01:21:57.253000",
+          "total_ms": 94.0,
+          "trial": 14,
+          "warm": false
+        },
+        {
+          "application": "FusedCameraCapturePipeline6",
+          "data_plane_ms": 56.0,
+          "mode": "event_driven_oneshot",
+          "ok": true,
+          "result": "2026-12-25T01:21:57.747000",
+          "sent": "2026-12-25T01:21:57.691000",
+          "setup_ms": 21.0,
+          "start": "2026-12-25T01:21:57.670000",
+          "total_ms": 77.0,
+          "trial": 15,
+          "warm": false
+        },
+        {
+          "application": "FusedCameraCapturePipeline6",
+          "data_plane_ms": 56.0,
+          "mode": "event_driven_oneshot",
+          "ok": true,
+          "result": "2026-12-25T01:21:58.147000",
+          "sent": "2026-12-25T01:21:58.091000",
+          "setup_ms": 22.0,
+          "start": "2026-12-25T01:21:58.069000",
+          "total_ms": 78.0,
+          "trial": 16,
+          "warm": false
+        }
+      ],
+      "run_id": "20261225-012048",
+      "summary": {
+        "data_ms": {
+          "ci95": [
+            56.0667,
+            57.9333
+          ],
+          "ci95_high": 57.9333,
+          "ci95_low": 56.0667,
+          "max": 62.0,
+          "mean": 56.8667,
+          "median": 56.0,
+          "min": 56.0,
+          "n": 15,
+          "p95": 61.3
+        },
+        "setup_ms": {
+          "ci95": [
+            30.6,
+            46.6
+          ],
+          "ci95_high": 46.6,
+          "ci95_low": 30.6,
+          "max": 64.0,
+          "mean": 38.6667,
+          "median": 36.0,
+          "min": 19.0,
+          "n": 15,
+          "p95": 63.3
+        },
+        "setup_s": {
+          "ci95": [
+            0.0309,
+            0.0466
+          ],
+          "ci95_high": 0.0466,
+          "ci95_low": 0.0309,
+          "max": 0.064,
+          "mean": 0.0387,
+          "median": 0.036,
+          "min": 0.019,
+          "n": 15,
+          "p95": 0.0633
+        },
+        "wall_ms": {
+          "ci95": [
+            87.6667,
+            104.0
+          ],
+          "ci95_high": 104.0,
+          "ci95_low": 87.6667,
+          "max": 122.0,
+          "mean": 95.5333,
+          "median": 94.0,
+          "min": 75.0,
+          "n": 15,
+          "p95": 120.6
+        },
+        "wall_s": {
+          "ci95": [
+            0.0873,
+            0.1039
+          ],
+          "ci95_high": 0.1039,
+          "ci95_low": 0.0873,
+          "max": 0.122,
+          "mean": 0.0955,
+          "median": 0.094,
+          "min": 0.075,
+          "n": 15,
+          "p95": 0.1206
+        }
+      },
+      "target_host": "fog1",
+      "target_ip": "198.51.100.15",
+      "throughput_req_per_s": 2.217,
+      "wall_span_s": 6.766
+    },
+    "legacy_oneshot": {
+      "application": "FusedCameraCapturePipeline6",
+      "failures": [],
+      "mode": "legacy_oneshot",
+      "n_timed": 15,
+      "rows": [
+        {
+          "application": "FusedCameraCapturePipeline6",
+          "data_plane_ms": 80.0,
+          "mode": "legacy_oneshot",
+          "ok": true,
+          "result": "2026-12-25T01:21:11.030000",
+          "sent": "2026-12-25T01:21:10.950000",
+          "setup_ms": 2546.0,
+          "start": "2026-12-25T01:21:08.404000",
+          "total_ms": 2626.0,
+          "trial": 0,
+          "warm": true
+        },
+        {
+          "application": "FusedCameraCapturePipeline6",
+          "data_plane_ms": 61.0,
+          "mode": "legacy_oneshot",
+          "ok": true,
+          "result": "2026-12-25T01:21:13.496000",
+          "sent": "2026-12-25T01:21:13.435000",
+          "setup_ms": 2064.0,
+          "start": "2026-12-25T01:21:11.371000",
+          "total_ms": 2125.0,
+          "trial": 1,
+          "warm": true
+        },
+        {
+          "application": "FusedCameraCapturePipeline6",
+          "data_plane_ms": 60.0,
+          "mode": "legacy_oneshot",
+          "ok": true,
+          "result": "2026-12-25T01:21:15.961000",
+          "sent": "2026-12-25T01:21:15.901000",
+          "setup_ms": 2068.0,
+          "start": "2026-12-25T01:21:13.833000",
+          "total_ms": 2128.0,
+          "trial": 2,
+          "warm": false
+        },
+        {
+          "application": "FusedCameraCapturePipeline6",
+          "data_plane_ms": 56.0,
+          "mode": "legacy_oneshot",
+          "ok": true,
+          "result": "2026-12-25T01:21:18.421000",
+          "sent": "2026-12-25T01:21:18.365000",
+          "setup_ms": 2041.0,
+          "start": "2026-12-25T01:21:16.324000",
+          "total_ms": 2097.0,
+          "trial": 3,
+          "warm": false
+        },
+        {
+          "application": "FusedCameraCapturePipeline6",
+          "data_plane_ms": 56.0,
+          "mode": "legacy_oneshot",
+          "ok": true,
+          "result": "2026-12-25T01:21:20.882000",
+          "sent": "2026-12-25T01:21:20.826000",
+          "setup_ms": 2032.0,
+          "start": "2026-12-25T01:21:18.794000",
+          "total_ms": 2088.0,
+          "trial": 4,
+          "warm": false
+        },
+        {
+          "application": "FusedCameraCapturePipeline6",
+          "data_plane_ms": 57.0,
+          "mode": "legacy_oneshot",
+          "ok": true,
+          "result": "2026-12-25T01:21:23.343000",
+          "sent": "2026-12-25T01:21:23.286000",
+          "setup_ms": 2044.0,
+          "start": "2026-12-25T01:21:21.242000",
+          "total_ms": 2101.0,
+          "trial": 5,
+          "warm": false
+        },
+        {
+          "application": "FusedCameraCapturePipeline6",
+          "data_plane_ms": 56.0,
+          "mode": "legacy_oneshot",
+          "ok": true,
+          "result": "2026-12-25T01:21:25.803000",
+          "sent": "2026-12-25T01:21:25.747000",
+          "setup_ms": 2028.0,
+          "start": "2026-12-25T01:21:23.719000",
+          "total_ms": 2084.0,
+          "trial": 6,
+          "warm": false
+        },
+        {
+          "application": "FusedCameraCapturePipeline6",
+          "data_plane_ms": 56.0,
+          "mode": "legacy_oneshot",
+          "ok": true,
+          "result": "2026-12-25T01:21:28.263000",
+          "sent": "2026-12-25T01:21:28.207000",
+          "setup_ms": 2045.0,
+          "start": "2026-12-25T01:21:26.162000",
+          "total_ms": 2101.0,
+          "trial": 7,
+          "warm": false
+        },
+        {
+          "application": "FusedCameraCapturePipeline6",
+          "data_plane_ms": 57.0,
+          "mode": "legacy_oneshot",
+          "ok": true,
+          "result": "2026-12-25T01:21:30.725000",
+          "sent": "2026-12-25T01:21:30.668000",
+          "setup_ms": 2055.0,
+          "start": "2026-12-25T01:21:28.613000",
+          "total_ms": 2112.0,
+          "trial": 8,
+          "warm": false
+        },
+        {
+          "application": "FusedCameraCapturePipeline6",
+          "data_plane_ms": 64.0,
+          "mode": "legacy_oneshot",
+          "ok": true,
+          "result": "2026-12-25T01:21:33.194000",
+          "sent": "2026-12-25T01:21:33.130000",
+          "setup_ms": 2051.0,
+          "start": "2026-12-25T01:21:31.079000",
+          "total_ms": 2115.0,
+          "trial": 9,
+          "warm": false
+        },
+        {
+          "application": "FusedCameraCapturePipeline6",
+          "data_plane_ms": 62.0,
+          "mode": "legacy_oneshot",
+          "ok": true,
+          "result": "2026-12-25T01:21:35.674000",
+          "sent": "2026-12-25T01:21:35.612000",
+          "setup_ms": 2024.0,
+          "start": "2026-12-25T01:21:33.588000",
+          "total_ms": 2086.0,
+          "trial": 10,
+          "warm": false
+        },
+        {
+          "application": "FusedCameraCapturePipeline6",
+          "data_plane_ms": 58.0,
+          "mode": "legacy_oneshot",
+          "ok": true,
+          "result": "2026-12-25T01:21:38.136000",
+          "sent": "2026-12-25T01:21:38.078000",
+          "setup_ms": 2046.0,
+          "start": "2026-12-25T01:21:36.032000",
+          "total_ms": 2104.0,
+          "trial": 11,
+          "warm": false
+        },
+        {
+          "application": "FusedCameraCapturePipeline6",
+          "data_plane_ms": 56.0,
+          "mode": "legacy_oneshot",
+          "ok": true,
+          "result": "2026-12-25T01:21:40.597000",
+          "sent": "2026-12-25T01:21:40.541000",
+          "setup_ms": 2025.0,
+          "start": "2026-12-25T01:21:38.516000",
+          "total_ms": 2081.0,
+          "trial": 12,
+          "warm": false
+        },
+        {
+          "application": "FusedCameraCapturePipeline6",
+          "data_plane_ms": 62.0,
+          "mode": "legacy_oneshot",
+          "ok": true,
+          "result": "2026-12-25T01:21:43.077000",
+          "sent": "2026-12-25T01:21:43.015000",
+          "setup_ms": 2021.0,
+          "start": "2026-12-25T01:21:40.994000",
+          "total_ms": 2083.0,
+          "trial": 13,
+          "warm": false
+        },
+        {
+          "application": "FusedCameraCapturePipeline6",
+          "data_plane_ms": 61.0,
+          "mode": "legacy_oneshot",
+          "ok": true,
+          "result": "2026-12-25T01:21:45.543000",
+          "sent": "2026-12-25T01:21:45.482000",
+          "setup_ms": 2055.0,
+          "start": "2026-12-25T01:21:43.427000",
+          "total_ms": 2116.0,
+          "trial": 14,
+          "warm": false
+        },
+        {
+          "application": "FusedCameraCapturePipeline6",
+          "data_plane_ms": 56.0,
+          "mode": "legacy_oneshot",
+          "ok": true,
+          "result": "2026-12-25T01:21:48.003000",
+          "sent": "2026-12-25T01:21:47.947000",
+          "setup_ms": 2057.0,
+          "start": "2026-12-25T01:21:45.890000",
+          "total_ms": 2113.0,
+          "trial": 15,
+          "warm": false
+        },
+        {
+          "application": "FusedCameraCapturePipeline6",
+          "data_plane_ms": 56.0,
+          "mode": "legacy_oneshot",
+          "ok": true,
+          "result": "2026-12-25T01:21:50.464000",
+          "sent": "2026-12-25T01:21:50.408000",
+          "setup_ms": 2052.0,
+          "start": "2026-12-25T01:21:48.356000",
+          "total_ms": 2108.0,
+          "trial": 16,
+          "warm": false
+        }
+      ],
+      "run_id": "20261225-012048",
+      "summary": {
+        "data_ms": {
+          "ci95": [
+            56.9333,
+            59.6
+          ],
+          "ci95_high": 59.6,
+          "ci95_low": 56.9333,
+          "max": 64.0,
+          "mean": 58.2,
+          "median": 57.0,
+          "min": 56.0,
+          "n": 15,
+          "p95": 62.6
+        },
+        "setup_ms": {
+          "ci95": [
+            2035.9333,
+            2049.8
+          ],
+          "ci95_high": 2049.8,
+          "ci95_low": 2035.9333,
+          "max": 2068.0,
+          "mean": 2042.9333,
+          "median": 2045.0,
+          "min": 2021.0,
+          "n": 15,
+          "p95": 2060.3
+        },
+        "setup_s": {
+          "ci95": [
+            2.0359,
+            2.0497
+          ],
+          "ci95_high": 2.0497,
+          "ci95_low": 2.0359,
+          "max": 2.068,
+          "mean": 2.0429,
+          "median": 2.045,
+          "min": 2.021,
+          "n": 15,
+          "p95": 2.0603
+        },
+        "wall_ms": {
+          "ci95": [
+            2094.0,
+            2108.0667
+          ],
+          "ci95_high": 2108.0667,
+          "ci95_low": 2094.0,
+          "max": 2128.0,
+          "mean": 2101.1333,
+          "median": 2101.0,
+          "min": 2081.0,
+          "n": 15,
+          "p95": 2119.6
+        },
+        "wall_s": {
+          "ci95": [
+            2.094,
+            2.1079
+          ],
+          "ci95_high": 2.1079,
+          "ci95_low": 2.094,
+          "max": 2.128,
+          "mean": 2.1011,
+          "median": 2.101,
+          "min": 2.081,
+          "n": 15,
+          "p95": 2.1196
+        }
+      },
+      "target_host": "fog1",
+      "target_ip": "198.51.100.15",
+      "throughput_req_per_s": 0.4058,
+      "wall_span_s": 36.9669
+    },
+    "persistent_multiplexed_batch": {
+      "application": "FusedCameraCapturePipeline6",
+      "batch_requested": 30,
+      "batch_wall_s": 2.3718,
+      "mode": "persistent_multiplexed_batch",
+      "n_timed": 30,
+      "rows": [
+        {
+          "data_plane_ms": 62.245,
+          "ok": true,
+          "request_id": "35-0",
+          "seq": 0,
+          "total_ms": 62.245
+        },
+        {
+          "data_plane_ms": 55.695,
+          "ok": true,
+          "request_id": "35-1",
+          "seq": 1,
+          "total_ms": 55.695
+        },
+        {
+          "data_plane_ms": 61.146,
+          "ok": true,
+          "request_id": "35-2",
+          "seq": 2,
+          "total_ms": 61.146
+        },
+        {
+          "data_plane_ms": 62.382,
+          "ok": true,
+          "request_id": "35-3",
+          "seq": 3,
+          "total_ms": 62.382
+        },
+        {
+          "data_plane_ms": 62.686,
+          "ok": true,
+          "request_id": "35-4",
+          "seq": 4,
+          "total_ms": 62.686
+        },
+        {
+          "data_plane_ms": 63.204,
+          "ok": true,
+          "request_id": "35-5",
+          "seq": 5,
+          "total_ms": 63.204
+        },
+        {
+          "data_plane_ms": 63.045,
+          "ok": true,
+          "request_id": "35-6",
+          "seq": 6,
+          "total_ms": 63.045
+        },
+        {
+          "data_plane_ms": 62.782,
+          "ok": true,
+          "request_id": "35-7",
+          "seq": 7,
+          "total_ms": 62.782
+        },
+        {
+          "data_plane_ms": 65.231,
+          "ok": true,
+          "request_id": "35-8",
+          "seq": 8,
+          "total_ms": 65.231
+        },
+        {
+          "data_plane_ms": 62.605,
+          "ok": true,
+          "request_id": "35-9",
+          "seq": 9,
+          "total_ms": 62.605
+        },
+        {
+          "data_plane_ms": 64.682,
+          "ok": true,
+          "request_id": "35-10",
+          "seq": 10,
+          "total_ms": 64.682
+        },
+        {
+          "data_plane_ms": 64.935,
+          "ok": true,
+          "request_id": "35-11",
+          "seq": 11,
+          "total_ms": 64.935
+        },
+        {
+          "data_plane_ms": 64.429,
+          "ok": true,
+          "request_id": "35-12",
+          "seq": 12,
+          "total_ms": 64.429
+        },
+        {
+          "data_plane_ms": 64.886,
+          "ok": true,
+          "request_id": "35-13",
+          "seq": 13,
+          "total_ms": 64.886
+        },
+        {
+          "data_plane_ms": 66.407,
+          "ok": true,
+          "request_id": "35-14",
+          "seq": 14,
+          "total_ms": 66.407
+        },
+        {
+          "data_plane_ms": 64.997,
+          "ok": true,
+          "request_id": "35-15",
+          "seq": 15,
+          "total_ms": 64.997
+        },
+        {
+          "data_plane_ms": 65.061,
+          "ok": true,
+          "request_id": "35-16",
+          "seq": 16,
+          "total_ms": 65.061
+        },
+        {
+          "data_plane_ms": 66.082,
+          "ok": true,
+          "request_id": "35-17",
+          "seq": 17,
+          "total_ms": 66.082
+        },
+        {
+          "data_plane_ms": 64.791,
+          "ok": true,
+          "request_id": "35-18",
+          "seq": 18,
+          "total_ms": 64.791
+        },
+        {
+          "data_plane_ms": 65.191,
+          "ok": true,
+          "request_id": "35-19",
+          "seq": 19,
+          "total_ms": 65.191
+        },
+        {
+          "data_plane_ms": 65.925,
+          "ok": true,
+          "request_id": "35-20",
+          "seq": 20,
+          "total_ms": 65.925
+        },
+        {
+          "data_plane_ms": 64.661,
+          "ok": true,
+          "request_id": "35-21",
+          "seq": 21,
+          "total_ms": 64.661
+        },
+        {
+          "data_plane_ms": 65.324,
+          "ok": true,
+          "request_id": "35-22",
+          "seq": 22,
+          "total_ms": 65.324
+        },
+        {
+          "data_plane_ms": 66.107,
+          "ok": true,
+          "request_id": "35-23",
+          "seq": 23,
+          "total_ms": 66.107
+        },
+        {
+          "data_plane_ms": 64.325,
+          "ok": true,
+          "request_id": "35-24",
+          "seq": 24,
+          "total_ms": 64.325
+        },
+        {
+          "data_plane_ms": 64.752,
+          "ok": true,
+          "request_id": "35-25",
+          "seq": 25,
+          "total_ms": 64.752
+        },
+        {
+          "data_plane_ms": 65.167,
+          "ok": true,
+          "request_id": "35-26",
+          "seq": 26,
+          "total_ms": 65.167
+        },
+        {
+          "data_plane_ms": 63.464,
+          "ok": true,
+          "request_id": "35-27",
+          "seq": 27,
+          "total_ms": 63.464
+        },
+        {
+          "data_plane_ms": 65.175,
+          "ok": true,
+          "request_id": "35-28",
+          "seq": 28,
+          "total_ms": 65.175
+        },
+        {
+          "data_plane_ms": 71.951,
+          "ok": true,
+          "request_id": "35-29",
+          "seq": 29,
+          "total_ms": 71.951
+        }
+      ],
+      "run_id": "20261225-012048",
+      "steady_state_throughput_req_per_s": 15.5494,
+      "sum_elapsed_s": 1.9293,
+      "summary": {
+        "data_ms": {
+          "ci95": [
+            63.4236,
+            65.1685
+          ],
+          "ci95_high": 65.1685,
+          "ci95_low": 63.4236,
+          "max": 71.951,
+          "mean": 64.3111,
+          "median": 64.7715,
+          "min": 55.695,
+          "n": 30,
+          "p95": 66.272
+        },
+        "elapsed_ms": {
+          "ci95": [
+            63.4236,
+            65.1685
+          ],
+          "ci95_high": 65.1685,
+          "ci95_low": 63.4236,
+          "max": 71.951,
+          "mean": 64.3111,
+          "median": 64.7715,
+          "min": 55.695,
+          "n": 30,
+          "p95": 66.272
+        }
+      },
+      "target_host": "fog1",
+      "target_ip": "198.51.100.15",
+      "throughput_req_per_s": 12.6488
+    }
+  },
+  "wave_parallel_fusion": {
+    "comparison": {
+      "saving_ms": -3.0,
+      "saving_pct": -1.84,
+      "speedup_x": 0.9819,
+      "workers_1_data_ms_median": 163.0,
+      "workers_2_data_ms_median": 166.0
+    },
+    "workers_1": {
+      "application": "FusedSurveillanceCascade9",
+      "arm": "wave_workers_1",
+      "failures": [],
+      "n_timed": 15,
+      "requests": 15,
+      "rows": [
+        {
+          "application": "FusedSurveillanceCascade9",
+          "assigned_hosts": [
+            "Actor-5_198.51.100.15-50008_Master-?_198.51.100.17-5001"
+          ],
+          "data_plane_ms": 251.0,
+          "ok": true,
+          "result": "2026-12-25T01:19:38.235000",
+          "sent": "2026-12-25T01:19:37.984000",
+          "setup_ms": 548.0,
+          "start": "2026-12-25T01:19:37.436000",
+          "target_host": "fog1",
+          "target_ip": "198.51.100.15",
+          "total_ms": 799.0,
+          "trial": 0,
+          "warm": true,
+          "wave_workers": 1
+        },
+        {
+          "application": "FusedSurveillanceCascade9",
+          "assigned_hosts": [
+            "Actor-5_198.51.100.15-50008_Master-?_198.51.100.17-5001"
+          ],
+          "data_plane_ms": 201.0,
+          "ok": true,
+          "result": "2026-12-25T01:19:39.640000",
+          "sent": "2026-12-25T01:19:39.439000",
+          "setup_ms": 151.0,
+          "start": "2026-12-25T01:19:39.288000",
+          "target_host": "fog1",
+          "target_ip": "198.51.100.15",
+          "total_ms": 352.0,
+          "trial": 1,
+          "warm": true,
+          "wave_workers": 1
+        },
+        {
+          "application": "FusedSurveillanceCascade9",
+          "assigned_hosts": [
+            "Actor-5_198.51.100.15-50008_Master-?_198.51.100.17-5001"
+          ],
+          "data_plane_ms": 164.0,
+          "ok": true,
+          "result": "2026-12-25T01:19:41.008000",
+          "sent": "2026-12-25T01:19:40.844000",
+          "setup_ms": 178.0,
+          "start": "2026-12-25T01:19:40.666000",
+          "target_host": "fog1",
+          "target_ip": "198.51.100.15",
+          "total_ms": 342.0,
+          "trial": 2,
+          "warm": false,
+          "wave_workers": 1
+        },
+        {
+          "application": "FusedSurveillanceCascade9",
+          "assigned_hosts": [
+            "Actor-5_198.51.100.15-50008_Master-?_198.51.100.17-5001"
+          ],
+          "data_plane_ms": 163.0,
+          "ok": true,
+          "result": "2026-12-25T01:19:42.374000",
+          "sent": "2026-12-25T01:19:42.211000",
+          "setup_ms": 147.0,
+          "start": "2026-12-25T01:19:42.064000",
+          "target_host": "fog1",
+          "target_ip": "198.51.100.15",
+          "total_ms": 310.0,
+          "trial": 3,
+          "warm": false,
+          "wave_workers": 1
+        },
+        {
+          "application": "FusedSurveillanceCascade9",
+          "assigned_hosts": [
+            "Actor-5_198.51.100.15-50008_Master-?_198.51.100.17-5001"
+          ],
+          "data_plane_ms": 165.0,
+          "ok": true,
+          "result": "2026-12-25T01:19:43.743000",
+          "sent": "2026-12-25T01:19:43.578000",
+          "setup_ms": 144.0,
+          "start": "2026-12-25T01:19:43.434000",
+          "target_host": "fog1",
+          "target_ip": "198.51.100.15",
+          "total_ms": 309.0,
+          "trial": 4,
+          "warm": false,
+          "wave_workers": 1
+        },
+        {
+          "application": "FusedSurveillanceCascade9",
+          "assigned_hosts": [
+            "Actor-5_198.51.100.15-50008_Master-?_198.51.100.17-5001"
+          ],
+          "data_plane_ms": 161.0,
+          "ok": true,
+          "result": "2026-12-25T01:19:45.107000",
+          "sent": "2026-12-25T01:19:44.946000",
+          "setup_ms": 156.0,
+          "start": "2026-12-25T01:19:44.790000",
+          "target_host": "fog1",
+          "target_ip": "198.51.100.15",
+          "total_ms": 317.0,
+          "trial": 5,
+          "warm": false,
+          "wave_workers": 1
+        },
+        {
+          "application": "FusedSurveillanceCascade9",
+          "assigned_hosts": [
+            "Actor-5_198.51.100.15-50008_Master-?_198.51.100.17-5001"
+          ],
+          "data_plane_ms": 164.0,
+          "ok": true,
+          "result": "2026-12-25T01:19:46.475000",
+          "sent": "2026-12-25T01:19:46.311000",
+          "setup_ms": 168.0,
+          "start": "2026-12-25T01:19:46.143000",
+          "target_host": "fog1",
+          "target_ip": "198.51.100.15",
+          "total_ms": 332.0,
+          "trial": 6,
+          "warm": false,
+          "wave_workers": 1
+        },
+        {
+          "application": "FusedSurveillanceCascade9",
+          "assigned_hosts": [
+            "Actor-5_198.51.100.15-50008_Master-?_198.51.100.17-5001"
+          ],
+          "data_plane_ms": 163.0,
+          "ok": true,
+          "result": "2026-12-25T01:19:47.842000",
+          "sent": "2026-12-25T01:19:47.679000",
+          "setup_ms": 165.0,
+          "start": "2026-12-25T01:19:47.514000",
+          "target_host": "fog1",
+          "target_ip": "198.51.100.15",
+          "total_ms": 328.0,
+          "trial": 7,
+          "warm": false,
+          "wave_workers": 1
+        },
+        {
+          "application": "FusedSurveillanceCascade9",
+          "assigned_hosts": [
+            "Actor-5_198.51.100.15-50008_Master-?_198.51.100.17-5001"
+          ],
+          "data_plane_ms": 163.0,
+          "ok": true,
+          "result": "2026-12-25T01:19:49.042000",
+          "sent": "2026-12-25T01:19:48.879000",
+          "setup_ms": 22.0,
+          "start": "2026-12-25T01:19:48.857000",
+          "target_host": "fog1",
+          "target_ip": "198.51.100.15",
+          "total_ms": 185.0,
+          "trial": 8,
+          "warm": false,
+          "wave_workers": 1
+        },
+        {
+          "application": "FusedSurveillanceCascade9",
+          "assigned_hosts": [
+            "Actor-5_198.51.100.15-50008_Master-?_198.51.100.17-5001"
+          ],
+          "data_plane_ms": 162.0,
+          "ok": true,
+          "result": "2026-12-25T01:19:50.408000",
+          "sent": "2026-12-25T01:19:50.246000",
+          "setup_ms": 161.0,
+          "start": "2026-12-25T01:19:50.085000",
+          "target_host": "fog1",
+          "target_ip": "198.51.100.15",
+          "total_ms": 323.0,
+          "trial": 9,
+          "warm": false,
+          "wave_workers": 1
+        },
+        {
+          "application": "FusedSurveillanceCascade9",
+          "assigned_hosts": [
+            "Actor-5_198.51.100.15-50008_Master-?_198.51.100.17-5001"
+          ],
+          "data_plane_ms": 163.0,
+          "ok": true,
+          "result": "2026-12-25T01:19:51.775000",
+          "sent": "2026-12-25T01:19:51.612000",
+          "setup_ms": 163.0,
+          "start": "2026-12-25T01:19:51.449000",
+          "target_host": "fog1",
+          "target_ip": "198.51.100.15",
+          "total_ms": 326.0,
+          "trial": 10,
+          "warm": false,
+          "wave_workers": 1
+        },
+        {
+          "application": "FusedSurveillanceCascade9",
+          "assigned_hosts": [
+            "Actor-5_198.51.100.15-50008_Master-?_198.51.100.17-5001"
+          ],
+          "data_plane_ms": 162.0,
+          "ok": true,
+          "result": "2026-12-25T01:19:53.141000",
+          "sent": "2026-12-25T01:19:52.979000",
+          "setup_ms": 154.0,
+          "start": "2026-12-25T01:19:52.825000",
+          "target_host": "fog1",
+          "target_ip": "198.51.100.15",
+          "total_ms": 316.0,
+          "trial": 11,
+          "warm": false,
+          "wave_workers": 1
+        },
+        {
+          "application": "FusedSurveillanceCascade9",
+          "assigned_hosts": [
+            "Actor-5_198.51.100.15-50008_Master-?_198.51.100.17-5001"
+          ],
+          "data_plane_ms": 162.0,
+          "ok": true,
+          "result": "2026-12-25T01:19:54.341000",
+          "sent": "2026-12-25T01:19:54.179000",
+          "setup_ms": 13.0,
+          "start": "2026-12-25T01:19:54.166000",
+          "target_host": "fog1",
+          "target_ip": "198.51.100.15",
+          "total_ms": 175.0,
+          "trial": 12,
+          "warm": false,
+          "wave_workers": 1
+        },
+        {
+          "application": "FusedSurveillanceCascade9",
+          "assigned_hosts": [
+            "Actor-5_198.51.100.15-50008_Master-?_198.51.100.17-5001"
+          ],
+          "data_plane_ms": 162.0,
+          "ok": true,
+          "result": "2026-12-25T01:19:55.707000",
+          "sent": "2026-12-25T01:19:55.545000",
+          "setup_ms": 157.0,
+          "start": "2026-12-25T01:19:55.388000",
+          "target_host": "fog1",
+          "target_ip": "198.51.100.15",
+          "total_ms": 319.0,
+          "trial": 13,
+          "warm": false,
+          "wave_workers": 1
+        },
+        {
+          "application": "FusedSurveillanceCascade9",
+          "assigned_hosts": [
+            "Actor-5_198.51.100.15-50008_Master-?_198.51.100.17-5001"
+          ],
+          "data_plane_ms": 162.0,
+          "ok": true,
+          "result": "2026-12-25T01:19:57.073000",
+          "sent": "2026-12-25T01:19:56.911000",
+          "setup_ms": 144.0,
+          "start": "2026-12-25T01:19:56.767000",
+          "target_host": "fog1",
+          "target_ip": "198.51.100.15",
+          "total_ms": 306.0,
+          "trial": 14,
+          "warm": false,
+          "wave_workers": 1
+        },
+        {
+          "application": "FusedSurveillanceCascade9",
+          "assigned_hosts": [
+            "Actor-5_198.51.100.15-50008_Master-?_198.51.100.17-5001"
+          ],
+          "data_plane_ms": 162.0,
+          "ok": true,
+          "result": "2026-12-25T01:19:58.273000",
+          "sent": "2026-12-25T01:19:58.111000",
+          "setup_ms": 43.0,
+          "start": "2026-12-25T01:19:58.068000",
+          "target_host": "fog1",
+          "target_ip": "198.51.100.15",
+          "total_ms": 205.0,
+          "trial": 15,
+          "warm": false,
+          "wave_workers": 1
+        },
+        {
+          "application": "FusedSurveillanceCascade9",
+          "assigned_hosts": [
+            "Actor-5_198.51.100.15-50008_Master-?_198.51.100.17-5001"
+          ],
+          "data_plane_ms": 165.0,
+          "ok": true,
+          "result": "2026-12-25T01:19:59.642000",
+          "sent": "2026-12-25T01:19:59.477000",
+          "setup_ms": 156.0,
+          "start": "2026-12-25T01:19:59.321000",
+          "target_host": "fog1",
+          "target_ip": "198.51.100.15",
+          "total_ms": 321.0,
+          "trial": 16,
+          "warm": false,
+          "wave_workers": 1
+        }
+      ],
+      "run_id": "20261225-011909",
+      "summary": {
+        "data_ms": {
+          "ci95": [
+            162.2667,
+            163.4667
+          ],
+          "ci95_high": 163.4667,
+          "ci95_low": 162.2667,
+          "max": 165.0,
+          "mean": 162.8667,
+          "median": 163.0,
+          "min": 161.0,
+          "n": 15,
+          "p95": 165.0
+        },
+        "setup_ms": {
+          "ci95": [
+            103.0667,
+            156.1333
+          ],
+          "ci95_high": 156.1333,
+          "ci95_low": 103.0667,
+          "max": 178.0,
+          "mean": 131.4,
+          "median": 156.0,
+          "min": 13.0,
+          "n": 15,
+          "p95": 171.0
+        },
+        "wall_ms": {
+          "ci95": [
+            265.1333,
+            319.1333
+          ],
+          "ci95_high": 319.1333,
+          "ci95_low": 265.1333,
+          "max": 342.0,
+          "mean": 294.2667,
+          "median": 317.0,
+          "min": 175.0,
+          "n": 15,
+          "p95": 335.0
+        }
+      },
+      "target_host": "fog1",
+      "target_ip": "198.51.100.15",
+      "warmup": 2,
+      "wave_workers": 1
+    },
+    "workers_2": {
+      "application": "FusedSurveillanceCascade9",
+      "arm": "wave_workers_2",
+      "failures": [],
+      "n_timed": 15,
+      "requests": 15,
+      "rows": [
+        {
+          "application": "FusedSurveillanceCascade9",
+          "assigned_hosts": [
+            "Actor-5_198.51.100.15-50008_Master-?_198.51.100.17-5001"
+          ],
+          "data_plane_ms": 260.0,
+          "ok": true,
+          "result": "2026-12-25T01:20:23.569000",
+          "sent": "2026-12-25T01:20:23.309000",
+          "setup_ms": 551.0,
+          "start": "2026-12-25T01:20:22.758000",
+          "target_host": "fog1",
+          "target_ip": "198.51.100.15",
+          "total_ms": 811.0,
+          "trial": 0,
+          "warm": true,
+          "wave_workers": 2
+        },
+        {
+          "application": "FusedSurveillanceCascade9",
+          "assigned_hosts": [
+            "Actor-5_198.51.100.15-50008_Master-?_198.51.100.17-5001"
+          ],
+          "data_plane_ms": 203.0,
+          "ok": true,
+          "result": "2026-12-25T01:20:24.977000",
+          "sent": "2026-12-25T01:20:24.774000",
+          "setup_ms": 163.0,
+          "start": "2026-12-25T01:20:24.611000",
+          "target_host": "fog1",
+          "target_ip": "198.51.100.15",
+          "total_ms": 366.0,
+          "trial": 1,
+          "warm": true,
+          "wave_workers": 2
+        },
+        {
+          "application": "FusedSurveillanceCascade9",
+          "assigned_hosts": [
+            "Actor-5_198.51.100.15-50008_Master-?_198.51.100.17-5001"
+          ],
+          "data_plane_ms": 166.0,
+          "ok": true,
+          "result": "2026-12-25T01:20:26.347000",
+          "sent": "2026-12-25T01:20:26.181000",
+          "setup_ms": 164.0,
+          "start": "2026-12-25T01:20:26.017000",
+          "target_host": "fog1",
+          "target_ip": "198.51.100.15",
+          "total_ms": 330.0,
+          "trial": 2,
+          "warm": false,
+          "wave_workers": 2
+        },
+        {
+          "application": "FusedSurveillanceCascade9",
+          "assigned_hosts": [
+            "Actor-5_198.51.100.15-50008_Master-?_198.51.100.17-5001"
+          ],
+          "data_plane_ms": 164.0,
+          "ok": true,
+          "result": "2026-12-25T01:20:27.546000",
+          "sent": "2026-12-25T01:20:27.382000",
+          "setup_ms": 25.0,
+          "start": "2026-12-25T01:20:27.357000",
+          "target_host": "fog1",
+          "target_ip": "198.51.100.15",
+          "total_ms": 189.0,
+          "trial": 3,
+          "warm": false,
+          "wave_workers": 2
+        },
+        {
+          "application": "FusedSurveillanceCascade9",
+          "assigned_hosts": [
+            "Actor-5_198.51.100.15-50008_Master-?_198.51.100.17-5001"
+          ],
+          "data_plane_ms": 164.0,
+          "ok": true,
+          "result": "2026-12-25T01:20:28.914000",
+          "sent": "2026-12-25T01:20:28.750000",
+          "setup_ms": 141.0,
+          "start": "2026-12-25T01:20:28.609000",
+          "target_host": "fog1",
+          "target_ip": "198.51.100.15",
+          "total_ms": 305.0,
+          "trial": 4,
+          "warm": false,
+          "wave_workers": 2
+        },
+        {
+          "application": "FusedSurveillanceCascade9",
+          "assigned_hosts": [
+            "Actor-5_198.51.100.15-50008_Master-?_198.51.100.17-5001"
+          ],
+          "data_plane_ms": 165.0,
+          "ok": true,
+          "result": "2026-12-25T01:20:30.284000",
+          "sent": "2026-12-25T01:20:30.119000",
+          "setup_ms": 130.0,
+          "start": "2026-12-25T01:20:29.989000",
+          "target_host": "fog1",
+          "target_ip": "198.51.100.15",
+          "total_ms": 295.0,
+          "trial": 5,
+          "warm": false,
+          "wave_workers": 2
+        },
+        {
+          "application": "FusedSurveillanceCascade9",
+          "assigned_hosts": [
+            "Actor-5_198.51.100.15-50008_Master-?_198.51.100.17-5001"
+          ],
+          "data_plane_ms": 164.0,
+          "ok": true,
+          "result": "2026-12-25T01:20:31.482000",
+          "sent": "2026-12-25T01:20:31.318000",
+          "setup_ms": 18.0,
+          "start": "2026-12-25T01:20:31.300000",
+          "target_host": "fog1",
+          "target_ip": "198.51.100.15",
+          "total_ms": 182.0,
+          "trial": 6,
+          "warm": false,
+          "wave_workers": 2
+        },
+        {
+          "application": "FusedSurveillanceCascade9",
+          "assigned_hosts": [
+            "Actor-5_198.51.100.15-50008_Master-?_198.51.100.17-5001"
+          ],
+          "data_plane_ms": 164.0,
+          "ok": true,
+          "result": "2026-12-25T01:20:32.850000",
+          "sent": "2026-12-25T01:20:32.686000",
+          "setup_ms": 180.0,
+          "start": "2026-12-25T01:20:32.506000",
+          "target_host": "fog1",
+          "target_ip": "198.51.100.15",
+          "total_ms": 344.0,
+          "trial": 7,
+          "warm": false,
+          "wave_workers": 2
+        },
+        {
+          "application": "FusedSurveillanceCascade9",
+          "assigned_hosts": [
+            "Actor-5_198.51.100.15-50008_Master-?_198.51.100.17-5001"
+          ],
+          "data_plane_ms": 164.0,
+          "ok": true,
+          "result": "2026-12-25T01:20:34.218000",
+          "sent": "2026-12-25T01:20:34.054000",
+          "setup_ms": 145.0,
+          "start": "2026-12-25T01:20:33.909000",
+          "target_host": "fog1",
+          "target_ip": "198.51.100.15",
+          "total_ms": 309.0,
+          "trial": 8,
+          "warm": false,
+          "wave_workers": 2
+        },
+        {
+          "application": "FusedSurveillanceCascade9",
+          "assigned_hosts": [
+            "Actor-5_198.51.100.15-50008_Master-?_198.51.100.17-5001"
+          ],
+          "data_plane_ms": 167.0,
+          "ok": true,
+          "result": "2026-12-25T01:20:35.589000",
+          "sent": "2026-12-25T01:20:35.422000",
+          "setup_ms": 163.0,
+          "start": "2026-12-25T01:20:35.259000",
+          "target_host": "fog1",
+          "target_ip": "198.51.100.15",
+          "total_ms": 330.0,
+          "trial": 9,
+          "warm": false,
+          "wave_workers": 2
+        },
+        {
+          "application": "FusedSurveillanceCascade9",
+          "assigned_hosts": [
+            "Actor-5_198.51.100.15-50008_Master-?_198.51.100.17-5001"
+          ],
+          "data_plane_ms": 165.0,
+          "ok": true,
+          "result": "2026-12-25T01:20:36.959000",
+          "sent": "2026-12-25T01:20:36.794000",
+          "setup_ms": 105.0,
+          "start": "2026-12-25T01:20:36.689000",
+          "target_host": "fog1",
+          "target_ip": "198.51.100.15",
+          "total_ms": 270.0,
+          "trial": 10,
+          "warm": false,
+          "wave_workers": 2
+        },
+        {
+          "application": "FusedSurveillanceCascade9",
+          "assigned_hosts": [
+            "Actor-5_198.51.100.15-50008_Master-?_198.51.100.17-5001"
+          ],
+          "data_plane_ms": 170.0,
+          "ok": true,
+          "result": "2026-12-25T01:20:38.333000",
+          "sent": "2026-12-25T01:20:38.163000",
+          "setup_ms": 122.0,
+          "start": "2026-12-25T01:20:38.041000",
+          "target_host": "fog1",
+          "target_ip": "198.51.100.15",
+          "total_ms": 292.0,
+          "trial": 11,
+          "warm": false,
+          "wave_workers": 2
+        },
+        {
+          "application": "FusedSurveillanceCascade9",
+          "assigned_hosts": [
+            "Actor-5_198.51.100.15-50008_Master-?_198.51.100.17-5001"
+          ],
+          "data_plane_ms": 171.0,
+          "ok": true,
+          "result": "2026-12-25T01:20:39.709000",
+          "sent": "2026-12-25T01:20:39.538000",
+          "setup_ms": 152.0,
+          "start": "2026-12-25T01:20:39.386000",
+          "target_host": "fog1",
+          "target_ip": "198.51.100.15",
+          "total_ms": 323.0,
+          "trial": 12,
+          "warm": false,
+          "wave_workers": 2
+        },
+        {
+          "application": "FusedSurveillanceCascade9",
+          "assigned_hosts": [
+            "Actor-5_198.51.100.15-50008_Master-?_198.51.100.17-5001"
+          ],
+          "data_plane_ms": 167.0,
+          "ok": true,
+          "result": "2026-12-25T01:20:41.081000",
+          "sent": "2026-12-25T01:20:40.914000",
+          "setup_ms": 183.0,
+          "start": "2026-12-25T01:20:40.731000",
+          "target_host": "fog1",
+          "target_ip": "198.51.100.15",
+          "total_ms": 350.0,
+          "trial": 13,
+          "warm": false,
+          "wave_workers": 2
+        },
+        {
+          "application": "FusedSurveillanceCascade9",
+          "assigned_hosts": [
+            "Actor-5_198.51.100.15-50008_Master-?_198.51.100.17-5001"
+          ],
+          "data_plane_ms": 166.0,
+          "ok": true,
+          "result": "2026-12-25T01:20:42.452000",
+          "sent": "2026-12-25T01:20:42.286000",
+          "setup_ms": 170.0,
+          "start": "2026-12-25T01:20:42.116000",
+          "target_host": "fog1",
+          "target_ip": "198.51.100.15",
+          "total_ms": 336.0,
+          "trial": 14,
+          "warm": false,
+          "wave_workers": 2
+        },
+        {
+          "application": "FusedSurveillanceCascade9",
+          "assigned_hosts": [
+            "Actor-5_198.51.100.15-50008_Master-?_198.51.100.17-5001"
+          ],
+          "data_plane_ms": 166.0,
+          "ok": true,
+          "result": "2026-12-25T01:20:43.822000",
+          "sent": "2026-12-25T01:20:43.656000",
+          "setup_ms": 182.0,
+          "start": "2026-12-25T01:20:43.474000",
+          "target_host": "fog1",
+          "target_ip": "198.51.100.15",
+          "total_ms": 348.0,
+          "trial": 15,
+          "warm": false,
+          "wave_workers": 2
+        },
+        {
+          "application": "FusedSurveillanceCascade9",
+          "assigned_hosts": [
+            "Actor-5_198.51.100.15-50008_Master-?_198.51.100.17-5001"
+          ],
+          "data_plane_ms": 169.0,
+          "ok": true,
+          "result": "2026-12-25T01:20:45.195000",
+          "sent": "2026-12-25T01:20:45.026000",
+          "setup_ms": 162.0,
+          "start": "2026-12-25T01:20:44.864000",
+          "target_host": "fog1",
+          "target_ip": "198.51.100.15",
+          "total_ms": 331.0,
+          "trial": 16,
+          "warm": false,
+          "wave_workers": 2
+        }
+      ],
+      "run_id": "20261225-012003",
+      "summary": {
+        "data_ms": {
+          "ci95": [
+            165.0667,
+            167.2667
+          ],
+          "ci95_high": 167.2667,
+          "ci95_low": 165.0667,
+          "max": 171.0,
+          "mean": 166.1333,
+          "median": 166.0,
+          "min": 164.0,
+          "n": 15,
+          "p95": 170.3
+        },
+        "setup_ms": {
+          "ci95": [
+            108.6,
+            158.2667
+          ],
+          "ci95_high": 158.2667,
+          "ci95_low": 108.6,
+          "max": 183.0,
+          "mean": 136.1333,
+          "median": 152.0,
+          "min": 18.0,
+          "n": 15,
+          "p95": 182.3
+        },
+        "wall_ms": {
+          "ci95": [
+            273.8,
+            325.4
+          ],
+          "ci95_high": 325.4,
+          "ci95_low": 273.8,
+          "max": 350.0,
+          "mean": 302.2667,
+          "median": 323.0,
+          "min": 182.0,
+          "n": 15,
+          "p95": 348.6
+        }
+      },
+      "target_host": "fog1",
+      "target_ip": "198.51.100.15",
+      "warmup": 2,
+      "wave_workers": 2
+    }
+  }
+}

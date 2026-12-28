@@ -1,0 +1,671 @@
+{
+  "comparisons": {},
+  "conditions": {
+    "FR": {
+      "application": "FusedNaiveFormulaSerialized",
+      "counts": {
+        "attempted": 33,
+        "failure_note": "the deployment script counts a request as recorded when a DRL telemetry line appears or when the application logs its result line; a non-DRL condition has only the second signal. Phase files older than that second signal report every non-DRL request as failed, so completion is read from the user-side log here.",
+        "script_reported_failed": 0,
+        "telemetry_recorded": 0,
+        "user_side_recorded": 33
+      },
+      "drl_telemetry_enabled": false,
+      "label": "FR",
+      "run": {
+        "application": "FusedNaiveFormulaSerialized",
+        "command": [
+          "/opt/fogbus6/experiments/run_deployment.sh",
+          "--application",
+          "FusedNaiveFormulaSerialized",
+          "--requests",
+          "33",
+          "--scheduler",
+          "Random",
+          "--out",
+          "/opt/fogbus6/experiments/traces/e1-fused-post_fix-20261020-092953/FR"
+        ],
+        "drl_telemetry_enabled": false,
+        "duration_s": 155.8183569908142,
+        "label": "FR",
+        "out": "/opt/fogbus6/experiments/traces/e1-fused-post_fix-20261020-092953/FR",
+        "repo_root": "/opt/fogbus6",
+        "requests_requested": 33,
+        "returncode": 0,
+        "run_meta": {
+          "actors": "3",
+          "application": "FusedNaiveFormulaSerialized",
+          "out": "/opt/fogbus6/experiments/traces/e1-fused-post_fix-20261020-092953/FR",
+          "requests_failed": "0",
+          "requests_submitted": "33",
+          "scheduler": "Random"
+        },
+        "scheduler": "Random",
+        "stderr_tail": "[deploy] WARNING: no telemetry produced\n/opt/fogbus6/experiments/run_deployment.sh: line 186: 451989 Killed                  ( cd \"$REPO/containers/actor/sources\" && exec \"$PY\" actor.py --bindIP \"$actor_ip\" --bindPort \"$((50000 + i - 1))\" --masterIP \"$MASTER_IP\" --masterPort \"$MASTER_PORT\" --domainName fogbus2 ) > \"$OUT/logs/actor-$i.log\" 2>&1\n/opt/fogbus6/experiments/run_deployment.sh: line 186: 451990 Killed                  ( cd \"$REPO/containers/actor/sources\" && exec \"$PY\" actor.py --bindIP \"$actor_ip\" --bindPort \"$((50000 + i - 1))\" --masterIP \"$MASTER_IP\" --masterPort \"$MASTER_PORT\" --domainName fogbus2 ) > \"$OUT/logs/actor-$i.log\" 2>&1\n/opt/fogbus6/experiments/run_deployment.sh: line 186: 451991 Killed                  ( cd \"$REPO/containers/actor/sources\" && exec \"$PY\" actor.py --bindIP \"$actor_ip\" --bindPort \"$((50000 + i - 1))\" --masterIP \"$MASTER_IP\" --masterPort \"$MASTER_PORT\" --domainName fogbus2 ) > \"$OUT/logs/actor-$i.log\" 2>&1\n",
+        "stdout_tail": "[deploy] repo=/opt/fogbus6\n[deploy] scheduler=Random actors=3 requests=33 app=FusedNaiveFormulaSerialized\n[deploy] out=/opt/fogbus6/experiments/traces/e1-fused-post_fix-20261020-092953/FR\n[deploy] actor-1 on 127.0.0.2\n[deploy] actor-2 on 127.0.0.3\n[deploy] actor-3 on 127.0.0.4\n[deploy] submitting 33 requests ...\n[deploy]   10/33 submitted (ok=10 failed=0)\n[deploy]   20/33 submitted (ok=20 failed=0)\n[deploy]   30/33 submitted (ok=30 failed=0)\n[deploy] submitted=33 failed=0\n[deploy] done -> /opt/fogbus6/experiments/traces/e1-fused-post_fix-20261020-092953/FR\n[deploy] stopping...\n",
+        "telemetry_exists": false,
+        "telemetry_path": "/opt/fogbus6/experiments/traces/e1-fused-post_fix-20261020-092953/FR/telemetry/experience.jsonl",
+        "transport_state": "unstated"
+      },
+      "scheduler": "Random",
+      "telemetry": null,
+      "user_side": {
+        "max_ms": 5.0,
+        "mean_ci95_ms": [
+          2.606060606060606,
+          3.090909090909091
+        ],
+        "mean_ms": 2.8484848484848486,
+        "median_ci95_ms": [
+          3.0,
+          3.0
+        ],
+        "median_ms": 3.0,
+        "min_ms": 2.0,
+        "n": 33,
+        "p05_ms": 2.0,
+        "p95_ms": 4.0,
+        "values_ms": [
+          3.0,
+          3.0,
+          3.0,
+          2.0,
+          2.0,
+          2.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0,
+          2.0,
+          3.0,
+          2.0,
+          3.0,
+          2.0,
+          3.0,
+          2.0,
+          3.0,
+          3.0,
+          3.0,
+          5.0,
+          3.0,
+          2.0,
+          4.0,
+          3.0,
+          3.0,
+          4.0,
+          3.0,
+          2.0,
+          2.0,
+          4.0,
+          3.0,
+          3.0
+        ]
+      }
+    }
+  },
+  "correctness": {},
+  "design": {
+    "alpha": 0.05,
+    "blueprint_ingress_ms": 3.3303875000000005,
+    "conditions": [
+      {
+        "application": "FusedNaiveFormulaSerialized",
+        "label": "FR",
+        "scheduler": "Random"
+      }
+    ],
+    "deployment_script": "/opt/fogbus6/experiments/run_deployment.sh",
+    "estimator": "median with percentile bootstrap CI per arm; unpaired two-sample bootstrap for differences and ratios; failures counted in the denominator",
+    "failure_accounting": "requests_failed comes from the deployment script's run_meta. That script gates 'recorded' on the DRL telemetry line, so a non-DRL condition reports every completed request as failed; the label 'script telemetry gate (not request failure)' is written next to the count in counts.failure_note.",
+    "machine": "single host, three loopback actors (127.0.0.2-4)",
+    "pre_registered_readings": "declared before the post-fix numbers are seen: (1) the headline is pre-fix A vs B on telemetry; (2) if the post-fix standard arm A2 shifts materially from A, the fused-vs-standard comparison is made entirely within the post-fix phase (A2 vs B2) and the cross-phase A2/A shift is reported as its own result, not used to inflate the speedup; (3) the verdict is (i) if fusion is slower in both the telemetry pair and the telemetry-off control; (ii) if the post-fix within-phase ratio is >= 2x; (iii) if the telemetry-off control shows the fused arm faster but the post-fix within-phase ratio stays below 2x.",
+    "question": "does executing the same 4-task chain in one process reproduce the offline fused-vs-standard prediction on the live deployment?",
+    "requests_per_condition": 33,
+    "resamples": 5000,
+    "runtime_repo": "/opt/fogbus6",
+    "seed": 20261019,
+    "telemetry_boundary": "metrics.response_time_ms: master-side dispatch -> terminal result received (available on DRL schedulers only)",
+    "transport_note": "pre-fix conditions run against a pristine `git archive` of the recorded commit (Nagle on); post-fix conditions run against the working tree carrying the TCP_NODELAY fix. Same machine, same interpreter, same deployment script.",
+    "transport_state": "unstated",
+    "user_side_boundary": "actuator log: 'Data has sent' -> 'The result is' (available on every arm; 1 ms log-timestamp resolution). This is a different clock and a wider path than metrics.response_time_ms: it includes the user<->master legs. It is valid for same-boundary comparisons (A vs C, B vs D) and must never be cross-compared with the telemetry headline.",
+    "user_timeout_non_drl_s": 30
+  },
+  "experiment": "e1_fused_path",
+  "failures": [],
+  "offline_model": {
+    "calibrated_ingress_ms": 3.3303875000000005,
+    "components_ratio": 13.776978140259377,
+    "fused_components_breakdown_ms": {
+      "compute_ms": 0.008,
+      "dispatch_ms": 0.884765625,
+      "hop_ms": 0.0,
+      "receive_ms": 0.0,
+      "transfer_ms": 0.0
+    },
+    "fused_components_ms": 0.892765625,
+    "graph": "W1 NaiveFormula0..3 chain, 4 x 0.002 ms",
+    "live_4_task_band_ms": [
+      13.0,
+      15.6
+    ],
+    "live_4_task_median_ms": 15.63,
+    "note": "these are the twin model outputs for this task graph and continuum profile.",
+    "predicted_e2e_ratio": 3.7010261142259675,
+    "predicted_fused_e2e_ms": 4.223153125,
+    "predicted_standard_e2e_ms": 15.63,
+    "standard_components_breakdown_ms": {
+      "compute_ms": 0.008000000000000007,
+      "dispatch_ms": 3.5390625,
+      "hop_ms": 6.300000000000001,
+      "receive_ms": 2.3,
+      "transfer_ms": 0.15255
+    },
+    "standard_components_ms": 12.2996125
+  },
+  "phase": "post_fix",
+  "phase_out": "/opt/fogbus6/experiments/traces/phase-sched-fr-topup.json",
+  "provenance": {
+    "paper_commit": "3c77895",
+    "platform": "Linux-6.1.0-49-amd64-x86_64-with-glibc2.36",
+    "python": "3.13.7",
+    "runtime_commit": "67e1ab4"
+  },
+  "rows": [
+    {
+      "application": "FusedNaiveFormulaSerialized",
+      "condition": "FR",
+      "input": [
+        2,
+        3,
+        2
+      ],
+      "phase": "post_fix",
+      "request_index": 1,
+      "response_time_ms": 3.0,
+      "scheduler": "Random",
+      "source": "user_side",
+      "telemetry_path": "/opt/fogbus6/experiments/traces/e1-fused-post_fix-20261020-092953/FR/logs/user.log"
+    },
+    {
+      "application": "FusedNaiveFormulaSerialized",
+      "condition": "FR",
+      "input": [
+        3,
+        4,
+        3
+      ],
+      "phase": "post_fix",
+      "request_index": 2,
+      "response_time_ms": 3.0,
+      "scheduler": "Random",
+      "source": "user_side",
+      "telemetry_path": "/opt/fogbus6/experiments/traces/e1-fused-post_fix-20261020-092953/FR/logs/user.log"
+    },
+    {
+      "application": "FusedNaiveFormulaSerialized",
+      "condition": "FR",
+      "input": [
+        4,
+        5,
+        1
+      ],
+      "phase": "post_fix",
+      "request_index": 3,
+      "response_time_ms": 3.0,
+      "scheduler": "Random",
+      "source": "user_side",
+      "telemetry_path": "/opt/fogbus6/experiments/traces/e1-fused-post_fix-20261020-092953/FR/logs/user.log"
+    },
+    {
+      "application": "FusedNaiveFormulaSerialized",
+      "condition": "FR",
+      "input": [
+        5,
+        6,
+        2
+      ],
+      "phase": "post_fix",
+      "request_index": 4,
+      "response_time_ms": 2.0,
+      "scheduler": "Random",
+      "source": "user_side",
+      "telemetry_path": "/opt/fogbus6/experiments/traces/e1-fused-post_fix-20261020-092953/FR/logs/user.log"
+    },
+    {
+      "application": "FusedNaiveFormulaSerialized",
+      "condition": "FR",
+      "input": [
+        1,
+        7,
+        3
+      ],
+      "phase": "post_fix",
+      "request_index": 5,
+      "response_time_ms": 2.0,
+      "scheduler": "Random",
+      "source": "user_side",
+      "telemetry_path": "/opt/fogbus6/experiments/traces/e1-fused-post_fix-20261020-092953/FR/logs/user.log"
+    },
+    {
+      "application": "FusedNaiveFormulaSerialized",
+      "condition": "FR",
+      "input": [
+        2,
+        8,
+        1
+      ],
+      "phase": "post_fix",
+      "request_index": 6,
+      "response_time_ms": 2.0,
+      "scheduler": "Random",
+      "source": "user_side",
+      "telemetry_path": "/opt/fogbus6/experiments/traces/e1-fused-post_fix-20261020-092953/FR/logs/user.log"
+    },
+    {
+      "application": "FusedNaiveFormulaSerialized",
+      "condition": "FR",
+      "input": [
+        3,
+        2,
+        2
+      ],
+      "phase": "post_fix",
+      "request_index": 7,
+      "response_time_ms": 3.0,
+      "scheduler": "Random",
+      "source": "user_side",
+      "telemetry_path": "/opt/fogbus6/experiments/traces/e1-fused-post_fix-20261020-092953/FR/logs/user.log"
+    },
+    {
+      "application": "FusedNaiveFormulaSerialized",
+      "condition": "FR",
+      "input": [
+        4,
+        3,
+        3
+      ],
+      "phase": "post_fix",
+      "request_index": 8,
+      "response_time_ms": 3.0,
+      "scheduler": "Random",
+      "source": "user_side",
+      "telemetry_path": "/opt/fogbus6/experiments/traces/e1-fused-post_fix-20261020-092953/FR/logs/user.log"
+    },
+    {
+      "application": "FusedNaiveFormulaSerialized",
+      "condition": "FR",
+      "input": [
+        5,
+        4,
+        1
+      ],
+      "phase": "post_fix",
+      "request_index": 9,
+      "response_time_ms": 3.0,
+      "scheduler": "Random",
+      "source": "user_side",
+      "telemetry_path": "/opt/fogbus6/experiments/traces/e1-fused-post_fix-20261020-092953/FR/logs/user.log"
+    },
+    {
+      "application": "FusedNaiveFormulaSerialized",
+      "condition": "FR",
+      "input": [
+        1,
+        5,
+        2
+      ],
+      "phase": "post_fix",
+      "request_index": 10,
+      "response_time_ms": 3.0,
+      "scheduler": "Random",
+      "source": "user_side",
+      "telemetry_path": "/opt/fogbus6/experiments/traces/e1-fused-post_fix-20261020-092953/FR/logs/user.log"
+    },
+    {
+      "application": "FusedNaiveFormulaSerialized",
+      "condition": "FR",
+      "input": [
+        2,
+        6,
+        3
+      ],
+      "phase": "post_fix",
+      "request_index": 11,
+      "response_time_ms": 2.0,
+      "scheduler": "Random",
+      "source": "user_side",
+      "telemetry_path": "/opt/fogbus6/experiments/traces/e1-fused-post_fix-20261020-092953/FR/logs/user.log"
+    },
+    {
+      "application": "FusedNaiveFormulaSerialized",
+      "condition": "FR",
+      "input": [
+        3,
+        7,
+        1
+      ],
+      "phase": "post_fix",
+      "request_index": 12,
+      "response_time_ms": 3.0,
+      "scheduler": "Random",
+      "source": "user_side",
+      "telemetry_path": "/opt/fogbus6/experiments/traces/e1-fused-post_fix-20261020-092953/FR/logs/user.log"
+    },
+    {
+      "application": "FusedNaiveFormulaSerialized",
+      "condition": "FR",
+      "input": [
+        4,
+        8,
+        2
+      ],
+      "phase": "post_fix",
+      "request_index": 13,
+      "response_time_ms": 2.0,
+      "scheduler": "Random",
+      "source": "user_side",
+      "telemetry_path": "/opt/fogbus6/experiments/traces/e1-fused-post_fix-20261020-092953/FR/logs/user.log"
+    },
+    {
+      "application": "FusedNaiveFormulaSerialized",
+      "condition": "FR",
+      "input": [
+        5,
+        2,
+        3
+      ],
+      "phase": "post_fix",
+      "request_index": 14,
+      "response_time_ms": 3.0,
+      "scheduler": "Random",
+      "source": "user_side",
+      "telemetry_path": "/opt/fogbus6/experiments/traces/e1-fused-post_fix-20261020-092953/FR/logs/user.log"
+    },
+    {
+      "application": "FusedNaiveFormulaSerialized",
+      "condition": "FR",
+      "input": [
+        1,
+        3,
+        1
+      ],
+      "phase": "post_fix",
+      "request_index": 15,
+      "response_time_ms": 2.0,
+      "scheduler": "Random",
+      "source": "user_side",
+      "telemetry_path": "/opt/fogbus6/experiments/traces/e1-fused-post_fix-20261020-092953/FR/logs/user.log"
+    },
+    {
+      "application": "FusedNaiveFormulaSerialized",
+      "condition": "FR",
+      "input": [
+        2,
+        4,
+        2
+      ],
+      "phase": "post_fix",
+      "request_index": 16,
+      "response_time_ms": 3.0,
+      "scheduler": "Random",
+      "source": "user_side",
+      "telemetry_path": "/opt/fogbus6/experiments/traces/e1-fused-post_fix-20261020-092953/FR/logs/user.log"
+    },
+    {
+      "application": "FusedNaiveFormulaSerialized",
+      "condition": "FR",
+      "input": [
+        3,
+        5,
+        3
+      ],
+      "phase": "post_fix",
+      "request_index": 17,
+      "response_time_ms": 2.0,
+      "scheduler": "Random",
+      "source": "user_side",
+      "telemetry_path": "/opt/fogbus6/experiments/traces/e1-fused-post_fix-20261020-092953/FR/logs/user.log"
+    },
+    {
+      "application": "FusedNaiveFormulaSerialized",
+      "condition": "FR",
+      "input": [
+        4,
+        6,
+        1
+      ],
+      "phase": "post_fix",
+      "request_index": 18,
+      "response_time_ms": 3.0,
+      "scheduler": "Random",
+      "source": "user_side",
+      "telemetry_path": "/opt/fogbus6/experiments/traces/e1-fused-post_fix-20261020-092953/FR/logs/user.log"
+    },
+    {
+      "application": "FusedNaiveFormulaSerialized",
+      "condition": "FR",
+      "input": [
+        5,
+        7,
+        2
+      ],
+      "phase": "post_fix",
+      "request_index": 19,
+      "response_time_ms": 3.0,
+      "scheduler": "Random",
+      "source": "user_side",
+      "telemetry_path": "/opt/fogbus6/experiments/traces/e1-fused-post_fix-20261020-092953/FR/logs/user.log"
+    },
+    {
+      "application": "FusedNaiveFormulaSerialized",
+      "condition": "FR",
+      "input": [
+        1,
+        8,
+        3
+      ],
+      "phase": "post_fix",
+      "request_index": 20,
+      "response_time_ms": 3.0,
+      "scheduler": "Random",
+      "source": "user_side",
+      "telemetry_path": "/opt/fogbus6/experiments/traces/e1-fused-post_fix-20261020-092953/FR/logs/user.log"
+    },
+    {
+      "application": "FusedNaiveFormulaSerialized",
+      "condition": "FR",
+      "input": [
+        2,
+        2,
+        1
+      ],
+      "phase": "post_fix",
+      "request_index": 21,
+      "response_time_ms": 5.0,
+      "scheduler": "Random",
+      "source": "user_side",
+      "telemetry_path": "/opt/fogbus6/experiments/traces/e1-fused-post_fix-20261020-092953/FR/logs/user.log"
+    },
+    {
+      "application": "FusedNaiveFormulaSerialized",
+      "condition": "FR",
+      "input": [
+        3,
+        3,
+        2
+      ],
+      "phase": "post_fix",
+      "request_index": 22,
+      "response_time_ms": 3.0,
+      "scheduler": "Random",
+      "source": "user_side",
+      "telemetry_path": "/opt/fogbus6/experiments/traces/e1-fused-post_fix-20261020-092953/FR/logs/user.log"
+    },
+    {
+      "application": "FusedNaiveFormulaSerialized",
+      "condition": "FR",
+      "input": [
+        4,
+        4,
+        3
+      ],
+      "phase": "post_fix",
+      "request_index": 23,
+      "response_time_ms": 2.0,
+      "scheduler": "Random",
+      "source": "user_side",
+      "telemetry_path": "/opt/fogbus6/experiments/traces/e1-fused-post_fix-20261020-092953/FR/logs/user.log"
+    },
+    {
+      "application": "FusedNaiveFormulaSerialized",
+      "condition": "FR",
+      "input": [
+        5,
+        5,
+        1
+      ],
+      "phase": "post_fix",
+      "request_index": 24,
+      "response_time_ms": 4.0,
+      "scheduler": "Random",
+      "source": "user_side",
+      "telemetry_path": "/opt/fogbus6/experiments/traces/e1-fused-post_fix-20261020-092953/FR/logs/user.log"
+    },
+    {
+      "application": "FusedNaiveFormulaSerialized",
+      "condition": "FR",
+      "input": [
+        1,
+        6,
+        2
+      ],
+      "phase": "post_fix",
+      "request_index": 25,
+      "response_time_ms": 3.0,
+      "scheduler": "Random",
+      "source": "user_side",
+      "telemetry_path": "/opt/fogbus6/experiments/traces/e1-fused-post_fix-20261020-092953/FR/logs/user.log"
+    },
+    {
+      "application": "FusedNaiveFormulaSerialized",
+      "condition": "FR",
+      "input": [
+        2,
+        7,
+        3
+      ],
+      "phase": "post_fix",
+      "request_index": 26,
+      "response_time_ms": 3.0,
+      "scheduler": "Random",
+      "source": "user_side",
+      "telemetry_path": "/opt/fogbus6/experiments/traces/e1-fused-post_fix-20261020-092953/FR/logs/user.log"
+    },
+    {
+      "application": "FusedNaiveFormulaSerialized",
+      "condition": "FR",
+      "input": [
+        3,
+        8,
+        1
+      ],
+      "phase": "post_fix",
+      "request_index": 27,
+      "response_time_ms": 4.0,
+      "scheduler": "Random",
+      "source": "user_side",
+      "telemetry_path": "/opt/fogbus6/experiments/traces/e1-fused-post_fix-20261020-092953/FR/logs/user.log"
+    },
+    {
+      "application": "FusedNaiveFormulaSerialized",
+      "condition": "FR",
+      "input": [
+        4,
+        2,
+        2
+      ],
+      "phase": "post_fix",
+      "request_index": 28,
+      "response_time_ms": 3.0,
+      "scheduler": "Random",
+      "source": "user_side",
+      "telemetry_path": "/opt/fogbus6/experiments/traces/e1-fused-post_fix-20261020-092953/FR/logs/user.log"
+    },
+    {
+      "application": "FusedNaiveFormulaSerialized",
+      "condition": "FR",
+      "input": [
+        5,
+        3,
+        3
+      ],
+      "phase": "post_fix",
+      "request_index": 29,
+      "response_time_ms": 2.0,
+      "scheduler": "Random",
+      "source": "user_side",
+      "telemetry_path": "/opt/fogbus6/experiments/traces/e1-fused-post_fix-20261020-092953/FR/logs/user.log"
+    },
+    {
+      "application": "FusedNaiveFormulaSerialized",
+      "condition": "FR",
+      "input": [
+        1,
+        4,
+        1
+      ],
+      "phase": "post_fix",
+      "request_index": 30,
+      "response_time_ms": 2.0,
+      "scheduler": "Random",
+      "source": "user_side",
+      "telemetry_path": "/opt/fogbus6/experiments/traces/e1-fused-post_fix-20261020-092953/FR/logs/user.log"
+    },
+    {
+      "application": "FusedNaiveFormulaSerialized",
+      "condition": "FR",
+      "input": [
+        2,
+        5,
+        2
+      ],
+      "phase": "post_fix",
+      "request_index": 31,
+      "response_time_ms": 4.0,
+      "scheduler": "Random",
+      "source": "user_side",
+      "telemetry_path": "/opt/fogbus6/experiments/traces/e1-fused-post_fix-20261020-092953/FR/logs/user.log"
+    },
+    {
+      "application": "FusedNaiveFormulaSerialized",
+      "condition": "FR",
+      "input": [
+        3,
+        6,
+        3
+      ],
+      "phase": "post_fix",
+      "request_index": 32,
+      "response_time_ms": 3.0,
+      "scheduler": "Random",
+      "source": "user_side",
+      "telemetry_path": "/opt/fogbus6/experiments/traces/e1-fused-post_fix-20261020-092953/FR/logs/user.log"
+    },
+    {
+      "application": "FusedNaiveFormulaSerialized",
+      "condition": "FR",
+      "input": [
+        4,
+        7,
+        1
+      ],
+      "phase": "post_fix",
+      "request_index": 33,
+      "response_time_ms": 3.0,
+      "scheduler": "Random",
+      "source": "user_side",
+      "telemetry_path": "/opt/fogbus6/experiments/traces/e1-fused-post_fix-20261020-092953/FR/logs/user.log"
+    }
+  ],
+  "timestamp": "2026-10-20T09:29:53"
+}

@@ -1,0 +1,15 @@
+# The SIEM build context is this directory (container/SIEM), so the repo-root
+# .dockerignore does not apply here. Keep the same secret exclusions it has.
+.env
+.env.*
+**/.env
+**/.env.*
+**/*.env
+*.key
+**/*.key
+*.crt
+**/*.crt
+*.pem
+**/*.pem
+**/__pycache__
+**/*.pyc

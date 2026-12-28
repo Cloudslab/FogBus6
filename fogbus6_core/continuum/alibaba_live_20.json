@@ -1,0 +1,5203 @@
+{
+  "schema_version": "1.0",
+  "dataset": "Alibaba Cluster Trace v2018 (batch_task.csv) \u2014 20 Stratified Multi-Branch Live Continuum Workloads",
+  "scaling_convention": {
+    "reference": "e25_public_dag_traces.py::_build_alibaba_task_graph",
+    "compute_ms_formula": "round(min(180.0, max(6.0, 12.0 * log1p(max(0.0, duration_s)) * max(0.25, plan_cpu / 100.0))), 3)",
+    "compute_ms_bounds": [
+      6.0,
+      180.0
+    ],
+    "sum_compute_ms_max": 1600.0,
+    "edge_bytes_formula": "int(round(min(262144.0, max(1024.0, max(4096.0, plan_mem * 32768.0)))))",
+    "edge_bytes_bounds": [
+      1024,
+      262144
+    ],
+    "residency_rule": "Odd IDs (A01,A03,...,A19) confine entry tasks (entry_sensor) to (edge, fog); Even IDs (A02,A04,...,A20) allow (edge, fog, cloud)."
+  },
+  "workload_count": 20,
+  "workloads": [
+    {
+      "id": "A01",
+      "name": "AlibabaLive01",
+      "bucket": "B1_2_3",
+      "source_dataset": "Alibaba Cluster Trace v2018 (batch_task.csv)",
+      "source_job_name": "j_17491",
+      "source_dag_index": 483,
+      "source_arrival_time_s": 93251.0,
+      "shape": "fork_join",
+      "topology_class": "fork_join",
+      "num_tasks": 6,
+      "num_edges": 6,
+      "depth": 4,
+      "off_cp_stages": 2,
+      "num_entry_tasks": 1,
+      "num_sink_tasks": 1,
+      "sum_compute_ms": 260.571,
+      "residency_policy": "edge_fog_entry",
+      "tier_constraints": {
+        "entry_sensor": [
+          "edge",
+          "fog"
+        ],
+        "compute": [
+          "edge",
+          "fog",
+          "cloud"
+        ]
+      },
+      "waves": [
+        [
+          "A01_t1"
+        ],
+        [
+          "A01_t2",
+          "A01_t3"
+        ],
+        [
+          "A01_t4",
+          "A01_t5"
+        ],
+        [
+          "A01_t6"
+        ]
+      ],
+      "tasks": [
+        {
+          "task_id": "A01_t1",
+          "stage": "t1",
+          "source_task_name": "M3",
+          "source_stage_id": 3,
+          "compute_ms": 43.405,
+          "work_kind": "filter",
+          "task_class": "entry_sensor",
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 2,
+          "output_bytes": 19333
+        },
+        {
+          "task_id": "A01_t2",
+          "stage": "t2",
+          "source_task_name": "R1_3",
+          "source_stage_id": 1,
+          "compute_ms": 43.422,
+          "work_kind": "conv",
+          "task_class": "compute",
+          "topological_level": 2,
+          "in_degree": 1,
+          "out_degree": 1,
+          "output_bytes": 6554
+        },
+        {
+          "task_id": "A01_t3",
+          "stage": "t3",
+          "source_task_name": "R4_3",
+          "source_stage_id": 4,
+          "compute_ms": 43.422,
+          "work_kind": "matmul",
+          "task_class": "compute",
+          "topological_level": 2,
+          "in_degree": 1,
+          "out_degree": 1,
+          "output_bytes": 6554
+        },
+        {
+          "task_id": "A01_t4",
+          "stage": "t4",
+          "source_task_name": "R2_1",
+          "source_stage_id": 2,
+          "compute_ms": 43.435,
+          "work_kind": "conv",
+          "task_class": "compute",
+          "topological_level": 3,
+          "in_degree": 1,
+          "out_degree": 1,
+          "output_bytes": 6554
+        },
+        {
+          "task_id": "A01_t5",
+          "stage": "t5",
+          "source_task_name": "R5_4",
+          "source_stage_id": 5,
+          "compute_ms": 43.435,
+          "work_kind": "matmul",
+          "task_class": "compute",
+          "topological_level": 3,
+          "in_degree": 1,
+          "out_degree": 1,
+          "output_bytes": 6554
+        },
+        {
+          "task_id": "A01_t6",
+          "stage": "t6",
+          "source_task_name": "R6_2_5",
+          "source_stage_id": 6,
+          "compute_ms": 43.452,
+          "work_kind": "hash",
+          "task_class": "compute",
+          "topological_level": 4,
+          "in_degree": 2,
+          "out_degree": 0,
+          "output_bytes": 0
+        }
+      ],
+      "edges": [
+        {
+          "src": "A01_t1",
+          "dst": "A01_t2",
+          "source_src": "M3",
+          "source_dst": "R1_3",
+          "bytes_uv": 19333
+        },
+        {
+          "src": "A01_t1",
+          "dst": "A01_t3",
+          "source_src": "M3",
+          "source_dst": "R4_3",
+          "bytes_uv": 19333
+        },
+        {
+          "src": "A01_t2",
+          "dst": "A01_t4",
+          "source_src": "R1_3",
+          "source_dst": "R2_1",
+          "bytes_uv": 6554
+        },
+        {
+          "src": "A01_t3",
+          "dst": "A01_t5",
+          "source_src": "R4_3",
+          "source_dst": "R5_4",
+          "bytes_uv": 6554
+        },
+        {
+          "src": "A01_t4",
+          "dst": "A01_t6",
+          "source_src": "R2_1",
+          "source_dst": "R6_2_5",
+          "bytes_uv": 6554
+        },
+        {
+          "src": "A01_t5",
+          "dst": "A01_t6",
+          "source_src": "R5_4",
+          "source_dst": "R6_2_5",
+          "bytes_uv": 6554
+        }
+      ]
+    },
+    {
+      "id": "A02",
+      "name": "AlibabaLive02",
+      "bucket": "B1_2_3",
+      "source_dataset": "Alibaba Cluster Trace v2018 (batch_task.csv)",
+      "source_job_name": "j_111224",
+      "source_dag_index": 444,
+      "source_arrival_time_s": 92689.0,
+      "shape": "fan_out",
+      "topology_class": "fan_out",
+      "num_tasks": 5,
+      "num_edges": 4,
+      "depth": 2,
+      "off_cp_stages": 3,
+      "num_entry_tasks": 1,
+      "num_sink_tasks": 4,
+      "sum_compute_ms": 169.995,
+      "residency_policy": "all_tiers",
+      "tier_constraints": {
+        "compute": [
+          "edge",
+          "fog",
+          "cloud"
+        ]
+      },
+      "waves": [
+        [
+          "A02_t1"
+        ],
+        [
+          "A02_t2",
+          "A02_t3",
+          "A02_t4",
+          "A02_t5"
+        ]
+      ],
+      "tasks": [
+        {
+          "task_id": "A02_t1",
+          "stage": "t1",
+          "source_task_name": "M1",
+          "source_stage_id": 1,
+          "compute_ms": 33.999,
+          "work_kind": "filter",
+          "task_class": "compute",
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 4,
+          "output_bytes": 9830
+        },
+        {
+          "task_id": "A02_t2",
+          "stage": "t2",
+          "source_task_name": "R2_1",
+          "source_stage_id": 2,
+          "compute_ms": 33.999,
+          "work_kind": "copy",
+          "task_class": "compute",
+          "topological_level": 2,
+          "in_degree": 1,
+          "out_degree": 0,
+          "output_bytes": 0
+        },
+        {
+          "task_id": "A02_t3",
+          "stage": "t3",
+          "source_task_name": "R3_1",
+          "source_stage_id": 3,
+          "compute_ms": 33.999,
+          "work_kind": "json",
+          "task_class": "compute",
+          "topological_level": 2,
+          "in_degree": 1,
+          "out_degree": 0,
+          "output_bytes": 0
+        },
+        {
+          "task_id": "A02_t4",
+          "stage": "t4",
+          "source_task_name": "R4_1",
+          "source_stage_id": 4,
+          "compute_ms": 33.999,
+          "work_kind": "hash",
+          "task_class": "compute",
+          "topological_level": 2,
+          "in_degree": 1,
+          "out_degree": 0,
+          "output_bytes": 0
+        },
+        {
+          "task_id": "A02_t5",
+          "stage": "t5",
+          "source_task_name": "R5_1",
+          "source_stage_id": 5,
+          "compute_ms": 33.999,
+          "work_kind": "copy",
+          "task_class": "compute",
+          "topological_level": 2,
+          "in_degree": 1,
+          "out_degree": 0,
+          "output_bytes": 0
+        }
+      ],
+      "edges": [
+        {
+          "src": "A02_t1",
+          "dst": "A02_t2",
+          "source_src": "M1",
+          "source_dst": "R2_1",
+          "bytes_uv": 9830
+        },
+        {
+          "src": "A02_t1",
+          "dst": "A02_t3",
+          "source_src": "M1",
+          "source_dst": "R3_1",
+          "bytes_uv": 9830
+        },
+        {
+          "src": "A02_t1",
+          "dst": "A02_t4",
+          "source_src": "M1",
+          "source_dst": "R4_1",
+          "bytes_uv": 9830
+        },
+        {
+          "src": "A02_t1",
+          "dst": "A02_t5",
+          "source_src": "M1",
+          "source_dst": "R5_1",
+          "bytes_uv": 9830
+        }
+      ]
+    },
+    {
+      "id": "A03",
+      "name": "AlibabaLive03",
+      "bucket": "B1_2_3",
+      "source_dataset": "Alibaba Cluster Trace v2018 (batch_task.csv)",
+      "source_job_name": "j_132981",
+      "source_dag_index": 205,
+      "source_arrival_time_s": 89177.0,
+      "shape": "layered",
+      "topology_class": "layered_multi_sink",
+      "num_tasks": 5,
+      "num_edges": 4,
+      "depth": 3,
+      "off_cp_stages": 2,
+      "num_entry_tasks": 2,
+      "num_sink_tasks": 2,
+      "sum_compute_ms": 42.412,
+      "residency_policy": "edge_fog_entry",
+      "tier_constraints": {
+        "entry_sensor": [
+          "edge",
+          "fog"
+        ],
+        "compute": [
+          "edge",
+          "fog",
+          "cloud"
+        ]
+      },
+      "waves": [
+        [
+          "A03_t1",
+          "A03_t2"
+        ],
+        [
+          "A03_t3"
+        ],
+        [
+          "A03_t4",
+          "A03_t5"
+        ]
+      ],
+      "tasks": [
+        {
+          "task_id": "A03_t1",
+          "stage": "t1",
+          "source_task_name": "M1",
+          "source_stage_id": 1,
+          "compute_ms": 6.0,
+          "work_kind": "capture",
+          "task_class": "entry_sensor",
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 1,
+          "output_bytes": 6554
+        },
+        {
+          "task_id": "A03_t2",
+          "stage": "t2",
+          "source_task_name": "M4",
+          "source_stage_id": 4,
+          "compute_ms": 6.592,
+          "work_kind": "capture",
+          "task_class": "entry_sensor",
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 1,
+          "output_bytes": 6554
+        },
+        {
+          "task_id": "A03_t3",
+          "stage": "t3",
+          "source_task_name": "R2_1",
+          "source_stage_id": 2,
+          "compute_ms": 8.318,
+          "work_kind": "hash",
+          "task_class": "compute",
+          "topological_level": 2,
+          "in_degree": 1,
+          "out_degree": 2,
+          "output_bytes": 6554
+        },
+        {
+          "task_id": "A03_t4",
+          "stage": "t4",
+          "source_task_name": "M3_2",
+          "source_stage_id": 3,
+          "compute_ms": 10.751,
+          "work_kind": "hash",
+          "task_class": "compute",
+          "topological_level": 3,
+          "in_degree": 1,
+          "out_degree": 0,
+          "output_bytes": 0
+        },
+        {
+          "task_id": "A03_t5",
+          "stage": "t5",
+          "source_task_name": "J5_2_4",
+          "source_stage_id": 5,
+          "compute_ms": 10.751,
+          "work_kind": "reduce",
+          "task_class": "compute",
+          "topological_level": 3,
+          "in_degree": 2,
+          "out_degree": 0,
+          "output_bytes": 0
+        }
+      ],
+      "edges": [
+        {
+          "src": "A03_t1",
+          "dst": "A03_t3",
+          "source_src": "M1",
+          "source_dst": "R2_1",
+          "bytes_uv": 6554
+        },
+        {
+          "src": "A03_t2",
+          "dst": "A03_t5",
+          "source_src": "M4",
+          "source_dst": "J5_2_4",
+          "bytes_uv": 6554
+        },
+        {
+          "src": "A03_t3",
+          "dst": "A03_t4",
+          "source_src": "R2_1",
+          "source_dst": "M3_2",
+          "bytes_uv": 6554
+        },
+        {
+          "src": "A03_t3",
+          "dst": "A03_t5",
+          "source_src": "R2_1",
+          "source_dst": "J5_2_4",
+          "bytes_uv": 6554
+        }
+      ]
+    },
+    {
+      "id": "A04",
+      "name": "AlibabaLive04",
+      "bucket": "B1_2_3",
+      "source_dataset": "Alibaba Cluster Trace v2018 (batch_task.csv)",
+      "source_job_name": "j_101141",
+      "source_dag_index": 448,
+      "source_arrival_time_s": 92711.0,
+      "shape": "layered",
+      "topology_class": "layered_diamond",
+      "num_tasks": 5,
+      "num_edges": 5,
+      "depth": 3,
+      "off_cp_stages": 2,
+      "num_entry_tasks": 2,
+      "num_sink_tasks": 1,
+      "sum_compute_ms": 99.786,
+      "residency_policy": "all_tiers",
+      "tier_constraints": {
+        "compute": [
+          "edge",
+          "fog",
+          "cloud"
+        ]
+      },
+      "waves": [
+        [
+          "A04_t1",
+          "A04_t2"
+        ],
+        [
+          "A04_t3",
+          "A04_t4"
+        ],
+        [
+          "A04_t5"
+        ]
+      ],
+      "tasks": [
+        {
+          "task_id": "A04_t1",
+          "stage": "t1",
+          "source_task_name": "M1",
+          "source_stage_id": 1,
+          "compute_ms": 16.999,
+          "work_kind": "capture",
+          "task_class": "compute",
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 1,
+          "output_bytes": 9830
+        },
+        {
+          "task_id": "A04_t2",
+          "stage": "t2",
+          "source_task_name": "M3",
+          "source_stage_id": 3,
+          "compute_ms": 21.826,
+          "work_kind": "capture",
+          "task_class": "compute",
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 2,
+          "output_bytes": 12780
+        },
+        {
+          "task_id": "A04_t3",
+          "stage": "t3",
+          "source_task_name": "R2_1",
+          "source_stage_id": 2,
+          "compute_ms": 16.999,
+          "work_kind": "hash",
+          "task_class": "compute",
+          "topological_level": 2,
+          "in_degree": 1,
+          "out_degree": 1,
+          "output_bytes": 6554
+        },
+        {
+          "task_id": "A04_t4",
+          "stage": "t4",
+          "source_task_name": "R4_3",
+          "source_stage_id": 4,
+          "compute_ms": 21.981,
+          "work_kind": "copy",
+          "task_class": "compute",
+          "topological_level": 2,
+          "in_degree": 1,
+          "out_degree": 1,
+          "output_bytes": 6554
+        },
+        {
+          "task_id": "A04_t5",
+          "stage": "t5",
+          "source_task_name": "R5_2_3_4",
+          "source_stage_id": 5,
+          "compute_ms": 21.981,
+          "work_kind": "reduce",
+          "task_class": "compute",
+          "topological_level": 3,
+          "in_degree": 3,
+          "out_degree": 0,
+          "output_bytes": 0
+        }
+      ],
+      "edges": [
+        {
+          "src": "A04_t1",
+          "dst": "A04_t3",
+          "source_src": "M1",
+          "source_dst": "R2_1",
+          "bytes_uv": 9830
+        },
+        {
+          "src": "A04_t2",
+          "dst": "A04_t4",
+          "source_src": "M3",
+          "source_dst": "R4_3",
+          "bytes_uv": 12780
+        },
+        {
+          "src": "A04_t2",
+          "dst": "A04_t5",
+          "source_src": "M3",
+          "source_dst": "R5_2_3_4",
+          "bytes_uv": 12780
+        },
+        {
+          "src": "A04_t3",
+          "dst": "A04_t5",
+          "source_src": "R2_1",
+          "source_dst": "R5_2_3_4",
+          "bytes_uv": 6554
+        },
+        {
+          "src": "A04_t4",
+          "dst": "A04_t5",
+          "source_src": "R4_3",
+          "source_dst": "R5_2_3_4",
+          "bytes_uv": 6554
+        }
+      ]
+    },
+    {
+      "id": "A05",
+      "name": "AlibabaLive05",
+      "bucket": "B1_2_3",
+      "source_dataset": "Alibaba Cluster Trace v2018 (batch_task.csv)",
+      "source_job_name": "j_101564",
+      "source_dag_index": 87,
+      "source_arrival_time_s": 87484.0,
+      "shape": "fork_join",
+      "topology_class": "fan_in",
+      "num_tasks": 5,
+      "num_edges": 4,
+      "depth": 3,
+      "off_cp_stages": 2,
+      "num_entry_tasks": 2,
+      "num_sink_tasks": 1,
+      "sum_compute_ms": 65.229,
+      "residency_policy": "edge_fog_entry",
+      "tier_constraints": {
+        "entry_sensor": [
+          "edge",
+          "fog"
+        ],
+        "compute": [
+          "edge",
+          "fog",
+          "cloud"
+        ]
+      },
+      "waves": [
+        [
+          "A05_t1",
+          "A05_t2"
+        ],
+        [
+          "A05_t3",
+          "A05_t4"
+        ],
+        [
+          "A05_t5"
+        ]
+      ],
+      "tasks": [
+        {
+          "task_id": "A05_t1",
+          "stage": "t1",
+          "source_task_name": "M1",
+          "source_stage_id": 1,
+          "compute_ms": 9.657,
+          "work_kind": "capture",
+          "task_class": "entry_sensor",
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 1,
+          "output_bytes": 6554
+        },
+        {
+          "task_id": "A05_t2",
+          "stage": "t2",
+          "source_task_name": "M3",
+          "source_stage_id": 3,
+          "compute_ms": 9.657,
+          "work_kind": "capture",
+          "task_class": "entry_sensor",
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 1,
+          "output_bytes": 6554
+        },
+        {
+          "task_id": "A05_t3",
+          "stage": "t3",
+          "source_task_name": "R2_1",
+          "source_stage_id": 2,
+          "compute_ms": 13.183,
+          "work_kind": "hash",
+          "task_class": "compute",
+          "topological_level": 2,
+          "in_degree": 1,
+          "out_degree": 1,
+          "output_bytes": 6554
+        },
+        {
+          "task_id": "A05_t4",
+          "stage": "t4",
+          "source_task_name": "R4_3",
+          "source_stage_id": 4,
+          "compute_ms": 13.183,
+          "work_kind": "copy",
+          "task_class": "compute",
+          "topological_level": 2,
+          "in_degree": 1,
+          "out_degree": 1,
+          "output_bytes": 6554
+        },
+        {
+          "task_id": "A05_t5",
+          "stage": "t5",
+          "source_task_name": "M5_2_4",
+          "source_stage_id": 5,
+          "compute_ms": 19.549,
+          "work_kind": "reduce",
+          "task_class": "compute",
+          "topological_level": 3,
+          "in_degree": 2,
+          "out_degree": 0,
+          "output_bytes": 0
+        }
+      ],
+      "edges": [
+        {
+          "src": "A05_t1",
+          "dst": "A05_t3",
+          "source_src": "M1",
+          "source_dst": "R2_1",
+          "bytes_uv": 6554
+        },
+        {
+          "src": "A05_t2",
+          "dst": "A05_t4",
+          "source_src": "M3",
+          "source_dst": "R4_3",
+          "bytes_uv": 6554
+        },
+        {
+          "src": "A05_t3",
+          "dst": "A05_t5",
+          "source_src": "R2_1",
+          "source_dst": "M5_2_4",
+          "bytes_uv": 6554
+        },
+        {
+          "src": "A05_t4",
+          "dst": "A05_t5",
+          "source_src": "R4_3",
+          "source_dst": "M5_2_4",
+          "bytes_uv": 6554
+        }
+      ]
+    },
+    {
+      "id": "A06",
+      "name": "AlibabaLive06",
+      "bucket": "B2_4_5",
+      "source_dataset": "Alibaba Cluster Trace v2018 (batch_task.csv)",
+      "source_job_name": "j_154315",
+      "source_dag_index": 145,
+      "source_arrival_time_s": 88439.0,
+      "shape": "fork_join",
+      "topology_class": "fork_join",
+      "num_tasks": 8,
+      "num_edges": 9,
+      "depth": 4,
+      "off_cp_stages": 4,
+      "num_entry_tasks": 1,
+      "num_sink_tasks": 1,
+      "sum_compute_ms": 62.979,
+      "residency_policy": "all_tiers",
+      "tier_constraints": {
+        "compute": [
+          "edge",
+          "fog",
+          "cloud"
+        ]
+      },
+      "waves": [
+        [
+          "A06_t1"
+        ],
+        [
+          "A06_t2",
+          "A06_t3",
+          "A06_t4"
+        ],
+        [
+          "A06_t5",
+          "A06_t6",
+          "A06_t7"
+        ],
+        [
+          "A06_t8"
+        ]
+      ],
+      "tasks": [
+        {
+          "task_id": "A06_t1",
+          "stage": "t1",
+          "source_task_name": "M5",
+          "source_stage_id": 5,
+          "compute_ms": 6.0,
+          "work_kind": "capture",
+          "task_class": "compute",
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 3,
+          "output_bytes": 6554
+        },
+        {
+          "task_id": "A06_t2",
+          "stage": "t2",
+          "source_task_name": "R1_5",
+          "source_stage_id": 1,
+          "compute_ms": 6.0,
+          "work_kind": "json",
+          "task_class": "compute",
+          "topological_level": 2,
+          "in_degree": 1,
+          "out_degree": 1,
+          "output_bytes": 6554
+        },
+        {
+          "task_id": "A06_t3",
+          "stage": "t3",
+          "source_task_name": "R3_5",
+          "source_stage_id": 3,
+          "compute_ms": 6.0,
+          "work_kind": "hash",
+          "task_class": "compute",
+          "topological_level": 2,
+          "in_degree": 1,
+          "out_degree": 1,
+          "output_bytes": 6554
+        },
+        {
+          "task_id": "A06_t4",
+          "stage": "t4",
+          "source_task_name": "R6_5",
+          "source_stage_id": 6,
+          "compute_ms": 6.0,
+          "work_kind": "copy",
+          "task_class": "compute",
+          "topological_level": 2,
+          "in_degree": 1,
+          "out_degree": 1,
+          "output_bytes": 6554
+        },
+        {
+          "task_id": "A06_t5",
+          "stage": "t5",
+          "source_task_name": "R2_1",
+          "source_stage_id": 2,
+          "compute_ms": 6.0,
+          "work_kind": "filter",
+          "task_class": "compute",
+          "topological_level": 3,
+          "in_degree": 1,
+          "out_degree": 1,
+          "output_bytes": 6554
+        },
+        {
+          "task_id": "A06_t6",
+          "stage": "t6",
+          "source_task_name": "R4_3",
+          "source_stage_id": 4,
+          "compute_ms": 6.0,
+          "work_kind": "json",
+          "task_class": "compute",
+          "topological_level": 3,
+          "in_degree": 1,
+          "out_degree": 1,
+          "output_bytes": 6554
+        },
+        {
+          "task_id": "A06_t7",
+          "stage": "t7",
+          "source_task_name": "R7_6",
+          "source_stage_id": 7,
+          "compute_ms": 6.0,
+          "work_kind": "hash",
+          "task_class": "compute",
+          "topological_level": 3,
+          "in_degree": 1,
+          "out_degree": 1,
+          "output_bytes": 6554
+        },
+        {
+          "task_id": "A06_t8",
+          "stage": "t8",
+          "source_task_name": "M8_2_4_7",
+          "source_stage_id": 8,
+          "compute_ms": 20.979,
+          "work_kind": "hash",
+          "task_class": "compute",
+          "topological_level": 4,
+          "in_degree": 3,
+          "out_degree": 0,
+          "output_bytes": 0
+        }
+      ],
+      "edges": [
+        {
+          "src": "A06_t1",
+          "dst": "A06_t2",
+          "source_src": "M5",
+          "source_dst": "R1_5",
+          "bytes_uv": 6554
+        },
+        {
+          "src": "A06_t1",
+          "dst": "A06_t3",
+          "source_src": "M5",
+          "source_dst": "R3_5",
+          "bytes_uv": 6554
+        },
+        {
+          "src": "A06_t1",
+          "dst": "A06_t4",
+          "source_src": "M5",
+          "source_dst": "R6_5",
+          "bytes_uv": 6554
+        },
+        {
+          "src": "A06_t2",
+          "dst": "A06_t5",
+          "source_src": "R1_5",
+          "source_dst": "R2_1",
+          "bytes_uv": 6554
+        },
+        {
+          "src": "A06_t3",
+          "dst": "A06_t6",
+          "source_src": "R3_5",
+          "source_dst": "R4_3",
+          "bytes_uv": 6554
+        },
+        {
+          "src": "A06_t4",
+          "dst": "A06_t7",
+          "source_src": "R6_5",
+          "source_dst": "R7_6",
+          "bytes_uv": 6554
+        },
+        {
+          "src": "A06_t5",
+          "dst": "A06_t8",
+          "source_src": "R2_1",
+          "source_dst": "M8_2_4_7",
+          "bytes_uv": 6554
+        },
+        {
+          "src": "A06_t6",
+          "dst": "A06_t8",
+          "source_src": "R4_3",
+          "source_dst": "M8_2_4_7",
+          "bytes_uv": 6554
+        },
+        {
+          "src": "A06_t7",
+          "dst": "A06_t8",
+          "source_src": "R7_6",
+          "source_dst": "M8_2_4_7",
+          "bytes_uv": 6554
+        }
+      ]
+    },
+    {
+      "id": "A07",
+      "name": "AlibabaLive07",
+      "bucket": "B2_4_5",
+      "source_dataset": "Alibaba Cluster Trace v2018 (batch_task.csv)",
+      "source_job_name": "j_264753",
+      "source_dag_index": 409,
+      "source_arrival_time_s": 92195.0,
+      "shape": "fan_out",
+      "topology_class": "fan_out",
+      "num_tasks": 8,
+      "num_edges": 7,
+      "depth": 4,
+      "off_cp_stages": 4,
+      "num_entry_tasks": 1,
+      "num_sink_tasks": 5,
+      "sum_compute_ms": 256.494,
+      "residency_policy": "edge_fog_entry",
+      "tier_constraints": {
+        "entry_sensor": [
+          "edge",
+          "fog"
+        ],
+        "compute": [
+          "edge",
+          "fog",
+          "cloud"
+        ]
+      },
+      "waves": [
+        [
+          "A07_t1"
+        ],
+        [
+          "A07_t2"
+        ],
+        [
+          "A07_t3"
+        ],
+        [
+          "A07_t4",
+          "A07_t5",
+          "A07_t6",
+          "A07_t7",
+          "A07_t8"
+        ]
+      ],
+      "tasks": [
+        {
+          "task_id": "A07_t1",
+          "stage": "t1",
+          "source_task_name": "M6",
+          "source_stage_id": 6,
+          "compute_ms": 8.318,
+          "work_kind": "capture",
+          "task_class": "entry_sensor",
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 1,
+          "output_bytes": 9830
+        },
+        {
+          "task_id": "A07_t2",
+          "stage": "t2",
+          "source_task_name": "R7_6",
+          "source_stage_id": 7,
+          "compute_ms": 8.318,
+          "work_kind": "json",
+          "task_class": "compute",
+          "topological_level": 2,
+          "in_degree": 1,
+          "out_degree": 1,
+          "output_bytes": 12780
+        },
+        {
+          "task_id": "A07_t3",
+          "stage": "t3",
+          "source_task_name": "M1_7",
+          "source_stage_id": 1,
+          "compute_ms": 40.408,
+          "work_kind": "matmul",
+          "task_class": "compute",
+          "topological_level": 3,
+          "in_degree": 1,
+          "out_degree": 5,
+          "output_bytes": 9830
+        },
+        {
+          "task_id": "A07_t4",
+          "stage": "t4",
+          "source_task_name": "R2_1",
+          "source_stage_id": 2,
+          "compute_ms": 39.55,
+          "work_kind": "hash",
+          "task_class": "compute",
+          "topological_level": 4,
+          "in_degree": 1,
+          "out_degree": 0,
+          "output_bytes": 0
+        },
+        {
+          "task_id": "A07_t5",
+          "stage": "t5",
+          "source_task_name": "R3_1",
+          "source_stage_id": 3,
+          "compute_ms": 39.55,
+          "work_kind": "copy",
+          "task_class": "compute",
+          "topological_level": 4,
+          "in_degree": 1,
+          "out_degree": 0,
+          "output_bytes": 0
+        },
+        {
+          "task_id": "A07_t6",
+          "stage": "t6",
+          "source_task_name": "R4_1",
+          "source_stage_id": 4,
+          "compute_ms": 39.55,
+          "work_kind": "json",
+          "task_class": "compute",
+          "topological_level": 4,
+          "in_degree": 1,
+          "out_degree": 0,
+          "output_bytes": 0
+        },
+        {
+          "task_id": "A07_t7",
+          "stage": "t7",
+          "source_task_name": "R5_1",
+          "source_stage_id": 5,
+          "compute_ms": 40.814,
+          "work_kind": "hash",
+          "task_class": "compute",
+          "topological_level": 4,
+          "in_degree": 1,
+          "out_degree": 0,
+          "output_bytes": 0
+        },
+        {
+          "task_id": "A07_t8",
+          "stage": "t8",
+          "source_task_name": "R8_1",
+          "source_stage_id": 8,
+          "compute_ms": 39.986,
+          "work_kind": "copy",
+          "task_class": "compute",
+          "topological_level": 4,
+          "in_degree": 1,
+          "out_degree": 0,
+          "output_bytes": 0
+        }
+      ],
+      "edges": [
+        {
+          "src": "A07_t1",
+          "dst": "A07_t2",
+          "source_src": "M6",
+          "source_dst": "R7_6",
+          "bytes_uv": 9830
+        },
+        {
+          "src": "A07_t2",
+          "dst": "A07_t3",
+          "source_src": "R7_6",
+          "source_dst": "M1_7",
+          "bytes_uv": 12780
+        },
+        {
+          "src": "A07_t3",
+          "dst": "A07_t4",
+          "source_src": "M1_7",
+          "source_dst": "R2_1",
+          "bytes_uv": 9830
+        },
+        {
+          "src": "A07_t3",
+          "dst": "A07_t5",
+          "source_src": "M1_7",
+          "source_dst": "R3_1",
+          "bytes_uv": 9830
+        },
+        {
+          "src": "A07_t3",
+          "dst": "A07_t6",
+          "source_src": "M1_7",
+          "source_dst": "R4_1",
+          "bytes_uv": 9830
+        },
+        {
+          "src": "A07_t3",
+          "dst": "A07_t7",
+          "source_src": "M1_7",
+          "source_dst": "R5_1",
+          "bytes_uv": 9830
+        },
+        {
+          "src": "A07_t3",
+          "dst": "A07_t8",
+          "source_src": "M1_7",
+          "source_dst": "R8_1",
+          "bytes_uv": 9830
+        }
+      ]
+    },
+    {
+      "id": "A08",
+      "name": "AlibabaLive08",
+      "bucket": "B2_4_5",
+      "source_dataset": "Alibaba Cluster Trace v2018 (batch_task.csv)",
+      "source_job_name": "j_316088",
+      "source_dag_index": 107,
+      "source_arrival_time_s": 87818.0,
+      "shape": "layered",
+      "topology_class": "layered_multi_sink",
+      "num_tasks": 7,
+      "num_edges": 7,
+      "depth": 3,
+      "off_cp_stages": 4,
+      "num_entry_tasks": 3,
+      "num_sink_tasks": 2,
+      "sum_compute_ms": 250.465,
+      "residency_policy": "all_tiers",
+      "tier_constraints": {
+        "compute": [
+          "edge",
+          "fog",
+          "cloud"
+        ]
+      },
+      "waves": [
+        [
+          "A08_t1",
+          "A08_t2",
+          "A08_t3"
+        ],
+        [
+          "A08_t4",
+          "A08_t5"
+        ],
+        [
+          "A08_t6",
+          "A08_t7"
+        ]
+      ],
+      "tasks": [
+        {
+          "task_id": "A08_t1",
+          "stage": "t1",
+          "source_task_name": "M1",
+          "source_stage_id": 1,
+          "compute_ms": 34.572,
+          "work_kind": "filter",
+          "task_class": "compute",
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 2,
+          "output_bytes": 6554
+        },
+        {
+          "task_id": "A08_t2",
+          "stage": "t2",
+          "source_task_name": "M2",
+          "source_stage_id": 2,
+          "compute_ms": 34.477,
+          "work_kind": "filter",
+          "task_class": "compute",
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 2,
+          "output_bytes": 6554
+        },
+        {
+          "task_id": "A08_t3",
+          "stage": "t3",
+          "source_task_name": "M3",
+          "source_stage_id": 3,
+          "compute_ms": 23.101,
+          "work_kind": "capture",
+          "task_class": "compute",
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 1,
+          "output_bytes": 19333
+        },
+        {
+          "task_id": "A08_t4",
+          "stage": "t4",
+          "source_task_name": "J4_1_2_3",
+          "source_stage_id": 4,
+          "compute_ms": 39.026,
+          "work_kind": "reduce",
+          "task_class": "compute",
+          "topological_level": 2,
+          "in_degree": 3,
+          "out_degree": 1,
+          "output_bytes": 16056
+        },
+        {
+          "task_id": "A08_t5",
+          "stage": "t5",
+          "source_task_name": "J6_1_2",
+          "source_stage_id": 6,
+          "compute_ms": 38.816,
+          "work_kind": "reduce",
+          "task_class": "compute",
+          "topological_level": 2,
+          "in_degree": 2,
+          "out_degree": 1,
+          "output_bytes": 6554
+        },
+        {
+          "task_id": "A08_t6",
+          "stage": "t6",
+          "source_task_name": "R5_4",
+          "source_stage_id": 5,
+          "compute_ms": 39.315,
+          "work_kind": "json",
+          "task_class": "compute",
+          "topological_level": 3,
+          "in_degree": 1,
+          "out_degree": 0,
+          "output_bytes": 0
+        },
+        {
+          "task_id": "A08_t7",
+          "stage": "t7",
+          "source_task_name": "R7_6",
+          "source_stage_id": 7,
+          "compute_ms": 41.158,
+          "work_kind": "hash",
+          "task_class": "compute",
+          "topological_level": 3,
+          "in_degree": 1,
+          "out_degree": 0,
+          "output_bytes": 0
+        }
+      ],
+      "edges": [
+        {
+          "src": "A08_t1",
+          "dst": "A08_t4",
+          "source_src": "M1",
+          "source_dst": "J4_1_2_3",
+          "bytes_uv": 6554
+        },
+        {
+          "src": "A08_t1",
+          "dst": "A08_t5",
+          "source_src": "M1",
+          "source_dst": "J6_1_2",
+          "bytes_uv": 6554
+        },
+        {
+          "src": "A08_t2",
+          "dst": "A08_t4",
+          "source_src": "M2",
+          "source_dst": "J4_1_2_3",
+          "bytes_uv": 6554
+        },
+        {
+          "src": "A08_t2",
+          "dst": "A08_t5",
+          "source_src": "M2",
+          "source_dst": "J6_1_2",
+          "bytes_uv": 6554
+        },
+        {
+          "src": "A08_t3",
+          "dst": "A08_t4",
+          "source_src": "M3",
+          "source_dst": "J4_1_2_3",
+          "bytes_uv": 19333
+        },
+        {
+          "src": "A08_t4",
+          "dst": "A08_t6",
+          "source_src": "J4_1_2_3",
+          "source_dst": "R5_4",
+          "bytes_uv": 16056
+        },
+        {
+          "src": "A08_t5",
+          "dst": "A08_t7",
+          "source_src": "J6_1_2",
+          "source_dst": "R7_6",
+          "bytes_uv": 6554
+        }
+      ]
+    },
+    {
+      "id": "A09",
+      "name": "AlibabaLive09",
+      "bucket": "B2_4_5",
+      "source_dataset": "Alibaba Cluster Trace v2018 (batch_task.csv)",
+      "source_job_name": "j_143811",
+      "source_dag_index": 430,
+      "source_arrival_time_s": 92498.0,
+      "shape": "layered",
+      "topology_class": "layered_diamond",
+      "num_tasks": 10,
+      "num_edges": 11,
+      "depth": 5,
+      "off_cp_stages": 5,
+      "num_entry_tasks": 3,
+      "num_sink_tasks": 1,
+      "sum_compute_ms": 386.938,
+      "residency_policy": "edge_fog_entry",
+      "tier_constraints": {
+        "entry_sensor": [
+          "edge",
+          "fog"
+        ],
+        "compute": [
+          "edge",
+          "fog",
+          "cloud"
+        ]
+      },
+      "waves": [
+        [
+          "A09_t1",
+          "A09_t2",
+          "A09_t3"
+        ],
+        [
+          "A09_t4",
+          "A09_t5"
+        ],
+        [
+          "A09_t6",
+          "A09_t7",
+          "A09_t8"
+        ],
+        [
+          "A09_t9"
+        ],
+        [
+          "A09_t10"
+        ]
+      ],
+      "tasks": [
+        {
+          "task_id": "A09_t1",
+          "stage": "t1",
+          "source_task_name": "M3",
+          "source_stage_id": 3,
+          "compute_ms": 8.318,
+          "work_kind": "capture",
+          "task_class": "entry_sensor",
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 1,
+          "output_bytes": 9830
+        },
+        {
+          "task_id": "A09_t2",
+          "stage": "t2",
+          "source_task_name": "M6",
+          "source_stage_id": 6,
+          "compute_ms": 46.702,
+          "work_kind": "filter",
+          "task_class": "entry_sensor",
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 1,
+          "output_bytes": 9830
+        },
+        {
+          "task_id": "A09_t3",
+          "stage": "t3",
+          "source_task_name": "M7",
+          "source_stage_id": 7,
+          "compute_ms": 39.55,
+          "work_kind": "filter",
+          "task_class": "entry_sensor",
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 1,
+          "output_bytes": 9830
+        },
+        {
+          "task_id": "A09_t4",
+          "stage": "t4",
+          "source_task_name": "R4_3",
+          "source_stage_id": 4,
+          "compute_ms": 8.318,
+          "work_kind": "copy",
+          "task_class": "compute",
+          "topological_level": 2,
+          "in_degree": 1,
+          "out_degree": 3,
+          "output_bytes": 12780
+        },
+        {
+          "task_id": "A09_t5",
+          "stage": "t5",
+          "source_task_name": "J8_6_7",
+          "source_stage_id": 8,
+          "compute_ms": 55.617,
+          "work_kind": "reduce",
+          "task_class": "compute",
+          "topological_level": 2,
+          "in_degree": 2,
+          "out_degree": 1,
+          "output_bytes": 19333
+        },
+        {
+          "task_id": "A09_t6",
+          "stage": "t6",
+          "source_task_name": "M1_4",
+          "source_stage_id": 1,
+          "compute_ms": 46.944,
+          "work_kind": "conv",
+          "task_class": "compute",
+          "topological_level": 3,
+          "in_degree": 1,
+          "out_degree": 1,
+          "output_bytes": 9830
+        },
+        {
+          "task_id": "A09_t7",
+          "stage": "t7",
+          "source_task_name": "M2_4",
+          "source_stage_id": 2,
+          "compute_ms": 40.814,
+          "work_kind": "matmul",
+          "task_class": "compute",
+          "topological_level": 3,
+          "in_degree": 1,
+          "out_degree": 1,
+          "output_bytes": 9830
+        },
+        {
+          "task_id": "A09_t8",
+          "stage": "t8",
+          "source_task_name": "M5_4",
+          "source_stage_id": 5,
+          "compute_ms": 21.501,
+          "work_kind": "copy",
+          "task_class": "compute",
+          "topological_level": 3,
+          "in_degree": 1,
+          "out_degree": 1,
+          "output_bytes": 9830
+        },
+        {
+          "task_id": "A09_t9",
+          "stage": "t9",
+          "source_task_name": "J9_1_2_5_8",
+          "source_stage_id": 9,
+          "compute_ms": 59.127,
+          "work_kind": "reduce",
+          "task_class": "compute",
+          "topological_level": 4,
+          "in_degree": 4,
+          "out_degree": 1,
+          "output_bytes": 19333
+        },
+        {
+          "task_id": "A09_t10",
+          "stage": "t10",
+          "source_task_name": "R10_9",
+          "source_stage_id": 10,
+          "compute_ms": 60.047,
+          "work_kind": "hash",
+          "task_class": "compute",
+          "topological_level": 5,
+          "in_degree": 1,
+          "out_degree": 0,
+          "output_bytes": 0
+        }
+      ],
+      "edges": [
+        {
+          "src": "A09_t1",
+          "dst": "A09_t4",
+          "source_src": "M3",
+          "source_dst": "R4_3",
+          "bytes_uv": 9830
+        },
+        {
+          "src": "A09_t2",
+          "dst": "A09_t5",
+          "source_src": "M6",
+          "source_dst": "J8_6_7",
+          "bytes_uv": 9830
+        },
+        {
+          "src": "A09_t3",
+          "dst": "A09_t5",
+          "source_src": "M7",
+          "source_dst": "J8_6_7",
+          "bytes_uv": 9830
+        },
+        {
+          "src": "A09_t4",
+          "dst": "A09_t6",
+          "source_src": "R4_3",
+          "source_dst": "M1_4",
+          "bytes_uv": 12780
+        },
+        {
+          "src": "A09_t4",
+          "dst": "A09_t7",
+          "source_src": "R4_3",
+          "source_dst": "M2_4",
+          "bytes_uv": 12780
+        },
+        {
+          "src": "A09_t4",
+          "dst": "A09_t8",
+          "source_src": "R4_3",
+          "source_dst": "M5_4",
+          "bytes_uv": 12780
+        },
+        {
+          "src": "A09_t5",
+          "dst": "A09_t9",
+          "source_src": "J8_6_7",
+          "source_dst": "J9_1_2_5_8",
+          "bytes_uv": 19333
+        },
+        {
+          "src": "A09_t6",
+          "dst": "A09_t9",
+          "source_src": "M1_4",
+          "source_dst": "J9_1_2_5_8",
+          "bytes_uv": 9830
+        },
+        {
+          "src": "A09_t7",
+          "dst": "A09_t9",
+          "source_src": "M2_4",
+          "source_dst": "J9_1_2_5_8",
+          "bytes_uv": 9830
+        },
+        {
+          "src": "A09_t8",
+          "dst": "A09_t9",
+          "source_src": "M5_4",
+          "source_dst": "J9_1_2_5_8",
+          "bytes_uv": 9830
+        },
+        {
+          "src": "A09_t9",
+          "dst": "A09_t10",
+          "source_src": "J9_1_2_5_8",
+          "source_dst": "R10_9",
+          "bytes_uv": 19333
+        }
+      ]
+    },
+    {
+      "id": "A10",
+      "name": "AlibabaLive10",
+      "bucket": "B2_4_5",
+      "source_dataset": "Alibaba Cluster Trace v2018 (batch_task.csv)",
+      "source_job_name": "j_107900",
+      "source_dag_index": 178,
+      "source_arrival_time_s": 88815.0,
+      "shape": "fork_join",
+      "topology_class": "fan_in",
+      "num_tasks": 7,
+      "num_edges": 6,
+      "depth": 3,
+      "off_cp_stages": 4,
+      "num_entry_tasks": 4,
+      "num_sink_tasks": 1,
+      "sum_compute_ms": 119.154,
+      "residency_policy": "all_tiers",
+      "tier_constraints": {
+        "compute": [
+          "edge",
+          "fog",
+          "cloud"
+        ]
+      },
+      "waves": [
+        [
+          "A10_t1",
+          "A10_t2",
+          "A10_t3",
+          "A10_t4"
+        ],
+        [
+          "A10_t5",
+          "A10_t6"
+        ],
+        [
+          "A10_t7"
+        ]
+      ],
+      "tasks": [
+        {
+          "task_id": "A10_t1",
+          "stage": "t1",
+          "source_task_name": "M1",
+          "source_stage_id": 1,
+          "compute_ms": 15.834,
+          "work_kind": "capture",
+          "task_class": "compute",
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 1,
+          "output_bytes": 6554
+        },
+        {
+          "task_id": "A10_t2",
+          "stage": "t2",
+          "source_task_name": "M3",
+          "source_stage_id": 3,
+          "compute_ms": 15.834,
+          "work_kind": "capture",
+          "task_class": "compute",
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 1,
+          "output_bytes": 6554
+        },
+        {
+          "task_id": "A10_t3",
+          "stage": "t3",
+          "source_task_name": "M5",
+          "source_stage_id": 5,
+          "compute_ms": 16.636,
+          "work_kind": "capture",
+          "task_class": "compute",
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 1,
+          "output_bytes": 6554
+        },
+        {
+          "task_id": "A10_t4",
+          "stage": "t4",
+          "source_task_name": "M6",
+          "source_stage_id": 6,
+          "compute_ms": 15.834,
+          "work_kind": "capture",
+          "task_class": "compute",
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 1,
+          "output_bytes": 6554
+        },
+        {
+          "task_id": "A10_t5",
+          "stage": "t5",
+          "source_task_name": "R2_1",
+          "source_stage_id": 2,
+          "compute_ms": 17.974,
+          "work_kind": "filter",
+          "task_class": "compute",
+          "topological_level": 2,
+          "in_degree": 1,
+          "out_degree": 1,
+          "output_bytes": 6554
+        },
+        {
+          "task_id": "A10_t6",
+          "stage": "t6",
+          "source_task_name": "R4_3",
+          "source_stage_id": 4,
+          "compute_ms": 17.974,
+          "work_kind": "json",
+          "task_class": "compute",
+          "topological_level": 2,
+          "in_degree": 1,
+          "out_degree": 1,
+          "output_bytes": 6554
+        },
+        {
+          "task_id": "A10_t7",
+          "stage": "t7",
+          "source_task_name": "J7_2_4_5_6",
+          "source_stage_id": 7,
+          "compute_ms": 19.068,
+          "work_kind": "reduce",
+          "task_class": "compute",
+          "topological_level": 3,
+          "in_degree": 4,
+          "out_degree": 0,
+          "output_bytes": 0
+        }
+      ],
+      "edges": [
+        {
+          "src": "A10_t1",
+          "dst": "A10_t5",
+          "source_src": "M1",
+          "source_dst": "R2_1",
+          "bytes_uv": 6554
+        },
+        {
+          "src": "A10_t2",
+          "dst": "A10_t6",
+          "source_src": "M3",
+          "source_dst": "R4_3",
+          "bytes_uv": 6554
+        },
+        {
+          "src": "A10_t3",
+          "dst": "A10_t7",
+          "source_src": "M5",
+          "source_dst": "J7_2_4_5_6",
+          "bytes_uv": 6554
+        },
+        {
+          "src": "A10_t4",
+          "dst": "A10_t7",
+          "source_src": "M6",
+          "source_dst": "J7_2_4_5_6",
+          "bytes_uv": 6554
+        },
+        {
+          "src": "A10_t5",
+          "dst": "A10_t7",
+          "source_src": "R2_1",
+          "source_dst": "J7_2_4_5_6",
+          "bytes_uv": 6554
+        },
+        {
+          "src": "A10_t6",
+          "dst": "A10_t7",
+          "source_src": "R4_3",
+          "source_dst": "J7_2_4_5_6",
+          "bytes_uv": 6554
+        }
+      ]
+    },
+    {
+      "id": "A11",
+      "name": "AlibabaLive11",
+      "bucket": "B3_6_8",
+      "source_dataset": "Alibaba Cluster Trace v2018 (batch_task.csv)",
+      "source_job_name": "j_187205",
+      "source_dag_index": 154,
+      "source_arrival_time_s": 88529.0,
+      "shape": "fork_join",
+      "topology_class": "fork_join",
+      "num_tasks": 10,
+      "num_edges": 17,
+      "depth": 3,
+      "off_cp_stages": 7,
+      "num_entry_tasks": 1,
+      "num_sink_tasks": 1,
+      "sum_compute_ms": 376.507,
+      "residency_policy": "edge_fog_entry",
+      "tier_constraints": {
+        "entry_sensor": [
+          "edge",
+          "fog"
+        ],
+        "compute": [
+          "edge",
+          "fog",
+          "cloud"
+        ]
+      },
+      "waves": [
+        [
+          "A11_t1"
+        ],
+        [
+          "A11_t2",
+          "A11_t3",
+          "A11_t4",
+          "A11_t5",
+          "A11_t6",
+          "A11_t7",
+          "A11_t8",
+          "A11_t9"
+        ],
+        [
+          "A11_t10"
+        ]
+      ],
+      "tasks": [
+        {
+          "task_id": "A11_t1",
+          "stage": "t1",
+          "source_task_name": "M9",
+          "source_stage_id": 9,
+          "compute_ms": 35.448,
+          "work_kind": "filter",
+          "task_class": "entry_sensor",
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 9,
+          "output_bytes": 16056
+        },
+        {
+          "task_id": "A11_t2",
+          "stage": "t2",
+          "source_task_name": "J1_9",
+          "source_stage_id": 1,
+          "compute_ms": 36.341,
+          "work_kind": "conv",
+          "task_class": "compute",
+          "topological_level": 2,
+          "in_degree": 1,
+          "out_degree": 1,
+          "output_bytes": 12780
+        },
+        {
+          "task_id": "A11_t3",
+          "stage": "t3",
+          "source_task_name": "J2_9",
+          "source_stage_id": 2,
+          "compute_ms": 36.735,
+          "work_kind": "matmul",
+          "task_class": "compute",
+          "topological_level": 2,
+          "in_degree": 1,
+          "out_degree": 1,
+          "output_bytes": 16056
+        },
+        {
+          "task_id": "A11_t4",
+          "stage": "t4",
+          "source_task_name": "J3_9",
+          "source_stage_id": 3,
+          "compute_ms": 36.199,
+          "work_kind": "conv",
+          "task_class": "compute",
+          "topological_level": 2,
+          "in_degree": 1,
+          "out_degree": 1,
+          "output_bytes": 16056
+        },
+        {
+          "task_id": "A11_t5",
+          "stage": "t5",
+          "source_task_name": "J4_9",
+          "source_stage_id": 4,
+          "compute_ms": 36.588,
+          "work_kind": "matmul",
+          "task_class": "compute",
+          "topological_level": 2,
+          "in_degree": 1,
+          "out_degree": 1,
+          "output_bytes": 16056
+        },
+        {
+          "task_id": "A11_t6",
+          "stage": "t6",
+          "source_task_name": "J5_9",
+          "source_stage_id": 5,
+          "compute_ms": 37.179,
+          "work_kind": "conv",
+          "task_class": "compute",
+          "topological_level": 2,
+          "in_degree": 1,
+          "out_degree": 1,
+          "output_bytes": 16056
+        },
+        {
+          "task_id": "A11_t7",
+          "stage": "t7",
+          "source_task_name": "J6_9",
+          "source_stage_id": 6,
+          "compute_ms": 36.891,
+          "work_kind": "matmul",
+          "task_class": "compute",
+          "topological_level": 2,
+          "in_degree": 1,
+          "out_degree": 1,
+          "output_bytes": 16056
+        },
+        {
+          "task_id": "A11_t8",
+          "stage": "t8",
+          "source_task_name": "J7_9",
+          "source_stage_id": 7,
+          "compute_ms": 37.892,
+          "work_kind": "conv",
+          "task_class": "compute",
+          "topological_level": 2,
+          "in_degree": 1,
+          "out_degree": 1,
+          "output_bytes": 16056
+        },
+        {
+          "task_id": "A11_t9",
+          "stage": "t9",
+          "source_task_name": "J8_9",
+          "source_stage_id": 8,
+          "compute_ms": 40.659,
+          "work_kind": "matmul",
+          "task_class": "compute",
+          "topological_level": 2,
+          "in_degree": 1,
+          "out_degree": 1,
+          "output_bytes": 16056
+        },
+        {
+          "task_id": "A11_t10",
+          "stage": "t10",
+          "source_task_name": "R10_1_2_3_4_5_6_7_8_9",
+          "source_stage_id": 10,
+          "compute_ms": 42.575,
+          "work_kind": "hash",
+          "task_class": "compute",
+          "topological_level": 3,
+          "in_degree": 9,
+          "out_degree": 0,
+          "output_bytes": 0
+        }
+      ],
+      "edges": [
+        {
+          "src": "A11_t1",
+          "dst": "A11_t2",
+          "source_src": "M9",
+          "source_dst": "J1_9",
+          "bytes_uv": 16056
+        },
+        {
+          "src": "A11_t1",
+          "dst": "A11_t3",
+          "source_src": "M9",
+          "source_dst": "J2_9",
+          "bytes_uv": 16056
+        },
+        {
+          "src": "A11_t1",
+          "dst": "A11_t4",
+          "source_src": "M9",
+          "source_dst": "J3_9",
+          "bytes_uv": 16056
+        },
+        {
+          "src": "A11_t1",
+          "dst": "A11_t5",
+          "source_src": "M9",
+          "source_dst": "J4_9",
+          "bytes_uv": 16056
+        },
+        {
+          "src": "A11_t1",
+          "dst": "A11_t6",
+          "source_src": "M9",
+          "source_dst": "J5_9",
+          "bytes_uv": 16056
+        },
+        {
+          "src": "A11_t1",
+          "dst": "A11_t7",
+          "source_src": "M9",
+          "source_dst": "J6_9",
+          "bytes_uv": 16056
+        },
+        {
+          "src": "A11_t1",
+          "dst": "A11_t8",
+          "source_src": "M9",
+          "source_dst": "J7_9",
+          "bytes_uv": 16056
+        },
+        {
+          "src": "A11_t1",
+          "dst": "A11_t9",
+          "source_src": "M9",
+          "source_dst": "J8_9",
+          "bytes_uv": 16056
+        },
+        {
+          "src": "A11_t1",
+          "dst": "A11_t10",
+          "source_src": "M9",
+          "source_dst": "R10_1_2_3_4_5_6_7_8_9",
+          "bytes_uv": 16056
+        },
+        {
+          "src": "A11_t2",
+          "dst": "A11_t10",
+          "source_src": "J1_9",
+          "source_dst": "R10_1_2_3_4_5_6_7_8_9",
+          "bytes_uv": 12780
+        },
+        {
+          "src": "A11_t3",
+          "dst": "A11_t10",
+          "source_src": "J2_9",
+          "source_dst": "R10_1_2_3_4_5_6_7_8_9",
+          "bytes_uv": 16056
+        },
+        {
+          "src": "A11_t4",
+          "dst": "A11_t10",
+          "source_src": "J3_9",
+          "source_dst": "R10_1_2_3_4_5_6_7_8_9",
+          "bytes_uv": 16056
+        },
+        {
+          "src": "A11_t5",
+          "dst": "A11_t10",
+          "source_src": "J4_9",
+          "source_dst": "R10_1_2_3_4_5_6_7_8_9",
+          "bytes_uv": 16056
+        },
+        {
+          "src": "A11_t6",
+          "dst": "A11_t10",
+          "source_src": "J5_9",
+          "source_dst": "R10_1_2_3_4_5_6_7_8_9",
+          "bytes_uv": 16056
+        },
+        {
+          "src": "A11_t7",
+          "dst": "A11_t10",
+          "source_src": "J6_9",
+          "source_dst": "R10_1_2_3_4_5_6_7_8_9",
+          "bytes_uv": 16056
+        },
+        {
+          "src": "A11_t8",
+          "dst": "A11_t10",
+          "source_src": "J7_9",
+          "source_dst": "R10_1_2_3_4_5_6_7_8_9",
+          "bytes_uv": 16056
+        },
+        {
+          "src": "A11_t9",
+          "dst": "A11_t10",
+          "source_src": "J8_9",
+          "source_dst": "R10_1_2_3_4_5_6_7_8_9",
+          "bytes_uv": 16056
+        }
+      ]
+    },
+    {
+      "id": "A12",
+      "name": "AlibabaLive12",
+      "bucket": "B3_6_8",
+      "source_dataset": "Alibaba Cluster Trace v2018 (batch_task.csv)",
+      "source_job_name": "j_345376",
+      "source_dag_index": 530,
+      "source_arrival_time_s": 94045.0,
+      "shape": "fan_out",
+      "topology_class": "fan_out",
+      "num_tasks": 9,
+      "num_edges": 8,
+      "depth": 2,
+      "off_cp_stages": 7,
+      "num_entry_tasks": 1,
+      "num_sink_tasks": 8,
+      "sum_compute_ms": 326.462,
+      "residency_policy": "all_tiers",
+      "tier_constraints": {
+        "compute": [
+          "edge",
+          "fog",
+          "cloud"
+        ]
+      },
+      "waves": [
+        [
+          "A12_t1"
+        ],
+        [
+          "A12_t2",
+          "A12_t3",
+          "A12_t4",
+          "A12_t5",
+          "A12_t6",
+          "A12_t7",
+          "A12_t8",
+          "A12_t9"
+        ]
+      ],
+      "tasks": [
+        {
+          "task_id": "A12_t1",
+          "stage": "t1",
+          "source_task_name": "M1",
+          "source_stage_id": 1,
+          "compute_ms": 60.521,
+          "work_kind": "filter",
+          "task_class": "compute",
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 8,
+          "output_bytes": 16056
+        },
+        {
+          "task_id": "A12_t2",
+          "stage": "t2",
+          "source_task_name": "R2_1",
+          "source_stage_id": 2,
+          "compute_ms": 33.999,
+          "work_kind": "copy",
+          "task_class": "compute",
+          "topological_level": 2,
+          "in_degree": 1,
+          "out_degree": 0,
+          "output_bytes": 0
+        },
+        {
+          "task_id": "A12_t3",
+          "stage": "t3",
+          "source_task_name": "R3_1",
+          "source_stage_id": 3,
+          "compute_ms": 32.497,
+          "work_kind": "json",
+          "task_class": "compute",
+          "topological_level": 2,
+          "in_degree": 1,
+          "out_degree": 0,
+          "output_bytes": 0
+        },
+        {
+          "task_id": "A12_t4",
+          "stage": "t4",
+          "source_task_name": "R4_1",
+          "source_stage_id": 4,
+          "compute_ms": 32.497,
+          "work_kind": "hash",
+          "task_class": "compute",
+          "topological_level": 2,
+          "in_degree": 1,
+          "out_degree": 0,
+          "output_bytes": 0
+        },
+        {
+          "task_id": "A12_t5",
+          "stage": "t5",
+          "source_task_name": "R5_1",
+          "source_stage_id": 5,
+          "compute_ms": 34.684,
+          "work_kind": "copy",
+          "task_class": "compute",
+          "topological_level": 2,
+          "in_degree": 1,
+          "out_degree": 0,
+          "output_bytes": 0
+        },
+        {
+          "task_id": "A12_t6",
+          "stage": "t6",
+          "source_task_name": "R6_1",
+          "source_stage_id": 6,
+          "compute_ms": 33.271,
+          "work_kind": "json",
+          "task_class": "compute",
+          "topological_level": 2,
+          "in_degree": 1,
+          "out_degree": 0,
+          "output_bytes": 0
+        },
+        {
+          "task_id": "A12_t7",
+          "stage": "t7",
+          "source_task_name": "R7_1",
+          "source_stage_id": 7,
+          "compute_ms": 32.497,
+          "work_kind": "hash",
+          "task_class": "compute",
+          "topological_level": 2,
+          "in_degree": 1,
+          "out_degree": 0,
+          "output_bytes": 0
+        },
+        {
+          "task_id": "A12_t8",
+          "stage": "t8",
+          "source_task_name": "R8_1",
+          "source_stage_id": 8,
+          "compute_ms": 33.999,
+          "work_kind": "copy",
+          "task_class": "compute",
+          "topological_level": 2,
+          "in_degree": 1,
+          "out_degree": 0,
+          "output_bytes": 0
+        },
+        {
+          "task_id": "A12_t9",
+          "stage": "t9",
+          "source_task_name": "R9_1",
+          "source_stage_id": 9,
+          "compute_ms": 32.497,
+          "work_kind": "json",
+          "task_class": "compute",
+          "topological_level": 2,
+          "in_degree": 1,
+          "out_degree": 0,
+          "output_bytes": 0
+        }
+      ],
+      "edges": [
+        {
+          "src": "A12_t1",
+          "dst": "A12_t2",
+          "source_src": "M1",
+          "source_dst": "R2_1",
+          "bytes_uv": 16056
+        },
+        {
+          "src": "A12_t1",
+          "dst": "A12_t3",
+          "source_src": "M1",
+          "source_dst": "R3_1",
+          "bytes_uv": 16056
+        },
+        {
+          "src": "A12_t1",
+          "dst": "A12_t4",
+          "source_src": "M1",
+          "source_dst": "R4_1",
+          "bytes_uv": 16056
+        },
+        {
+          "src": "A12_t1",
+          "dst": "A12_t5",
+          "source_src": "M1",
+          "source_dst": "R5_1",
+          "bytes_uv": 16056
+        },
+        {
+          "src": "A12_t1",
+          "dst": "A12_t6",
+          "source_src": "M1",
+          "source_dst": "R6_1",
+          "bytes_uv": 16056
+        },
+        {
+          "src": "A12_t1",
+          "dst": "A12_t7",
+          "source_src": "M1",
+          "source_dst": "R7_1",
+          "bytes_uv": 16056
+        },
+        {
+          "src": "A12_t1",
+          "dst": "A12_t8",
+          "source_src": "M1",
+          "source_dst": "R8_1",
+          "bytes_uv": 16056
+        },
+        {
+          "src": "A12_t1",
+          "dst": "A12_t9",
+          "source_src": "M1",
+          "source_dst": "R9_1",
+          "bytes_uv": 16056
+        }
+      ]
+    },
+    {
+      "id": "A13",
+      "name": "AlibabaLive13",
+      "bucket": "B3_6_8",
+      "source_dataset": "Alibaba Cluster Trace v2018 (batch_task.csv)",
+      "source_job_name": "j_129919",
+      "source_dag_index": 541,
+      "source_arrival_time_s": 94378.0,
+      "shape": "layered",
+      "topology_class": "layered_multi_sink",
+      "num_tasks": 12,
+      "num_edges": 13,
+      "depth": 5,
+      "off_cp_stages": 7,
+      "num_entry_tasks": 3,
+      "num_sink_tasks": 4,
+      "sum_compute_ms": 468.029,
+      "residency_policy": "edge_fog_entry",
+      "tier_constraints": {
+        "entry_sensor": [
+          "edge",
+          "fog"
+        ],
+        "compute": [
+          "edge",
+          "fog",
+          "cloud"
+        ]
+      },
+      "waves": [
+        [
+          "A13_t1",
+          "A13_t2",
+          "A13_t3"
+        ],
+        [
+          "A13_t4",
+          "A13_t5",
+          "A13_t6"
+        ],
+        [
+          "A13_t7"
+        ],
+        [
+          "A13_t8",
+          "A13_t9",
+          "A13_t10",
+          "A13_t11"
+        ],
+        [
+          "A13_t12"
+        ]
+      ],
+      "tasks": [
+        {
+          "task_id": "A13_t1",
+          "stage": "t1",
+          "source_task_name": "M1",
+          "source_stage_id": 1,
+          "compute_ms": 36.534,
+          "work_kind": "filter",
+          "task_class": "entry_sensor",
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 1,
+          "output_bytes": 16056
+        },
+        {
+          "task_id": "A13_t2",
+          "stage": "t2",
+          "source_task_name": "M2",
+          "source_stage_id": 2,
+          "compute_ms": 45.134,
+          "work_kind": "filter",
+          "task_class": "entry_sensor",
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 1,
+          "output_bytes": 9830
+        },
+        {
+          "task_id": "A13_t3",
+          "stage": "t3",
+          "source_task_name": "M6",
+          "source_stage_id": 6,
+          "compute_ms": 8.318,
+          "work_kind": "capture",
+          "task_class": "entry_sensor",
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 3,
+          "output_bytes": 9830
+        },
+        {
+          "task_id": "A13_t4",
+          "stage": "t4",
+          "source_task_name": "R7_6",
+          "source_stage_id": 7,
+          "compute_ms": 8.318,
+          "work_kind": "copy",
+          "task_class": "compute",
+          "topological_level": 2,
+          "in_degree": 1,
+          "out_degree": 1,
+          "output_bytes": 12780
+        },
+        {
+          "task_id": "A13_t5",
+          "stage": "t5",
+          "source_task_name": "R9_6",
+          "source_stage_id": 9,
+          "compute_ms": 8.318,
+          "work_kind": "filter",
+          "task_class": "compute",
+          "topological_level": 2,
+          "in_degree": 1,
+          "out_degree": 1,
+          "output_bytes": 12780
+        },
+        {
+          "task_id": "A13_t6",
+          "stage": "t6",
+          "source_task_name": "R11_6",
+          "source_stage_id": 11,
+          "compute_ms": 8.318,
+          "work_kind": "json",
+          "task_class": "compute",
+          "topological_level": 2,
+          "in_degree": 1,
+          "out_degree": 1,
+          "output_bytes": 12780
+        },
+        {
+          "task_id": "A13_t7",
+          "stage": "t7",
+          "source_task_name": "J3_1_2_7_9_11",
+          "source_stage_id": 3,
+          "compute_ms": 58.863,
+          "work_kind": "reduce",
+          "task_class": "compute",
+          "topological_level": 3,
+          "in_degree": 5,
+          "out_degree": 4,
+          "output_bytes": 25887
+        },
+        {
+          "task_id": "A13_t8",
+          "stage": "t8",
+          "source_task_name": "R4_3",
+          "source_stage_id": 4,
+          "compute_ms": 58.774,
+          "work_kind": "conv",
+          "task_class": "compute",
+          "topological_level": 4,
+          "in_degree": 1,
+          "out_degree": 1,
+          "output_bytes": 16056
+        },
+        {
+          "task_id": "A13_t9",
+          "stage": "t9",
+          "source_task_name": "R8_3",
+          "source_stage_id": 8,
+          "compute_ms": 58.952,
+          "work_kind": "json",
+          "task_class": "compute",
+          "topological_level": 4,
+          "in_degree": 1,
+          "out_degree": 0,
+          "output_bytes": 0
+        },
+        {
+          "task_id": "A13_t10",
+          "stage": "t10",
+          "source_task_name": "R10_3",
+          "source_stage_id": 10,
+          "compute_ms": 58.952,
+          "work_kind": "hash",
+          "task_class": "compute",
+          "topological_level": 4,
+          "in_degree": 1,
+          "out_degree": 0,
+          "output_bytes": 0
+        },
+        {
+          "task_id": "A13_t11",
+          "stage": "t11",
+          "source_task_name": "R12_3",
+          "source_stage_id": 12,
+          "compute_ms": 58.774,
+          "work_kind": "copy",
+          "task_class": "compute",
+          "topological_level": 4,
+          "in_degree": 1,
+          "out_degree": 0,
+          "output_bytes": 0
+        },
+        {
+          "task_id": "A13_t12",
+          "stage": "t12",
+          "source_task_name": "R5_4",
+          "source_stage_id": 5,
+          "compute_ms": 58.774,
+          "work_kind": "json",
+          "task_class": "compute",
+          "topological_level": 5,
+          "in_degree": 1,
+          "out_degree": 0,
+          "output_bytes": 0
+        }
+      ],
+      "edges": [
+        {
+          "src": "A13_t1",
+          "dst": "A13_t7",
+          "source_src": "M1",
+          "source_dst": "J3_1_2_7_9_11",
+          "bytes_uv": 16056
+        },
+        {
+          "src": "A13_t2",
+          "dst": "A13_t7",
+          "source_src": "M2",
+          "source_dst": "J3_1_2_7_9_11",
+          "bytes_uv": 9830
+        },
+        {
+          "src": "A13_t3",
+          "dst": "A13_t4",
+          "source_src": "M6",
+          "source_dst": "R7_6",
+          "bytes_uv": 9830
+        },
+        {
+          "src": "A13_t3",
+          "dst": "A13_t5",
+          "source_src": "M6",
+          "source_dst": "R9_6",
+          "bytes_uv": 9830
+        },
+        {
+          "src": "A13_t3",
+          "dst": "A13_t6",
+          "source_src": "M6",
+          "source_dst": "R11_6",
+          "bytes_uv": 9830
+        },
+        {
+          "src": "A13_t4",
+          "dst": "A13_t7",
+          "source_src": "R7_6",
+          "source_dst": "J3_1_2_7_9_11",
+          "bytes_uv": 12780
+        },
+        {
+          "src": "A13_t5",
+          "dst": "A13_t7",
+          "source_src": "R9_6",
+          "source_dst": "J3_1_2_7_9_11",
+          "bytes_uv": 12780
+        },
+        {
+          "src": "A13_t6",
+          "dst": "A13_t7",
+          "source_src": "R11_6",
+          "source_dst": "J3_1_2_7_9_11",
+          "bytes_uv": 12780
+        },
+        {
+          "src": "A13_t7",
+          "dst": "A13_t8",
+          "source_src": "J3_1_2_7_9_11",
+          "source_dst": "R4_3",
+          "bytes_uv": 25887
+        },
+        {
+          "src": "A13_t7",
+          "dst": "A13_t9",
+          "source_src": "J3_1_2_7_9_11",
+          "source_dst": "R8_3",
+          "bytes_uv": 25887
+        },
+        {
+          "src": "A13_t7",
+          "dst": "A13_t10",
+          "source_src": "J3_1_2_7_9_11",
+          "source_dst": "R10_3",
+          "bytes_uv": 25887
+        },
+        {
+          "src": "A13_t7",
+          "dst": "A13_t11",
+          "source_src": "J3_1_2_7_9_11",
+          "source_dst": "R12_3",
+          "bytes_uv": 25887
+        },
+        {
+          "src": "A13_t8",
+          "dst": "A13_t12",
+          "source_src": "R4_3",
+          "source_dst": "R5_4",
+          "bytes_uv": 16056
+        }
+      ]
+    },
+    {
+      "id": "A14",
+      "name": "AlibabaLive14",
+      "bucket": "B3_6_8",
+      "source_dataset": "Alibaba Cluster Trace v2018 (batch_task.csv)",
+      "source_job_name": "j_107617",
+      "source_dag_index": 220,
+      "source_arrival_time_s": 89570.0,
+      "shape": "layered",
+      "topology_class": "layered_diamond",
+      "num_tasks": 14,
+      "num_edges": 14,
+      "depth": 6,
+      "off_cp_stages": 8,
+      "num_entry_tasks": 6,
+      "num_sink_tasks": 1,
+      "sum_compute_ms": 315.545,
+      "residency_policy": "all_tiers",
+      "tier_constraints": {
+        "compute": [
+          "edge",
+          "fog",
+          "cloud"
+        ]
+      },
+      "waves": [
+        [
+          "A14_t1",
+          "A14_t2",
+          "A14_t3",
+          "A14_t4",
+          "A14_t5",
+          "A14_t6"
+        ],
+        [
+          "A14_t7",
+          "A14_t8"
+        ],
+        [
+          "A14_t9",
+          "A14_t10"
+        ],
+        [
+          "A14_t11",
+          "A14_t12"
+        ],
+        [
+          "A14_t13"
+        ],
+        [
+          "A14_t14"
+        ]
+      ],
+      "tasks": [
+        {
+          "task_id": "A14_t1",
+          "stage": "t1",
+          "source_task_name": "M1",
+          "source_stage_id": 1,
+          "compute_ms": 9.657,
+          "work_kind": "capture",
+          "task_class": "compute",
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 1,
+          "output_bytes": 6554
+        },
+        {
+          "task_id": "A14_t2",
+          "stage": "t2",
+          "source_task_name": "M2",
+          "source_stage_id": 2,
+          "compute_ms": 9.657,
+          "work_kind": "capture",
+          "task_class": "compute",
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 1,
+          "output_bytes": 6554
+        },
+        {
+          "task_id": "A14_t3",
+          "stage": "t3",
+          "source_task_name": "M6",
+          "source_stage_id": 6,
+          "compute_ms": 11.675,
+          "work_kind": "capture",
+          "task_class": "compute",
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 1,
+          "output_bytes": 6554
+        },
+        {
+          "task_id": "A14_t4",
+          "stage": "t4",
+          "source_task_name": "M7",
+          "source_stage_id": 7,
+          "compute_ms": 24.665,
+          "work_kind": "capture",
+          "task_class": "compute",
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 2,
+          "output_bytes": 16056
+        },
+        {
+          "task_id": "A14_t5",
+          "stage": "t5",
+          "source_task_name": "M8",
+          "source_stage_id": 8,
+          "compute_ms": 20.979,
+          "work_kind": "capture",
+          "task_class": "compute",
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 1,
+          "output_bytes": 12780
+        },
+        {
+          "task_id": "A14_t6",
+          "stage": "t6",
+          "source_task_name": "M11",
+          "source_stage_id": 11,
+          "compute_ms": 18.546,
+          "work_kind": "capture",
+          "task_class": "compute",
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 1,
+          "output_bytes": 12780
+        },
+        {
+          "task_id": "A14_t7",
+          "stage": "t7",
+          "source_task_name": "J3_1_2",
+          "source_stage_id": 3,
+          "compute_ms": 13.816,
+          "work_kind": "json",
+          "task_class": "compute",
+          "topological_level": 2,
+          "in_degree": 2,
+          "out_degree": 1,
+          "output_bytes": 6554
+        },
+        {
+          "task_id": "A14_t8",
+          "stage": "t8",
+          "source_task_name": "J9_7_8",
+          "source_stage_id": 9,
+          "compute_ms": 29.065,
+          "work_kind": "reduce",
+          "task_class": "compute",
+          "topological_level": 2,
+          "in_degree": 2,
+          "out_degree": 1,
+          "output_bytes": 12780
+        },
+        {
+          "task_id": "A14_t9",
+          "stage": "t9",
+          "source_task_name": "J4_3_7",
+          "source_stage_id": 4,
+          "compute_ms": 27.065,
+          "work_kind": "reduce",
+          "task_class": "compute",
+          "topological_level": 3,
+          "in_degree": 2,
+          "out_degree": 1,
+          "output_bytes": 12780
+        },
+        {
+          "task_id": "A14_t10",
+          "stage": "t10",
+          "source_task_name": "R10_9",
+          "source_stage_id": 10,
+          "compute_ms": 30.183,
+          "work_kind": "json",
+          "task_class": "compute",
+          "topological_level": 3,
+          "in_degree": 1,
+          "out_degree": 1,
+          "output_bytes": 12780
+        },
+        {
+          "task_id": "A14_t11",
+          "stage": "t11",
+          "source_task_name": "R5_4",
+          "source_stage_id": 5,
+          "compute_ms": 27.448,
+          "work_kind": "hash",
+          "task_class": "compute",
+          "topological_level": 4,
+          "in_degree": 1,
+          "out_degree": 1,
+          "output_bytes": 6554
+        },
+        {
+          "task_id": "A14_t12",
+          "stage": "t12",
+          "source_task_name": "J12_6_10_11",
+          "source_stage_id": 12,
+          "compute_ms": 30.744,
+          "work_kind": "reduce",
+          "task_class": "compute",
+          "topological_level": 4,
+          "in_degree": 3,
+          "out_degree": 1,
+          "output_bytes": 12780
+        },
+        {
+          "task_id": "A14_t13",
+          "stage": "t13",
+          "source_task_name": "J13_5_12",
+          "source_stage_id": 13,
+          "compute_ms": 30.954,
+          "work_kind": "reduce",
+          "task_class": "compute",
+          "topological_level": 5,
+          "in_degree": 2,
+          "out_degree": 1,
+          "output_bytes": 6554
+        },
+        {
+          "task_id": "A14_t14",
+          "stage": "t14",
+          "source_task_name": "R14_13",
+          "source_stage_id": 14,
+          "compute_ms": 31.091,
+          "work_kind": "copy",
+          "task_class": "compute",
+          "topological_level": 6,
+          "in_degree": 1,
+          "out_degree": 0,
+          "output_bytes": 0
+        }
+      ],
+      "edges": [
+        {
+          "src": "A14_t1",
+          "dst": "A14_t7",
+          "source_src": "M1",
+          "source_dst": "J3_1_2",
+          "bytes_uv": 6554
+        },
+        {
+          "src": "A14_t2",
+          "dst": "A14_t7",
+          "source_src": "M2",
+          "source_dst": "J3_1_2",
+          "bytes_uv": 6554
+        },
+        {
+          "src": "A14_t3",
+          "dst": "A14_t12",
+          "source_src": "M6",
+          "source_dst": "J12_6_10_11",
+          "bytes_uv": 6554
+        },
+        {
+          "src": "A14_t4",
+          "dst": "A14_t8",
+          "source_src": "M7",
+          "source_dst": "J9_7_8",
+          "bytes_uv": 16056
+        },
+        {
+          "src": "A14_t4",
+          "dst": "A14_t9",
+          "source_src": "M7",
+          "source_dst": "J4_3_7",
+          "bytes_uv": 16056
+        },
+        {
+          "src": "A14_t5",
+          "dst": "A14_t8",
+          "source_src": "M8",
+          "source_dst": "J9_7_8",
+          "bytes_uv": 12780
+        },
+        {
+          "src": "A14_t6",
+          "dst": "A14_t12",
+          "source_src": "M11",
+          "source_dst": "J12_6_10_11",
+          "bytes_uv": 12780
+        },
+        {
+          "src": "A14_t7",
+          "dst": "A14_t9",
+          "source_src": "J3_1_2",
+          "source_dst": "J4_3_7",
+          "bytes_uv": 6554
+        },
+        {
+          "src": "A14_t8",
+          "dst": "A14_t10",
+          "source_src": "J9_7_8",
+          "source_dst": "R10_9",
+          "bytes_uv": 12780
+        },
+        {
+          "src": "A14_t9",
+          "dst": "A14_t11",
+          "source_src": "J4_3_7",
+          "source_dst": "R5_4",
+          "bytes_uv": 12780
+        },
+        {
+          "src": "A14_t10",
+          "dst": "A14_t12",
+          "source_src": "R10_9",
+          "source_dst": "J12_6_10_11",
+          "bytes_uv": 12780
+        },
+        {
+          "src": "A14_t11",
+          "dst": "A14_t13",
+          "source_src": "R5_4",
+          "source_dst": "J13_5_12",
+          "bytes_uv": 6554
+        },
+        {
+          "src": "A14_t12",
+          "dst": "A14_t13",
+          "source_src": "J12_6_10_11",
+          "source_dst": "J13_5_12",
+          "bytes_uv": 12780
+        },
+        {
+          "src": "A14_t13",
+          "dst": "A14_t14",
+          "source_src": "J13_5_12",
+          "source_dst": "R14_13",
+          "bytes_uv": 6554
+        }
+      ]
+    },
+    {
+      "id": "A15",
+      "name": "AlibabaLive15",
+      "bucket": "B3_6_8",
+      "source_dataset": "Alibaba Cluster Trace v2018 (batch_task.csv)",
+      "source_job_name": "j_113628",
+      "source_dag_index": 230,
+      "source_arrival_time_s": 89590.0,
+      "shape": "fork_join",
+      "topology_class": "fan_in",
+      "num_tasks": 9,
+      "num_edges": 8,
+      "depth": 3,
+      "off_cp_stages": 6,
+      "num_entry_tasks": 5,
+      "num_sink_tasks": 1,
+      "sum_compute_ms": 138.627,
+      "residency_policy": "edge_fog_entry",
+      "tier_constraints": {
+        "entry_sensor": [
+          "edge",
+          "fog"
+        ],
+        "compute": [
+          "edge",
+          "fog",
+          "cloud"
+        ]
+      },
+      "waves": [
+        [
+          "A15_t1",
+          "A15_t2",
+          "A15_t3",
+          "A15_t4",
+          "A15_t5"
+        ],
+        [
+          "A15_t6",
+          "A15_t7",
+          "A15_t8"
+        ],
+        [
+          "A15_t9"
+        ]
+      ],
+      "tasks": [
+        {
+          "task_id": "A15_t1",
+          "stage": "t1",
+          "source_task_name": "M1",
+          "source_stage_id": 1,
+          "compute_ms": 8.318,
+          "work_kind": "capture",
+          "task_class": "entry_sensor",
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 1,
+          "output_bytes": 9830
+        },
+        {
+          "task_id": "A15_t2",
+          "stage": "t2",
+          "source_task_name": "M3",
+          "source_stage_id": 3,
+          "compute_ms": 8.318,
+          "work_kind": "capture",
+          "task_class": "entry_sensor",
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 1,
+          "output_bytes": 9830
+        },
+        {
+          "task_id": "A15_t3",
+          "stage": "t3",
+          "source_task_name": "M5",
+          "source_stage_id": 5,
+          "compute_ms": 19.313,
+          "work_kind": "capture",
+          "task_class": "entry_sensor",
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 1,
+          "output_bytes": 9830
+        },
+        {
+          "task_id": "A15_t4",
+          "stage": "t4",
+          "source_task_name": "M6",
+          "source_stage_id": 6,
+          "compute_ms": 8.318,
+          "work_kind": "capture",
+          "task_class": "entry_sensor",
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 1,
+          "output_bytes": 9830
+        },
+        {
+          "task_id": "A15_t5",
+          "stage": "t5",
+          "source_task_name": "M8",
+          "source_stage_id": 8,
+          "compute_ms": 30.779,
+          "work_kind": "filter",
+          "task_class": "entry_sensor",
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 1,
+          "output_bytes": 9830
+        },
+        {
+          "task_id": "A15_t6",
+          "stage": "t6",
+          "source_task_name": "R2_1",
+          "source_stage_id": 2,
+          "compute_ms": 8.318,
+          "work_kind": "json",
+          "task_class": "compute",
+          "topological_level": 2,
+          "in_degree": 1,
+          "out_degree": 1,
+          "output_bytes": 12780
+        },
+        {
+          "task_id": "A15_t7",
+          "stage": "t7",
+          "source_task_name": "R4_3",
+          "source_stage_id": 4,
+          "compute_ms": 8.318,
+          "work_kind": "hash",
+          "task_class": "compute",
+          "topological_level": 2,
+          "in_degree": 1,
+          "out_degree": 1,
+          "output_bytes": 12780
+        },
+        {
+          "task_id": "A15_t8",
+          "stage": "t8",
+          "source_task_name": "R7_6",
+          "source_stage_id": 7,
+          "compute_ms": 8.318,
+          "work_kind": "copy",
+          "task_class": "compute",
+          "topological_level": 2,
+          "in_degree": 1,
+          "out_degree": 1,
+          "output_bytes": 16056
+        },
+        {
+          "task_id": "A15_t9",
+          "stage": "t9",
+          "source_task_name": "J9_2_4_5_7_8",
+          "source_stage_id": 9,
+          "compute_ms": 38.627,
+          "work_kind": "reduce",
+          "task_class": "compute",
+          "topological_level": 3,
+          "in_degree": 5,
+          "out_degree": 0,
+          "output_bytes": 0
+        }
+      ],
+      "edges": [
+        {
+          "src": "A15_t1",
+          "dst": "A15_t6",
+          "source_src": "M1",
+          "source_dst": "R2_1",
+          "bytes_uv": 9830
+        },
+        {
+          "src": "A15_t2",
+          "dst": "A15_t7",
+          "source_src": "M3",
+          "source_dst": "R4_3",
+          "bytes_uv": 9830
+        },
+        {
+          "src": "A15_t3",
+          "dst": "A15_t9",
+          "source_src": "M5",
+          "source_dst": "J9_2_4_5_7_8",
+          "bytes_uv": 9830
+        },
+        {
+          "src": "A15_t4",
+          "dst": "A15_t8",
+          "source_src": "M6",
+          "source_dst": "R7_6",
+          "bytes_uv": 9830
+        },
+        {
+          "src": "A15_t5",
+          "dst": "A15_t9",
+          "source_src": "M8",
+          "source_dst": "J9_2_4_5_7_8",
+          "bytes_uv": 9830
+        },
+        {
+          "src": "A15_t6",
+          "dst": "A15_t9",
+          "source_src": "R2_1",
+          "source_dst": "J9_2_4_5_7_8",
+          "bytes_uv": 12780
+        },
+        {
+          "src": "A15_t7",
+          "dst": "A15_t9",
+          "source_src": "R4_3",
+          "source_dst": "J9_2_4_5_7_8",
+          "bytes_uv": 12780
+        },
+        {
+          "src": "A15_t8",
+          "dst": "A15_t9",
+          "source_src": "R7_6",
+          "source_dst": "J9_2_4_5_7_8",
+          "bytes_uv": 16056
+        }
+      ]
+    },
+    {
+      "id": "A16",
+      "name": "AlibabaLive16",
+      "bucket": "B4_9_plus",
+      "source_dataset": "Alibaba Cluster Trace v2018 (batch_task.csv)",
+      "source_job_name": "j_118471",
+      "source_dag_index": 274,
+      "source_arrival_time_s": 89942.0,
+      "shape": "layered",
+      "topology_class": "layered_diamond",
+      "num_tasks": 16,
+      "num_edges": 20,
+      "depth": 7,
+      "off_cp_stages": 9,
+      "num_entry_tasks": 6,
+      "num_sink_tasks": 1,
+      "sum_compute_ms": 220.772,
+      "residency_policy": "all_tiers",
+      "tier_constraints": {
+        "compute": [
+          "edge",
+          "fog",
+          "cloud"
+        ]
+      },
+      "waves": [
+        [
+          "A16_t1",
+          "A16_t2",
+          "A16_t3",
+          "A16_t4",
+          "A16_t5",
+          "A16_t6"
+        ],
+        [
+          "A16_t7"
+        ],
+        [
+          "A16_t8"
+        ],
+        [
+          "A16_t9",
+          "A16_t10",
+          "A16_t11"
+        ],
+        [
+          "A16_t12",
+          "A16_t13",
+          "A16_t14"
+        ],
+        [
+          "A16_t15"
+        ],
+        [
+          "A16_t16"
+        ]
+      ],
+      "tasks": [
+        {
+          "task_id": "A16_t1",
+          "stage": "t1",
+          "source_task_name": "M2",
+          "source_stage_id": 2,
+          "compute_ms": 28.873,
+          "work_kind": "filter",
+          "task_class": "compute",
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 1,
+          "output_bytes": 12780
+        },
+        {
+          "task_id": "A16_t2",
+          "stage": "t2",
+          "source_task_name": "M5",
+          "source_stage_id": 5,
+          "compute_ms": 6.0,
+          "work_kind": "capture",
+          "task_class": "compute",
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 2,
+          "output_bytes": 9830
+        },
+        {
+          "task_id": "A16_t3",
+          "stage": "t3",
+          "source_task_name": "M7",
+          "source_stage_id": 7,
+          "compute_ms": 8.318,
+          "work_kind": "capture",
+          "task_class": "compute",
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 1,
+          "output_bytes": 9830
+        },
+        {
+          "task_id": "A16_t4",
+          "stage": "t4",
+          "source_task_name": "M9",
+          "source_stage_id": 9,
+          "compute_ms": 6.0,
+          "work_kind": "capture",
+          "task_class": "compute",
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 1,
+          "output_bytes": 6554
+        },
+        {
+          "task_id": "A16_t5",
+          "stage": "t5",
+          "source_task_name": "M11",
+          "source_stage_id": 11,
+          "compute_ms": 6.0,
+          "work_kind": "capture",
+          "task_class": "compute",
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 1,
+          "output_bytes": 6554
+        },
+        {
+          "task_id": "A16_t6",
+          "stage": "t6",
+          "source_task_name": "M14",
+          "source_stage_id": 14,
+          "compute_ms": 6.592,
+          "work_kind": "capture",
+          "task_class": "compute",
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 1,
+          "output_bytes": 9830
+        },
+        {
+          "task_id": "A16_t7",
+          "stage": "t7",
+          "source_task_name": "R12_11",
+          "source_stage_id": 12,
+          "compute_ms": 6.0,
+          "work_kind": "hash",
+          "task_class": "compute",
+          "topological_level": 2,
+          "in_degree": 1,
+          "out_degree": 1,
+          "output_bytes": 6554
+        },
+        {
+          "task_id": "A16_t8",
+          "stage": "t8",
+          "source_task_name": "M13_12",
+          "source_stage_id": 13,
+          "compute_ms": 8.318,
+          "work_kind": "copy",
+          "task_class": "compute",
+          "topological_level": 3,
+          "in_degree": 1,
+          "out_degree": 5,
+          "output_bytes": 6554
+        },
+        {
+          "task_id": "A16_t9",
+          "stage": "t9",
+          "source_task_name": "J1_5_13",
+          "source_stage_id": 1,
+          "compute_ms": 9.657,
+          "work_kind": "json",
+          "task_class": "compute",
+          "topological_level": 4,
+          "in_degree": 2,
+          "out_degree": 1,
+          "output_bytes": 6554
+        },
+        {
+          "task_id": "A16_t10",
+          "stage": "t10",
+          "source_task_name": "J6_5_13",
+          "source_stage_id": 6,
+          "compute_ms": 9.657,
+          "work_kind": "json",
+          "task_class": "compute",
+          "topological_level": 4,
+          "in_degree": 2,
+          "out_degree": 1,
+          "output_bytes": 6554
+        },
+        {
+          "task_id": "A16_t11",
+          "stage": "t11",
+          "source_task_name": "J10_9_13",
+          "source_stage_id": 10,
+          "compute_ms": 10.751,
+          "work_kind": "json",
+          "task_class": "compute",
+          "topological_level": 4,
+          "in_degree": 2,
+          "out_degree": 1,
+          "output_bytes": 6554
+        },
+        {
+          "task_id": "A16_t12",
+          "stage": "t12",
+          "source_task_name": "J3_1_2_13",
+          "source_stage_id": 3,
+          "compute_ms": 29.205,
+          "work_kind": "reduce",
+          "task_class": "compute",
+          "topological_level": 5,
+          "in_degree": 3,
+          "out_degree": 1,
+          "output_bytes": 6554
+        },
+        {
+          "task_id": "A16_t13",
+          "stage": "t13",
+          "source_task_name": "J8_6_7",
+          "source_stage_id": 8,
+          "compute_ms": 13.183,
+          "work_kind": "json",
+          "task_class": "compute",
+          "topological_level": 5,
+          "in_degree": 2,
+          "out_degree": 1,
+          "output_bytes": 6554
+        },
+        {
+          "task_id": "A16_t14",
+          "stage": "t14",
+          "source_task_name": "J15_10_13_14",
+          "source_stage_id": 15,
+          "compute_ms": 13.183,
+          "work_kind": "json",
+          "task_class": "compute",
+          "topological_level": 5,
+          "in_degree": 3,
+          "out_degree": 1,
+          "output_bytes": 9830
+        },
+        {
+          "task_id": "A16_t15",
+          "stage": "t15",
+          "source_task_name": "R4_3",
+          "source_stage_id": 4,
+          "compute_ms": 29.342,
+          "work_kind": "hash",
+          "task_class": "compute",
+          "topological_level": 6,
+          "in_degree": 1,
+          "out_degree": 1,
+          "output_bytes": 6554
+        },
+        {
+          "task_id": "A16_t16",
+          "stage": "t16",
+          "source_task_name": "R16_4_8_15",
+          "source_stage_id": 16,
+          "compute_ms": 29.693,
+          "work_kind": "hash",
+          "task_class": "compute",
+          "topological_level": 7,
+          "in_degree": 3,
+          "out_degree": 0,
+          "output_bytes": 0
+        }
+      ],
+      "edges": [
+        {
+          "src": "A16_t1",
+          "dst": "A16_t12",
+          "source_src": "M2",
+          "source_dst": "J3_1_2_13",
+          "bytes_uv": 12780
+        },
+        {
+          "src": "A16_t2",
+          "dst": "A16_t9",
+          "source_src": "M5",
+          "source_dst": "J1_5_13",
+          "bytes_uv": 9830
+        },
+        {
+          "src": "A16_t2",
+          "dst": "A16_t10",
+          "source_src": "M5",
+          "source_dst": "J6_5_13",
+          "bytes_uv": 9830
+        },
+        {
+          "src": "A16_t3",
+          "dst": "A16_t13",
+          "source_src": "M7",
+          "source_dst": "J8_6_7",
+          "bytes_uv": 9830
+        },
+        {
+          "src": "A16_t4",
+          "dst": "A16_t11",
+          "source_src": "M9",
+          "source_dst": "J10_9_13",
+          "bytes_uv": 6554
+        },
+        {
+          "src": "A16_t5",
+          "dst": "A16_t7",
+          "source_src": "M11",
+          "source_dst": "R12_11",
+          "bytes_uv": 6554
+        },
+        {
+          "src": "A16_t6",
+          "dst": "A16_t14",
+          "source_src": "M14",
+          "source_dst": "J15_10_13_14",
+          "bytes_uv": 9830
+        },
+        {
+          "src": "A16_t7",
+          "dst": "A16_t8",
+          "source_src": "R12_11",
+          "source_dst": "M13_12",
+          "bytes_uv": 6554
+        },
+        {
+          "src": "A16_t8",
+          "dst": "A16_t9",
+          "source_src": "M13_12",
+          "source_dst": "J1_5_13",
+          "bytes_uv": 6554
+        },
+        {
+          "src": "A16_t8",
+          "dst": "A16_t10",
+          "source_src": "M13_12",
+          "source_dst": "J6_5_13",
+          "bytes_uv": 6554
+        },
+        {
+          "src": "A16_t8",
+          "dst": "A16_t11",
+          "source_src": "M13_12",
+          "source_dst": "J10_9_13",
+          "bytes_uv": 6554
+        },
+        {
+          "src": "A16_t8",
+          "dst": "A16_t12",
+          "source_src": "M13_12",
+          "source_dst": "J3_1_2_13",
+          "bytes_uv": 6554
+        },
+        {
+          "src": "A16_t8",
+          "dst": "A16_t14",
+          "source_src": "M13_12",
+          "source_dst": "J15_10_13_14",
+          "bytes_uv": 6554
+        },
+        {
+          "src": "A16_t9",
+          "dst": "A16_t12",
+          "source_src": "J1_5_13",
+          "source_dst": "J3_1_2_13",
+          "bytes_uv": 6554
+        },
+        {
+          "src": "A16_t10",
+          "dst": "A16_t13",
+          "source_src": "J6_5_13",
+          "source_dst": "J8_6_7",
+          "bytes_uv": 6554
+        },
+        {
+          "src": "A16_t11",
+          "dst": "A16_t14",
+          "source_src": "J10_9_13",
+          "source_dst": "J15_10_13_14",
+          "bytes_uv": 6554
+        },
+        {
+          "src": "A16_t12",
+          "dst": "A16_t15",
+          "source_src": "J3_1_2_13",
+          "source_dst": "R4_3",
+          "bytes_uv": 6554
+        },
+        {
+          "src": "A16_t13",
+          "dst": "A16_t16",
+          "source_src": "J8_6_7",
+          "source_dst": "R16_4_8_15",
+          "bytes_uv": 6554
+        },
+        {
+          "src": "A16_t14",
+          "dst": "A16_t16",
+          "source_src": "J15_10_13_14",
+          "source_dst": "R16_4_8_15",
+          "bytes_uv": 9830
+        },
+        {
+          "src": "A16_t15",
+          "dst": "A16_t16",
+          "source_src": "R4_3",
+          "source_dst": "R16_4_8_15",
+          "bytes_uv": 6554
+        }
+      ]
+    },
+    {
+      "id": "A17",
+      "name": "AlibabaLive17",
+      "bucket": "B4_9_plus",
+      "source_dataset": "Alibaba Cluster Trace v2018 (batch_task.csv)",
+      "source_job_name": "j_358571",
+      "source_dag_index": 284,
+      "source_arrival_time_s": 90092.0,
+      "shape": "fork_join",
+      "topology_class": "fan_in",
+      "num_tasks": 18,
+      "num_edges": 17,
+      "depth": 8,
+      "off_cp_stages": 10,
+      "num_entry_tasks": 6,
+      "num_sink_tasks": 1,
+      "sum_compute_ms": 236.714,
+      "residency_policy": "edge_fog_entry",
+      "tier_constraints": {
+        "entry_sensor": [
+          "edge",
+          "fog"
+        ],
+        "compute": [
+          "edge",
+          "fog",
+          "cloud"
+        ]
+      },
+      "waves": [
+        [
+          "A17_t1",
+          "A17_t2",
+          "A17_t3",
+          "A17_t4",
+          "A17_t5",
+          "A17_t6"
+        ],
+        [
+          "A17_t7",
+          "A17_t8",
+          "A17_t9",
+          "A17_t10"
+        ],
+        [
+          "A17_t11",
+          "A17_t12"
+        ],
+        [
+          "A17_t13",
+          "A17_t14"
+        ],
+        [
+          "A17_t15"
+        ],
+        [
+          "A17_t16"
+        ],
+        [
+          "A17_t17"
+        ],
+        [
+          "A17_t18"
+        ]
+      ],
+      "tasks": [
+        {
+          "task_id": "A17_t1",
+          "stage": "t1",
+          "source_task_name": "M1",
+          "source_stage_id": 1,
+          "compute_ms": 8.318,
+          "work_kind": "capture",
+          "task_class": "entry_sensor",
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 1,
+          "output_bytes": 6554
+        },
+        {
+          "task_id": "A17_t2",
+          "stage": "t2",
+          "source_task_name": "M3",
+          "source_stage_id": 3,
+          "compute_ms": 11.675,
+          "work_kind": "capture",
+          "task_class": "entry_sensor",
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 1,
+          "output_bytes": 6554
+        },
+        {
+          "task_id": "A17_t3",
+          "stage": "t3",
+          "source_task_name": "M4",
+          "source_stage_id": 4,
+          "compute_ms": 8.318,
+          "work_kind": "capture",
+          "task_class": "entry_sensor",
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 1,
+          "output_bytes": 6554
+        },
+        {
+          "task_id": "A17_t4",
+          "stage": "t4",
+          "source_task_name": "M8",
+          "source_stage_id": 8,
+          "compute_ms": 8.318,
+          "work_kind": "capture",
+          "task_class": "entry_sensor",
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 1,
+          "output_bytes": 6554
+        },
+        {
+          "task_id": "A17_t5",
+          "stage": "t5",
+          "source_task_name": "M11",
+          "source_stage_id": 11,
+          "compute_ms": 8.318,
+          "work_kind": "capture",
+          "task_class": "entry_sensor",
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 1,
+          "output_bytes": 6554
+        },
+        {
+          "task_id": "A17_t6",
+          "stage": "t6",
+          "source_task_name": "M13",
+          "source_stage_id": 13,
+          "compute_ms": 8.318,
+          "work_kind": "capture",
+          "task_class": "entry_sensor",
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 1,
+          "output_bytes": 6554
+        },
+        {
+          "task_id": "A17_t7",
+          "stage": "t7",
+          "source_task_name": "R2_1",
+          "source_stage_id": 2,
+          "compute_ms": 11.675,
+          "work_kind": "hash",
+          "task_class": "compute",
+          "topological_level": 2,
+          "in_degree": 1,
+          "out_degree": 1,
+          "output_bytes": 6554
+        },
+        {
+          "task_id": "A17_t8",
+          "stage": "t8",
+          "source_task_name": "R5_4",
+          "source_stage_id": 5,
+          "compute_ms": 13.183,
+          "work_kind": "copy",
+          "task_class": "compute",
+          "topological_level": 2,
+          "in_degree": 1,
+          "out_degree": 1,
+          "output_bytes": 6554
+        },
+        {
+          "task_id": "A17_t9",
+          "stage": "t9",
+          "source_task_name": "R9_8",
+          "source_stage_id": 9,
+          "compute_ms": 11.675,
+          "work_kind": "filter",
+          "task_class": "compute",
+          "topological_level": 2,
+          "in_degree": 1,
+          "out_degree": 1,
+          "output_bytes": 6554
+        },
+        {
+          "task_id": "A17_t10",
+          "stage": "t10",
+          "source_task_name": "R14_13",
+          "source_stage_id": 14,
+          "compute_ms": 11.675,
+          "work_kind": "json",
+          "task_class": "compute",
+          "topological_level": 2,
+          "in_degree": 1,
+          "out_degree": 1,
+          "output_bytes": 6554
+        },
+        {
+          "task_id": "A17_t11",
+          "stage": "t11",
+          "source_task_name": "R6_5",
+          "source_stage_id": 6,
+          "compute_ms": 14.909,
+          "work_kind": "hash",
+          "task_class": "compute",
+          "topological_level": 3,
+          "in_degree": 1,
+          "out_degree": 1,
+          "output_bytes": 6554
+        },
+        {
+          "task_id": "A17_t12",
+          "stage": "t12",
+          "source_task_name": "R10_9",
+          "source_stage_id": 10,
+          "compute_ms": 13.816,
+          "work_kind": "copy",
+          "task_class": "compute",
+          "topological_level": 3,
+          "in_degree": 1,
+          "out_degree": 1,
+          "output_bytes": 6554
+        },
+        {
+          "task_id": "A17_t13",
+          "stage": "t13",
+          "source_task_name": "R7_6",
+          "source_stage_id": 7,
+          "compute_ms": 16.636,
+          "work_kind": "filter",
+          "task_class": "compute",
+          "topological_level": 4,
+          "in_degree": 1,
+          "out_degree": 1,
+          "output_bytes": 6554
+        },
+        {
+          "task_id": "A17_t14",
+          "stage": "t14",
+          "source_task_name": "J12_10_11",
+          "source_stage_id": 12,
+          "compute_ms": 15.39,
+          "work_kind": "json",
+          "task_class": "compute",
+          "topological_level": 4,
+          "in_degree": 2,
+          "out_degree": 1,
+          "output_bytes": 6554
+        },
+        {
+          "task_id": "A17_t15",
+          "stage": "t15",
+          "source_task_name": "J15_12_14",
+          "source_stage_id": 15,
+          "compute_ms": 16.999,
+          "work_kind": "json",
+          "task_class": "compute",
+          "topological_level": 5,
+          "in_degree": 2,
+          "out_degree": 1,
+          "output_bytes": 6554
+        },
+        {
+          "task_id": "A17_t16",
+          "stage": "t16",
+          "source_task_name": "R16_15",
+          "source_stage_id": 16,
+          "compute_ms": 17.974,
+          "work_kind": "copy",
+          "task_class": "compute",
+          "topological_level": 6,
+          "in_degree": 1,
+          "out_degree": 1,
+          "output_bytes": 6554
+        },
+        {
+          "task_id": "A17_t17",
+          "stage": "t17",
+          "source_task_name": "J17_2_3_7_16",
+          "source_stage_id": 17,
+          "compute_ms": 19.313,
+          "work_kind": "json",
+          "task_class": "compute",
+          "topological_level": 7,
+          "in_degree": 4,
+          "out_degree": 1,
+          "output_bytes": 6554
+        },
+        {
+          "task_id": "A17_t18",
+          "stage": "t18",
+          "source_task_name": "R18_17",
+          "source_stage_id": 18,
+          "compute_ms": 20.204,
+          "work_kind": "json",
+          "task_class": "compute",
+          "topological_level": 8,
+          "in_degree": 1,
+          "out_degree": 0,
+          "output_bytes": 0
+        }
+      ],
+      "edges": [
+        {
+          "src": "A17_t1",
+          "dst": "A17_t7",
+          "source_src": "M1",
+          "source_dst": "R2_1",
+          "bytes_uv": 6554
+        },
+        {
+          "src": "A17_t2",
+          "dst": "A17_t17",
+          "source_src": "M3",
+          "source_dst": "J17_2_3_7_16",
+          "bytes_uv": 6554
+        },
+        {
+          "src": "A17_t3",
+          "dst": "A17_t8",
+          "source_src": "M4",
+          "source_dst": "R5_4",
+          "bytes_uv": 6554
+        },
+        {
+          "src": "A17_t4",
+          "dst": "A17_t9",
+          "source_src": "M8",
+          "source_dst": "R9_8",
+          "bytes_uv": 6554
+        },
+        {
+          "src": "A17_t5",
+          "dst": "A17_t14",
+          "source_src": "M11",
+          "source_dst": "J12_10_11",
+          "bytes_uv": 6554
+        },
+        {
+          "src": "A17_t6",
+          "dst": "A17_t10",
+          "source_src": "M13",
+          "source_dst": "R14_13",
+          "bytes_uv": 6554
+        },
+        {
+          "src": "A17_t7",
+          "dst": "A17_t17",
+          "source_src": "R2_1",
+          "source_dst": "J17_2_3_7_16",
+          "bytes_uv": 6554
+        },
+        {
+          "src": "A17_t8",
+          "dst": "A17_t11",
+          "source_src": "R5_4",
+          "source_dst": "R6_5",
+          "bytes_uv": 6554
+        },
+        {
+          "src": "A17_t9",
+          "dst": "A17_t12",
+          "source_src": "R9_8",
+          "source_dst": "R10_9",
+          "bytes_uv": 6554
+        },
+        {
+          "src": "A17_t10",
+          "dst": "A17_t15",
+          "source_src": "R14_13",
+          "source_dst": "J15_12_14",
+          "bytes_uv": 6554
+        },
+        {
+          "src": "A17_t11",
+          "dst": "A17_t13",
+          "source_src": "R6_5",
+          "source_dst": "R7_6",
+          "bytes_uv": 6554
+        },
+        {
+          "src": "A17_t12",
+          "dst": "A17_t14",
+          "source_src": "R10_9",
+          "source_dst": "J12_10_11",
+          "bytes_uv": 6554
+        },
+        {
+          "src": "A17_t13",
+          "dst": "A17_t17",
+          "source_src": "R7_6",
+          "source_dst": "J17_2_3_7_16",
+          "bytes_uv": 6554
+        },
+        {
+          "src": "A17_t14",
+          "dst": "A17_t15",
+          "source_src": "J12_10_11",
+          "source_dst": "J15_12_14",
+          "bytes_uv": 6554
+        },
+        {
+          "src": "A17_t15",
+          "dst": "A17_t16",
+          "source_src": "J15_12_14",
+          "source_dst": "R16_15",
+          "bytes_uv": 6554
+        },
+        {
+          "src": "A17_t16",
+          "dst": "A17_t17",
+          "source_src": "R16_15",
+          "source_dst": "J17_2_3_7_16",
+          "bytes_uv": 6554
+        },
+        {
+          "src": "A17_t17",
+          "dst": "A17_t18",
+          "source_src": "J17_2_3_7_16",
+          "source_dst": "R18_17",
+          "bytes_uv": 6554
+        }
+      ]
+    },
+    {
+      "id": "A18",
+      "name": "AlibabaLive18",
+      "bucket": "B4_9_plus",
+      "source_dataset": "Alibaba Cluster Trace v2018 (batch_task.csv)",
+      "source_job_name": "j_62286",
+      "source_dag_index": 497,
+      "source_arrival_time_s": 93628.0,
+      "shape": "layered",
+      "topology_class": "layered_diamond",
+      "num_tasks": 15,
+      "num_edges": 18,
+      "depth": 4,
+      "off_cp_stages": 11,
+      "num_entry_tasks": 2,
+      "num_sink_tasks": 1,
+      "sum_compute_ms": 980.717,
+      "residency_policy": "all_tiers",
+      "tier_constraints": {
+        "compute": [
+          "edge",
+          "fog",
+          "cloud"
+        ]
+      },
+      "waves": [
+        [
+          "A18_t1",
+          "A18_t2"
+        ],
+        [
+          "A18_t3",
+          "A18_t4",
+          "A18_t5",
+          "A18_t6",
+          "A18_t7",
+          "A18_t8"
+        ],
+        [
+          "A18_t9",
+          "A18_t10",
+          "A18_t11",
+          "A18_t12",
+          "A18_t13",
+          "A18_t14"
+        ],
+        [
+          "A18_t15"
+        ]
+      ],
+      "tasks": [
+        {
+          "task_id": "A18_t1",
+          "stage": "t1",
+          "source_task_name": "M3",
+          "source_stage_id": 3,
+          "compute_ms": 50.634,
+          "work_kind": "filter",
+          "task_class": "compute",
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 1,
+          "output_bytes": 9830
+        },
+        {
+          "task_id": "A18_t2",
+          "stage": "t2",
+          "source_task_name": "M12",
+          "source_stage_id": 12,
+          "compute_ms": 65.768,
+          "work_kind": "filter",
+          "task_class": "compute",
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 5,
+          "output_bytes": 9830
+        },
+        {
+          "task_id": "A18_t3",
+          "stage": "t3",
+          "source_task_name": "R4_3",
+          "source_stage_id": 4,
+          "compute_ms": 62.709,
+          "work_kind": "matmul",
+          "task_class": "compute",
+          "topological_level": 2,
+          "in_degree": 1,
+          "out_degree": 1,
+          "output_bytes": 16056
+        },
+        {
+          "task_id": "A18_t4",
+          "stage": "t4",
+          "source_task_name": "R1_12",
+          "source_stage_id": 1,
+          "compute_ms": 67.002,
+          "work_kind": "conv",
+          "task_class": "compute",
+          "topological_level": 2,
+          "in_degree": 1,
+          "out_degree": 1,
+          "output_bytes": 16056
+        },
+        {
+          "task_id": "A18_t5",
+          "stage": "t5",
+          "source_task_name": "R6_12",
+          "source_stage_id": 6,
+          "compute_ms": 67.047,
+          "work_kind": "matmul",
+          "task_class": "compute",
+          "topological_level": 2,
+          "in_degree": 1,
+          "out_degree": 1,
+          "output_bytes": 16056
+        },
+        {
+          "task_id": "A18_t6",
+          "stage": "t6",
+          "source_task_name": "R8_12",
+          "source_stage_id": 8,
+          "compute_ms": 67.137,
+          "work_kind": "conv",
+          "task_class": "compute",
+          "topological_level": 2,
+          "in_degree": 1,
+          "out_degree": 1,
+          "output_bytes": 16056
+        },
+        {
+          "task_id": "A18_t7",
+          "stage": "t7",
+          "source_task_name": "R10_12",
+          "source_stage_id": 10,
+          "compute_ms": 66.911,
+          "work_kind": "matmul",
+          "task_class": "compute",
+          "topological_level": 2,
+          "in_degree": 1,
+          "out_degree": 1,
+          "output_bytes": 16056
+        },
+        {
+          "task_id": "A18_t8",
+          "stage": "t8",
+          "source_task_name": "R13_12",
+          "source_stage_id": 13,
+          "compute_ms": 66.957,
+          "work_kind": "conv",
+          "task_class": "compute",
+          "topological_level": 2,
+          "in_degree": 1,
+          "out_degree": 1,
+          "output_bytes": 16056
+        },
+        {
+          "task_id": "A18_t9",
+          "stage": "t9",
+          "source_task_name": "R5_4",
+          "source_stage_id": 5,
+          "compute_ms": 63.027,
+          "work_kind": "matmul",
+          "task_class": "compute",
+          "topological_level": 3,
+          "in_degree": 1,
+          "out_degree": 1,
+          "output_bytes": 16056
+        },
+        {
+          "task_id": "A18_t10",
+          "stage": "t10",
+          "source_task_name": "R2_1",
+          "source_stage_id": 2,
+          "compute_ms": 67.137,
+          "work_kind": "conv",
+          "task_class": "compute",
+          "topological_level": 3,
+          "in_degree": 1,
+          "out_degree": 1,
+          "output_bytes": 16056
+        },
+        {
+          "task_id": "A18_t11",
+          "stage": "t11",
+          "source_task_name": "R7_6",
+          "source_stage_id": 7,
+          "compute_ms": 67.27,
+          "work_kind": "matmul",
+          "task_class": "compute",
+          "topological_level": 3,
+          "in_degree": 1,
+          "out_degree": 1,
+          "output_bytes": 16056
+        },
+        {
+          "task_id": "A18_t12",
+          "stage": "t12",
+          "source_task_name": "R9_8",
+          "source_stage_id": 9,
+          "compute_ms": 67.314,
+          "work_kind": "conv",
+          "task_class": "compute",
+          "topological_level": 3,
+          "in_degree": 1,
+          "out_degree": 1,
+          "output_bytes": 16056
+        },
+        {
+          "task_id": "A18_t13",
+          "stage": "t13",
+          "source_task_name": "R11_10",
+          "source_stage_id": 11,
+          "compute_ms": 67.092,
+          "work_kind": "matmul",
+          "task_class": "compute",
+          "topological_level": 3,
+          "in_degree": 1,
+          "out_degree": 1,
+          "output_bytes": 16056
+        },
+        {
+          "task_id": "A18_t14",
+          "stage": "t14",
+          "source_task_name": "R14_13",
+          "source_stage_id": 14,
+          "compute_ms": 67.181,
+          "work_kind": "conv",
+          "task_class": "compute",
+          "topological_level": 3,
+          "in_degree": 1,
+          "out_degree": 1,
+          "output_bytes": 16056
+        },
+        {
+          "task_id": "A18_t15",
+          "stage": "t15",
+          "source_task_name": "J15_2_5_7_9_11_14",
+          "source_stage_id": 15,
+          "compute_ms": 67.531,
+          "work_kind": "reduce",
+          "task_class": "compute",
+          "topological_level": 4,
+          "in_degree": 6,
+          "out_degree": 0,
+          "output_bytes": 0
+        }
+      ],
+      "edges": [
+        {
+          "src": "A18_t1",
+          "dst": "A18_t3",
+          "source_src": "M3",
+          "source_dst": "R4_3",
+          "bytes_uv": 9830
+        },
+        {
+          "src": "A18_t2",
+          "dst": "A18_t4",
+          "source_src": "M12",
+          "source_dst": "R1_12",
+          "bytes_uv": 9830
+        },
+        {
+          "src": "A18_t2",
+          "dst": "A18_t5",
+          "source_src": "M12",
+          "source_dst": "R6_12",
+          "bytes_uv": 9830
+        },
+        {
+          "src": "A18_t2",
+          "dst": "A18_t6",
+          "source_src": "M12",
+          "source_dst": "R8_12",
+          "bytes_uv": 9830
+        },
+        {
+          "src": "A18_t2",
+          "dst": "A18_t7",
+          "source_src": "M12",
+          "source_dst": "R10_12",
+          "bytes_uv": 9830
+        },
+        {
+          "src": "A18_t2",
+          "dst": "A18_t8",
+          "source_src": "M12",
+          "source_dst": "R13_12",
+          "bytes_uv": 9830
+        },
+        {
+          "src": "A18_t3",
+          "dst": "A18_t9",
+          "source_src": "R4_3",
+          "source_dst": "R5_4",
+          "bytes_uv": 16056
+        },
+        {
+          "src": "A18_t4",
+          "dst": "A18_t10",
+          "source_src": "R1_12",
+          "source_dst": "R2_1",
+          "bytes_uv": 16056
+        },
+        {
+          "src": "A18_t5",
+          "dst": "A18_t11",
+          "source_src": "R6_12",
+          "source_dst": "R7_6",
+          "bytes_uv": 16056
+        },
+        {
+          "src": "A18_t6",
+          "dst": "A18_t12",
+          "source_src": "R8_12",
+          "source_dst": "R9_8",
+          "bytes_uv": 16056
+        },
+        {
+          "src": "A18_t7",
+          "dst": "A18_t13",
+          "source_src": "R10_12",
+          "source_dst": "R11_10",
+          "bytes_uv": 16056
+        },
+        {
+          "src": "A18_t8",
+          "dst": "A18_t14",
+          "source_src": "R13_12",
+          "source_dst": "R14_13",
+          "bytes_uv": 16056
+        },
+        {
+          "src": "A18_t9",
+          "dst": "A18_t15",
+          "source_src": "R5_4",
+          "source_dst": "J15_2_5_7_9_11_14",
+          "bytes_uv": 16056
+        },
+        {
+          "src": "A18_t10",
+          "dst": "A18_t15",
+          "source_src": "R2_1",
+          "source_dst": "J15_2_5_7_9_11_14",
+          "bytes_uv": 16056
+        },
+        {
+          "src": "A18_t11",
+          "dst": "A18_t15",
+          "source_src": "R7_6",
+          "source_dst": "J15_2_5_7_9_11_14",
+          "bytes_uv": 16056
+        },
+        {
+          "src": "A18_t12",
+          "dst": "A18_t15",
+          "source_src": "R9_8",
+          "source_dst": "J15_2_5_7_9_11_14",
+          "bytes_uv": 16056
+        },
+        {
+          "src": "A18_t13",
+          "dst": "A18_t15",
+          "source_src": "R11_10",
+          "source_dst": "J15_2_5_7_9_11_14",
+          "bytes_uv": 16056
+        },
+        {
+          "src": "A18_t14",
+          "dst": "A18_t15",
+          "source_src": "R14_13",
+          "source_dst": "J15_2_5_7_9_11_14",
+          "bytes_uv": 16056
+        }
+      ]
+    },
+    {
+      "id": "A19",
+      "name": "AlibabaLive19",
+      "bucket": "B4_9_plus",
+      "source_dataset": "Alibaba Cluster Trace v2018 (batch_task.csv)",
+      "source_job_name": "j_36102",
+      "source_dag_index": 168,
+      "source_arrival_time_s": 88624.0,
+      "shape": "fork_join",
+      "topology_class": "fan_in",
+      "num_tasks": 18,
+      "num_edges": 17,
+      "depth": 5,
+      "off_cp_stages": 13,
+      "num_entry_tasks": 10,
+      "num_sink_tasks": 1,
+      "sum_compute_ms": 196.492,
+      "residency_policy": "edge_fog_entry",
+      "tier_constraints": {
+        "entry_sensor": [
+          "edge",
+          "fog"
+        ],
+        "compute": [
+          "edge",
+          "fog",
+          "cloud"
+        ]
+      },
+      "waves": [
+        [
+          "A19_t1",
+          "A19_t2",
+          "A19_t3",
+          "A19_t4",
+          "A19_t5",
+          "A19_t6",
+          "A19_t7",
+          "A19_t8",
+          "A19_t9",
+          "A19_t10"
+        ],
+        [
+          "A19_t11",
+          "A19_t12",
+          "A19_t13",
+          "A19_t14",
+          "A19_t15"
+        ],
+        [
+          "A19_t16"
+        ],
+        [
+          "A19_t17"
+        ],
+        [
+          "A19_t18"
+        ]
+      ],
+      "tasks": [
+        {
+          "task_id": "A19_t1",
+          "stage": "t1",
+          "source_task_name": "M1",
+          "source_stage_id": 1,
+          "compute_ms": 9.657,
+          "work_kind": "capture",
+          "task_class": "entry_sensor",
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 1,
+          "output_bytes": 6554
+        },
+        {
+          "task_id": "A19_t2",
+          "stage": "t2",
+          "source_task_name": "M3",
+          "source_stage_id": 3,
+          "compute_ms": 8.318,
+          "work_kind": "capture",
+          "task_class": "entry_sensor",
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 1,
+          "output_bytes": 6554
+        },
+        {
+          "task_id": "A19_t3",
+          "stage": "t3",
+          "source_task_name": "M4",
+          "source_stage_id": 4,
+          "compute_ms": 8.318,
+          "work_kind": "capture",
+          "task_class": "entry_sensor",
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 1,
+          "output_bytes": 6554
+        },
+        {
+          "task_id": "A19_t4",
+          "stage": "t4",
+          "source_task_name": "M6",
+          "source_stage_id": 6,
+          "compute_ms": 8.318,
+          "work_kind": "capture",
+          "task_class": "entry_sensor",
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 1,
+          "output_bytes": 6554
+        },
+        {
+          "task_id": "A19_t5",
+          "stage": "t5",
+          "source_task_name": "M7",
+          "source_stage_id": 7,
+          "compute_ms": 8.318,
+          "work_kind": "capture",
+          "task_class": "entry_sensor",
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 1,
+          "output_bytes": 6554
+        },
+        {
+          "task_id": "A19_t6",
+          "stage": "t6",
+          "source_task_name": "M9",
+          "source_stage_id": 9,
+          "compute_ms": 9.657,
+          "work_kind": "capture",
+          "task_class": "entry_sensor",
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 1,
+          "output_bytes": 6554
+        },
+        {
+          "task_id": "A19_t7",
+          "stage": "t7",
+          "source_task_name": "M10",
+          "source_stage_id": 10,
+          "compute_ms": 8.318,
+          "work_kind": "capture",
+          "task_class": "entry_sensor",
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 1,
+          "output_bytes": 6554
+        },
+        {
+          "task_id": "A19_t8",
+          "stage": "t8",
+          "source_task_name": "M12",
+          "source_stage_id": 12,
+          "compute_ms": 9.657,
+          "work_kind": "capture",
+          "task_class": "entry_sensor",
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 1,
+          "output_bytes": 6554
+        },
+        {
+          "task_id": "A19_t9",
+          "stage": "t9",
+          "source_task_name": "M13",
+          "source_stage_id": 13,
+          "compute_ms": 8.318,
+          "work_kind": "capture",
+          "task_class": "entry_sensor",
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 1,
+          "output_bytes": 6554
+        },
+        {
+          "task_id": "A19_t10",
+          "stage": "t10",
+          "source_task_name": "M16",
+          "source_stage_id": 16,
+          "compute_ms": 9.657,
+          "work_kind": "capture",
+          "task_class": "entry_sensor",
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 1,
+          "output_bytes": 6554
+        },
+        {
+          "task_id": "A19_t11",
+          "stage": "t11",
+          "source_task_name": "R2_1",
+          "source_stage_id": 2,
+          "compute_ms": 11.675,
+          "work_kind": "hash",
+          "task_class": "compute",
+          "topological_level": 2,
+          "in_degree": 1,
+          "out_degree": 1,
+          "output_bytes": 6554
+        },
+        {
+          "task_id": "A19_t12",
+          "stage": "t12",
+          "source_task_name": "R5_4",
+          "source_stage_id": 5,
+          "compute_ms": 11.675,
+          "work_kind": "copy",
+          "task_class": "compute",
+          "topological_level": 2,
+          "in_degree": 1,
+          "out_degree": 1,
+          "output_bytes": 6554
+        },
+        {
+          "task_id": "A19_t13",
+          "stage": "t13",
+          "source_task_name": "R8_7",
+          "source_stage_id": 8,
+          "compute_ms": 12.477,
+          "work_kind": "filter",
+          "task_class": "compute",
+          "topological_level": 2,
+          "in_degree": 1,
+          "out_degree": 1,
+          "output_bytes": 6554
+        },
+        {
+          "task_id": "A19_t14",
+          "stage": "t14",
+          "source_task_name": "R11_10",
+          "source_stage_id": 11,
+          "compute_ms": 11.675,
+          "work_kind": "json",
+          "task_class": "compute",
+          "topological_level": 2,
+          "in_degree": 1,
+          "out_degree": 1,
+          "output_bytes": 6554
+        },
+        {
+          "task_id": "A19_t15",
+          "stage": "t15",
+          "source_task_name": "R14_13",
+          "source_stage_id": 14,
+          "compute_ms": 12.477,
+          "work_kind": "hash",
+          "task_class": "compute",
+          "topological_level": 2,
+          "in_degree": 1,
+          "out_degree": 1,
+          "output_bytes": 6554
+        },
+        {
+          "task_id": "A19_t16",
+          "stage": "t16",
+          "source_task_name": "R15_14",
+          "source_stage_id": 15,
+          "compute_ms": 14.387,
+          "work_kind": "copy",
+          "task_class": "compute",
+          "topological_level": 3,
+          "in_degree": 1,
+          "out_degree": 1,
+          "output_bytes": 6554
+        },
+        {
+          "task_id": "A19_t17",
+          "stage": "t17",
+          "source_task_name": "J17_15_16",
+          "source_stage_id": 17,
+          "compute_ms": 16.248,
+          "work_kind": "json",
+          "task_class": "compute",
+          "topological_level": 4,
+          "in_degree": 2,
+          "out_degree": 1,
+          "output_bytes": 6554
+        },
+        {
+          "task_id": "A19_t18",
+          "stage": "t18",
+          "source_task_name": "J18_2_3_5_6_8_9_11_12_17",
+          "source_stage_id": 18,
+          "compute_ms": 17.342,
+          "work_kind": "hash",
+          "task_class": "compute",
+          "topological_level": 5,
+          "in_degree": 9,
+          "out_degree": 0,
+          "output_bytes": 0
+        }
+      ],
+      "edges": [
+        {
+          "src": "A19_t1",
+          "dst": "A19_t11",
+          "source_src": "M1",
+          "source_dst": "R2_1",
+          "bytes_uv": 6554
+        },
+        {
+          "src": "A19_t2",
+          "dst": "A19_t18",
+          "source_src": "M3",
+          "source_dst": "J18_2_3_5_6_8_9_11_12_17",
+          "bytes_uv": 6554
+        },
+        {
+          "src": "A19_t3",
+          "dst": "A19_t12",
+          "source_src": "M4",
+          "source_dst": "R5_4",
+          "bytes_uv": 6554
+        },
+        {
+          "src": "A19_t4",
+          "dst": "A19_t18",
+          "source_src": "M6",
+          "source_dst": "J18_2_3_5_6_8_9_11_12_17",
+          "bytes_uv": 6554
+        },
+        {
+          "src": "A19_t5",
+          "dst": "A19_t13",
+          "source_src": "M7",
+          "source_dst": "R8_7",
+          "bytes_uv": 6554
+        },
+        {
+          "src": "A19_t6",
+          "dst": "A19_t18",
+          "source_src": "M9",
+          "source_dst": "J18_2_3_5_6_8_9_11_12_17",
+          "bytes_uv": 6554
+        },
+        {
+          "src": "A19_t7",
+          "dst": "A19_t14",
+          "source_src": "M10",
+          "source_dst": "R11_10",
+          "bytes_uv": 6554
+        },
+        {
+          "src": "A19_t8",
+          "dst": "A19_t18",
+          "source_src": "M12",
+          "source_dst": "J18_2_3_5_6_8_9_11_12_17",
+          "bytes_uv": 6554
+        },
+        {
+          "src": "A19_t9",
+          "dst": "A19_t15",
+          "source_src": "M13",
+          "source_dst": "R14_13",
+          "bytes_uv": 6554
+        },
+        {
+          "src": "A19_t10",
+          "dst": "A19_t17",
+          "source_src": "M16",
+          "source_dst": "J17_15_16",
+          "bytes_uv": 6554
+        },
+        {
+          "src": "A19_t11",
+          "dst": "A19_t18",
+          "source_src": "R2_1",
+          "source_dst": "J18_2_3_5_6_8_9_11_12_17",
+          "bytes_uv": 6554
+        },
+        {
+          "src": "A19_t12",
+          "dst": "A19_t18",
+          "source_src": "R5_4",
+          "source_dst": "J18_2_3_5_6_8_9_11_12_17",
+          "bytes_uv": 6554
+        },
+        {
+          "src": "A19_t13",
+          "dst": "A19_t18",
+          "source_src": "R8_7",
+          "source_dst": "J18_2_3_5_6_8_9_11_12_17",
+          "bytes_uv": 6554
+        },
+        {
+          "src": "A19_t14",
+          "dst": "A19_t18",
+          "source_src": "R11_10",
+          "source_dst": "J18_2_3_5_6_8_9_11_12_17",
+          "bytes_uv": 6554
+        },
+        {
+          "src": "A19_t15",
+          "dst": "A19_t16",
+          "source_src": "R14_13",
+          "source_dst": "R15_14",
+          "bytes_uv": 6554
+        },
+        {
+          "src": "A19_t16",
+          "dst": "A19_t17",
+          "source_src": "R15_14",
+          "source_dst": "J17_15_16",
+          "bytes_uv": 6554
+        },
+        {
+          "src": "A19_t17",
+          "dst": "A19_t18",
+          "source_src": "J17_15_16",
+          "source_dst": "J18_2_3_5_6_8_9_11_12_17",
+          "bytes_uv": 6554
+        }
+      ]
+    },
+    {
+      "id": "A20",
+      "name": "AlibabaLive20",
+      "bucket": "B4_9_plus",
+      "source_dataset": "Alibaba Cluster Trace v2018 (batch_task.csv)",
+      "source_job_name": "j_203721",
+      "source_dag_index": 511,
+      "source_arrival_time_s": 93782.0,
+      "shape": "layered",
+      "topology_class": "layered_diamond",
+      "num_tasks": 16,
+      "num_edges": 18,
+      "depth": 7,
+      "off_cp_stages": 9,
+      "num_entry_tasks": 5,
+      "num_sink_tasks": 1,
+      "sum_compute_ms": 553.921,
+      "residency_policy": "all_tiers",
+      "tier_constraints": {
+        "compute": [
+          "edge",
+          "fog",
+          "cloud"
+        ]
+      },
+      "waves": [
+        [
+          "A20_t1",
+          "A20_t2",
+          "A20_t3",
+          "A20_t4",
+          "A20_t5"
+        ],
+        [
+          "A20_t6",
+          "A20_t7",
+          "A20_t8",
+          "A20_t9"
+        ],
+        [
+          "A20_t10",
+          "A20_t11"
+        ],
+        [
+          "A20_t12",
+          "A20_t13"
+        ],
+        [
+          "A20_t14"
+        ],
+        [
+          "A20_t15"
+        ],
+        [
+          "A20_t16"
+        ]
+      ],
+      "tasks": [
+        {
+          "task_id": "A20_t1",
+          "stage": "t1",
+          "source_task_name": "M1",
+          "source_stage_id": 1,
+          "compute_ms": 16.636,
+          "work_kind": "capture",
+          "task_class": "compute",
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 1,
+          "output_bytes": 9830
+        },
+        {
+          "task_id": "A20_t2",
+          "stage": "t2",
+          "source_task_name": "M5",
+          "source_stage_id": 5,
+          "compute_ms": 30.779,
+          "work_kind": "filter",
+          "task_class": "compute",
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 2,
+          "output_bytes": 9830
+        },
+        {
+          "task_id": "A20_t3",
+          "stage": "t3",
+          "source_task_name": "M7",
+          "source_stage_id": 7,
+          "compute_ms": 29.819,
+          "work_kind": "filter",
+          "task_class": "compute",
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 2,
+          "output_bytes": 11469
+        },
+        {
+          "task_id": "A20_t4",
+          "stage": "t4",
+          "source_task_name": "M10",
+          "source_stage_id": 10,
+          "compute_ms": 8.318,
+          "work_kind": "capture",
+          "task_class": "compute",
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 1,
+          "output_bytes": 9830
+        },
+        {
+          "task_id": "A20_t5",
+          "stage": "t5",
+          "source_task_name": "M12",
+          "source_stage_id": 12,
+          "compute_ms": 21.501,
+          "work_kind": "capture",
+          "task_class": "compute",
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 2,
+          "output_bytes": 9830
+        },
+        {
+          "task_id": "A20_t6",
+          "stage": "t6",
+          "source_task_name": "R6_5",
+          "source_stage_id": 6,
+          "compute_ms": 65.361,
+          "work_kind": "conv",
+          "task_class": "compute",
+          "topological_level": 2,
+          "in_degree": 1,
+          "out_degree": 1,
+          "output_bytes": 17695
+        },
+        {
+          "task_id": "A20_t7",
+          "stage": "t7",
+          "source_task_name": "R8_7",
+          "source_stage_id": 8,
+          "compute_ms": 29.819,
+          "work_kind": "hash",
+          "task_class": "compute",
+          "topological_level": 2,
+          "in_degree": 1,
+          "out_degree": 1,
+          "output_bytes": 16056
+        },
+        {
+          "task_id": "A20_t8",
+          "stage": "t8",
+          "source_task_name": "R11_10",
+          "source_stage_id": 11,
+          "compute_ms": 8.318,
+          "work_kind": "copy",
+          "task_class": "compute",
+          "topological_level": 2,
+          "in_degree": 1,
+          "out_degree": 1,
+          "output_bytes": 12780
+        },
+        {
+          "task_id": "A20_t9",
+          "stage": "t9",
+          "source_task_name": "R2_12",
+          "source_stage_id": 2,
+          "compute_ms": 23.351,
+          "work_kind": "filter",
+          "task_class": "compute",
+          "topological_level": 2,
+          "in_degree": 1,
+          "out_degree": 1,
+          "output_bytes": 16056
+        },
+        {
+          "task_id": "A20_t10",
+          "stage": "t10",
+          "source_task_name": "R9_8",
+          "source_stage_id": 9,
+          "compute_ms": 29.819,
+          "work_kind": "json",
+          "task_class": "compute",
+          "topological_level": 3,
+          "in_degree": 1,
+          "out_degree": 1,
+          "output_bytes": 12780
+        },
+        {
+          "task_id": "A20_t11",
+          "stage": "t11",
+          "source_task_name": "J3_1_2_5_7",
+          "source_stage_id": 3,
+          "compute_ms": 31.669,
+          "work_kind": "reduce",
+          "task_class": "compute",
+          "topological_level": 3,
+          "in_degree": 4,
+          "out_degree": 1,
+          "output_bytes": 19333
+        },
+        {
+          "task_id": "A20_t12",
+          "stage": "t12",
+          "source_task_name": "R4_3",
+          "source_stage_id": 4,
+          "compute_ms": 31.669,
+          "work_kind": "copy",
+          "task_class": "compute",
+          "topological_level": 4,
+          "in_degree": 1,
+          "out_degree": 1,
+          "output_bytes": 16056
+        },
+        {
+          "task_id": "A20_t13",
+          "stage": "t13",
+          "source_task_name": "J13_9_11_12",
+          "source_stage_id": 13,
+          "compute_ms": 30.779,
+          "work_kind": "reduce",
+          "task_class": "compute",
+          "topological_level": 4,
+          "in_degree": 3,
+          "out_degree": 1,
+          "output_bytes": 20972
+        },
+        {
+          "task_id": "A20_t14",
+          "stage": "t14",
+          "source_task_name": "J14_6_13",
+          "source_stage_id": 14,
+          "compute_ms": 65.361,
+          "work_kind": "reduce",
+          "task_class": "compute",
+          "topological_level": 5,
+          "in_degree": 2,
+          "out_degree": 1,
+          "output_bytes": 19333
+        },
+        {
+          "task_id": "A20_t15",
+          "stage": "t15",
+          "source_task_name": "R15_14",
+          "source_stage_id": 15,
+          "compute_ms": 65.361,
+          "work_kind": "matmul",
+          "task_class": "compute",
+          "topological_level": 6,
+          "in_degree": 1,
+          "out_degree": 1,
+          "output_bytes": 16056
+        },
+        {
+          "task_id": "A20_t16",
+          "stage": "t16",
+          "source_task_name": "R16_4_15",
+          "source_stage_id": 16,
+          "compute_ms": 65.361,
+          "work_kind": "hash",
+          "task_class": "compute",
+          "topological_level": 7,
+          "in_degree": 2,
+          "out_degree": 0,
+          "output_bytes": 0
+        }
+      ],
+      "edges": [
+        {
+          "src": "A20_t1",
+          "dst": "A20_t11",
+          "source_src": "M1",
+          "source_dst": "J3_1_2_5_7",
+          "bytes_uv": 9830
+        },
+        {
+          "src": "A20_t2",
+          "dst": "A20_t6",
+          "source_src": "M5",
+          "source_dst": "R6_5",
+          "bytes_uv": 9830
+        },
+        {
+          "src": "A20_t2",
+          "dst": "A20_t11",
+          "source_src": "M5",
+          "source_dst": "J3_1_2_5_7",
+          "bytes_uv": 9830
+        },
+        {
+          "src": "A20_t3",
+          "dst": "A20_t7",
+          "source_src": "M7",
+          "source_dst": "R8_7",
+          "bytes_uv": 11469
+        },
+        {
+          "src": "A20_t3",
+          "dst": "A20_t11",
+          "source_src": "M7",
+          "source_dst": "J3_1_2_5_7",
+          "bytes_uv": 11469
+        },
+        {
+          "src": "A20_t4",
+          "dst": "A20_t8",
+          "source_src": "M10",
+          "source_dst": "R11_10",
+          "bytes_uv": 9830
+        },
+        {
+          "src": "A20_t5",
+          "dst": "A20_t9",
+          "source_src": "M12",
+          "source_dst": "R2_12",
+          "bytes_uv": 9830
+        },
+        {
+          "src": "A20_t5",
+          "dst": "A20_t13",
+          "source_src": "M12",
+          "source_dst": "J13_9_11_12",
+          "bytes_uv": 9830
+        },
+        {
+          "src": "A20_t6",
+          "dst": "A20_t14",
+          "source_src": "R6_5",
+          "source_dst": "J14_6_13",
+          "bytes_uv": 17695
+        },
+        {
+          "src": "A20_t7",
+          "dst": "A20_t10",
+          "source_src": "R8_7",
+          "source_dst": "R9_8",
+          "bytes_uv": 16056
+        },
+        {
+          "src": "A20_t8",
+          "dst": "A20_t13",
+          "source_src": "R11_10",
+          "source_dst": "J13_9_11_12",
+          "bytes_uv": 12780
+        },
+        {
+          "src": "A20_t9",
+          "dst": "A20_t11",
+          "source_src": "R2_12",
+          "source_dst": "J3_1_2_5_7",
+          "bytes_uv": 16056
+        },
+        {
+          "src": "A20_t10",
+          "dst": "A20_t13",
+          "source_src": "R9_8",
+          "source_dst": "J13_9_11_12",
+          "bytes_uv": 12780
+        },
+        {
+          "src": "A20_t11",
+          "dst": "A20_t12",
+          "source_src": "J3_1_2_5_7",
+          "source_dst": "R4_3",
+          "bytes_uv": 19333
+        },
+        {
+          "src": "A20_t12",
+          "dst": "A20_t16",
+          "source_src": "R4_3",
+          "source_dst": "R16_4_15",
+          "bytes_uv": 16056
+        },
+        {
+          "src": "A20_t13",
+          "dst": "A20_t14",
+          "source_src": "J13_9_11_12",
+          "source_dst": "J14_6_13",
+          "bytes_uv": 20972
+        },
+        {
+          "src": "A20_t14",
+          "dst": "A20_t15",
+          "source_src": "J14_6_13",
+          "source_dst": "R15_14",
+          "bytes_uv": 19333
+        },
+        {
+          "src": "A20_t15",
+          "dst": "A20_t16",
+          "source_src": "R15_14",
+          "source_dst": "R16_4_15",
+          "bytes_uv": 16056
+        }
+      ]
+    }
+  ]
+}

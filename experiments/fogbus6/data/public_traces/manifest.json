@@ -1,0 +1,133 @@
+{
+  "generated_utc": "2026-12-18T05:41:38Z",
+  "wfcommons_pegasus": [
+    {
+      "family": "1000genome",
+      "filename": "1000genome-chameleon-10ch-100k-001.json",
+      "num_tasks": 260,
+      "bytes": 418606,
+      "sha256": "56eec67953da46056cc0b67f9b86c72baeebdac7095ebfff0d7ddea3e3871527",
+      "schema_version": "1.4"
+    },
+    {
+      "family": "1000genome",
+      "filename": "1000genome-chameleon-12ch-100k-001.json",
+      "num_tasks": 312,
+      "bytes": 501771,
+      "sha256": "ce91905e102b0ba6104b4a2e0ac8c54ffa46d4a61e5613665f66ce798eceeb3a",
+      "schema_version": "1.4"
+    },
+    {
+      "family": "1000genome",
+      "filename": "1000genome-chameleon-14ch-100k-001.json",
+      "num_tasks": 364,
+      "bytes": 585144,
+      "sha256": "2a3e38be988ecd2039b93c48104b5f742a52c1a84a4d59039470ab26bdcdebcf",
+      "schema_version": "1.4"
+    },
+    {
+      "family": "cycles",
+      "filename": "cycles-chameleon-10l-1c-9p-001.json",
+      "num_tasks": 661,
+      "bytes": 3342541,
+      "sha256": "d9a5d6facdafb164b48cfa61557c76a1f13aa021374e7b3ef5e393fa81ae5da9",
+      "schema_version": "1.4"
+    },
+    {
+      "family": "cycles",
+      "filename": "cycles-chameleon-10l-2c-9p-001.json",
+      "num_tasks": 1322,
+      "bytes": 6684062,
+      "sha256": "7c9711055d290bb97254f39afe70b4f9fc81441c8fe721e914d3a8cea843ee8d",
+      "schema_version": "1.4"
+    },
+    {
+      "family": "cycles",
+      "filename": "cycles-chameleon-10l-3c-9p-001.json",
+      "num_tasks": 1983,
+      "bytes": 10024540,
+      "sha256": "ed13c30f5f50e56b6f45bb0f87a596d98c4c7f4ef6f465fccf2d2400ec93619d",
+      "schema_version": "1.4"
+    },
+    {
+      "family": "epigenomics",
+      "filename": "epigenomics-chameleon-hep-1seq-50k-001.json",
+      "num_tasks": 73,
+      "bytes": 128240,
+      "sha256": "25cb613eb488b21aea75fa86c604a716bd96661bb5dfa834f7bc8a392b3326e9",
+      "schema_version": "1.4"
+    },
+    {
+      "family": "epigenomics",
+      "filename": "epigenomics-chameleon-hep-2seq-50k-001.json",
+      "num_tasks": 223,
+      "bytes": 391551,
+      "sha256": "804c9631933c723155a213be8299a65881b5f7a1558684c8cafa2d8dc02941a6",
+      "schema_version": "1.4"
+    },
+    {
+      "family": "epigenomics",
+      "filename": "epigenomics-chameleon-hep-3seq-50k-001.json",
+      "num_tasks": 445,
+      "bytes": 782359,
+      "sha256": "81234a1c59ddfa6aea58e3b7634743348f926655219bdf34513519408b7988c7",
+      "schema_version": "1.4"
+    },
+    {
+      "family": "montage",
+      "filename": "montage-chameleon-2mass-005d-001.json",
+      "num_tasks": 58,
+      "bytes": 129018,
+      "sha256": "736bf6667a121b7f294ee2ba825c7cc35ed1066c98c0a8b559ab0c8e1cb0424f",
+      "schema_version": "1.4"
+    },
+    {
+      "family": "montage",
+      "filename": "montage-chameleon-2mass-015d-001.json",
+      "num_tasks": 310,
+      "bytes": 779586,
+      "sha256": "f77ab814e2af3684ffab8d8c619f8897b5bd2c1e49fb2904a58b5cdddb631439",
+      "schema_version": "1.4"
+    },
+    {
+      "family": "montage",
+      "filename": "montage-chameleon-2mass-01d-001.json",
+      "num_tasks": 103,
+      "bytes": 243765,
+      "sha256": "aa11e61d527a7f8061cd4548308131c248fe245d46ff538efd2b2907611118b1",
+      "schema_version": "1.4"
+    },
+    {
+      "family": "seismology",
+      "filename": "seismology-chameleon-100p-001.json",
+      "num_tasks": 101,
+      "bytes": 157180,
+      "sha256": "d3f9b8ffad8c1e212924fc93ea8134be4fda440a670035deb88d28ef84cbec26",
+      "schema_version": "1.4"
+    },
+    {
+      "family": "seismology",
+      "filename": "seismology-chameleon-200p-001.json",
+      "num_tasks": 201,
+      "bytes": 312118,
+      "sha256": "02d636b1348dcd8ac2d0159a1642e95399359de3828ffa05cca5afaeafce93c3",
+      "schema_version": "1.4"
+    },
+    {
+      "family": "seismology",
+      "filename": "seismology-chameleon-300p-001.json",
+      "num_tasks": 301,
+      "bytes": 466633,
+      "sha256": "e41aafdbb2a90a84a1388d80d65beafbd749befe1de82a78e8200a9cde9d86fc",
+      "schema_version": "1.4"
+    }
+  ],
+  "alibaba_cluster_trace_v2018": {
+    "filename": "alibaba_v2018_dags.json",
+    "source_url": "http://aliopentrace.oss-cn-beijing.aliyuncs.com/v2018Traces/batch_task.tar.gz",
+    "rows_scanned": 600000,
+    "selected_count": 600,
+    "bytes": 1884703,
+    "sha256": "ede5c26f363f94cb2c34f7354f0667bd0bda9b614cbdecb279af95ca30e5dd69"
+  }
+}

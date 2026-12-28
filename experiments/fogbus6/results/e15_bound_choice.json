@@ -1,0 +1,1551 @@
+{
+  "counts": {
+    "attempted": 78,
+    "failures": 0,
+    "rows": 78
+  },
+  "design": {
+    "bounds": [
+      0.15,
+      0.35,
+      0.55,
+      0.7,
+      0.85,
+      1.0
+    ],
+    "decision_rule": "the reconciliation rule of Algorithm 1: the fused arm is executed when its (corrected) makespan is no worse than the shield's plan",
+    "fused_term_ms_per_task": 19.82,
+    "note": "twin evaluation on the emulated continuum with measured rates: a statement about the router, not about a live request",
+    "population": [
+      "W1",
+      "W2",
+      "W3",
+      "S08",
+      "S09",
+      "S10",
+      "S15",
+      "S19",
+      "S36",
+      "S41",
+      "S46",
+      "S47",
+      "S33"
+    ],
+    "question": "does the shipped load bound force fusion, and what does the 0.70--1.00 regime the review proposes admit that 0.35 does not?",
+    "twin": "fleet-anchored: per-board rates and the fused executor's per-task cost from m3_fleet_anchor; the distributed arm is priced without that term, its plans cost no per-task executor"
+  },
+  "experiment": "e15_bound_choice",
+  "failures": [],
+  "provenance": {
+    "argv": [],
+    "driver": "e15_bound_choice.py",
+    "paper_commit": "8bd43b0",
+    "paper_dirty": true,
+    "platform": "Linux-6.1.0-49-amd64-x86_64-with-glibc2.36",
+    "python": "3.13.7",
+    "runtime_commit": "db04a12",
+    "runtime_dirty": true
+  },
+  "rows": [
+    {
+      "application": "MicroTelemetry4",
+      "chosen": "distributed",
+      "distributed_hosts": [
+        "edge0",
+        "edge1",
+        "fog0",
+        "fog1"
+      ],
+      "distributed_ms": 13.7605,
+      "distributed_over_fused": 0.1716,
+      "epsilon_load": 0.15,
+      "fallback_steps": 0,
+      "fused_corrected_ms": 80.1995,
+      "tasks": 4,
+      "workload": "W1"
+    },
+    {
+      "application": "MicroTelemetry4",
+      "chosen": "distributed",
+      "distributed_hosts": [
+        "edge0",
+        "edge1",
+        "fog0",
+        "fog1"
+      ],
+      "distributed_ms": 13.7605,
+      "distributed_over_fused": 0.1716,
+      "epsilon_load": 0.35,
+      "fallback_steps": 0,
+      "fused_corrected_ms": 80.1995,
+      "tasks": 4,
+      "workload": "W1"
+    },
+    {
+      "application": "MicroTelemetry4",
+      "chosen": "distributed",
+      "distributed_hosts": [
+        "edge0",
+        "edge1",
+        "fog0",
+        "fog1"
+      ],
+      "distributed_ms": 13.7605,
+      "distributed_over_fused": 0.1716,
+      "epsilon_load": 0.55,
+      "fallback_steps": 0,
+      "fused_corrected_ms": 80.1995,
+      "tasks": 4,
+      "workload": "W1"
+    },
+    {
+      "application": "MicroTelemetry4",
+      "chosen": "distributed",
+      "distributed_hosts": [
+        "edge0",
+        "edge1",
+        "fog0",
+        "fog1"
+      ],
+      "distributed_ms": 13.7605,
+      "distributed_over_fused": 0.1716,
+      "epsilon_load": 0.7,
+      "fallback_steps": 0,
+      "fused_corrected_ms": 80.1995,
+      "tasks": 4,
+      "workload": "W1"
+    },
+    {
+      "application": "MicroTelemetry4",
+      "chosen": "distributed",
+      "distributed_hosts": [
+        "edge0",
+        "edge1",
+        "fog0",
+        "fog1"
+      ],
+      "distributed_ms": 13.7605,
+      "distributed_over_fused": 0.1716,
+      "epsilon_load": 0.85,
+      "fallback_steps": 0,
+      "fused_corrected_ms": 80.1995,
+      "tasks": 4,
+      "workload": "W1"
+    },
+    {
+      "application": "MicroTelemetry4",
+      "chosen": "distributed",
+      "distributed_hosts": [
+        "edge0",
+        "edge1",
+        "fog0",
+        "fog1"
+      ],
+      "distributed_ms": 13.7605,
+      "distributed_over_fused": 0.1716,
+      "epsilon_load": 1.0,
+      "fallback_steps": 0,
+      "fused_corrected_ms": 80.1995,
+      "tasks": 4,
+      "workload": "W1"
+    },
+    {
+      "application": "VideoOcrPipeline6",
+      "chosen": "fused",
+      "distributed_hosts": [
+        "cloud0",
+        "cloud1",
+        "edge0",
+        "edge1",
+        "fog0",
+        "fog1"
+      ],
+      "distributed_ms": 813.1662,
+      "distributed_over_fused": 1.043,
+      "epsilon_load": 0.15,
+      "fallback_steps": 0,
+      "fused_corrected_ms": 779.6656,
+      "tasks": 6,
+      "workload": "W2"
+    },
+    {
+      "application": "VideoOcrPipeline6",
+      "chosen": "fused",
+      "distributed_hosts": [
+        "cloud0",
+        "cloud1",
+        "edge0",
+        "edge1",
+        "fog0",
+        "fog1"
+      ],
+      "distributed_ms": 813.1662,
+      "distributed_over_fused": 1.043,
+      "epsilon_load": 0.35,
+      "fallback_steps": 0,
+      "fused_corrected_ms": 779.6656,
+      "tasks": 6,
+      "workload": "W2"
+    },
+    {
+      "application": "VideoOcrPipeline6",
+      "chosen": "fused",
+      "distributed_hosts": [
+        "cloud0",
+        "cloud1",
+        "edge0",
+        "edge1",
+        "fog0",
+        "fog1"
+      ],
+      "distributed_ms": 813.1662,
+      "distributed_over_fused": 1.043,
+      "epsilon_load": 0.55,
+      "fallback_steps": 0,
+      "fused_corrected_ms": 779.6656,
+      "tasks": 6,
+      "workload": "W2"
+    },
+    {
+      "application": "VideoOcrPipeline6",
+      "chosen": "fused",
+      "distributed_hosts": [
+        "cloud0",
+        "cloud1",
+        "edge0",
+        "edge1",
+        "fog0",
+        "fog1"
+      ],
+      "distributed_ms": 813.1662,
+      "distributed_over_fused": 1.043,
+      "epsilon_load": 0.7,
+      "fallback_steps": 0,
+      "fused_corrected_ms": 779.6656,
+      "tasks": 6,
+      "workload": "W2"
+    },
+    {
+      "application": "VideoOcrPipeline6",
+      "chosen": "fused",
+      "distributed_hosts": [
+        "cloud0",
+        "cloud1",
+        "edge0",
+        "edge1",
+        "fog0",
+        "fog1"
+      ],
+      "distributed_ms": 813.1662,
+      "distributed_over_fused": 1.043,
+      "epsilon_load": 0.85,
+      "fallback_steps": 0,
+      "fused_corrected_ms": 779.6656,
+      "tasks": 6,
+      "workload": "W2"
+    },
+    {
+      "application": "VideoOcrPipeline6",
+      "chosen": "fused",
+      "distributed_hosts": [
+        "cloud0",
+        "cloud1",
+        "edge0",
+        "edge1",
+        "fog0",
+        "fog1"
+      ],
+      "distributed_ms": 813.1662,
+      "distributed_over_fused": 1.043,
+      "epsilon_load": 1.0,
+      "fallback_steps": 0,
+      "fused_corrected_ms": 779.6656,
+      "tasks": 6,
+      "workload": "W2"
+    },
+    {
+      "application": "MedicalStreamAnalytics8",
+      "chosen": "distributed",
+      "distributed_hosts": [
+        "cloud0",
+        "cloud1",
+        "edge0",
+        "edge1",
+        "fog0",
+        "fog1"
+      ],
+      "distributed_ms": 468.5663,
+      "distributed_over_fused": 0.8079,
+      "epsilon_load": 0.15,
+      "fallback_steps": 0,
+      "fused_corrected_ms": 579.9953,
+      "tasks": 8,
+      "workload": "W3"
+    },
+    {
+      "application": "MedicalStreamAnalytics8",
+      "chosen": "distributed",
+      "distributed_hosts": [
+        "cloud0",
+        "cloud1",
+        "edge0",
+        "edge1",
+        "fog0",
+        "fog1"
+      ],
+      "distributed_ms": 468.5663,
+      "distributed_over_fused": 0.8079,
+      "epsilon_load": 0.35,
+      "fallback_steps": 0,
+      "fused_corrected_ms": 579.9953,
+      "tasks": 8,
+      "workload": "W3"
+    },
+    {
+      "application": "MedicalStreamAnalytics8",
+      "chosen": "distributed",
+      "distributed_hosts": [
+        "cloud0",
+        "cloud1",
+        "edge0",
+        "edge1",
+        "fog0",
+        "fog1"
+      ],
+      "distributed_ms": 468.5663,
+      "distributed_over_fused": 0.8079,
+      "epsilon_load": 0.55,
+      "fallback_steps": 0,
+      "fused_corrected_ms": 579.9953,
+      "tasks": 8,
+      "workload": "W3"
+    },
+    {
+      "application": "MedicalStreamAnalytics8",
+      "chosen": "distributed",
+      "distributed_hosts": [
+        "cloud0",
+        "cloud1",
+        "edge0",
+        "edge1",
+        "fog0",
+        "fog1"
+      ],
+      "distributed_ms": 468.5663,
+      "distributed_over_fused": 0.8079,
+      "epsilon_load": 0.7,
+      "fallback_steps": 0,
+      "fused_corrected_ms": 579.9953,
+      "tasks": 8,
+      "workload": "W3"
+    },
+    {
+      "application": "MedicalStreamAnalytics8",
+      "chosen": "distributed",
+      "distributed_hosts": [
+        "cloud0",
+        "cloud1",
+        "edge0",
+        "edge1",
+        "fog0",
+        "fog1"
+      ],
+      "distributed_ms": 468.5663,
+      "distributed_over_fused": 0.8079,
+      "epsilon_load": 0.85,
+      "fallback_steps": 0,
+      "fused_corrected_ms": 579.9953,
+      "tasks": 8,
+      "workload": "W3"
+    },
+    {
+      "application": "MedicalStreamAnalytics8",
+      "chosen": "distributed",
+      "distributed_hosts": [
+        "cloud0",
+        "cloud1",
+        "edge0",
+        "edge1",
+        "fog0",
+        "fog1"
+      ],
+      "distributed_ms": 468.5663,
+      "distributed_over_fused": 0.8079,
+      "epsilon_load": 1.0,
+      "fallback_steps": 0,
+      "fused_corrected_ms": 579.9953,
+      "tasks": 8,
+      "workload": "W3"
+    },
+    {
+      "application": "SurveillanceCascade9",
+      "chosen": "distributed",
+      "distributed_hosts": [
+        "cloud0",
+        "cloud1",
+        "edge0",
+        "edge1",
+        "fog0",
+        "fog1"
+      ],
+      "distributed_ms": 274.6043,
+      "distributed_over_fused": 0.9099,
+      "epsilon_load": 0.15,
+      "fallback_steps": 0,
+      "fused_corrected_ms": 301.7946,
+      "tasks": 9,
+      "workload": "S08"
+    },
+    {
+      "application": "SurveillanceCascade9",
+      "chosen": "distributed",
+      "distributed_hosts": [
+        "cloud0",
+        "cloud1",
+        "edge0",
+        "edge1",
+        "fog0",
+        "fog1"
+      ],
+      "distributed_ms": 274.6043,
+      "distributed_over_fused": 0.9099,
+      "epsilon_load": 0.35,
+      "fallback_steps": 0,
+      "fused_corrected_ms": 301.7946,
+      "tasks": 9,
+      "workload": "S08"
+    },
+    {
+      "application": "SurveillanceCascade9",
+      "chosen": "distributed",
+      "distributed_hosts": [
+        "cloud0",
+        "cloud1",
+        "edge0",
+        "edge1",
+        "fog0",
+        "fog1"
+      ],
+      "distributed_ms": 274.6043,
+      "distributed_over_fused": 0.9099,
+      "epsilon_load": 0.55,
+      "fallback_steps": 0,
+      "fused_corrected_ms": 301.7946,
+      "tasks": 9,
+      "workload": "S08"
+    },
+    {
+      "application": "SurveillanceCascade9",
+      "chosen": "distributed",
+      "distributed_hosts": [
+        "cloud0",
+        "cloud1",
+        "edge0",
+        "edge1",
+        "fog0",
+        "fog1"
+      ],
+      "distributed_ms": 274.6043,
+      "distributed_over_fused": 0.9099,
+      "epsilon_load": 0.7,
+      "fallback_steps": 0,
+      "fused_corrected_ms": 301.7946,
+      "tasks": 9,
+      "workload": "S08"
+    },
+    {
+      "application": "SurveillanceCascade9",
+      "chosen": "fused",
+      "distributed_hosts": [
+        "cloud0",
+        "cloud1",
+        "edge0",
+        "edge1",
+        "fog0",
+        "fog1"
+      ],
+      "distributed_ms": 314.0383,
+      "distributed_over_fused": 1.0406,
+      "epsilon_load": 0.85,
+      "fallback_steps": 0,
+      "fused_corrected_ms": 301.7946,
+      "tasks": 9,
+      "workload": "S08"
+    },
+    {
+      "application": "SurveillanceCascade9",
+      "chosen": "fused",
+      "distributed_hosts": [
+        "cloud0",
+        "cloud1",
+        "edge0",
+        "edge1",
+        "fog0",
+        "fog1"
+      ],
+      "distributed_ms": 314.0383,
+      "distributed_over_fused": 1.0406,
+      "epsilon_load": 1.0,
+      "fallback_steps": 0,
+      "fused_corrected_ms": 301.7946,
+      "tasks": 9,
+      "workload": "S08"
+    },
+    {
+      "application": "CameraCapturePipeline6",
+      "chosen": "fused",
+      "distributed_hosts": [
+        "cloud0",
+        "cloud1",
+        "edge0",
+        "edge1",
+        "fog0",
+        "fog1"
+      ],
+      "distributed_ms": 1171.5908,
+      "distributed_over_fused": 7.2674,
+      "epsilon_load": 0.15,
+      "fallback_steps": 0,
+      "fused_corrected_ms": 161.212,
+      "tasks": 6,
+      "workload": "S09"
+    },
+    {
+      "application": "CameraCapturePipeline6",
+      "chosen": "fused",
+      "distributed_hosts": [
+        "cloud0",
+        "cloud1",
+        "edge0",
+        "edge1",
+        "fog0",
+        "fog1"
+      ],
+      "distributed_ms": 1171.5908,
+      "distributed_over_fused": 7.2674,
+      "epsilon_load": 0.35,
+      "fallback_steps": 0,
+      "fused_corrected_ms": 161.212,
+      "tasks": 6,
+      "workload": "S09"
+    },
+    {
+      "application": "CameraCapturePipeline6",
+      "chosen": "fused",
+      "distributed_hosts": [
+        "cloud0",
+        "cloud1",
+        "edge0",
+        "edge1",
+        "fog0",
+        "fog1"
+      ],
+      "distributed_ms": 1171.5908,
+      "distributed_over_fused": 7.2674,
+      "epsilon_load": 0.55,
+      "fallback_steps": 0,
+      "fused_corrected_ms": 161.212,
+      "tasks": 6,
+      "workload": "S09"
+    },
+    {
+      "application": "CameraCapturePipeline6",
+      "chosen": "fused",
+      "distributed_hosts": [
+        "cloud0",
+        "cloud1",
+        "edge0",
+        "edge1",
+        "fog0",
+        "fog1"
+      ],
+      "distributed_ms": 1171.5908,
+      "distributed_over_fused": 7.2674,
+      "epsilon_load": 0.7,
+      "fallback_steps": 0,
+      "fused_corrected_ms": 161.212,
+      "tasks": 6,
+      "workload": "S09"
+    },
+    {
+      "application": "CameraCapturePipeline6",
+      "chosen": "fused",
+      "distributed_hosts": [
+        "cloud0",
+        "cloud1",
+        "edge0",
+        "edge1",
+        "fog0",
+        "fog1"
+      ],
+      "distributed_ms": 1171.5908,
+      "distributed_over_fused": 7.2674,
+      "epsilon_load": 0.85,
+      "fallback_steps": 0,
+      "fused_corrected_ms": 161.212,
+      "tasks": 6,
+      "workload": "S09"
+    },
+    {
+      "application": "CameraCapturePipeline6",
+      "chosen": "fused",
+      "distributed_hosts": [
+        "cloud0",
+        "cloud1",
+        "edge0",
+        "edge1",
+        "fog0",
+        "fog1"
+      ],
+      "distributed_ms": 1171.5908,
+      "distributed_over_fused": 7.2674,
+      "epsilon_load": 1.0,
+      "fallback_steps": 0,
+      "fused_corrected_ms": 161.212,
+      "tasks": 6,
+      "workload": "S09"
+    },
+    {
+      "application": "SplitInference5",
+      "chosen": "distributed",
+      "distributed_hosts": [
+        "cloud1",
+        "edge0",
+        "edge1",
+        "fog0",
+        "fog1"
+      ],
+      "distributed_ms": 173.8069,
+      "distributed_over_fused": 0.9663,
+      "epsilon_load": 0.15,
+      "fallback_steps": 0,
+      "fused_corrected_ms": 179.8691,
+      "tasks": 5,
+      "workload": "S10"
+    },
+    {
+      "application": "SplitInference5",
+      "chosen": "distributed",
+      "distributed_hosts": [
+        "cloud1",
+        "edge0",
+        "edge1",
+        "fog0",
+        "fog1"
+      ],
+      "distributed_ms": 173.8069,
+      "distributed_over_fused": 0.9663,
+      "epsilon_load": 0.35,
+      "fallback_steps": 0,
+      "fused_corrected_ms": 179.8691,
+      "tasks": 5,
+      "workload": "S10"
+    },
+    {
+      "application": "SplitInference5",
+      "chosen": "distributed",
+      "distributed_hosts": [
+        "cloud1",
+        "edge0",
+        "edge1",
+        "fog0",
+        "fog1"
+      ],
+      "distributed_ms": 173.8069,
+      "distributed_over_fused": 0.9663,
+      "epsilon_load": 0.55,
+      "fallback_steps": 0,
+      "fused_corrected_ms": 179.8691,
+      "tasks": 5,
+      "workload": "S10"
+    },
+    {
+      "application": "SplitInference5",
+      "chosen": "distributed",
+      "distributed_hosts": [
+        "cloud0",
+        "edge0",
+        "edge1",
+        "fog0",
+        "fog1"
+      ],
+      "distributed_ms": 173.3759,
+      "distributed_over_fused": 0.9639,
+      "epsilon_load": 0.7,
+      "fallback_steps": 0,
+      "fused_corrected_ms": 179.8691,
+      "tasks": 5,
+      "workload": "S10"
+    },
+    {
+      "application": "SplitInference5",
+      "chosen": "distributed",
+      "distributed_hosts": [
+        "cloud0",
+        "edge0",
+        "edge1",
+        "fog0",
+        "fog1"
+      ],
+      "distributed_ms": 173.3759,
+      "distributed_over_fused": 0.9639,
+      "epsilon_load": 0.85,
+      "fallback_steps": 0,
+      "fused_corrected_ms": 179.8691,
+      "tasks": 5,
+      "workload": "S10"
+    },
+    {
+      "application": "SplitInference5",
+      "chosen": "fused",
+      "distributed_hosts": [
+        "cloud0",
+        "edge0",
+        "edge1",
+        "fog0",
+        "fog1"
+      ],
+      "distributed_ms": 182.3737,
+      "distributed_over_fused": 1.0139,
+      "epsilon_load": 1.0,
+      "fallback_steps": 0,
+      "fused_corrected_ms": 179.8691,
+      "tasks": 5,
+      "workload": "S10"
+    },
+    {
+      "application": "CloudGameLoop6",
+      "chosen": "fused",
+      "distributed_hosts": [
+        "cloud0",
+        "cloud1",
+        "edge0",
+        "edge1",
+        "fog0",
+        "fog1"
+      ],
+      "distributed_ms": 530.5957,
+      "distributed_over_fused": 2.8225,
+      "epsilon_load": 0.15,
+      "fallback_steps": 0,
+      "fused_corrected_ms": 187.9861,
+      "tasks": 6,
+      "workload": "S15"
+    },
+    {
+      "application": "CloudGameLoop6",
+      "chosen": "fused",
+      "distributed_hosts": [
+        "cloud0",
+        "cloud1",
+        "edge0",
+        "edge1",
+        "fog0",
+        "fog1"
+      ],
+      "distributed_ms": 530.5957,
+      "distributed_over_fused": 2.8225,
+      "epsilon_load": 0.35,
+      "fallback_steps": 0,
+      "fused_corrected_ms": 187.9861,
+      "tasks": 6,
+      "workload": "S15"
+    },
+    {
+      "application": "CloudGameLoop6",
+      "chosen": "fused",
+      "distributed_hosts": [
+        "cloud0",
+        "cloud1",
+        "edge0",
+        "edge1",
+        "fog0",
+        "fog1"
+      ],
+      "distributed_ms": 530.5957,
+      "distributed_over_fused": 2.8225,
+      "epsilon_load": 0.55,
+      "fallback_steps": 0,
+      "fused_corrected_ms": 187.9861,
+      "tasks": 6,
+      "workload": "S15"
+    },
+    {
+      "application": "CloudGameLoop6",
+      "chosen": "fused",
+      "distributed_hosts": [
+        "cloud0",
+        "cloud1",
+        "edge0",
+        "edge1",
+        "fog0",
+        "fog1"
+      ],
+      "distributed_ms": 527.2198,
+      "distributed_over_fused": 2.8046,
+      "epsilon_load": 0.7,
+      "fallback_steps": 0,
+      "fused_corrected_ms": 187.9861,
+      "tasks": 6,
+      "workload": "S15"
+    },
+    {
+      "application": "CloudGameLoop6",
+      "chosen": "fused",
+      "distributed_hosts": [
+        "cloud0",
+        "cloud1",
+        "edge0",
+        "edge1",
+        "fog0",
+        "fog1"
+      ],
+      "distributed_ms": 527.2198,
+      "distributed_over_fused": 2.8046,
+      "epsilon_load": 0.85,
+      "fallback_steps": 0,
+      "fused_corrected_ms": 187.9861,
+      "tasks": 6,
+      "workload": "S15"
+    },
+    {
+      "application": "CloudGameLoop6",
+      "chosen": "fused",
+      "distributed_hosts": [
+        "cloud0",
+        "cloud1",
+        "edge0",
+        "edge1",
+        "fog0",
+        "fog1"
+      ],
+      "distributed_ms": 527.2198,
+      "distributed_over_fused": 2.8046,
+      "epsilon_load": 1.0,
+      "fallback_steps": 0,
+      "fused_corrected_ms": 187.9861,
+      "tasks": 6,
+      "workload": "S15"
+    },
+    {
+      "application": "BlobAudit5",
+      "chosen": "fused",
+      "distributed_hosts": [
+        "cloud0",
+        "edge0",
+        "edge1",
+        "fog0",
+        "fog1"
+      ],
+      "distributed_ms": 315.4704,
+      "distributed_over_fused": 2.6944,
+      "epsilon_load": 0.15,
+      "fallback_steps": 0,
+      "fused_corrected_ms": 117.0841,
+      "tasks": 5,
+      "workload": "S19"
+    },
+    {
+      "application": "BlobAudit5",
+      "chosen": "fused",
+      "distributed_hosts": [
+        "cloud0",
+        "edge0",
+        "edge1",
+        "fog0",
+        "fog1"
+      ],
+      "distributed_ms": 315.4704,
+      "distributed_over_fused": 2.6944,
+      "epsilon_load": 0.35,
+      "fallback_steps": 0,
+      "fused_corrected_ms": 117.0841,
+      "tasks": 5,
+      "workload": "S19"
+    },
+    {
+      "application": "BlobAudit5",
+      "chosen": "fused",
+      "distributed_hosts": [
+        "cloud0",
+        "edge0",
+        "edge1",
+        "fog0",
+        "fog1"
+      ],
+      "distributed_ms": 315.4704,
+      "distributed_over_fused": 2.6944,
+      "epsilon_load": 0.55,
+      "fallback_steps": 0,
+      "fused_corrected_ms": 117.0841,
+      "tasks": 5,
+      "workload": "S19"
+    },
+    {
+      "application": "BlobAudit5",
+      "chosen": "fused",
+      "distributed_hosts": [
+        "cloud0",
+        "edge0",
+        "edge1",
+        "fog0",
+        "fog1"
+      ],
+      "distributed_ms": 315.4704,
+      "distributed_over_fused": 2.6944,
+      "epsilon_load": 0.7,
+      "fallback_steps": 0,
+      "fused_corrected_ms": 117.0841,
+      "tasks": 5,
+      "workload": "S19"
+    },
+    {
+      "application": "BlobAudit5",
+      "chosen": "fused",
+      "distributed_hosts": [
+        "cloud0",
+        "edge0",
+        "edge1",
+        "fog0",
+        "fog1"
+      ],
+      "distributed_ms": 892.1672,
+      "distributed_over_fused": 7.6199,
+      "epsilon_load": 0.85,
+      "fallback_steps": 0,
+      "fused_corrected_ms": 117.0841,
+      "tasks": 5,
+      "workload": "S19"
+    },
+    {
+      "application": "BlobAudit5",
+      "chosen": "fused",
+      "distributed_hosts": [
+        "cloud0",
+        "edge0",
+        "edge1",
+        "fog0",
+        "fog1"
+      ],
+      "distributed_ms": 315.4704,
+      "distributed_over_fused": 2.6944,
+      "epsilon_load": 1.0,
+      "fallback_steps": 0,
+      "fused_corrected_ms": 117.0841,
+      "tasks": 5,
+      "workload": "S19"
+    },
+    {
+      "application": "FedAvgRound8",
+      "chosen": "fused",
+      "distributed_hosts": [
+        "cloud0",
+        "cloud1",
+        "edge0",
+        "edge1",
+        "fog0",
+        "fog1"
+      ],
+      "distributed_ms": 469.8892,
+      "distributed_over_fused": 2.046,
+      "epsilon_load": 0.15,
+      "fallback_steps": 0,
+      "fused_corrected_ms": 229.6668,
+      "tasks": 8,
+      "workload": "S36"
+    },
+    {
+      "application": "FedAvgRound8",
+      "chosen": "fused",
+      "distributed_hosts": [
+        "cloud0",
+        "cloud1",
+        "edge0",
+        "edge1",
+        "fog0",
+        "fog1"
+      ],
+      "distributed_ms": 469.8892,
+      "distributed_over_fused": 2.046,
+      "epsilon_load": 0.35,
+      "fallback_steps": 0,
+      "fused_corrected_ms": 229.6668,
+      "tasks": 8,
+      "workload": "S36"
+    },
+    {
+      "application": "FedAvgRound8",
+      "chosen": "fused",
+      "distributed_hosts": [
+        "cloud0",
+        "cloud1",
+        "edge0",
+        "edge1",
+        "fog0",
+        "fog1"
+      ],
+      "distributed_ms": 469.8892,
+      "distributed_over_fused": 2.046,
+      "epsilon_load": 0.55,
+      "fallback_steps": 0,
+      "fused_corrected_ms": 229.6668,
+      "tasks": 8,
+      "workload": "S36"
+    },
+    {
+      "application": "FedAvgRound8",
+      "chosen": "fused",
+      "distributed_hosts": [
+        "cloud0",
+        "cloud1",
+        "edge0",
+        "edge1",
+        "fog0",
+        "fog1"
+      ],
+      "distributed_ms": 469.8892,
+      "distributed_over_fused": 2.046,
+      "epsilon_load": 0.7,
+      "fallback_steps": 0,
+      "fused_corrected_ms": 229.6668,
+      "tasks": 8,
+      "workload": "S36"
+    },
+    {
+      "application": "FedAvgRound8",
+      "chosen": "fused",
+      "distributed_hosts": [
+        "cloud0",
+        "cloud1",
+        "edge0",
+        "edge1",
+        "fog0",
+        "fog1"
+      ],
+      "distributed_ms": 469.8892,
+      "distributed_over_fused": 2.046,
+      "epsilon_load": 0.85,
+      "fallback_steps": 0,
+      "fused_corrected_ms": 229.6668,
+      "tasks": 8,
+      "workload": "S36"
+    },
+    {
+      "application": "FedAvgRound8",
+      "chosen": "fused",
+      "distributed_hosts": [
+        "cloud0",
+        "cloud1",
+        "edge0",
+        "edge1",
+        "fog0",
+        "fog1"
+      ],
+      "distributed_ms": 469.8892,
+      "distributed_over_fused": 2.046,
+      "epsilon_load": 1.0,
+      "fallback_steps": 0,
+      "fused_corrected_ms": 229.6668,
+      "tasks": 8,
+      "workload": "S36"
+    },
+    {
+      "application": "WearableECG6",
+      "chosen": "distributed",
+      "distributed_hosts": [
+        "cloud1",
+        "edge0",
+        "edge1",
+        "fog0",
+        "fog1"
+      ],
+      "distributed_ms": 134.3875,
+      "distributed_over_fused": 0.8814,
+      "epsilon_load": 0.15,
+      "fallback_steps": 0,
+      "fused_corrected_ms": 152.463,
+      "tasks": 6,
+      "workload": "S41"
+    },
+    {
+      "application": "WearableECG6",
+      "chosen": "distributed",
+      "distributed_hosts": [
+        "cloud1",
+        "edge0",
+        "edge1",
+        "fog0",
+        "fog1"
+      ],
+      "distributed_ms": 134.3875,
+      "distributed_over_fused": 0.8814,
+      "epsilon_load": 0.35,
+      "fallback_steps": 0,
+      "fused_corrected_ms": 152.463,
+      "tasks": 6,
+      "workload": "S41"
+    },
+    {
+      "application": "WearableECG6",
+      "chosen": "distributed",
+      "distributed_hosts": [
+        "cloud1",
+        "edge0",
+        "edge1",
+        "fog0",
+        "fog1"
+      ],
+      "distributed_ms": 134.3875,
+      "distributed_over_fused": 0.8814,
+      "epsilon_load": 0.55,
+      "fallback_steps": 0,
+      "fused_corrected_ms": 152.463,
+      "tasks": 6,
+      "workload": "S41"
+    },
+    {
+      "application": "WearableECG6",
+      "chosen": "distributed",
+      "distributed_hosts": [
+        "cloud1",
+        "edge0",
+        "edge1",
+        "fog0",
+        "fog1"
+      ],
+      "distributed_ms": 134.3875,
+      "distributed_over_fused": 0.8814,
+      "epsilon_load": 0.7,
+      "fallback_steps": 0,
+      "fused_corrected_ms": 152.463,
+      "tasks": 6,
+      "workload": "S41"
+    },
+    {
+      "application": "WearableECG6",
+      "chosen": "distributed",
+      "distributed_hosts": [
+        "cloud0",
+        "cloud1",
+        "edge0",
+        "edge1",
+        "fog0",
+        "fog1"
+      ],
+      "distributed_ms": 90.9623,
+      "distributed_over_fused": 0.5966,
+      "epsilon_load": 0.85,
+      "fallback_steps": 0,
+      "fused_corrected_ms": 152.463,
+      "tasks": 6,
+      "workload": "S41"
+    },
+    {
+      "application": "WearableECG6",
+      "chosen": "distributed",
+      "distributed_hosts": [
+        "cloud0",
+        "cloud1",
+        "edge0",
+        "edge1",
+        "fog0",
+        "fog1"
+      ],
+      "distributed_ms": 90.9623,
+      "distributed_over_fused": 0.5966,
+      "epsilon_load": 1.0,
+      "fallback_steps": 0,
+      "fused_corrected_ms": 152.463,
+      "tasks": 6,
+      "workload": "S41"
+    },
+    {
+      "application": "UAVSurveyFlight6",
+      "chosen": "fused",
+      "distributed_hosts": [
+        "cloud1",
+        "edge0",
+        "edge1",
+        "fog0",
+        "fog1"
+      ],
+      "distributed_ms": 875.9804,
+      "distributed_over_fused": 3.4513,
+      "epsilon_load": 0.15,
+      "fallback_steps": 0,
+      "fused_corrected_ms": 253.8098,
+      "tasks": 6,
+      "workload": "S46"
+    },
+    {
+      "application": "UAVSurveyFlight6",
+      "chosen": "fused",
+      "distributed_hosts": [
+        "cloud1",
+        "edge0",
+        "edge1",
+        "fog0",
+        "fog1"
+      ],
+      "distributed_ms": 875.9804,
+      "distributed_over_fused": 3.4513,
+      "epsilon_load": 0.35,
+      "fallback_steps": 0,
+      "fused_corrected_ms": 253.8098,
+      "tasks": 6,
+      "workload": "S46"
+    },
+    {
+      "application": "UAVSurveyFlight6",
+      "chosen": "fused",
+      "distributed_hosts": [
+        "cloud1",
+        "edge0",
+        "edge1",
+        "fog0",
+        "fog1"
+      ],
+      "distributed_ms": 875.9804,
+      "distributed_over_fused": 3.4513,
+      "epsilon_load": 0.55,
+      "fallback_steps": 0,
+      "fused_corrected_ms": 253.8098,
+      "tasks": 6,
+      "workload": "S46"
+    },
+    {
+      "application": "UAVSurveyFlight6",
+      "chosen": "fused",
+      "distributed_hosts": [
+        "cloud0",
+        "cloud1",
+        "edge0",
+        "edge1",
+        "fog0",
+        "fog1"
+      ],
+      "distributed_ms": 810.8357,
+      "distributed_over_fused": 3.1947,
+      "epsilon_load": 0.7,
+      "fallback_steps": 0,
+      "fused_corrected_ms": 253.8098,
+      "tasks": 6,
+      "workload": "S46"
+    },
+    {
+      "application": "UAVSurveyFlight6",
+      "chosen": "fused",
+      "distributed_hosts": [
+        "cloud0",
+        "cloud1",
+        "edge0",
+        "edge1",
+        "fog0",
+        "fog1"
+      ],
+      "distributed_ms": 810.8357,
+      "distributed_over_fused": 3.1947,
+      "epsilon_load": 0.85,
+      "fallback_steps": 0,
+      "fused_corrected_ms": 253.8098,
+      "tasks": 6,
+      "workload": "S46"
+    },
+    {
+      "application": "UAVSurveyFlight6",
+      "chosen": "fused",
+      "distributed_hosts": [
+        "cloud0",
+        "cloud1",
+        "edge0",
+        "edge1",
+        "fog0",
+        "fog1"
+      ],
+      "distributed_ms": 810.8357,
+      "distributed_over_fused": 3.1947,
+      "epsilon_load": 1.0,
+      "fallback_steps": 0,
+      "fused_corrected_ms": 253.8098,
+      "tasks": 6,
+      "workload": "S46"
+    },
+    {
+      "application": "SurtracTraffic5",
+      "chosen": "distributed",
+      "distributed_hosts": [
+        "cloud0",
+        "edge0",
+        "edge1",
+        "fog0",
+        "fog1"
+      ],
+      "distributed_ms": 187.2563,
+      "distributed_over_fused": 0.838,
+      "epsilon_load": 0.15,
+      "fallback_steps": 0,
+      "fused_corrected_ms": 223.4634,
+      "tasks": 5,
+      "workload": "S47"
+    },
+    {
+      "application": "SurtracTraffic5",
+      "chosen": "distributed",
+      "distributed_hosts": [
+        "cloud0",
+        "edge0",
+        "edge1",
+        "fog0",
+        "fog1"
+      ],
+      "distributed_ms": 187.2563,
+      "distributed_over_fused": 0.838,
+      "epsilon_load": 0.35,
+      "fallback_steps": 0,
+      "fused_corrected_ms": 223.4634,
+      "tasks": 5,
+      "workload": "S47"
+    },
+    {
+      "application": "SurtracTraffic5",
+      "chosen": "distributed",
+      "distributed_hosts": [
+        "cloud0",
+        "edge0",
+        "edge1",
+        "fog0",
+        "fog1"
+      ],
+      "distributed_ms": 187.2563,
+      "distributed_over_fused": 0.838,
+      "epsilon_load": 0.55,
+      "fallback_steps": 0,
+      "fused_corrected_ms": 223.4634,
+      "tasks": 5,
+      "workload": "S47"
+    },
+    {
+      "application": "SurtracTraffic5",
+      "chosen": "distributed",
+      "distributed_hosts": [
+        "cloud0",
+        "edge0",
+        "edge1",
+        "fog0",
+        "fog1"
+      ],
+      "distributed_ms": 187.2563,
+      "distributed_over_fused": 0.838,
+      "epsilon_load": 0.7,
+      "fallback_steps": 0,
+      "fused_corrected_ms": 223.4634,
+      "tasks": 5,
+      "workload": "S47"
+    },
+    {
+      "application": "SurtracTraffic5",
+      "chosen": "distributed",
+      "distributed_hosts": [
+        "cloud0",
+        "edge0",
+        "edge1",
+        "fog0",
+        "fog1"
+      ],
+      "distributed_ms": 187.2563,
+      "distributed_over_fused": 0.838,
+      "epsilon_load": 0.85,
+      "fallback_steps": 0,
+      "fused_corrected_ms": 223.4634,
+      "tasks": 5,
+      "workload": "S47"
+    },
+    {
+      "application": "SurtracTraffic5",
+      "chosen": "distributed",
+      "distributed_hosts": [
+        "cloud0",
+        "edge0",
+        "edge1",
+        "fog0",
+        "fog1"
+      ],
+      "distributed_ms": 187.2563,
+      "distributed_over_fused": 0.838,
+      "epsilon_load": 1.0,
+      "fallback_steps": 0,
+      "fused_corrected_ms": 223.4634,
+      "tasks": 5,
+      "workload": "S47"
+    },
+    {
+      "application": "ParallelWide8",
+      "chosen": "distributed",
+      "distributed_hosts": [
+        "cloud0",
+        "cloud1",
+        "edge0",
+        "edge1",
+        "fog0",
+        "fog1"
+      ],
+      "distributed_ms": 958.421,
+      "distributed_over_fused": 0.6048,
+      "epsilon_load": 0.15,
+      "fallback_steps": 0,
+      "fused_corrected_ms": 1584.6144,
+      "tasks": 8,
+      "workload": "S33"
+    },
+    {
+      "application": "ParallelWide8",
+      "chosen": "distributed",
+      "distributed_hosts": [
+        "cloud0",
+        "cloud1",
+        "edge0",
+        "edge1",
+        "fog0",
+        "fog1"
+      ],
+      "distributed_ms": 958.421,
+      "distributed_over_fused": 0.6048,
+      "epsilon_load": 0.35,
+      "fallback_steps": 0,
+      "fused_corrected_ms": 1584.6144,
+      "tasks": 8,
+      "workload": "S33"
+    },
+    {
+      "application": "ParallelWide8",
+      "chosen": "distributed",
+      "distributed_hosts": [
+        "cloud0",
+        "cloud1",
+        "edge0",
+        "edge1",
+        "fog0",
+        "fog1"
+      ],
+      "distributed_ms": 958.421,
+      "distributed_over_fused": 0.6048,
+      "epsilon_load": 0.55,
+      "fallback_steps": 0,
+      "fused_corrected_ms": 1584.6144,
+      "tasks": 8,
+      "workload": "S33"
+    },
+    {
+      "application": "ParallelWide8",
+      "chosen": "distributed",
+      "distributed_hosts": [
+        "cloud0",
+        "cloud1",
+        "edge0",
+        "edge1",
+        "fog0",
+        "fog1"
+      ],
+      "distributed_ms": 958.421,
+      "distributed_over_fused": 0.6048,
+      "epsilon_load": 0.7,
+      "fallback_steps": 0,
+      "fused_corrected_ms": 1584.6144,
+      "tasks": 8,
+      "workload": "S33"
+    },
+    {
+      "application": "ParallelWide8",
+      "chosen": "distributed",
+      "distributed_hosts": [
+        "cloud0",
+        "cloud1",
+        "edge0",
+        "edge1",
+        "fog0",
+        "fog1"
+      ],
+      "distributed_ms": 958.421,
+      "distributed_over_fused": 0.6048,
+      "epsilon_load": 0.85,
+      "fallback_steps": 0,
+      "fused_corrected_ms": 1584.6144,
+      "tasks": 8,
+      "workload": "S33"
+    },
+    {
+      "application": "ParallelWide8",
+      "chosen": "distributed",
+      "distributed_hosts": [
+        "cloud0",
+        "cloud1",
+        "edge0",
+        "edge1",
+        "fog0",
+        "fog1"
+      ],
+      "distributed_ms": 958.421,
+      "distributed_over_fused": 0.6048,
+      "epsilon_load": 1.0,
+      "fallback_steps": 0,
+      "fused_corrected_ms": 1584.6144,
+      "tasks": 8,
+      "workload": "S33"
+    }
+  ],
+  "summary": {
+    "by_bound": {
+      "0.15": {
+        "cells": 13,
+        "distributed": 7,
+        "fallback_steps": 0,
+        "median_distributed_over_fused": 0.9663
+      },
+      "0.35": {
+        "cells": 13,
+        "distributed": 7,
+        "fallback_steps": 0,
+        "median_distributed_over_fused": 0.9663
+      },
+      "0.55": {
+        "cells": 13,
+        "distributed": 7,
+        "fallback_steps": 0,
+        "median_distributed_over_fused": 0.9663
+      },
+      "0.7": {
+        "cells": 13,
+        "distributed": 7,
+        "fallback_steps": 0,
+        "median_distributed_over_fused": 0.9639
+      },
+      "0.85": {
+        "cells": 13,
+        "distributed": 6,
+        "fallback_steps": 0,
+        "median_distributed_over_fused": 1.0406
+      },
+      "1.0": {
+        "cells": 13,
+        "distributed": 5,
+        "fallback_steps": 0,
+        "median_distributed_over_fused": 1.0406
+      }
+    },
+    "switches": [
+      {
+        "at_070": "distributed",
+        "at_100": "fused",
+        "shipped": "distributed",
+        "workload": "S08"
+      },
+      {
+        "at_070": "distributed",
+        "at_100": "fused",
+        "shipped": "distributed",
+        "workload": "S10"
+      }
+    ],
+    "workloads": 13
+  }
+}

@@ -1,0 +1,19 @@
+# Example FogBus6 fleet inventory. Replace these RFC 5737 documentation
+# addresses (198.51.100.10-25) with reachable hosts before deploying.
+# Columns: role	name	address	cgroup_quota	vcpus	tier
+master	master	198.51.100.10	-	4	cloud
+actor	cloud1	198.51.100.21	-	4	cloud
+actor	cloud2	198.51.100.22	-	4	cloud
+actor	cloud3	198.51.100.23	-	4	cloud
+actor	cloud4	198.51.100.24	-	4	cloud
+actor	fog1	198.51.100.19	100%	4	fog
+actor	fog2	198.51.100.20	100%	4	fog
+actor	edge1	198.51.100.11	50%	4	edge
+actor	edge2	198.51.100.12	50%	4	edge
+actor	edge3	198.51.100.13	50%	4	edge
+actor	edge4	198.51.100.14	50%	4	edge
+actor	edge5	198.51.100.15	50%	4	edge
+actor	edge6	198.51.100.16	50%	4	edge
+actor	edge7	198.51.100.17	50%	4	edge
+actor	edge8	198.51.100.18	50%	4	edge
+client	client	198.51.100.25	-	4	cloud

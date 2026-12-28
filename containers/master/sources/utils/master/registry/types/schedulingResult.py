@@ -1,0 +1,2 @@
+
+SchedulingResult = tuple[bool, str]

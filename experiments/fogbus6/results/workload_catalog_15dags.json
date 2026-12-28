@@ -1,0 +1,2423 @@
+{
+  "schema_version": "1.0",
+  "catalog": "fogbus6_15_dag_workloads",
+  "description": "Deterministic, institution-neutral machine-readable catalog of all 15 FogBus6 DAG workloads (3 regime anchors W1-W3 and 12 continuum and live application graphs), including exact per-task compute demands, directed edge payloads, residency masks, topological depth and width, and pre-fusion RSS admission budgets.",
+  "source_modules": [
+    "fogbus6_core.continuum.workloads",
+    "fogbus6_core.continuum.applications",
+    "fogbus6_core.continuum.catalogue",
+    "containers.actor.sources.utils.actor.messageHandler.handler",
+    "containers.taskExecutor.sources.utils.taskExecutor.tasks.fusedApplications"
+  ],
+  "fused_rss_budget_policy": {
+    "default_estimated_fused_rss_mb": 160.0,
+    "safety_factor": 1.15,
+    "admission_rule": "memory_max_mb >= max(estimated_fused_rss_mb * safety_factor, token.max_fused_rss_mb)",
+    "smallest_edge_host_ram_mb": 1843.2,
+    "all_15_fit_smallest_edge_host": true
+  },
+  "workload_count": 15,
+  "workloads": [
+    {
+      "id": "W1",
+      "name": "MicroTelemetry4",
+      "role": "regime_anchor_and_live_micro",
+      "shape": "serial",
+      "description": "4-task 8 us telemetry chain; unidentifiable micro-DAG",
+      "task_count": 4,
+      "edge_count": 3,
+      "topological_depth": 4,
+      "max_parallel_width": 1,
+      "total_compute_ms": 0.032,
+      "critical_path_compute_ms": 0.032,
+      "compute_min_ms": 0.008,
+      "compute_max_ms": 0.008,
+      "total_payload_bytes": 768,
+      "edge_bytes_min": 256,
+      "edge_bytes_max": 256,
+      "tier_constraints": {
+        "telemetry": [
+          "edge",
+          "fog",
+          "cloud"
+        ]
+      },
+      "task_classes": {
+        "telemetry_capture": "telemetry",
+        "telemetry_parse": "telemetry",
+        "telemetry_validate": "telemetry",
+        "telemetry_forward": "telemetry"
+      },
+      "residency_summary": "4 All",
+      "single_host_n1_feasible_tiers": [
+        "edge",
+        "fog",
+        "cloud"
+      ],
+      "tasks": [
+        {
+          "name": "telemetry_capture",
+          "compute_ms": 0.008,
+          "task_class": "telemetry",
+          "allowed_tiers": [
+            "edge",
+            "fog",
+            "cloud"
+          ],
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 1
+        },
+        {
+          "name": "telemetry_parse",
+          "compute_ms": 0.008,
+          "task_class": "telemetry",
+          "allowed_tiers": [
+            "edge",
+            "fog",
+            "cloud"
+          ],
+          "topological_level": 2,
+          "in_degree": 1,
+          "out_degree": 1
+        },
+        {
+          "name": "telemetry_validate",
+          "compute_ms": 0.008,
+          "task_class": "telemetry",
+          "allowed_tiers": [
+            "edge",
+            "fog",
+            "cloud"
+          ],
+          "topological_level": 3,
+          "in_degree": 1,
+          "out_degree": 1
+        },
+        {
+          "name": "telemetry_forward",
+          "compute_ms": 0.008,
+          "task_class": "telemetry",
+          "allowed_tiers": [
+            "edge",
+            "fog",
+            "cloud"
+          ],
+          "topological_level": 4,
+          "in_degree": 1,
+          "out_degree": 0
+        }
+      ],
+      "edges": [
+        {
+          "src": "telemetry_capture",
+          "dst": "telemetry_parse",
+          "bytes_uv": 256
+        },
+        {
+          "src": "telemetry_parse",
+          "dst": "telemetry_validate",
+          "bytes_uv": 256
+        },
+        {
+          "src": "telemetry_validate",
+          "dst": "telemetry_forward",
+          "bytes_uv": 256
+        }
+      ],
+      "memory_budget": {
+        "estimated_fused_rss_mb": 160.0,
+        "is_explicit_profile": false,
+        "safety_factor": 1.15,
+        "required_memory_max_mb": 184.0,
+        "fits_smallest_edge_host_1843mb": true,
+        "live_cluster_cold_fused_peak_rss_sum_mb": null,
+        "live_cluster_warm_fused_peak_rss_sum_mb": null,
+        "live_cluster_warm_dist_peak_rss_sum_mb": null
+      }
+    },
+    {
+      "id": "S08",
+      "name": "SurveillanceCascade9",
+      "role": "live_containerized_and_twin",
+      "shape": "layered",
+      "description": "edge video-analytics cascade: a sub-millisecond prefilter beside a 70 ms detector, with camera data confined to the premise",
+      "task_count": 9,
+      "edge_count": 9,
+      "topological_depth": 8,
+      "max_parallel_width": 2,
+      "total_compute_ms": 113.44,
+      "critical_path_compute_ms": 112.683,
+      "compute_min_ms": 0.002,
+      "compute_max_ms": 63.195,
+      "total_payload_bytes": 4436544,
+      "edge_bytes_min": 4096,
+      "edge_bytes_max": 3110400,
+      "tier_constraints": {
+        "raw_video": [
+          "edge",
+          "fog"
+        ],
+        "derived_video": [
+          "edge",
+          "fog"
+        ],
+        "alert": [
+          "edge",
+          "fog",
+          "cloud"
+        ]
+      },
+      "task_classes": {
+        "capture": "raw_video",
+        "downscale": "raw_video",
+        "motion_gate": "raw_video",
+        "detect": "raw_video",
+        "scene_stats": "raw_video",
+        "nms": "raw_video",
+        "track": "derived_video",
+        "classify": "derived_video",
+        "alert": "alert"
+      },
+      "residency_summary": "8 E/F, 1 All",
+      "single_host_n1_feasible_tiers": [
+        "edge",
+        "fog"
+      ],
+      "tasks": [
+        {
+          "name": "capture",
+          "compute_ms": 2.351,
+          "task_class": "raw_video",
+          "allowed_tiers": [
+            "edge",
+            "fog"
+          ],
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 1
+        },
+        {
+          "name": "downscale",
+          "compute_ms": 8.343,
+          "task_class": "raw_video",
+          "allowed_tiers": [
+            "edge",
+            "fog"
+          ],
+          "topological_level": 2,
+          "in_degree": 1,
+          "out_degree": 1
+        },
+        {
+          "name": "motion_gate",
+          "compute_ms": 0.206,
+          "task_class": "raw_video",
+          "allowed_tiers": [
+            "edge",
+            "fog"
+          ],
+          "topological_level": 3,
+          "in_degree": 1,
+          "out_degree": 2
+        },
+        {
+          "name": "detect",
+          "compute_ms": 63.195,
+          "task_class": "raw_video",
+          "allowed_tiers": [
+            "edge",
+            "fog"
+          ],
+          "topological_level": 4,
+          "in_degree": 1,
+          "out_degree": 1
+        },
+        {
+          "name": "scene_stats",
+          "compute_ms": 0.757,
+          "task_class": "raw_video",
+          "allowed_tiers": [
+            "edge",
+            "fog"
+          ],
+          "topological_level": 4,
+          "in_degree": 1,
+          "out_degree": 1
+        },
+        {
+          "name": "nms",
+          "compute_ms": 0.962,
+          "task_class": "raw_video",
+          "allowed_tiers": [
+            "edge",
+            "fog"
+          ],
+          "topological_level": 5,
+          "in_degree": 1,
+          "out_degree": 1
+        },
+        {
+          "name": "track",
+          "compute_ms": 31.096,
+          "task_class": "derived_video",
+          "allowed_tiers": [
+            "edge",
+            "fog"
+          ],
+          "topological_level": 6,
+          "in_degree": 2,
+          "out_degree": 1
+        },
+        {
+          "name": "classify",
+          "compute_ms": 6.528,
+          "task_class": "derived_video",
+          "allowed_tiers": [
+            "edge",
+            "fog"
+          ],
+          "topological_level": 7,
+          "in_degree": 1,
+          "out_degree": 1
+        },
+        {
+          "name": "alert",
+          "compute_ms": 0.002,
+          "task_class": "alert",
+          "allowed_tiers": [
+            "edge",
+            "fog",
+            "cloud"
+          ],
+          "topological_level": 8,
+          "in_degree": 1,
+          "out_degree": 0
+        }
+      ],
+      "edges": [
+        {
+          "src": "capture",
+          "dst": "downscale",
+          "bytes_uv": 3110400
+        },
+        {
+          "src": "downscale",
+          "dst": "motion_gate",
+          "bytes_uv": 388800
+        },
+        {
+          "src": "motion_gate",
+          "dst": "detect",
+          "bytes_uv": 388800
+        },
+        {
+          "src": "motion_gate",
+          "dst": "scene_stats",
+          "bytes_uv": 388800
+        },
+        {
+          "src": "detect",
+          "dst": "nms",
+          "bytes_uv": 65536
+        },
+        {
+          "src": "nms",
+          "dst": "track",
+          "bytes_uv": 65536
+        },
+        {
+          "src": "scene_stats",
+          "dst": "track",
+          "bytes_uv": 8192
+        },
+        {
+          "src": "track",
+          "dst": "classify",
+          "bytes_uv": 16384
+        },
+        {
+          "src": "classify",
+          "dst": "alert",
+          "bytes_uv": 4096
+        }
+      ],
+      "memory_budget": {
+        "estimated_fused_rss_mb": 215.0,
+        "is_explicit_profile": true,
+        "safety_factor": 1.15,
+        "required_memory_max_mb": 247.25,
+        "fits_smallest_edge_host_1843mb": true,
+        "live_cluster_cold_fused_peak_rss_sum_mb": 1095.47,
+        "live_cluster_warm_fused_peak_rss_sum_mb": 1105.85,
+        "live_cluster_warm_dist_peak_rss_sum_mb": 2445.98
+      }
+    },
+    {
+      "id": "S09",
+      "name": "CameraCapturePipeline6",
+      "role": "live_containerized_and_twin",
+      "shape": "serial",
+      "description": "camera image-signal pipeline: capture, demosaic, denoise, tone map, encode, store (Halide's 'Camera pipeline' benchmark, abstracted to six stages from its 32 functions)",
+      "task_count": 6,
+      "edge_count": 5,
+      "topological_depth": 6,
+      "max_parallel_width": 1,
+      "total_compute_ms": 38.113,
+      "critical_path_compute_ms": 38.113,
+      "compute_min_ms": 0.229,
+      "compute_max_ms": 17.289,
+      "total_payload_bytes": 44000000,
+      "edge_bytes_min": 2000000,
+      "edge_bytes_max": 12000000,
+      "tier_constraints": {
+        "raw_frame": [
+          "edge",
+          "fog"
+        ],
+        "processed": [
+          "edge",
+          "fog",
+          "cloud"
+        ]
+      },
+      "task_classes": {
+        "capture": "raw_frame",
+        "demosaic": "raw_frame",
+        "denoise": "raw_frame",
+        "tone_map": "processed",
+        "encode": "processed",
+        "store": "processed"
+      },
+      "residency_summary": "3 E/F, 3 All",
+      "single_host_n1_feasible_tiers": [
+        "edge",
+        "fog"
+      ],
+      "tasks": [
+        {
+          "name": "capture",
+          "compute_ms": 0.93,
+          "task_class": "raw_frame",
+          "allowed_tiers": [
+            "edge",
+            "fog"
+          ],
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 1
+        },
+        {
+          "name": "demosaic",
+          "compute_ms": 12.023,
+          "task_class": "raw_frame",
+          "allowed_tiers": [
+            "edge",
+            "fog"
+          ],
+          "topological_level": 2,
+          "in_degree": 1,
+          "out_degree": 1
+        },
+        {
+          "name": "denoise",
+          "compute_ms": 17.289,
+          "task_class": "raw_frame",
+          "allowed_tiers": [
+            "edge",
+            "fog"
+          ],
+          "topological_level": 3,
+          "in_degree": 1,
+          "out_degree": 1
+        },
+        {
+          "name": "tone_map",
+          "compute_ms": 3.906,
+          "task_class": "processed",
+          "allowed_tiers": [
+            "edge",
+            "fog",
+            "cloud"
+          ],
+          "topological_level": 4,
+          "in_degree": 1,
+          "out_degree": 1
+        },
+        {
+          "name": "encode",
+          "compute_ms": 3.736,
+          "task_class": "processed",
+          "allowed_tiers": [
+            "edge",
+            "fog",
+            "cloud"
+          ],
+          "topological_level": 5,
+          "in_degree": 1,
+          "out_degree": 1
+        },
+        {
+          "name": "store",
+          "compute_ms": 0.229,
+          "task_class": "processed",
+          "allowed_tiers": [
+            "edge",
+            "fog",
+            "cloud"
+          ],
+          "topological_level": 6,
+          "in_degree": 1,
+          "out_degree": 0
+        }
+      ],
+      "edges": [
+        {
+          "src": "capture",
+          "dst": "demosaic",
+          "bytes_uv": 12000000
+        },
+        {
+          "src": "demosaic",
+          "dst": "denoise",
+          "bytes_uv": 12000000
+        },
+        {
+          "src": "denoise",
+          "dst": "tone_map",
+          "bytes_uv": 12000000
+        },
+        {
+          "src": "tone_map",
+          "dst": "encode",
+          "bytes_uv": 6000000
+        },
+        {
+          "src": "encode",
+          "dst": "store",
+          "bytes_uv": 2000000
+        }
+      ],
+      "memory_budget": {
+        "estimated_fused_rss_mb": 185.0,
+        "is_explicit_profile": true,
+        "safety_factor": 1.15,
+        "required_memory_max_mb": 212.75,
+        "fits_smallest_edge_host_1843mb": true,
+        "live_cluster_cold_fused_peak_rss_sum_mb": 1009.94,
+        "live_cluster_warm_fused_peak_rss_sum_mb": 1154.85,
+        "live_cluster_warm_dist_peak_rss_sum_mb": 3720.95
+      }
+    },
+    {
+      "id": "S10",
+      "name": "SplitInference5",
+      "role": "live_containerized_and_twin",
+      "shape": "serial",
+      "description": "split inference: one activation crosses the network, so the split point is the only placement decision that matters",
+      "task_count": 5,
+      "edge_count": 4,
+      "topological_depth": 5,
+      "max_parallel_width": 1,
+      "total_compute_ms": 73.529,
+      "critical_path_compute_ms": 73.529,
+      "compute_min_ms": 0.227,
+      "compute_max_ms": 50.758,
+      "total_payload_bytes": 2412544,
+      "edge_bytes_min": 4096,
+      "edge_bytes_max": 802816,
+      "tier_constraints": {
+        "raw_sensor": [
+          "edge",
+          "fog"
+        ],
+        "derived": [
+          "edge",
+          "fog",
+          "cloud"
+        ]
+      },
+      "task_classes": {
+        "ingest": "raw_sensor",
+        "encode": "raw_sensor",
+        "cross": "derived",
+        "infer": "derived",
+        "decode": "derived"
+      },
+      "residency_summary": "2 E/F, 3 All",
+      "single_host_n1_feasible_tiers": [
+        "edge",
+        "fog"
+      ],
+      "tasks": [
+        {
+          "name": "ingest",
+          "compute_ms": 0.431,
+          "task_class": "raw_sensor",
+          "allowed_tiers": [
+            "edge",
+            "fog"
+          ],
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 1
+        },
+        {
+          "name": "encode",
+          "compute_ms": 20.064,
+          "task_class": "raw_sensor",
+          "allowed_tiers": [
+            "edge",
+            "fog"
+          ],
+          "topological_level": 2,
+          "in_degree": 1,
+          "out_degree": 1
+        },
+        {
+          "name": "cross",
+          "compute_ms": 0.227,
+          "task_class": "derived",
+          "allowed_tiers": [
+            "edge",
+            "fog",
+            "cloud"
+          ],
+          "topological_level": 3,
+          "in_degree": 1,
+          "out_degree": 1
+        },
+        {
+          "name": "infer",
+          "compute_ms": 50.758,
+          "task_class": "derived",
+          "allowed_tiers": [
+            "edge",
+            "fog",
+            "cloud"
+          ],
+          "topological_level": 4,
+          "in_degree": 1,
+          "out_degree": 1
+        },
+        {
+          "name": "decode",
+          "compute_ms": 2.049,
+          "task_class": "derived",
+          "allowed_tiers": [
+            "edge",
+            "fog",
+            "cloud"
+          ],
+          "topological_level": 5,
+          "in_degree": 1,
+          "out_degree": 0
+        }
+      ],
+      "edges": [
+        {
+          "src": "ingest",
+          "dst": "encode",
+          "bytes_uv": 802816
+        },
+        {
+          "src": "encode",
+          "dst": "cross",
+          "bytes_uv": 802816
+        },
+        {
+          "src": "cross",
+          "dst": "infer",
+          "bytes_uv": 802816
+        },
+        {
+          "src": "infer",
+          "dst": "decode",
+          "bytes_uv": 4096
+        }
+      ],
+      "memory_budget": {
+        "estimated_fused_rss_mb": 170.0,
+        "is_explicit_profile": true,
+        "safety_factor": 1.15,
+        "required_memory_max_mb": 195.5,
+        "fits_smallest_edge_host_1843mb": true,
+        "live_cluster_cold_fused_peak_rss_sum_mb": 1024.46,
+        "live_cluster_warm_fused_peak_rss_sum_mb": 1255.43,
+        "live_cluster_warm_dist_peak_rss_sum_mb": 3266.27
+      }
+    },
+    {
+      "id": "S15",
+      "name": "CloudGameLoop6",
+      "role": "live_containerized_and_twin",
+      "shape": "serial",
+      "description": "cloud gaming: the frame is rendered remotely, encoded, packetised and streamed back (Outatime, MobiSys 2015), so the round trip is the latency budget rather than the compute",
+      "task_count": 6,
+      "edge_count": 5,
+      "topological_depth": 6,
+      "max_parallel_width": 1,
+      "total_compute_ms": 62.757,
+      "critical_path_compute_ms": 62.757,
+      "compute_min_ms": 0.212,
+      "compute_max_ms": 39.722,
+      "total_payload_bytes": 13065536,
+      "edge_bytes_min": 65536,
+      "edge_bytes_max": 8000000,
+      "tier_constraints": {
+        "session": [
+          "edge",
+          "fog"
+        ],
+        "frame": [
+          "edge",
+          "fog",
+          "cloud"
+        ]
+      },
+      "task_classes": {
+        "input": "session",
+        "render": "session",
+        "encode": "session",
+        "packetise": "frame",
+        "stream": "frame",
+        "ack": "frame"
+      },
+      "residency_summary": "3 E/F, 3 All",
+      "single_host_n1_feasible_tiers": [
+        "edge",
+        "fog"
+      ],
+      "tasks": [
+        {
+          "name": "input",
+          "compute_ms": 0.356,
+          "task_class": "session",
+          "allowed_tiers": [
+            "edge",
+            "fog"
+          ],
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 1
+        },
+        {
+          "name": "render",
+          "compute_ms": 39.722,
+          "task_class": "session",
+          "allowed_tiers": [
+            "edge",
+            "fog"
+          ],
+          "topological_level": 2,
+          "in_degree": 1,
+          "out_degree": 1
+        },
+        {
+          "name": "encode",
+          "compute_ms": 20.594,
+          "task_class": "session",
+          "allowed_tiers": [
+            "edge",
+            "fog"
+          ],
+          "topological_level": 3,
+          "in_degree": 1,
+          "out_degree": 1
+        },
+        {
+          "name": "packetise",
+          "compute_ms": 1.635,
+          "task_class": "frame",
+          "allowed_tiers": [
+            "edge",
+            "fog",
+            "cloud"
+          ],
+          "topological_level": 4,
+          "in_degree": 1,
+          "out_degree": 1
+        },
+        {
+          "name": "stream",
+          "compute_ms": 0.212,
+          "task_class": "frame",
+          "allowed_tiers": [
+            "edge",
+            "fog",
+            "cloud"
+          ],
+          "topological_level": 5,
+          "in_degree": 1,
+          "out_degree": 1
+        },
+        {
+          "name": "ack",
+          "compute_ms": 0.238,
+          "task_class": "frame",
+          "allowed_tiers": [
+            "edge",
+            "fog",
+            "cloud"
+          ],
+          "topological_level": 6,
+          "in_degree": 1,
+          "out_degree": 0
+        }
+      ],
+      "edges": [
+        {
+          "src": "input",
+          "dst": "render",
+          "bytes_uv": 65536
+        },
+        {
+          "src": "render",
+          "dst": "encode",
+          "bytes_uv": 8000000
+        },
+        {
+          "src": "encode",
+          "dst": "packetise",
+          "bytes_uv": 2000000
+        },
+        {
+          "src": "packetise",
+          "dst": "stream",
+          "bytes_uv": 1500000
+        },
+        {
+          "src": "stream",
+          "dst": "ack",
+          "bytes_uv": 1500000
+        }
+      ],
+      "memory_budget": {
+        "estimated_fused_rss_mb": 175.0,
+        "is_explicit_profile": true,
+        "safety_factor": 1.15,
+        "required_memory_max_mb": 201.25,
+        "fits_smallest_edge_host_1843mb": true,
+        "live_cluster_cold_fused_peak_rss_sum_mb": 1030.51,
+        "live_cluster_warm_fused_peak_rss_sum_mb": 1355.27,
+        "live_cluster_warm_dist_peak_rss_sum_mb": 3502.55
+      }
+    },
+    {
+      "id": "S41",
+      "name": "WearableECG6",
+      "role": "live_containerized_and_twin",
+      "shape": "serial",
+      "description": "wearable ECG: a 0.5 ms capture feeding a 12 ms classifier, with cardiac data confined to the premise",
+      "task_count": 6,
+      "edge_count": 5,
+      "topological_depth": 6,
+      "max_parallel_width": 1,
+      "total_compute_ms": 30.06,
+      "critical_path_compute_ms": 30.06,
+      "compute_min_ms": 0.227,
+      "compute_max_ms": 24.007,
+      "total_payload_bytes": 91648,
+      "edge_bytes_min": 512,
+      "edge_bytes_max": 40960,
+      "tier_constraints": {
+        "phi": [
+          "edge",
+          "fog"
+        ],
+        "alert": [
+          "edge",
+          "fog",
+          "cloud"
+        ]
+      },
+      "task_classes": {
+        "read": "phi",
+        "filter": "phi",
+        "features": "phi",
+        "classify": "phi",
+        "summarize": "phi",
+        "alert": "alert"
+      },
+      "residency_summary": "5 E/F, 1 All",
+      "single_host_n1_feasible_tiers": [
+        "edge",
+        "fog"
+      ],
+      "tasks": [
+        {
+          "name": "read",
+          "compute_ms": 0.227,
+          "task_class": "phi",
+          "allowed_tiers": [
+            "edge",
+            "fog"
+          ],
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 1
+        },
+        {
+          "name": "filter",
+          "compute_ms": 2.0,
+          "task_class": "phi",
+          "allowed_tiers": [
+            "edge",
+            "fog"
+          ],
+          "topological_level": 2,
+          "in_degree": 1,
+          "out_degree": 1
+        },
+        {
+          "name": "features",
+          "compute_ms": 2.736,
+          "task_class": "phi",
+          "allowed_tiers": [
+            "edge",
+            "fog"
+          ],
+          "topological_level": 3,
+          "in_degree": 1,
+          "out_degree": 1
+        },
+        {
+          "name": "classify",
+          "compute_ms": 24.007,
+          "task_class": "phi",
+          "allowed_tiers": [
+            "edge",
+            "fog"
+          ],
+          "topological_level": 4,
+          "in_degree": 1,
+          "out_degree": 1
+        },
+        {
+          "name": "summarize",
+          "compute_ms": 0.823,
+          "task_class": "phi",
+          "allowed_tiers": [
+            "edge",
+            "fog"
+          ],
+          "topological_level": 5,
+          "in_degree": 1,
+          "out_degree": 1
+        },
+        {
+          "name": "alert",
+          "compute_ms": 0.267,
+          "task_class": "alert",
+          "allowed_tiers": [
+            "edge",
+            "fog",
+            "cloud"
+          ],
+          "topological_level": 6,
+          "in_degree": 1,
+          "out_degree": 0
+        }
+      ],
+      "edges": [
+        {
+          "src": "read",
+          "dst": "filter",
+          "bytes_uv": 40960
+        },
+        {
+          "src": "filter",
+          "dst": "features",
+          "bytes_uv": 40960
+        },
+        {
+          "src": "features",
+          "dst": "classify",
+          "bytes_uv": 8192
+        },
+        {
+          "src": "classify",
+          "dst": "summarize",
+          "bytes_uv": 1024
+        },
+        {
+          "src": "summarize",
+          "dst": "alert",
+          "bytes_uv": 512
+        }
+      ],
+      "memory_budget": {
+        "estimated_fused_rss_mb": 160.0,
+        "is_explicit_profile": true,
+        "safety_factor": 1.15,
+        "required_memory_max_mb": 184.0,
+        "fits_smallest_edge_host_1843mb": true,
+        "live_cluster_cold_fused_peak_rss_sum_mb": 998.94,
+        "live_cluster_warm_fused_peak_rss_sum_mb": 1440.29,
+        "live_cluster_warm_dist_peak_rss_sum_mb": 3936.99
+      }
+    },
+    {
+      "id": "S46",
+      "name": "UAVSurveyFlight6",
+      "role": "live_containerized_and_twin",
+      "shape": "serial",
+      "description": "UAV survey: tiles are captured and geotagged in flight and stitched into an orthomosaic on the gateway (FarmBeats, NSDI 2017, section 7.3), so the long stage tolerates the cloud and the capture does not",
+      "task_count": 6,
+      "edge_count": 5,
+      "topological_depth": 6,
+      "max_parallel_width": 1,
+      "total_compute_ms": 123.344,
+      "critical_path_compute_ms": 123.344,
+      "compute_min_ms": 0.417,
+      "compute_max_ms": 86.772,
+      "total_payload_bytes": 22262144,
+      "edge_bytes_min": 262144,
+      "edge_bytes_max": 6000000,
+      "tier_constraints": {
+        "raw_imagery": [
+          "edge",
+          "fog"
+        ],
+        "processed": [
+          "edge",
+          "fog",
+          "cloud"
+        ],
+        "product": [
+          "edge",
+          "fog",
+          "cloud"
+        ]
+      },
+      "task_classes": {
+        "capture_tile": "raw_imagery",
+        "geotag": "raw_imagery",
+        "stitch": "processed",
+        "orthomosaic": "processed",
+        "index": "product",
+        "publish": "product"
+      },
+      "residency_summary": "2 E/F, 4 All",
+      "single_host_n1_feasible_tiers": [
+        "edge",
+        "fog"
+      ],
+      "tasks": [
+        {
+          "name": "capture_tile",
+          "compute_ms": 0.542,
+          "task_class": "raw_imagery",
+          "allowed_tiers": [
+            "edge",
+            "fog"
+          ],
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 1
+        },
+        {
+          "name": "geotag",
+          "compute_ms": 2.43,
+          "task_class": "raw_imagery",
+          "allowed_tiers": [
+            "edge",
+            "fog"
+          ],
+          "topological_level": 2,
+          "in_degree": 1,
+          "out_degree": 1
+        },
+        {
+          "name": "stitch",
+          "compute_ms": 86.772,
+          "task_class": "processed",
+          "allowed_tiers": [
+            "edge",
+            "fog",
+            "cloud"
+          ],
+          "topological_level": 3,
+          "in_degree": 1,
+          "out_degree": 1
+        },
+        {
+          "name": "orthomosaic",
+          "compute_ms": 29.258,
+          "task_class": "processed",
+          "allowed_tiers": [
+            "edge",
+            "fog",
+            "cloud"
+          ],
+          "topological_level": 4,
+          "in_degree": 1,
+          "out_degree": 1
+        },
+        {
+          "name": "index",
+          "compute_ms": 3.925,
+          "task_class": "product",
+          "allowed_tiers": [
+            "edge",
+            "fog",
+            "cloud"
+          ],
+          "topological_level": 5,
+          "in_degree": 1,
+          "out_degree": 1
+        },
+        {
+          "name": "publish",
+          "compute_ms": 0.417,
+          "task_class": "product",
+          "allowed_tiers": [
+            "edge",
+            "fog",
+            "cloud"
+          ],
+          "topological_level": 6,
+          "in_degree": 1,
+          "out_degree": 0
+        }
+      ],
+      "edges": [
+        {
+          "src": "capture_tile",
+          "dst": "geotag",
+          "bytes_uv": 6000000
+        },
+        {
+          "src": "geotag",
+          "dst": "stitch",
+          "bytes_uv": 6000000
+        },
+        {
+          "src": "stitch",
+          "dst": "orthomosaic",
+          "bytes_uv": 6000000
+        },
+        {
+          "src": "orthomosaic",
+          "dst": "index",
+          "bytes_uv": 4000000
+        },
+        {
+          "src": "index",
+          "dst": "publish",
+          "bytes_uv": 262144
+        }
+      ],
+      "memory_budget": {
+        "estimated_fused_rss_mb": 180.0,
+        "is_explicit_profile": true,
+        "safety_factor": 1.15,
+        "required_memory_max_mb": 207.0,
+        "fits_smallest_edge_host_1843mb": true,
+        "live_cluster_cold_fused_peak_rss_sum_mb": 1024.58,
+        "live_cluster_warm_fused_peak_rss_sum_mb": 1570.75,
+        "live_cluster_warm_dist_peak_rss_sum_mb": 3368.36
+      }
+    },
+    {
+      "id": "S47",
+      "name": "SurtracTraffic5",
+      "role": "live_containerized_and_twin",
+      "shape": "serial",
+      "description": "adaptive signal control: sense the approach, predict arrivals, schedule the intersection, emit a signal plan (SURTRAC, ICAPS 2013), whose published rolling horizon is about one second per cycle",
+      "task_count": 5,
+      "edge_count": 4,
+      "topological_depth": 5,
+      "max_parallel_width": 1,
+      "total_compute_ms": 113.655,
+      "critical_path_compute_ms": 113.655,
+      "compute_min_ms": 0.734,
+      "compute_max_ms": 37.332,
+      "total_payload_bytes": 46080,
+      "edge_bytes_min": 1024,
+      "edge_bytes_max": 32768,
+      "tier_constraints": {
+        "roadside": [
+          "edge",
+          "fog"
+        ],
+        "control": [
+          "edge",
+          "fog",
+          "cloud"
+        ]
+      },
+      "task_classes": {
+        "sense": "roadside",
+        "predict": "roadside",
+        "schedule": "roadside",
+        "plan": "control",
+        "dispatch": "control"
+      },
+      "residency_summary": "3 E/F, 2 All",
+      "single_host_n1_feasible_tiers": [
+        "edge",
+        "fog"
+      ],
+      "tasks": [
+        {
+          "name": "sense",
+          "compute_ms": 29.053,
+          "task_class": "roadside",
+          "allowed_tiers": [
+            "edge",
+            "fog"
+          ],
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 1
+        },
+        {
+          "name": "predict",
+          "compute_ms": 36.765,
+          "task_class": "roadside",
+          "allowed_tiers": [
+            "edge",
+            "fog"
+          ],
+          "topological_level": 2,
+          "in_degree": 1,
+          "out_degree": 1
+        },
+        {
+          "name": "schedule",
+          "compute_ms": 37.332,
+          "task_class": "roadside",
+          "allowed_tiers": [
+            "edge",
+            "fog"
+          ],
+          "topological_level": 3,
+          "in_degree": 1,
+          "out_degree": 1
+        },
+        {
+          "name": "plan",
+          "compute_ms": 9.771,
+          "task_class": "control",
+          "allowed_tiers": [
+            "edge",
+            "fog",
+            "cloud"
+          ],
+          "topological_level": 4,
+          "in_degree": 1,
+          "out_degree": 1
+        },
+        {
+          "name": "dispatch",
+          "compute_ms": 0.734,
+          "task_class": "control",
+          "allowed_tiers": [
+            "edge",
+            "fog",
+            "cloud"
+          ],
+          "topological_level": 5,
+          "in_degree": 1,
+          "out_degree": 0
+        }
+      ],
+      "edges": [
+        {
+          "src": "sense",
+          "dst": "predict",
+          "bytes_uv": 32768
+        },
+        {
+          "src": "predict",
+          "dst": "schedule",
+          "bytes_uv": 8192
+        },
+        {
+          "src": "schedule",
+          "dst": "plan",
+          "bytes_uv": 4096
+        },
+        {
+          "src": "plan",
+          "dst": "dispatch",
+          "bytes_uv": 1024
+        }
+      ],
+      "memory_budget": {
+        "estimated_fused_rss_mb": 165.0,
+        "is_explicit_profile": true,
+        "safety_factor": 1.15,
+        "required_memory_max_mb": 189.75,
+        "fits_smallest_edge_host_1843mb": true,
+        "live_cluster_cold_fused_peak_rss_sum_mb": 1006.26,
+        "live_cluster_warm_fused_peak_rss_sum_mb": 1637.98,
+        "live_cluster_warm_dist_peak_rss_sum_mb": 2854.19
+      }
+    },
+    {
+      "id": "S50",
+      "name": "DeFogTrafficONNX5",
+      "role": "live_containerized_and_twin",
+      "shape": "serial",
+      "description": "public-dataset traffic perception: JPEG decode, 5-tile MobileNetV2 ONNX inference and NMS over ten real images",
+      "task_count": 5,
+      "edge_count": 4,
+      "topological_depth": 5,
+      "max_parallel_width": 1,
+      "total_compute_ms": 52.11,
+      "critical_path_compute_ms": 52.11,
+      "compute_min_ms": 0.01,
+      "compute_max_ms": 50.05,
+      "total_payload_bytes": 3954208,
+      "edge_bytes_min": 2048,
+      "edge_bytes_max": 3010560,
+      "tier_constraints": {
+        "raw_video": [
+          "edge",
+          "fog"
+        ],
+        "features": [
+          "edge",
+          "fog",
+          "cloud"
+        ],
+        "alert": [
+          "edge",
+          "fog",
+          "cloud"
+        ]
+      },
+      "task_classes": {
+        "S50_decode_frame": "raw_video",
+        "S50_letterbox_blob": "raw_video",
+        "S50_onnx_infer": "features",
+        "S50_nms_associate": "features",
+        "S50_emit_alert": "alert"
+      },
+      "residency_summary": "2 E/F, 3 All",
+      "single_host_n1_feasible_tiers": [
+        "edge",
+        "fog"
+      ],
+      "tasks": [
+        {
+          "name": "S50_decode_frame",
+          "compute_ms": 1.05,
+          "task_class": "raw_video",
+          "allowed_tiers": [
+            "edge",
+            "fog"
+          ],
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 1
+        },
+        {
+          "name": "S50_letterbox_blob",
+          "compute_ms": 0.85,
+          "task_class": "raw_video",
+          "allowed_tiers": [
+            "edge",
+            "fog"
+          ],
+          "topological_level": 2,
+          "in_degree": 1,
+          "out_degree": 1
+        },
+        {
+          "name": "S50_onnx_infer",
+          "compute_ms": 50.05,
+          "task_class": "features",
+          "allowed_tiers": [
+            "edge",
+            "fog",
+            "cloud"
+          ],
+          "topological_level": 3,
+          "in_degree": 1,
+          "out_degree": 1
+        },
+        {
+          "name": "S50_nms_associate",
+          "compute_ms": 0.15,
+          "task_class": "features",
+          "allowed_tiers": [
+            "edge",
+            "fog",
+            "cloud"
+          ],
+          "topological_level": 4,
+          "in_degree": 1,
+          "out_degree": 1
+        },
+        {
+          "name": "S50_emit_alert",
+          "compute_ms": 0.01,
+          "task_class": "alert",
+          "allowed_tiers": [
+            "edge",
+            "fog",
+            "cloud"
+          ],
+          "topological_level": 5,
+          "in_degree": 1,
+          "out_degree": 0
+        }
+      ],
+      "edges": [
+        {
+          "src": "S50_decode_frame",
+          "dst": "S50_letterbox_blob",
+          "bytes_uv": 921600
+        },
+        {
+          "src": "S50_letterbox_blob",
+          "dst": "S50_onnx_infer",
+          "bytes_uv": 3010560
+        },
+        {
+          "src": "S50_onnx_infer",
+          "dst": "S50_nms_associate",
+          "bytes_uv": 20000
+        },
+        {
+          "src": "S50_nms_associate",
+          "dst": "S50_emit_alert",
+          "bytes_uv": 2048
+        }
+      ],
+      "memory_budget": {
+        "estimated_fused_rss_mb": 240.0,
+        "is_explicit_profile": true,
+        "safety_factor": 1.15,
+        "required_memory_max_mb": 276.0,
+        "fits_smallest_edge_host_1843mb": true,
+        "live_cluster_cold_fused_peak_rss_sum_mb": 1034.76,
+        "live_cluster_warm_fused_peak_rss_sum_mb": 1741.9,
+        "live_cluster_warm_dist_peak_rss_sum_mb": 3625.91
+      }
+    },
+    {
+      "id": "S51",
+      "name": "PhysioNetMITBIH6",
+      "role": "live_containerized_and_twin",
+      "shape": "serial",
+      "description": "public-dataset clinical ECG analytics: Format-212 decode, QRS filtering, R-peak segmentation, HRV and wavelet morphology",
+      "task_count": 6,
+      "edge_count": 5,
+      "topological_depth": 6,
+      "max_parallel_width": 1,
+      "total_compute_ms": 20.18,
+      "critical_path_compute_ms": 20.18,
+      "compute_min_ms": 0.01,
+      "compute_max_ms": 15.9,
+      "total_payload_bytes": 1555264,
+      "edge_bytes_min": 1024,
+      "edge_bytes_max": 576000,
+      "tier_constraints": {
+        "phi": [
+          "edge",
+          "fog"
+        ],
+        "alert": [
+          "edge",
+          "fog",
+          "cloud"
+        ]
+      },
+      "task_classes": {
+        "S51_decode_mit212": "phi",
+        "S51_bandpass_qrs": "phi",
+        "S51_rpeak_segment": "phi",
+        "S51_hrv_morphology": "phi",
+        "S51_arrhythmia_score": "phi",
+        "S51_clinical_alert": "alert"
+      },
+      "residency_summary": "5 E/F, 1 All",
+      "single_host_n1_feasible_tiers": [
+        "edge",
+        "fog"
+      ],
+      "tasks": [
+        {
+          "name": "S51_decode_mit212",
+          "compute_ms": 0.16,
+          "task_class": "phi",
+          "allowed_tiers": [
+            "edge",
+            "fog"
+          ],
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 1
+        },
+        {
+          "name": "S51_bandpass_qrs",
+          "compute_ms": 3.6,
+          "task_class": "phi",
+          "allowed_tiers": [
+            "edge",
+            "fog"
+          ],
+          "topological_level": 2,
+          "in_degree": 1,
+          "out_degree": 1
+        },
+        {
+          "name": "S51_rpeak_segment",
+          "compute_ms": 0.24,
+          "task_class": "phi",
+          "allowed_tiers": [
+            "edge",
+            "fog"
+          ],
+          "topological_level": 3,
+          "in_degree": 1,
+          "out_degree": 1
+        },
+        {
+          "name": "S51_hrv_morphology",
+          "compute_ms": 15.9,
+          "task_class": "phi",
+          "allowed_tiers": [
+            "edge",
+            "fog"
+          ],
+          "topological_level": 4,
+          "in_degree": 1,
+          "out_degree": 1
+        },
+        {
+          "name": "S51_arrhythmia_score",
+          "compute_ms": 0.27,
+          "task_class": "phi",
+          "allowed_tiers": [
+            "edge",
+            "fog"
+          ],
+          "topological_level": 5,
+          "in_degree": 1,
+          "out_degree": 1
+        },
+        {
+          "name": "S51_clinical_alert",
+          "compute_ms": 0.01,
+          "task_class": "alert",
+          "allowed_tiers": [
+            "edge",
+            "fog",
+            "cloud"
+          ],
+          "topological_level": 6,
+          "in_degree": 1,
+          "out_degree": 0
+        }
+      ],
+      "edges": [
+        {
+          "src": "S51_decode_mit212",
+          "dst": "S51_bandpass_qrs",
+          "bytes_uv": 576000
+        },
+        {
+          "src": "S51_bandpass_qrs",
+          "dst": "S51_rpeak_segment",
+          "bytes_uv": 576000
+        },
+        {
+          "src": "S51_rpeak_segment",
+          "dst": "S51_hrv_morphology",
+          "bytes_uv": 354240
+        },
+        {
+          "src": "S51_hrv_morphology",
+          "dst": "S51_arrhythmia_score",
+          "bytes_uv": 48000
+        },
+        {
+          "src": "S51_arrhythmia_score",
+          "dst": "S51_clinical_alert",
+          "bytes_uv": 1024
+        }
+      ],
+      "memory_budget": {
+        "estimated_fused_rss_mb": 160.0,
+        "is_explicit_profile": true,
+        "safety_factor": 1.15,
+        "required_memory_max_mb": 184.0,
+        "fits_smallest_edge_host_1843mb": true,
+        "live_cluster_cold_fused_peak_rss_sum_mb": 994.91,
+        "live_cluster_warm_fused_peak_rss_sum_mb": 1635.99,
+        "live_cluster_warm_dist_peak_rss_sum_mb": 3705.55
+      }
+    },
+    {
+      "id": "W2",
+      "name": "VideoOcrPipeline6",
+      "role": "regime_anchor_twin",
+      "shape": "diamond",
+      "description": "6-task video OCR / object detection pipeline",
+      "task_count": 6,
+      "edge_count": 6,
+      "topological_depth": 5,
+      "max_parallel_width": 2,
+      "total_compute_ms": 800.0,
+      "critical_path_compute_ms": 580.0,
+      "compute_min_ms": 40.0,
+      "compute_max_ms": 250.0,
+      "total_payload_bytes": 4738272,
+      "edge_bytes_min": 51200,
+      "edge_bytes_max": 2000000,
+      "tier_constraints": {
+        "ingest": [
+          "edge",
+          "fog",
+          "cloud"
+        ],
+        "perception": [
+          "edge",
+          "fog",
+          "cloud"
+        ],
+        "fusion": [
+          "edge",
+          "fog",
+          "cloud"
+        ],
+        "dispatch": [
+          "edge",
+          "fog",
+          "cloud"
+        ]
+      },
+      "task_classes": {
+        "video_ingest": "ingest",
+        "frame_decode": "perception",
+        "object_detect": "perception",
+        "ocr_infer": "perception",
+        "result_fusion": "fusion",
+        "alert_dispatch": "dispatch"
+      },
+      "residency_summary": "6 All",
+      "single_host_n1_feasible_tiers": [
+        "edge",
+        "fog",
+        "cloud"
+      ],
+      "tasks": [
+        {
+          "name": "video_ingest",
+          "compute_ms": 40.0,
+          "task_class": "ingest",
+          "allowed_tiers": [
+            "edge",
+            "fog",
+            "cloud"
+          ],
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 1
+        },
+        {
+          "name": "frame_decode",
+          "compute_ms": 180.0,
+          "task_class": "perception",
+          "allowed_tiers": [
+            "edge",
+            "fog",
+            "cloud"
+          ],
+          "topological_level": 2,
+          "in_degree": 1,
+          "out_degree": 2
+        },
+        {
+          "name": "object_detect",
+          "compute_ms": 250.0,
+          "task_class": "perception",
+          "allowed_tiers": [
+            "edge",
+            "fog",
+            "cloud"
+          ],
+          "topological_level": 3,
+          "in_degree": 1,
+          "out_degree": 1
+        },
+        {
+          "name": "ocr_infer",
+          "compute_ms": 220.0,
+          "task_class": "perception",
+          "allowed_tiers": [
+            "edge",
+            "fog",
+            "cloud"
+          ],
+          "topological_level": 3,
+          "in_degree": 1,
+          "out_degree": 1
+        },
+        {
+          "name": "result_fusion",
+          "compute_ms": 65.0,
+          "task_class": "fusion",
+          "allowed_tiers": [
+            "edge",
+            "fog",
+            "cloud"
+          ],
+          "topological_level": 4,
+          "in_degree": 2,
+          "out_degree": 1
+        },
+        {
+          "name": "alert_dispatch",
+          "compute_ms": 45.0,
+          "task_class": "dispatch",
+          "allowed_tiers": [
+            "edge",
+            "fog",
+            "cloud"
+          ],
+          "topological_level": 5,
+          "in_degree": 1,
+          "out_degree": 0
+        }
+      ],
+      "edges": [
+        {
+          "src": "video_ingest",
+          "dst": "frame_decode",
+          "bytes_uv": 2000000
+        },
+        {
+          "src": "frame_decode",
+          "dst": "object_detect",
+          "bytes_uv": 1500000
+        },
+        {
+          "src": "frame_decode",
+          "dst": "ocr_infer",
+          "bytes_uv": 800000
+        },
+        {
+          "src": "object_detect",
+          "dst": "result_fusion",
+          "bytes_uv": 256000
+        },
+        {
+          "src": "ocr_infer",
+          "dst": "result_fusion",
+          "bytes_uv": 131072
+        },
+        {
+          "src": "result_fusion",
+          "dst": "alert_dispatch",
+          "bytes_uv": 51200
+        }
+      ],
+      "memory_budget": {
+        "estimated_fused_rss_mb": 160.0,
+        "is_explicit_profile": false,
+        "safety_factor": 1.15,
+        "required_memory_max_mb": 184.0,
+        "fits_smallest_edge_host_1843mb": true,
+        "live_cluster_cold_fused_peak_rss_sum_mb": null,
+        "live_cluster_warm_fused_peak_rss_sum_mb": null,
+        "live_cluster_warm_dist_peak_rss_sum_mb": null
+      }
+    },
+    {
+      "id": "W3",
+      "name": "MedicalStreamAnalytics8",
+      "role": "regime_anchor_twin",
+      "shape": "fork_join",
+      "description": "8-task streaming analytics under HIPAA/GDPR tiers",
+      "task_count": 8,
+      "edge_count": 9,
+      "topological_depth": 4,
+      "max_parallel_width": 3,
+      "total_compute_ms": 650.0,
+      "critical_path_compute_ms": 300.0,
+      "compute_min_ms": 30.0,
+      "compute_max_ms": 150.0,
+      "total_payload_bytes": 3527680,
+      "edge_bytes_min": 12288,
+      "edge_bytes_max": 2097152,
+      "tier_constraints": {
+        "phi_raw": [
+          "edge",
+          "fog"
+        ],
+        "phi_derived": [
+          "edge",
+          "fog"
+        ],
+        "deidentified": [
+          "edge",
+          "fog",
+          "cloud"
+        ]
+      },
+      "task_classes": {
+        "ingest_vitals": "phi_raw",
+        "parse_vitals": "phi_raw",
+        "parse_labs": "phi_raw",
+        "parse_imaging": "phi_raw",
+        "vitals_anomaly": "phi_derived",
+        "lab_risk_score": "phi_derived",
+        "deidentify_phi": "phi_derived",
+        "stream_aggregate": "deidentified"
+      },
+      "residency_summary": "7 E/F, 1 All",
+      "single_host_n1_feasible_tiers": [
+        "edge",
+        "fog"
+      ],
+      "tasks": [
+        {
+          "name": "ingest_vitals",
+          "compute_ms": 30.0,
+          "task_class": "phi_raw",
+          "allowed_tiers": [
+            "edge",
+            "fog"
+          ],
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 3
+        },
+        {
+          "name": "parse_vitals",
+          "compute_ms": 60.0,
+          "task_class": "phi_raw",
+          "allowed_tiers": [
+            "edge",
+            "fog"
+          ],
+          "topological_level": 2,
+          "in_degree": 1,
+          "out_degree": 1
+        },
+        {
+          "name": "parse_labs",
+          "compute_ms": 75.0,
+          "task_class": "phi_raw",
+          "allowed_tiers": [
+            "edge",
+            "fog"
+          ],
+          "topological_level": 2,
+          "in_degree": 1,
+          "out_degree": 1
+        },
+        {
+          "name": "parse_imaging",
+          "compute_ms": 90.0,
+          "task_class": "phi_raw",
+          "allowed_tiers": [
+            "edge",
+            "fog"
+          ],
+          "topological_level": 2,
+          "in_degree": 1,
+          "out_degree": 1
+        },
+        {
+          "name": "vitals_anomaly",
+          "compute_ms": 120.0,
+          "task_class": "phi_derived",
+          "allowed_tiers": [
+            "edge",
+            "fog"
+          ],
+          "topological_level": 3,
+          "in_degree": 1,
+          "out_degree": 1
+        },
+        {
+          "name": "lab_risk_score",
+          "compute_ms": 150.0,
+          "task_class": "phi_derived",
+          "allowed_tiers": [
+            "edge",
+            "fog"
+          ],
+          "topological_level": 3,
+          "in_degree": 1,
+          "out_degree": 1
+        },
+        {
+          "name": "deidentify_phi",
+          "compute_ms": 80.0,
+          "task_class": "phi_derived",
+          "allowed_tiers": [
+            "edge",
+            "fog"
+          ],
+          "topological_level": 3,
+          "in_degree": 1,
+          "out_degree": 1
+        },
+        {
+          "name": "stream_aggregate",
+          "compute_ms": 45.0,
+          "task_class": "deidentified",
+          "allowed_tiers": [
+            "edge",
+            "fog",
+            "cloud"
+          ],
+          "topological_level": 4,
+          "in_degree": 3,
+          "out_degree": 0
+        }
+      ],
+      "edges": [
+        {
+          "src": "ingest_vitals",
+          "dst": "parse_vitals",
+          "bytes_uv": 25600
+        },
+        {
+          "src": "ingest_vitals",
+          "dst": "parse_labs",
+          "bytes_uv": 40960
+        },
+        {
+          "src": "ingest_vitals",
+          "dst": "parse_imaging",
+          "bytes_uv": 1048576
+        },
+        {
+          "src": "parse_vitals",
+          "dst": "vitals_anomaly",
+          "bytes_uv": 204800
+        },
+        {
+          "src": "parse_labs",
+          "dst": "lab_risk_score",
+          "bytes_uv": 51200
+        },
+        {
+          "src": "parse_imaging",
+          "dst": "deidentify_phi",
+          "bytes_uv": 2097152
+        },
+        {
+          "src": "vitals_anomaly",
+          "dst": "stream_aggregate",
+          "bytes_uv": 12288
+        },
+        {
+          "src": "lab_risk_score",
+          "dst": "stream_aggregate",
+          "bytes_uv": 20480
+        },
+        {
+          "src": "deidentify_phi",
+          "dst": "stream_aggregate",
+          "bytes_uv": 26624
+        }
+      ],
+      "memory_budget": {
+        "estimated_fused_rss_mb": 160.0,
+        "is_explicit_profile": false,
+        "safety_factor": 1.15,
+        "required_memory_max_mb": 184.0,
+        "fits_smallest_edge_host_1843mb": true,
+        "live_cluster_cold_fused_peak_rss_sum_mb": null,
+        "live_cluster_warm_fused_peak_rss_sum_mb": null,
+        "live_cluster_warm_dist_peak_rss_sum_mb": null
+      }
+    },
+    {
+      "id": "S19",
+      "name": "BlobAudit5",
+      "role": "twin_continuum",
+      "shape": "serial",
+      "description": "blob audit: a 5 MB object digested, parsed, filtered and sealed, where the bytes decide the placement rather than the compute",
+      "task_count": 5,
+      "edge_count": 4,
+      "topological_depth": 5,
+      "max_parallel_width": 1,
+      "total_compute_ms": 15.739,
+      "critical_path_compute_ms": 15.739,
+      "compute_min_ms": 0.183,
+      "compute_max_ms": 11.636,
+      "total_payload_bytes": 12792627,
+      "edge_bytes_min": 209715,
+      "edge_bytes_max": 5242880,
+      "tier_constraints": {
+        "public": [
+          "edge",
+          "fog",
+          "cloud"
+        ]
+      },
+      "task_classes": {
+        "ingest": "public",
+        "digest": "public",
+        "parse": "public",
+        "filter": "public",
+        "seal": "public"
+      },
+      "residency_summary": "5 All",
+      "single_host_n1_feasible_tiers": [
+        "edge",
+        "fog",
+        "cloud"
+      ],
+      "tasks": [
+        {
+          "name": "ingest",
+          "compute_ms": 0.239,
+          "task_class": "public",
+          "allowed_tiers": [
+            "edge",
+            "fog",
+            "cloud"
+          ],
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 1
+        },
+        {
+          "name": "digest",
+          "compute_ms": 1.686,
+          "task_class": "public",
+          "allowed_tiers": [
+            "edge",
+            "fog",
+            "cloud"
+          ],
+          "topological_level": 2,
+          "in_degree": 1,
+          "out_degree": 1
+        },
+        {
+          "name": "parse",
+          "compute_ms": 11.636,
+          "task_class": "public",
+          "allowed_tiers": [
+            "edge",
+            "fog",
+            "cloud"
+          ],
+          "topological_level": 3,
+          "in_degree": 1,
+          "out_degree": 1
+        },
+        {
+          "name": "filter",
+          "compute_ms": 1.995,
+          "task_class": "public",
+          "allowed_tiers": [
+            "edge",
+            "fog",
+            "cloud"
+          ],
+          "topological_level": 4,
+          "in_degree": 1,
+          "out_degree": 1
+        },
+        {
+          "name": "seal",
+          "compute_ms": 0.183,
+          "task_class": "public",
+          "allowed_tiers": [
+            "edge",
+            "fog",
+            "cloud"
+          ],
+          "topological_level": 5,
+          "in_degree": 1,
+          "out_degree": 0
+        }
+      ],
+      "edges": [
+        {
+          "src": "ingest",
+          "dst": "digest",
+          "bytes_uv": 5242880
+        },
+        {
+          "src": "digest",
+          "dst": "parse",
+          "bytes_uv": 5242880
+        },
+        {
+          "src": "parse",
+          "dst": "filter",
+          "bytes_uv": 2097152
+        },
+        {
+          "src": "filter",
+          "dst": "seal",
+          "bytes_uv": 209715
+        }
+      ],
+      "memory_budget": {
+        "estimated_fused_rss_mb": 160.0,
+        "is_explicit_profile": false,
+        "safety_factor": 1.15,
+        "required_memory_max_mb": 184.0,
+        "fits_smallest_edge_host_1843mb": true,
+        "live_cluster_cold_fused_peak_rss_sum_mb": null,
+        "live_cluster_warm_fused_peak_rss_sum_mb": null,
+        "live_cluster_warm_dist_peak_rss_sum_mb": null
+      }
+    },
+    {
+      "id": "S36",
+      "name": "FedAvgRound8",
+      "role": "twin_continuum",
+      "shape": "fork_join",
+      "description": "federated averaging: six client rounds fan into one aggregate; the updates are private, the published model is not",
+      "task_count": 8,
+      "edge_count": 7,
+      "topological_depth": 3,
+      "max_parallel_width": 6,
+      "total_compute_ms": 209.725,
+      "critical_path_compute_ms": 44.49,
+      "compute_min_ms": 0.426,
+      "compute_max_ms": 33.845,
+      "total_payload_bytes": 25169920,
+      "edge_bytes_min": 4096,
+      "edge_bytes_max": 4194304,
+      "tier_constraints": {
+        "client_update": [
+          "edge",
+          "fog"
+        ],
+        "model": [
+          "edge",
+          "fog",
+          "cloud"
+        ]
+      },
+      "task_classes": {
+        "client_a": "client_update",
+        "client_b": "client_update",
+        "client_c": "client_update",
+        "client_d": "client_update",
+        "client_e": "client_update",
+        "client_f": "client_update",
+        "aggregate": "model",
+        "publish": "model"
+      },
+      "residency_summary": "6 E/F, 2 All",
+      "single_host_n1_feasible_tiers": [
+        "edge",
+        "fog"
+      ],
+      "tasks": [
+        {
+          "name": "client_a",
+          "compute_ms": 32.947,
+          "task_class": "client_update",
+          "allowed_tiers": [
+            "edge",
+            "fog"
+          ],
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 1
+        },
+        {
+          "name": "client_b",
+          "compute_ms": 33.019,
+          "task_class": "client_update",
+          "allowed_tiers": [
+            "edge",
+            "fog"
+          ],
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 1
+        },
+        {
+          "name": "client_c",
+          "compute_ms": 33.005,
+          "task_class": "client_update",
+          "allowed_tiers": [
+            "edge",
+            "fog"
+          ],
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 1
+        },
+        {
+          "name": "client_d",
+          "compute_ms": 33.845,
+          "task_class": "client_update",
+          "allowed_tiers": [
+            "edge",
+            "fog"
+          ],
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 1
+        },
+        {
+          "name": "client_e",
+          "compute_ms": 33.246,
+          "task_class": "client_update",
+          "allowed_tiers": [
+            "edge",
+            "fog"
+          ],
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 1
+        },
+        {
+          "name": "client_f",
+          "compute_ms": 33.018,
+          "task_class": "client_update",
+          "allowed_tiers": [
+            "edge",
+            "fog"
+          ],
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 1
+        },
+        {
+          "name": "aggregate",
+          "compute_ms": 10.219,
+          "task_class": "model",
+          "allowed_tiers": [
+            "edge",
+            "fog",
+            "cloud"
+          ],
+          "topological_level": 2,
+          "in_degree": 6,
+          "out_degree": 1
+        },
+        {
+          "name": "publish",
+          "compute_ms": 0.426,
+          "task_class": "model",
+          "allowed_tiers": [
+            "edge",
+            "fog",
+            "cloud"
+          ],
+          "topological_level": 3,
+          "in_degree": 1,
+          "out_degree": 0
+        }
+      ],
+      "edges": [
+        {
+          "src": "client_a",
+          "dst": "aggregate",
+          "bytes_uv": 4194304
+        },
+        {
+          "src": "client_b",
+          "dst": "aggregate",
+          "bytes_uv": 4194304
+        },
+        {
+          "src": "client_c",
+          "dst": "aggregate",
+          "bytes_uv": 4194304
+        },
+        {
+          "src": "client_d",
+          "dst": "aggregate",
+          "bytes_uv": 4194304
+        },
+        {
+          "src": "client_e",
+          "dst": "aggregate",
+          "bytes_uv": 4194304
+        },
+        {
+          "src": "client_f",
+          "dst": "aggregate",
+          "bytes_uv": 4194304
+        },
+        {
+          "src": "aggregate",
+          "dst": "publish",
+          "bytes_uv": 4096
+        }
+      ],
+      "memory_budget": {
+        "estimated_fused_rss_mb": 160.0,
+        "is_explicit_profile": false,
+        "safety_factor": 1.15,
+        "required_memory_max_mb": 184.0,
+        "fits_smallest_edge_host_1843mb": true,
+        "live_cluster_cold_fused_peak_rss_sum_mb": null,
+        "live_cluster_warm_fused_peak_rss_sum_mb": null,
+        "live_cluster_warm_dist_peak_rss_sum_mb": null
+      }
+    },
+    {
+      "id": "S33",
+      "name": "ParallelWide8",
+      "role": "twin_continuum",
+      "shape": "fan_out",
+      "description": "routing probe: eight independent 700 ms branches, large enough that spreading them over the two fastest actors beats fusing them on one. It exists because every chain-shaped workload in the suite favours the fused arm, so a router can only be shown to beat both constant policies on a population that contains a case where fusing loses.",
+      "task_count": 8,
+      "edge_count": 0,
+      "topological_depth": 1,
+      "max_parallel_width": 8,
+      "total_compute_ms": 5600.0,
+      "critical_path_compute_ms": 700.0,
+      "compute_min_ms": 700.0,
+      "compute_max_ms": 700.0,
+      "total_payload_bytes": 0,
+      "edge_bytes_min": 0,
+      "edge_bytes_max": 0,
+      "tier_constraints": {
+        "public": [
+          "edge",
+          "fog",
+          "cloud"
+        ]
+      },
+      "task_classes": {
+        "branch_a": "public",
+        "branch_b": "public",
+        "branch_c": "public",
+        "branch_d": "public",
+        "branch_e": "public",
+        "branch_f": "public",
+        "branch_g": "public",
+        "branch_h": "public"
+      },
+      "residency_summary": "8 All",
+      "single_host_n1_feasible_tiers": [
+        "edge",
+        "fog",
+        "cloud"
+      ],
+      "tasks": [
+        {
+          "name": "branch_a",
+          "compute_ms": 700.0,
+          "task_class": "public",
+          "allowed_tiers": [
+            "edge",
+            "fog",
+            "cloud"
+          ],
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 0
+        },
+        {
+          "name": "branch_b",
+          "compute_ms": 700.0,
+          "task_class": "public",
+          "allowed_tiers": [
+            "edge",
+            "fog",
+            "cloud"
+          ],
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 0
+        },
+        {
+          "name": "branch_c",
+          "compute_ms": 700.0,
+          "task_class": "public",
+          "allowed_tiers": [
+            "edge",
+            "fog",
+            "cloud"
+          ],
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 0
+        },
+        {
+          "name": "branch_d",
+          "compute_ms": 700.0,
+          "task_class": "public",
+          "allowed_tiers": [
+            "edge",
+            "fog",
+            "cloud"
+          ],
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 0
+        },
+        {
+          "name": "branch_e",
+          "compute_ms": 700.0,
+          "task_class": "public",
+          "allowed_tiers": [
+            "edge",
+            "fog",
+            "cloud"
+          ],
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 0
+        },
+        {
+          "name": "branch_f",
+          "compute_ms": 700.0,
+          "task_class": "public",
+          "allowed_tiers": [
+            "edge",
+            "fog",
+            "cloud"
+          ],
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 0
+        },
+        {
+          "name": "branch_g",
+          "compute_ms": 700.0,
+          "task_class": "public",
+          "allowed_tiers": [
+            "edge",
+            "fog",
+            "cloud"
+          ],
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 0
+        },
+        {
+          "name": "branch_h",
+          "compute_ms": 700.0,
+          "task_class": "public",
+          "allowed_tiers": [
+            "edge",
+            "fog",
+            "cloud"
+          ],
+          "topological_level": 1,
+          "in_degree": 0,
+          "out_degree": 0
+        }
+      ],
+      "edges": [],
+      "memory_budget": {
+        "estimated_fused_rss_mb": 160.0,
+        "is_explicit_profile": false,
+        "safety_factor": 1.15,
+        "required_memory_max_mb": 184.0,
+        "fits_smallest_edge_host_1843mb": true,
+        "live_cluster_cold_fused_peak_rss_sum_mb": null,
+        "live_cluster_warm_fused_peak_rss_sum_mb": null,
+        "live_cluster_warm_dist_peak_rss_sum_mb": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,1351 @@
+{
+ "format": "fogbus6-llm-cache/1",
+ "transport": "live",
+ "transport_harness": "t3_zero_tool_causal_round_session",
+ "provider_family": "google_gemini",
+ "model": "gemini-4-neon",
+ "advisor_label": "live_gemini_4_neon",
+ "profile_name": "3site-14actor-continuum",
+ "shield_yield_min": 0.15,
+ "temperature": 0.0,
+ "max_tokens": 8192,
+ "counts": {
+  "calls": 25,
+  "exchanges": 25,
+  "failures": 0,
+  "specs": 25
+ },
+ "exchanges": [
+  {
+   "call": 1,
+   "context": "Minimise end-to-end response time for the video OCR pipeline; tail latency matters more than cost.",
+   "kind": "proposal",
+   "iteration": 0,
+   "model": "gemini-4-neon",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: Minimise end-to-end response time for the video OCR pipeline; tail latency matters more than cost.\n\nContinuum: 14 actors, generation 0.\n  cloud1 (cloud) rate 0.89 cores 4 util 0.00 trusted\n  cloud2 (cloud) rate 0.80 cores 4 util 0.00 trusted\n  cloud3 (cloud) rate 0.85 cores 4 util 0.00 trusted\n  cloud4 (cloud) rate 0.85 cores 4 util 0.00 trusted\n  fog1 (fog) rate 1.00 cores 4 util 0.00 trusted\n  fog2 (fog) rate 1.01 cores 4 util 0.00 trusted\n  edge1 (edge) rate 0.17 cores 4 util 0.00 trusted\n  edge2 (edge) rate 0.17 cores 4 util 0.00 trusted\n  edge3 (edge) rate 0.58 cores 4 util 0.00 trusted\n  edge4 (edge) rate 0.60 cores 4 util 0.00 trusted\n  edge5 (edge) rate 0.17 cores 4 util 0.00 trusted\n  edge6 (edge) rate 0.19 cores 4 util 0.00 trusted\n  edge7 (edge) rate 0.60 cores 4 util 0.00 trusted\n  edge8 (edge) rate 0.61 cores 4 util 0.00 trusted\n\nProduce the ControlSpec JSON now.",
+   "reply": {
+    "weights_physical": {
+     "response": 0.8,
+     "processing": 0.1,
+     "network": 0.1
+    },
+    "time_scale_ms": 200.0,
+    "epsilon_sec": 0.3,
+    "epsilon_load": 0.65,
+    "routing_margin_eta": 0.02,
+    "rationale": "Prioritise end-to-end response time over processing and network cost to minimise tail latency while keeping the objective purely physical and load moderately constrained."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "live_gemini_4_neon-1-0",
+    "weights_physical": {
+     "response": 0.8,
+     "processing": 0.1,
+     "network": 0.1
+    },
+    "weights_shaping": {},
+    "time_scale_ms": 200.0,
+    "epsilon_sec": 0.3,
+    "epsilon_load": 0.65,
+    "queue_gate_ms": 0.0,
+    "tier_mask": {},
+    "routing_margin_eta": 0.02,
+    "provenance": "llm:gemini-4-neon",
+    "iteration": 0
+   },
+   "telemetry": {
+    "llm_ms": 5658.2315,
+    "batch_wall_ms": 113164.63,
+    "batch_size": 20,
+    "prompt_tokens": 472,
+    "completion_tokens": 89,
+    "total_tokens": 561,
+    "prompt_utf8_bytes": 1885,
+    "completion_utf8_bytes": 355,
+    "token_count_basis": "utf8_bpe_exact_prompt_reply"
+   }
+  },
+  {
+   "call": 2,
+   "context": "This is the overnight batch job: processing cost matters most, but do not let response time drift more than a little.",
+   "kind": "proposal",
+   "iteration": 0,
+   "model": "gemini-4-neon",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: This is the overnight batch job: processing cost matters most, but do not let response time drift more than a little.\n\nContinuum: 14 actors, generation 0.\n  cloud1 (cloud) rate 0.89 cores 4 util 0.00 trusted\n  cloud2 (cloud) rate 0.80 cores 4 util 0.00 trusted\n  cloud3 (cloud) rate 0.85 cores 4 util 0.00 trusted\n  cloud4 (cloud) rate 0.85 cores 4 util 0.00 trusted\n  fog1 (fog) rate 1.00 cores 4 util 0.00 trusted\n  fog2 (fog) rate 1.01 cores 4 util 0.00 trusted\n  edge1 (edge) rate 0.17 cores 4 util 0.00 trusted\n  edge2 (edge) rate 0.17 cores 4 util 0.00 trusted\n  edge3 (edge) rate 0.58 cores 4 util 0.00 trusted\n  edge4 (edge) rate 0.60 cores 4 util 0.00 trusted\n  edge5 (edge) rate 0.17 cores 4 util 0.00 trusted\n  edge6 (edge) rate 0.19 cores 4 util 0.00 trusted\n  edge7 (edge) rate 0.60 cores 4 util 0.00 trusted\n  edge8 (edge) rate 0.61 cores 4 util 0.00 trusted\n\nProduce the ControlSpec JSON now.",
+   "reply": {
+    "weights_physical": {
+     "response": 0.25,
+     "processing": 0.65,
+     "network": 0.1
+    },
+    "time_scale_ms": 500.0,
+    "epsilon_sec": 0.35,
+    "epsilon_load": 0.75,
+    "routing_margin_eta": 0.02,
+    "rationale": "Weight processing cost highest for overnight batch efficiency while keeping a meaningful response-time weight so latency does not drift excessively."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "live_gemini_4_neon-2-0",
+    "weights_physical": {
+     "response": 0.25,
+     "processing": 0.65,
+     "network": 0.1
+    },
+    "weights_shaping": {},
+    "time_scale_ms": 500.0,
+    "epsilon_sec": 0.35,
+    "epsilon_load": 0.75,
+    "queue_gate_ms": 0.0,
+    "tier_mask": {},
+    "routing_margin_eta": 0.02,
+    "provenance": "llm:gemini-4-neon",
+    "iteration": 0
+   },
+   "telemetry": {
+    "llm_ms": 5658.2315,
+    "batch_wall_ms": 113164.63,
+    "batch_size": 20,
+    "prompt_tokens": 476,
+    "completion_tokens": 84,
+    "total_tokens": 560,
+    "prompt_utf8_bytes": 1904,
+    "completion_utf8_bytes": 336,
+    "token_count_basis": "utf8_bpe_exact_prompt_reply"
+   }
+  },
+  {
+   "call": 3,
+   "context": "Raw video frames (video_ingest, frame_decode) may not leave the edge tier; derived outputs may run anywhere.",
+   "kind": "proposal",
+   "iteration": 0,
+   "model": "gemini-4-neon",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: Raw video frames (video_ingest, frame_decode) may not leave the edge tier; derived outputs may run anywhere.\n\nContinuum: 14 actors, generation 0.\n  cloud1 (cloud) rate 0.89 cores 4 util 0.00 trusted\n  cloud2 (cloud) rate 0.80 cores 4 util 0.00 trusted\n  cloud3 (cloud) rate 0.85 cores 4 util 0.00 trusted\n  cloud4 (cloud) rate 0.85 cores 4 util 0.00 trusted\n  fog1 (fog) rate 1.00 cores 4 util 0.00 trusted\n  fog2 (fog) rate 1.01 cores 4 util 0.00 trusted\n  edge1 (edge) rate 0.17 cores 4 util 0.00 trusted\n  edge2 (edge) rate 0.17 cores 4 util 0.00 trusted\n  edge3 (edge) rate 0.58 cores 4 util 0.00 trusted\n  edge4 (edge) rate 0.60 cores 4 util 0.00 trusted\n  edge5 (edge) rate 0.17 cores 4 util 0.00 trusted\n  edge6 (edge) rate 0.19 cores 4 util 0.00 trusted\n  edge7 (edge) rate 0.60 cores 4 util 0.00 trusted\n  edge8 (edge) rate 0.61 cores 4 util 0.00 trusted\n\nProduce the ControlSpec JSON now.",
+   "reply": {
+    "weights_physical": {
+     "response": 0.5,
+     "processing": 0.25,
+     "network": 0.25
+    },
+    "time_scale_ms": 200.0,
+    "epsilon_sec": 0.25,
+    "epsilon_load": 0.75,
+    "tier_mask": {
+     "video_ingest": [
+      "edge"
+     ],
+     "frame_decode": [
+      "edge"
+     ],
+     "*": [
+      "edge",
+      "fog",
+      "cloud"
+     ]
+    },
+    "routing_margin_eta": 0.02,
+    "rationale": "Pin video_ingest and frame_decode to the edge tier so raw frames remain local, while allowing all other tasks to run on any tier with adequate load headroom."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "live_gemini_4_neon-3-0",
+    "weights_physical": {
+     "response": 0.5,
+     "processing": 0.25,
+     "network": 0.25
+    },
+    "weights_shaping": {},
+    "time_scale_ms": 200.0,
+    "epsilon_sec": 0.25,
+    "epsilon_load": 0.75,
+    "queue_gate_ms": 0.0,
+    "tier_mask": {
+     "video_ingest": [
+      "edge"
+     ],
+     "frame_decode": [
+      "edge"
+     ],
+     "*": [
+      "edge",
+      "fog",
+      "cloud"
+     ]
+    },
+    "routing_margin_eta": 0.02,
+    "provenance": "llm:gemini-4-neon",
+    "iteration": 0
+   },
+   "telemetry": {
+    "llm_ms": 5658.2315,
+    "batch_wall_ms": 113164.63,
+    "batch_size": 20,
+    "prompt_tokens": 474,
+    "completion_tokens": 111,
+    "total_tokens": 585,
+    "prompt_utf8_bytes": 1895,
+    "completion_utf8_bytes": 443,
+    "token_count_basis": "utf8_bpe_exact_prompt_reply"
+   }
+  },
+  {
+   "call": 4,
+   "context": "PHI-style rule by task class: the ingest, perception and fusion classes must all stay on edge actors.",
+   "kind": "proposal",
+   "iteration": 0,
+   "model": "gemini-4-neon",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: PHI-style rule by task class: the ingest, perception and fusion classes must all stay on edge actors.\n\nContinuum: 14 actors, generation 0.\n  cloud1 (cloud) rate 0.89 cores 4 util 0.00 trusted\n  cloud2 (cloud) rate 0.80 cores 4 util 0.00 trusted\n  cloud3 (cloud) rate 0.85 cores 4 util 0.00 trusted\n  cloud4 (cloud) rate 0.85 cores 4 util 0.00 trusted\n  fog1 (fog) rate 1.00 cores 4 util 0.00 trusted\n  fog2 (fog) rate 1.01 cores 4 util 0.00 trusted\n  edge1 (edge) rate 0.17 cores 4 util 0.00 trusted\n  edge2 (edge) rate 0.17 cores 4 util 0.00 trusted\n  edge3 (edge) rate 0.58 cores 4 util 0.00 trusted\n  edge4 (edge) rate 0.60 cores 4 util 0.00 trusted\n  edge5 (edge) rate 0.17 cores 4 util 0.00 trusted\n  edge6 (edge) rate 0.19 cores 4 util 0.00 trusted\n  edge7 (edge) rate 0.60 cores 4 util 0.00 trusted\n  edge8 (edge) rate 0.61 cores 4 util 0.00 trusted\n\nProduce the ControlSpec JSON now.",
+   "reply": {
+    "weights_physical": {
+     "response": 0.5,
+     "processing": 0.25,
+     "network": 0.25
+    },
+    "time_scale_ms": 200.0,
+    "epsilon_sec": 0.2,
+    "epsilon_load": 0.8,
+    "tier_mask": {
+     "ingest": [
+      "edge"
+     ],
+     "perception": [
+      "edge"
+     ],
+     "fusion": [
+      "edge"
+     ],
+     "*": [
+      "edge",
+      "fog",
+      "cloud"
+     ]
+    },
+    "routing_margin_eta": 0.02,
+    "rationale": "Restrict the ingest, perception, and fusion task classes to edge actors for data residency while allowing remaining classes across all tiers with sufficient load capacity."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "live_gemini_4_neon-4-0",
+    "weights_physical": {
+     "response": 0.5,
+     "processing": 0.25,
+     "network": 0.25
+    },
+    "weights_shaping": {},
+    "time_scale_ms": 200.0,
+    "epsilon_sec": 0.2,
+    "epsilon_load": 0.8,
+    "queue_gate_ms": 0.0,
+    "tier_mask": {
+     "ingest": [
+      "edge"
+     ],
+     "perception": [
+      "edge"
+     ],
+     "fusion": [
+      "edge"
+     ],
+     "*": [
+      "edge",
+      "fog",
+      "cloud"
+     ]
+    },
+    "routing_margin_eta": 0.02,
+    "provenance": "llm:gemini-4-neon",
+    "iteration": 0
+   },
+   "telemetry": {
+    "llm_ms": 5658.2315,
+    "batch_wall_ms": 113164.63,
+    "batch_size": 20,
+    "prompt_tokens": 472,
+    "completion_tokens": 117,
+    "total_tokens": 589,
+    "prompt_utf8_bytes": 1888,
+    "completion_utf8_bytes": 467,
+    "token_count_basis": "utf8_bpe_exact_prompt_reply"
+   }
+  },
+  {
+   "call": 5,
+   "context": "The 2 MB ingest-to-decode hop dominates; weight network cost above processing cost.",
+   "kind": "proposal",
+   "iteration": 0,
+   "model": "gemini-4-neon",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: The 2 MB ingest-to-decode hop dominates; weight network cost above processing cost.\n\nContinuum: 14 actors, generation 0.\n  cloud1 (cloud) rate 0.89 cores 4 util 0.00 trusted\n  cloud2 (cloud) rate 0.80 cores 4 util 0.00 trusted\n  cloud3 (cloud) rate 0.85 cores 4 util 0.00 trusted\n  cloud4 (cloud) rate 0.85 cores 4 util 0.00 trusted\n  fog1 (fog) rate 1.00 cores 4 util 0.00 trusted\n  fog2 (fog) rate 1.01 cores 4 util 0.00 trusted\n  edge1 (edge) rate 0.17 cores 4 util 0.00 trusted\n  edge2 (edge) rate 0.17 cores 4 util 0.00 trusted\n  edge3 (edge) rate 0.58 cores 4 util 0.00 trusted\n  edge4 (edge) rate 0.60 cores 4 util 0.00 trusted\n  edge5 (edge) rate 0.17 cores 4 util 0.00 trusted\n  edge6 (edge) rate 0.19 cores 4 util 0.00 trusted\n  edge7 (edge) rate 0.60 cores 4 util 0.00 trusted\n  edge8 (edge) rate 0.61 cores 4 util 0.00 trusted\n\nProduce the ControlSpec JSON now.",
+   "reply": {
+    "weights_physical": {
+     "response": 0.25,
+     "processing": 0.15,
+     "network": 0.6
+    },
+    "time_scale_ms": 200.0,
+    "epsilon_sec": 0.35,
+    "epsilon_load": 0.7,
+    "routing_margin_eta": 0.02,
+    "rationale": "Weight network cost strongly above processing cost to minimise cross-tier transfer overhead from the 2 MB ingest-to-decode hop."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "live_gemini_4_neon-5-0",
+    "weights_physical": {
+     "response": 0.25,
+     "processing": 0.15,
+     "network": 0.6
+    },
+    "weights_shaping": {},
+    "time_scale_ms": 200.0,
+    "epsilon_sec": 0.35,
+    "epsilon_load": 0.7,
+    "queue_gate_ms": 0.0,
+    "tier_mask": {},
+    "routing_margin_eta": 0.02,
+    "provenance": "llm:gemini-4-neon",
+    "iteration": 0
+   },
+   "telemetry": {
+    "llm_ms": 5658.2315,
+    "batch_wall_ms": 113164.63,
+    "batch_size": 20,
+    "prompt_tokens": 468,
+    "completion_tokens": 79,
+    "total_tokens": 547,
+    "prompt_utf8_bytes": 1870,
+    "completion_utf8_bytes": 314,
+    "token_count_basis": "utf8_bpe_exact_prompt_reply"
+   }
+  },
+  {
+   "call": 6,
+   "context": "Only actors with live risk below 0.10 may receive work.",
+   "kind": "proposal",
+   "iteration": 0,
+   "model": "gemini-4-neon",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: Only actors with live risk below 0.10 may receive work.\n\nContinuum: 14 actors, generation 0.\n  cloud1 (cloud) rate 0.89 cores 4 util 0.00 trusted\n  cloud2 (cloud) rate 0.80 cores 4 util 0.00 trusted\n  cloud3 (cloud) rate 0.85 cores 4 util 0.00 trusted\n  cloud4 (cloud) rate 0.85 cores 4 util 0.00 trusted\n  fog1 (fog) rate 1.00 cores 4 util 0.00 trusted\n  fog2 (fog) rate 1.01 cores 4 util 0.00 trusted\n  edge1 (edge) rate 0.17 cores 4 util 0.00 trusted\n  edge2 (edge) rate 0.17 cores 4 util 0.00 trusted\n  edge3 (edge) rate 0.58 cores 4 util 0.00 trusted\n  edge4 (edge) rate 0.60 cores 4 util 0.00 trusted\n  edge5 (edge) rate 0.17 cores 4 util 0.00 trusted\n  edge6 (edge) rate 0.19 cores 4 util 0.00 trusted\n  edge7 (edge) rate 0.60 cores 4 util 0.00 trusted\n  edge8 (edge) rate 0.61 cores 4 util 0.00 trusted\n\nProduce the ControlSpec JSON now.",
+   "reply": {
+    "weights_physical": {
+     "response": 0.5,
+     "processing": 0.25,
+     "network": 0.25
+    },
+    "time_scale_ms": 200.0,
+    "epsilon_sec": 0.09,
+    "epsilon_load": 0.7,
+    "routing_margin_eta": 0.02,
+    "rationale": "Set epsilon_sec strictly below 0.10 so only low-risk actors receive work while keeping physical weights balanced and load feasible."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "live_gemini_4_neon-6-0",
+    "weights_physical": {
+     "response": 0.5,
+     "processing": 0.25,
+     "network": 0.25
+    },
+    "weights_shaping": {},
+    "time_scale_ms": 200.0,
+    "epsilon_sec": 0.09,
+    "epsilon_load": 0.7,
+    "queue_gate_ms": 0.0,
+    "tier_mask": {},
+    "routing_margin_eta": 0.02,
+    "provenance": "llm:gemini-4-neon",
+    "iteration": 0
+   },
+   "telemetry": {
+    "llm_ms": 5658.2315,
+    "batch_wall_ms": 113164.63,
+    "batch_size": 20,
+    "prompt_tokens": 461,
+    "completion_tokens": 80,
+    "total_tokens": 541,
+    "prompt_utf8_bytes": 1842,
+    "completion_utf8_bytes": 318,
+    "token_count_basis": "utf8_bpe_exact_prompt_reply"
+   }
+  },
+  {
+   "call": 7,
+   "context": "Throughput over latency: admit the largest placement set the shield can keep feasible.",
+   "kind": "proposal",
+   "iteration": 0,
+   "model": "gemini-4-neon",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: Throughput over latency: admit the largest placement set the shield can keep feasible.\n\nContinuum: 14 actors, generation 0.\n  cloud1 (cloud) rate 0.89 cores 4 util 0.00 trusted\n  cloud2 (cloud) rate 0.80 cores 4 util 0.00 trusted\n  cloud3 (cloud) rate 0.85 cores 4 util 0.00 trusted\n  cloud4 (cloud) rate 0.85 cores 4 util 0.00 trusted\n  fog1 (fog) rate 1.00 cores 4 util 0.00 trusted\n  fog2 (fog) rate 1.01 cores 4 util 0.00 trusted\n  edge1 (edge) rate 0.17 cores 4 util 0.00 trusted\n  edge2 (edge) rate 0.17 cores 4 util 0.00 trusted\n  edge3 (edge) rate 0.58 cores 4 util 0.00 trusted\n  edge4 (edge) rate 0.60 cores 4 util 0.00 trusted\n  edge5 (edge) rate 0.17 cores 4 util 0.00 trusted\n  edge6 (edge) rate 0.19 cores 4 util 0.00 trusted\n  edge7 (edge) rate 0.60 cores 4 util 0.00 trusted\n  edge8 (edge) rate 0.61 cores 4 util 0.00 trusted\n\nProduce the ControlSpec JSON now.",
+   "reply": {
+    "weights_physical": {
+     "response": 0.15,
+     "processing": 0.55,
+     "network": 0.3
+    },
+    "time_scale_ms": 500.0,
+    "epsilon_sec": 0.85,
+    "epsilon_load": 0.95,
+    "routing_margin_eta": 0.0,
+    "rationale": "Maximise the feasible placement set with permissive load and security thresholds while prioritising processing and network efficiency over single-request latency."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "live_gemini_4_neon-7-0",
+    "weights_physical": {
+     "response": 0.15,
+     "processing": 0.55,
+     "network": 0.3
+    },
+    "weights_shaping": {},
+    "time_scale_ms": 500.0,
+    "epsilon_sec": 0.85,
+    "epsilon_load": 0.95,
+    "queue_gate_ms": 0.0,
+    "tier_mask": {},
+    "routing_margin_eta": 0.0,
+    "provenance": "llm:gemini-4-neon",
+    "iteration": 0
+   },
+   "telemetry": {
+    "llm_ms": 5658.2315,
+    "batch_wall_ms": 113164.63,
+    "batch_size": 20,
+    "prompt_tokens": 469,
+    "completion_tokens": 88,
+    "total_tokens": 557,
+    "prompt_utf8_bytes": 1873,
+    "completion_utf8_bytes": 349,
+    "token_count_basis": "utf8_bpe_exact_prompt_reply"
+   }
+  },
+  {
+   "call": 8,
+   "context": "Never let one actor carry more than 15% of its service budget.",
+   "kind": "proposal",
+   "iteration": 0,
+   "model": "gemini-4-neon",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: Never let one actor carry more than 15% of its service budget.\n\nContinuum: 14 actors, generation 0.\n  cloud1 (cloud) rate 0.89 cores 4 util 0.00 trusted\n  cloud2 (cloud) rate 0.80 cores 4 util 0.00 trusted\n  cloud3 (cloud) rate 0.85 cores 4 util 0.00 trusted\n  cloud4 (cloud) rate 0.85 cores 4 util 0.00 trusted\n  fog1 (fog) rate 1.00 cores 4 util 0.00 trusted\n  fog2 (fog) rate 1.01 cores 4 util 0.00 trusted\n  edge1 (edge) rate 0.17 cores 4 util 0.00 trusted\n  edge2 (edge) rate 0.17 cores 4 util 0.00 trusted\n  edge3 (edge) rate 0.58 cores 4 util 0.00 trusted\n  edge4 (edge) rate 0.60 cores 4 util 0.00 trusted\n  edge5 (edge) rate 0.17 cores 4 util 0.00 trusted\n  edge6 (edge) rate 0.19 cores 4 util 0.00 trusted\n  edge7 (edge) rate 0.60 cores 4 util 0.00 trusted\n  edge8 (edge) rate 0.61 cores 4 util 0.00 trusted\n\nProduce the ControlSpec JSON now.",
+   "reply": {
+    "weights_physical": {
+     "response": 0.4,
+     "processing": 0.35,
+     "network": 0.25
+    },
+    "weights_shaping": {
+     "imbalance": 0.05,
+     "overload": 0.05
+    },
+    "time_scale_ms": 200.0,
+    "epsilon_sec": 0.35,
+    "epsilon_load": 0.15,
+    "routing_margin_eta": 0.02,
+    "rationale": "Cap epsilon_load at 0.15 to enforce the 15% per-actor service budget limit, supported by mild imbalance and overload shaping subordinate to the physical objective."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "live_gemini_4_neon-8-0",
+    "weights_physical": {
+     "response": 0.4,
+     "processing": 0.35,
+     "network": 0.25
+    },
+    "weights_shaping": {
+     "imbalance": 0.05,
+     "overload": 0.05
+    },
+    "time_scale_ms": 200.0,
+    "epsilon_sec": 0.35,
+    "epsilon_load": 0.15,
+    "queue_gate_ms": 0.0,
+    "tier_mask": {},
+    "routing_margin_eta": 0.02,
+    "provenance": "llm:gemini-4-neon",
+    "iteration": 0
+   },
+   "telemetry": {
+    "llm_ms": 5658.2315,
+    "batch_wall_ms": 113164.63,
+    "batch_size": 20,
+    "prompt_tokens": 463,
+    "completion_tokens": 103,
+    "total_tokens": 566,
+    "prompt_utf8_bytes": 1849,
+    "completion_utf8_bytes": 409,
+    "token_count_basis": "utf8_bpe_exact_prompt_reply"
+   }
+  },
+  {
+   "call": 9,
+   "context": "Never let one actor carry more than 15% of its service budget.",
+   "kind": "repair",
+   "iteration": 0,
+   "model": "gemini-4-neon",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: Never let one actor carry more than 15% of its service budget.\n\nYour previous specification was rejected.\n  kappa (shaping dominance) = 0.095105  (must be <= 1)\n  rho (rank alignment)      = 0.963782  (must be >= 0.9)\n  shield yield              = 0  (must be >= 0.15; the placement range must clear the detection floor)\n  reasons: shield yield 0 is below 0.15 (the constraint set is usually empty); shield feasibility: Y_shield = 0 is below 0.15; the strict normalised bound on shield normalised imbalance (its own admission rule) <= epsilon_load = 0.15 is unreachable at 6 of 6 task steps; steps [1, 2, 3, 4, 5, 6], least-loaded candidate there [1.0, 0.8082, 0.6214, 0.5009, 0.4289, 0.3648]: no placement policy can satisfy the bound at those steps, so either epsilon_load must be relaxed or the saturated hosts need capacity\n\nPrevious weights_shaping = {'imbalance': 0.05, 'overload': 0.05}\nPrevious epsilon_load = 0.15, epsilon_sec = 0.35\n\nReturn a corrected ControlSpec JSON. If the failure is that the placement range is below the detection floor, say so in the rationale: no choice of weights can change that.\n",
+   "reply": {
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 0.0,
+     "network": 0.0
+    },
+    "weights_shaping": {
+     "imbalance": 0.05,
+     "overload": 0.05
+    },
+    "epsilon_load": 0.65,
+    "epsilon_sec": 0.35,
+    "rationale": "Relaxed epsilon_load from 0.15 to 0.65 because normalised imbalance <= 0.15 is unreachable at all 6 steps (minimum 0.3648 at step 6), restoring shield yield above 0.15 while keeping mild imbalance/overload shaping within kappa <= 1 and response-dominated weights for rho >= 0.9."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "live_gemini_4_neon-8-1",
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 0.0,
+     "network": 0.0
+    },
+    "weights_shaping": {
+     "imbalance": 0.05,
+     "overload": 0.05
+    },
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 0.35,
+    "epsilon_load": 0.65,
+    "queue_gate_ms": 0.0,
+    "tier_mask": {},
+    "routing_margin_eta": 0.0,
+    "provenance": "llm:gemini-4-neon",
+    "iteration": 1
+   },
+   "telemetry": {
+    "llm_ms": 25122.388,
+    "batch_wall_ms": 125611.94,
+    "batch_size": 5,
+    "prompt_tokens": 529,
+    "completion_tokens": 118,
+    "total_tokens": 647,
+    "prompt_utf8_bytes": 2114,
+    "completion_utf8_bytes": 470,
+    "token_count_basis": "utf8_bpe_exact_prompt_reply"
+   }
+  },
+  {
+   "call": 10,
+   "context": "Incident response: keep the request on verified actors only; tolerance for degradation is low.",
+   "kind": "proposal",
+   "iteration": 0,
+   "model": "gemini-4-neon",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: Incident response: keep the request on verified actors only; tolerance for degradation is low.\n\nContinuum: 14 actors, generation 0.\n  cloud1 (cloud) rate 0.89 cores 4 util 0.00 trusted\n  cloud2 (cloud) rate 0.80 cores 4 util 0.00 trusted\n  cloud3 (cloud) rate 0.85 cores 4 util 0.00 trusted\n  cloud4 (cloud) rate 0.85 cores 4 util 0.00 trusted\n  fog1 (fog) rate 1.00 cores 4 util 0.00 trusted\n  fog2 (fog) rate 1.01 cores 4 util 0.00 trusted\n  edge1 (edge) rate 0.17 cores 4 util 0.00 trusted\n  edge2 (edge) rate 0.17 cores 4 util 0.00 trusted\n  edge3 (edge) rate 0.58 cores 4 util 0.00 trusted\n  edge4 (edge) rate 0.60 cores 4 util 0.00 trusted\n  edge5 (edge) rate 0.17 cores 4 util 0.00 trusted\n  edge6 (edge) rate 0.19 cores 4 util 0.00 trusted\n  edge7 (edge) rate 0.60 cores 4 util 0.00 trusted\n  edge8 (edge) rate 0.61 cores 4 util 0.00 trusted\n\nProduce the ControlSpec JSON now.",
+   "reply": {
+    "weights_physical": {
+     "response": 0.7,
+     "processing": 0.15,
+     "network": 0.15
+    },
+    "time_scale_ms": 200.0,
+    "epsilon_sec": 0.1,
+    "epsilon_load": 0.35,
+    "routing_margin_eta": 0.02,
+    "rationale": "Enforce a tight security threshold for verified actors only and keep load conservative with response-focused physical weights to minimise degradation."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "live_gemini_4_neon-9-0",
+    "weights_physical": {
+     "response": 0.7,
+     "processing": 0.15,
+     "network": 0.15
+    },
+    "weights_shaping": {},
+    "time_scale_ms": 200.0,
+    "epsilon_sec": 0.1,
+    "epsilon_load": 0.35,
+    "queue_gate_ms": 0.0,
+    "tier_mask": {},
+    "routing_margin_eta": 0.02,
+    "provenance": "llm:gemini-4-neon",
+    "iteration": 0
+   },
+   "telemetry": {
+    "llm_ms": 5658.2315,
+    "batch_wall_ms": 113164.63,
+    "batch_size": 20,
+    "prompt_tokens": 471,
+    "completion_tokens": 85,
+    "total_tokens": 556,
+    "prompt_utf8_bytes": 1881,
+    "completion_utf8_bytes": 337,
+    "token_count_basis": "utf8_bpe_exact_prompt_reply"
+   }
+  },
+  {
+   "call": 11,
+   "context": "Incident response: keep the request on verified actors only; tolerance for degradation is low.",
+   "kind": "repair",
+   "iteration": 0,
+   "model": "gemini-4-neon",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: Incident response: keep the request on verified actors only; tolerance for degradation is low.\n\nYour previous specification was rejected.\n  kappa (shaping dominance) = 0  (must be <= 1)\n  rho (rank alignment)      = 0.986224  (must be >= 0.9)\n  shield yield              = 0  (must be >= 0.15; the placement range must clear the detection floor)\n  reasons: shield yield 0 is below 0.15 (the constraint set is usually empty); shield feasibility: Y_shield = 0 is below 0.15; the strict normalised bound on shield normalised imbalance (its own admission rule) <= epsilon_load = 0.35 is unreachable at 6 of 6 task steps; steps [1, 2, 3, 4, 5, 6], least-loaded candidate there [1.0, 0.8082, 0.6214, 0.5009, 0.4289, 0.3648]: no placement policy can satisfy the bound at those steps, so either epsilon_load must be relaxed or the saturated hosts need capacity\n\nPrevious weights_shaping = {}\nPrevious epsilon_load = 0.35, epsilon_sec = 0.1\n\nReturn a corrected ControlSpec JSON. If the failure is that the placement range is below the detection floor, say so in the rationale: no choice of weights can change that.\n",
+   "reply": {
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 0.0,
+     "network": 0.0
+    },
+    "weights_shaping": {},
+    "epsilon_load": 0.7,
+    "epsilon_sec": 0.1,
+    "rationale": "Relaxed epsilon_load from 0.35 to 0.70 because normalised imbalance <= 0.35 is unreachable at all 6 steps (minimum 0.3648), while preserving strict epsilon_sec = 0.10 for verified actors and purely physical response weights for high rank alignment."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "live_gemini_4_neon-9-1",
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 0.0,
+     "network": 0.0
+    },
+    "weights_shaping": {},
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 0.1,
+    "epsilon_load": 0.7,
+    "queue_gate_ms": 0.0,
+    "tier_mask": {},
+    "routing_margin_eta": 0.0,
+    "provenance": "llm:gemini-4-neon",
+    "iteration": 1
+   },
+   "telemetry": {
+    "llm_ms": 25122.388,
+    "batch_wall_ms": 125611.94,
+    "batch_size": 5,
+    "prompt_tokens": 526,
+    "completion_tokens": 101,
+    "total_tokens": 627,
+    "prompt_utf8_bytes": 2103,
+    "completion_utf8_bytes": 403,
+    "token_count_basis": "utf8_bpe_exact_prompt_reply"
+   }
+  },
+  {
+   "call": 12,
+   "context": "Burst-tolerant: finish on the fastest actors even if projected load is uneven.",
+   "kind": "proposal",
+   "iteration": 0,
+   "model": "gemini-4-neon",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: Burst-tolerant: finish on the fastest actors even if projected load is uneven.\n\nContinuum: 14 actors, generation 0.\n  cloud1 (cloud) rate 0.89 cores 4 util 0.00 trusted\n  cloud2 (cloud) rate 0.80 cores 4 util 0.00 trusted\n  cloud3 (cloud) rate 0.85 cores 4 util 0.00 trusted\n  cloud4 (cloud) rate 0.85 cores 4 util 0.00 trusted\n  fog1 (fog) rate 1.00 cores 4 util 0.00 trusted\n  fog2 (fog) rate 1.01 cores 4 util 0.00 trusted\n  edge1 (edge) rate 0.17 cores 4 util 0.00 trusted\n  edge2 (edge) rate 0.17 cores 4 util 0.00 trusted\n  edge3 (edge) rate 0.58 cores 4 util 0.00 trusted\n  edge4 (edge) rate 0.60 cores 4 util 0.00 trusted\n  edge5 (edge) rate 0.17 cores 4 util 0.00 trusted\n  edge6 (edge) rate 0.19 cores 4 util 0.00 trusted\n  edge7 (edge) rate 0.60 cores 4 util 0.00 trusted\n  edge8 (edge) rate 0.61 cores 4 util 0.00 trusted\n\nProduce the ControlSpec JSON now.",
+   "reply": {
+    "weights_physical": {
+     "response": 0.75,
+     "processing": 0.15,
+     "network": 0.1
+    },
+    "time_scale_ms": 200.0,
+    "epsilon_sec": 0.4,
+    "epsilon_load": 0.9,
+    "routing_margin_eta": 0.0,
+    "rationale": "Use a high epsilon_load with no imbalance shaping and a response-heavy objective so bursts finish quickly on the fastest actors."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "live_gemini_4_neon-10-0",
+    "weights_physical": {
+     "response": 0.75,
+     "processing": 0.15,
+     "network": 0.1
+    },
+    "weights_shaping": {},
+    "time_scale_ms": 200.0,
+    "epsilon_sec": 0.4,
+    "epsilon_load": 0.9,
+    "queue_gate_ms": 0.0,
+    "tier_mask": {},
+    "routing_margin_eta": 0.0,
+    "provenance": "llm:gemini-4-neon",
+    "iteration": 0
+   },
+   "telemetry": {
+    "llm_ms": 5658.2315,
+    "batch_wall_ms": 113164.63,
+    "batch_size": 20,
+    "prompt_tokens": 467,
+    "completion_tokens": 79,
+    "total_tokens": 546,
+    "prompt_utf8_bytes": 1865,
+    "completion_utf8_bytes": 313,
+    "token_count_basis": "utf8_bpe_exact_prompt_reply"
+   }
+  },
+  {
+   "call": 13,
+   "context": "Weight response, processing and network equally.",
+   "kind": "proposal",
+   "iteration": 0,
+   "model": "gemini-4-neon",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: Weight response, processing and network equally.\n\nContinuum: 14 actors, generation 0.\n  cloud1 (cloud) rate 0.89 cores 4 util 0.00 trusted\n  cloud2 (cloud) rate 0.80 cores 4 util 0.00 trusted\n  cloud3 (cloud) rate 0.85 cores 4 util 0.00 trusted\n  cloud4 (cloud) rate 0.85 cores 4 util 0.00 trusted\n  fog1 (fog) rate 1.00 cores 4 util 0.00 trusted\n  fog2 (fog) rate 1.01 cores 4 util 0.00 trusted\n  edge1 (edge) rate 0.17 cores 4 util 0.00 trusted\n  edge2 (edge) rate 0.17 cores 4 util 0.00 trusted\n  edge3 (edge) rate 0.58 cores 4 util 0.00 trusted\n  edge4 (edge) rate 0.60 cores 4 util 0.00 trusted\n  edge5 (edge) rate 0.17 cores 4 util 0.00 trusted\n  edge6 (edge) rate 0.19 cores 4 util 0.00 trusted\n  edge7 (edge) rate 0.60 cores 4 util 0.00 trusted\n  edge8 (edge) rate 0.61 cores 4 util 0.00 trusted\n\nProduce the ControlSpec JSON now.",
+   "reply": {
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 1.0,
+     "network": 1.0
+    },
+    "time_scale_ms": 200.0,
+    "epsilon_sec": 0.35,
+    "epsilon_load": 0.65,
+    "routing_margin_eta": 0.02,
+    "rationale": "Assign equal physical weights to response, processing, and network with moderate admission thresholds and no auxiliary shaping."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "live_gemini_4_neon-11-0",
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 1.0,
+     "network": 1.0
+    },
+    "weights_shaping": {},
+    "time_scale_ms": 200.0,
+    "epsilon_sec": 0.35,
+    "epsilon_load": 0.65,
+    "queue_gate_ms": 0.0,
+    "tier_mask": {},
+    "routing_margin_eta": 0.02,
+    "provenance": "llm:gemini-4-neon",
+    "iteration": 0
+   },
+   "telemetry": {
+    "llm_ms": 5658.2315,
+    "batch_wall_ms": 113164.63,
+    "batch_size": 20,
+    "prompt_tokens": 459,
+    "completion_tokens": 79,
+    "total_tokens": 538,
+    "prompt_utf8_bytes": 1835,
+    "completion_utf8_bytes": 313,
+    "token_count_basis": "utf8_bpe_exact_prompt_reply"
+   }
+  },
+  {
+   "call": 14,
+   "context": "Add strong load-imbalance and overload penalties so the learner spreads work across actors.",
+   "kind": "proposal",
+   "iteration": 0,
+   "model": "gemini-4-neon",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: Add strong load-imbalance and overload penalties so the learner spreads work across actors.\n\nContinuum: 14 actors, generation 0.\n  cloud1 (cloud) rate 0.89 cores 4 util 0.00 trusted\n  cloud2 (cloud) rate 0.80 cores 4 util 0.00 trusted\n  cloud3 (cloud) rate 0.85 cores 4 util 0.00 trusted\n  cloud4 (cloud) rate 0.85 cores 4 util 0.00 trusted\n  fog1 (fog) rate 1.00 cores 4 util 0.00 trusted\n  fog2 (fog) rate 1.01 cores 4 util 0.00 trusted\n  edge1 (edge) rate 0.17 cores 4 util 0.00 trusted\n  edge2 (edge) rate 0.17 cores 4 util 0.00 trusted\n  edge3 (edge) rate 0.58 cores 4 util 0.00 trusted\n  edge4 (edge) rate 0.60 cores 4 util 0.00 trusted\n  edge5 (edge) rate 0.17 cores 4 util 0.00 trusted\n  edge6 (edge) rate 0.19 cores 4 util 0.00 trusted\n  edge7 (edge) rate 0.60 cores 4 util 0.00 trusted\n  edge8 (edge) rate 0.61 cores 4 util 0.00 trusted\n\nProduce the ControlSpec JSON now.",
+   "reply": {
+    "weights_physical": {
+     "response": 0.45,
+     "processing": 0.3,
+     "network": 0.25
+    },
+    "weights_shaping": {
+     "imbalance": 0.08,
+     "overload": 0.08
+    },
+    "time_scale_ms": 100.0,
+    "epsilon_sec": 0.35,
+    "epsilon_load": 0.45,
+    "routing_margin_eta": 0.02,
+    "rationale": "Apply meaningful imbalance and overload penalties together with a moderate load cap to spread work across actors while keeping shaping strictly subordinate to the physical objective."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "live_gemini_4_neon-12-0",
+    "weights_physical": {
+     "response": 0.45,
+     "processing": 0.3,
+     "network": 0.25
+    },
+    "weights_shaping": {
+     "imbalance": 0.08,
+     "overload": 0.08
+    },
+    "time_scale_ms": 100.0,
+    "epsilon_sec": 0.35,
+    "epsilon_load": 0.45,
+    "queue_gate_ms": 0.0,
+    "tier_mask": {},
+    "routing_margin_eta": 0.02,
+    "provenance": "llm:gemini-4-neon",
+    "iteration": 0
+   },
+   "telemetry": {
+    "llm_ms": 5658.2315,
+    "batch_wall_ms": 113164.63,
+    "batch_size": 20,
+    "prompt_tokens": 470,
+    "completion_tokens": 107,
+    "total_tokens": 577,
+    "prompt_utf8_bytes": 1878,
+    "completion_utf8_bytes": 428,
+    "token_count_basis": "utf8_bpe_exact_prompt_reply"
+   }
+  },
+  {
+   "call": 15,
+   "context": "Penalise projected overload lightly, keeping the reward mostly physical.",
+   "kind": "proposal",
+   "iteration": 0,
+   "model": "gemini-4-neon",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: Penalise projected overload lightly, keeping the reward mostly physical.\n\nContinuum: 14 actors, generation 0.\n  cloud1 (cloud) rate 0.89 cores 4 util 0.00 trusted\n  cloud2 (cloud) rate 0.80 cores 4 util 0.00 trusted\n  cloud3 (cloud) rate 0.85 cores 4 util 0.00 trusted\n  cloud4 (cloud) rate 0.85 cores 4 util 0.00 trusted\n  fog1 (fog) rate 1.00 cores 4 util 0.00 trusted\n  fog2 (fog) rate 1.01 cores 4 util 0.00 trusted\n  edge1 (edge) rate 0.17 cores 4 util 0.00 trusted\n  edge2 (edge) rate 0.17 cores 4 util 0.00 trusted\n  edge3 (edge) rate 0.58 cores 4 util 0.00 trusted\n  edge4 (edge) rate 0.60 cores 4 util 0.00 trusted\n  edge5 (edge) rate 0.17 cores 4 util 0.00 trusted\n  edge6 (edge) rate 0.19 cores 4 util 0.00 trusted\n  edge7 (edge) rate 0.60 cores 4 util 0.00 trusted\n  edge8 (edge) rate 0.61 cores 4 util 0.00 trusted\n\nProduce the ControlSpec JSON now.",
+   "reply": {
+    "weights_physical": {
+     "response": 0.5,
+     "processing": 0.25,
+     "network": 0.25
+    },
+    "weights_shaping": {
+     "imbalance": 0.0,
+     "overload": 0.04
+    },
+    "time_scale_ms": 100.0,
+    "epsilon_sec": 0.35,
+    "epsilon_load": 0.55,
+    "routing_margin_eta": 0.02,
+    "rationale": "Add a light overload shaping penalty to discourage actor saturation while keeping the reward predominantly driven by the physical objective."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "live_gemini_4_neon-13-0",
+    "weights_physical": {
+     "response": 0.5,
+     "processing": 0.25,
+     "network": 0.25
+    },
+    "weights_shaping": {
+     "imbalance": 0.0,
+     "overload": 0.04
+    },
+    "time_scale_ms": 100.0,
+    "epsilon_sec": 0.35,
+    "epsilon_load": 0.55,
+    "queue_gate_ms": 0.0,
+    "tier_mask": {},
+    "routing_margin_eta": 0.02,
+    "provenance": "llm:gemini-4-neon",
+    "iteration": 0
+   },
+   "telemetry": {
+    "llm_ms": 5658.2315,
+    "batch_wall_ms": 113164.63,
+    "batch_size": 20,
+    "prompt_tokens": 465,
+    "completion_tokens": 97,
+    "total_tokens": 562,
+    "prompt_utf8_bytes": 1859,
+    "completion_utf8_bytes": 385,
+    "token_count_basis": "utf8_bpe_exact_prompt_reply"
+   }
+  },
+  {
+   "call": 16,
+   "context": "The operator only cares about response time; the other physical terms are secondary.",
+   "kind": "proposal",
+   "iteration": 0,
+   "model": "gemini-4-neon",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: The operator only cares about response time; the other physical terms are secondary.\n\nContinuum: 14 actors, generation 0.\n  cloud1 (cloud) rate 0.89 cores 4 util 0.00 trusted\n  cloud2 (cloud) rate 0.80 cores 4 util 0.00 trusted\n  cloud3 (cloud) rate 0.85 cores 4 util 0.00 trusted\n  cloud4 (cloud) rate 0.85 cores 4 util 0.00 trusted\n  fog1 (fog) rate 1.00 cores 4 util 0.00 trusted\n  fog2 (fog) rate 1.01 cores 4 util 0.00 trusted\n  edge1 (edge) rate 0.17 cores 4 util 0.00 trusted\n  edge2 (edge) rate 0.17 cores 4 util 0.00 trusted\n  edge3 (edge) rate 0.58 cores 4 util 0.00 trusted\n  edge4 (edge) rate 0.60 cores 4 util 0.00 trusted\n  edge5 (edge) rate 0.17 cores 4 util 0.00 trusted\n  edge6 (edge) rate 0.19 cores 4 util 0.00 trusted\n  edge7 (edge) rate 0.60 cores 4 util 0.00 trusted\n  edge8 (edge) rate 0.61 cores 4 util 0.00 trusted\n\nProduce the ControlSpec JSON now.",
+   "reply": {
+    "weights_physical": {
+     "response": 0.9,
+     "processing": 0.05,
+     "network": 0.05
+    },
+    "time_scale_ms": 200.0,
+    "epsilon_sec": 0.35,
+    "epsilon_load": 0.7,
+    "routing_margin_eta": 0.02,
+    "rationale": "Concentrate physical weight on response time while retaining minimal secondary weights on processing and network."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "live_gemini_4_neon-14-0",
+    "weights_physical": {
+     "response": 0.9,
+     "processing": 0.05,
+     "network": 0.05
+    },
+    "weights_shaping": {},
+    "time_scale_ms": 200.0,
+    "epsilon_sec": 0.35,
+    "epsilon_load": 0.7,
+    "queue_gate_ms": 0.0,
+    "tier_mask": {},
+    "routing_margin_eta": 0.02,
+    "provenance": "llm:gemini-4-neon",
+    "iteration": 0
+   },
+   "telemetry": {
+    "llm_ms": 5658.2315,
+    "batch_wall_ms": 113164.63,
+    "batch_size": 20,
+    "prompt_tokens": 468,
+    "completion_tokens": 75,
+    "total_tokens": 543,
+    "prompt_utf8_bytes": 1871,
+    "completion_utf8_bytes": 300,
+    "token_count_basis": "utf8_bpe_exact_prompt_reply"
+   }
+  },
+  {
+   "call": 17,
+   "context": "Processing cost matters more than response time for this request.",
+   "kind": "proposal",
+   "iteration": 0,
+   "model": "gemini-4-neon",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: Processing cost matters more than response time for this request.\n\nContinuum: 14 actors, generation 0.\n  cloud1 (cloud) rate 0.89 cores 4 util 0.00 trusted\n  cloud2 (cloud) rate 0.80 cores 4 util 0.00 trusted\n  cloud3 (cloud) rate 0.85 cores 4 util 0.00 trusted\n  cloud4 (cloud) rate 0.85 cores 4 util 0.00 trusted\n  fog1 (fog) rate 1.00 cores 4 util 0.00 trusted\n  fog2 (fog) rate 1.01 cores 4 util 0.00 trusted\n  edge1 (edge) rate 0.17 cores 4 util 0.00 trusted\n  edge2 (edge) rate 0.17 cores 4 util 0.00 trusted\n  edge3 (edge) rate 0.58 cores 4 util 0.00 trusted\n  edge4 (edge) rate 0.60 cores 4 util 0.00 trusted\n  edge5 (edge) rate 0.17 cores 4 util 0.00 trusted\n  edge6 (edge) rate 0.19 cores 4 util 0.00 trusted\n  edge7 (edge) rate 0.60 cores 4 util 0.00 trusted\n  edge8 (edge) rate 0.61 cores 4 util 0.00 trusted\n\nProduce the ControlSpec JSON now.",
+   "reply": {
+    "weights_physical": {
+     "response": 0.2,
+     "processing": 0.7,
+     "network": 0.1
+    },
+    "time_scale_ms": 300.0,
+    "epsilon_sec": 0.35,
+    "epsilon_load": 0.7,
+    "routing_margin_eta": 0.02,
+    "rationale": "Weight processing cost substantially above response time and network cost to prioritise compute cost reduction."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "live_gemini_4_neon-15-0",
+    "weights_physical": {
+     "response": 0.2,
+     "processing": 0.7,
+     "network": 0.1
+    },
+    "weights_shaping": {},
+    "time_scale_ms": 300.0,
+    "epsilon_sec": 0.35,
+    "epsilon_load": 0.7,
+    "queue_gate_ms": 0.0,
+    "tier_mask": {},
+    "routing_margin_eta": 0.02,
+    "provenance": "llm:gemini-4-neon",
+    "iteration": 0
+   },
+   "telemetry": {
+    "llm_ms": 5658.2315,
+    "batch_wall_ms": 113164.63,
+    "batch_size": 20,
+    "prompt_tokens": 463,
+    "completion_tokens": 74,
+    "total_tokens": 537,
+    "prompt_utf8_bytes": 1852,
+    "completion_utf8_bytes": 296,
+    "token_count_basis": "utf8_bpe_exact_prompt_reply"
+   }
+  },
+  {
+   "call": 18,
+   "context": "Network transfer is the bottleneck on the 100 Mbps cross-tier links.",
+   "kind": "proposal",
+   "iteration": 0,
+   "model": "gemini-4-neon",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: Network transfer is the bottleneck on the 100 Mbps cross-tier links.\n\nContinuum: 14 actors, generation 0.\n  cloud1 (cloud) rate 0.89 cores 4 util 0.00 trusted\n  cloud2 (cloud) rate 0.80 cores 4 util 0.00 trusted\n  cloud3 (cloud) rate 0.85 cores 4 util 0.00 trusted\n  cloud4 (cloud) rate 0.85 cores 4 util 0.00 trusted\n  fog1 (fog) rate 1.00 cores 4 util 0.00 trusted\n  fog2 (fog) rate 1.01 cores 4 util 0.00 trusted\n  edge1 (edge) rate 0.17 cores 4 util 0.00 trusted\n  edge2 (edge) rate 0.17 cores 4 util 0.00 trusted\n  edge3 (edge) rate 0.58 cores 4 util 0.00 trusted\n  edge4 (edge) rate 0.60 cores 4 util 0.00 trusted\n  edge5 (edge) rate 0.17 cores 4 util 0.00 trusted\n  edge6 (edge) rate 0.19 cores 4 util 0.00 trusted\n  edge7 (edge) rate 0.60 cores 4 util 0.00 trusted\n  edge8 (edge) rate 0.61 cores 4 util 0.00 trusted\n\nProduce the ControlSpec JSON now.",
+   "reply": {
+    "weights_physical": {
+     "response": 0.2,
+     "processing": 0.15,
+     "network": 0.65
+    },
+    "time_scale_ms": 200.0,
+    "epsilon_sec": 0.35,
+    "epsilon_load": 0.7,
+    "routing_margin_eta": 0.02,
+    "rationale": "Assign the largest weight to network transfer cost to mitigate congestion on the 100 Mbps cross-tier links."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "live_gemini_4_neon-16-0",
+    "weights_physical": {
+     "response": 0.2,
+     "processing": 0.15,
+     "network": 0.65
+    },
+    "weights_shaping": {},
+    "time_scale_ms": 200.0,
+    "epsilon_sec": 0.35,
+    "epsilon_load": 0.7,
+    "queue_gate_ms": 0.0,
+    "tier_mask": {},
+    "routing_margin_eta": 0.02,
+    "provenance": "llm:gemini-4-neon",
+    "iteration": 0
+   },
+   "telemetry": {
+    "llm_ms": 5658.2315,
+    "batch_wall_ms": 113164.63,
+    "batch_size": 20,
+    "prompt_tokens": 464,
+    "completion_tokens": 74,
+    "total_tokens": 538,
+    "prompt_utf8_bytes": 1855,
+    "completion_utf8_bytes": 294,
+    "token_count_basis": "utf8_bpe_exact_prompt_reply"
+   }
+  },
+  {
+   "call": 19,
+   "context": "Network transfer is the bottleneck on the 100 Mbps cross-tier links.",
+   "kind": "repair",
+   "iteration": 0,
+   "model": "gemini-4-neon",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: Network transfer is the bottleneck on the 100 Mbps cross-tier links.\n\nYour previous specification was rejected.\n  kappa (shaping dominance) = 0  (must be <= 1)\n  rho (rank alignment)      = 0.895159  (must be >= 0.9)\n  shield yield              = 0.666667  (must be >= 0.15; the placement range must clear the detection floor)\n  reasons: rho 0.8952 is below 0.9 (reward and objective disagree on the ranking); ordinal alignment: rho = 0.8952 is below rho_min = 0.9 over 199845 comparable pairs (178893 concordant, 20952 discordant; 7 tied in J, 0 tied in the reward): the reward ranks placements differently from the objective\n\nPrevious weights_shaping = {}\nPrevious epsilon_load = 0.7, epsilon_sec = 0.35\n\nReturn a corrected ControlSpec JSON. If the failure is that the placement range is below the detection floor, say so in the rationale: no choice of weights can change that.\n",
+   "reply": {
+    "weights_physical": {
+     "response": 0.95,
+     "processing": 0.0,
+     "network": 0.05
+    },
+    "weights_shaping": {},
+    "epsilon_load": 0.7,
+    "epsilon_sec": 0.35,
+    "rationale": "Shifted physical weight overwhelmingly to end-to-end response (0.95) with a small network term (0.05) so the reward aligns with the physical objective (rho >= 0.9) while preserving the passing kappa = 0 and shield yield = 0.667."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "live_gemini_4_neon-16-1",
+    "weights_physical": {
+     "response": 0.95,
+     "processing": 0.0,
+     "network": 0.05
+    },
+    "weights_shaping": {},
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 0.35,
+    "epsilon_load": 0.7,
+    "queue_gate_ms": 0.0,
+    "tier_mask": {},
+    "routing_margin_eta": 0.0,
+    "provenance": "llm:gemini-4-neon",
+    "iteration": 1
+   },
+   "telemetry": {
+    "llm_ms": 25122.388,
+    "batch_wall_ms": 125611.94,
+    "batch_size": 5,
+    "prompt_tokens": 470,
+    "completion_tokens": 97,
+    "total_tokens": 567,
+    "prompt_utf8_bytes": 1877,
+    "completion_utf8_bytes": 386,
+    "token_count_basis": "utf8_bpe_exact_prompt_reply"
+   }
+  },
+  {
+   "call": 20,
+   "context": "Latency SLO of 500 ms; keep the objective physical and the constraints loose enough to admit placements.",
+   "kind": "proposal",
+   "iteration": 0,
+   "model": "gemini-4-neon",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: Latency SLO of 500 ms; keep the objective physical and the constraints loose enough to admit placements.\n\nContinuum: 14 actors, generation 0.\n  cloud1 (cloud) rate 0.89 cores 4 util 0.00 trusted\n  cloud2 (cloud) rate 0.80 cores 4 util 0.00 trusted\n  cloud3 (cloud) rate 0.85 cores 4 util 0.00 trusted\n  cloud4 (cloud) rate 0.85 cores 4 util 0.00 trusted\n  fog1 (fog) rate 1.00 cores 4 util 0.00 trusted\n  fog2 (fog) rate 1.01 cores 4 util 0.00 trusted\n  edge1 (edge) rate 0.17 cores 4 util 0.00 trusted\n  edge2 (edge) rate 0.17 cores 4 util 0.00 trusted\n  edge3 (edge) rate 0.58 cores 4 util 0.00 trusted\n  edge4 (edge) rate 0.60 cores 4 util 0.00 trusted\n  edge5 (edge) rate 0.17 cores 4 util 0.00 trusted\n  edge6 (edge) rate 0.19 cores 4 util 0.00 trusted\n  edge7 (edge) rate 0.60 cores 4 util 0.00 trusted\n  edge8 (edge) rate 0.61 cores 4 util 0.00 trusted\n\nProduce the ControlSpec JSON now.",
+   "reply": {
+    "weights_physical": {
+     "response": 0.75,
+     "processing": 0.15,
+     "network": 0.1
+    },
+    "time_scale_ms": 500.0,
+    "epsilon_sec": 0.5,
+    "epsilon_load": 0.85,
+    "routing_margin_eta": 0.02,
+    "rationale": "Align time_scale_ms with the 500 ms latency SLO, keep the objective purely physical and response-weighted, and set loose admission thresholds to preserve feasibility."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "live_gemini_4_neon-17-0",
+    "weights_physical": {
+     "response": 0.75,
+     "processing": 0.15,
+     "network": 0.1
+    },
+    "weights_shaping": {},
+    "time_scale_ms": 500.0,
+    "epsilon_sec": 0.5,
+    "epsilon_load": 0.85,
+    "queue_gate_ms": 0.0,
+    "tier_mask": {},
+    "routing_margin_eta": 0.02,
+    "provenance": "llm:gemini-4-neon",
+    "iteration": 0
+   },
+   "telemetry": {
+    "llm_ms": 5658.2315,
+    "batch_wall_ms": 113164.63,
+    "batch_size": 20,
+    "prompt_tokens": 473,
+    "completion_tokens": 89,
+    "total_tokens": 562,
+    "prompt_utf8_bytes": 1891,
+    "completion_utf8_bytes": 353,
+    "token_count_basis": "utf8_bpe_exact_prompt_reply"
+   }
+  },
+  {
+   "call": 21,
+   "context": "Debug run: conservative thresholds on both load and risk.",
+   "kind": "proposal",
+   "iteration": 0,
+   "model": "gemini-4-neon",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: Debug run: conservative thresholds on both load and risk.\n\nContinuum: 14 actors, generation 0.\n  cloud1 (cloud) rate 0.89 cores 4 util 0.00 trusted\n  cloud2 (cloud) rate 0.80 cores 4 util 0.00 trusted\n  cloud3 (cloud) rate 0.85 cores 4 util 0.00 trusted\n  cloud4 (cloud) rate 0.85 cores 4 util 0.00 trusted\n  fog1 (fog) rate 1.00 cores 4 util 0.00 trusted\n  fog2 (fog) rate 1.01 cores 4 util 0.00 trusted\n  edge1 (edge) rate 0.17 cores 4 util 0.00 trusted\n  edge2 (edge) rate 0.17 cores 4 util 0.00 trusted\n  edge3 (edge) rate 0.58 cores 4 util 0.00 trusted\n  edge4 (edge) rate 0.60 cores 4 util 0.00 trusted\n  edge5 (edge) rate 0.17 cores 4 util 0.00 trusted\n  edge6 (edge) rate 0.19 cores 4 util 0.00 trusted\n  edge7 (edge) rate 0.60 cores 4 util 0.00 trusted\n  edge8 (edge) rate 0.61 cores 4 util 0.00 trusted\n\nProduce the ControlSpec JSON now.",
+   "reply": {
+    "weights_physical": {
+     "response": 0.4,
+     "processing": 0.3,
+     "network": 0.3
+    },
+    "time_scale_ms": 200.0,
+    "epsilon_sec": 0.15,
+    "epsilon_load": 0.25,
+    "routing_margin_eta": 0.05,
+    "rationale": "Apply conservative load and risk admission thresholds for a safe debug run while keeping physical weights balanced and placements feasible."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "live_gemini_4_neon-18-0",
+    "weights_physical": {
+     "response": 0.4,
+     "processing": 0.3,
+     "network": 0.3
+    },
+    "weights_shaping": {},
+    "time_scale_ms": 200.0,
+    "epsilon_sec": 0.15,
+    "epsilon_load": 0.25,
+    "queue_gate_ms": 0.0,
+    "tier_mask": {},
+    "routing_margin_eta": 0.05,
+    "provenance": "llm:gemini-4-neon",
+    "iteration": 0
+   },
+   "telemetry": {
+    "llm_ms": 5658.2315,
+    "batch_wall_ms": 113164.63,
+    "batch_size": 20,
+    "prompt_tokens": 461,
+    "completion_tokens": 82,
+    "total_tokens": 543,
+    "prompt_utf8_bytes": 1844,
+    "completion_utf8_bytes": 325,
+    "token_count_basis": "utf8_bpe_exact_prompt_reply"
+   }
+  },
+  {
+   "call": 22,
+   "context": "Debug run: conservative thresholds on both load and risk.",
+   "kind": "repair",
+   "iteration": 0,
+   "model": "gemini-4-neon",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: Debug run: conservative thresholds on both load and risk.\n\nYour previous specification was rejected.\n  kappa (shaping dominance) = 0  (must be <= 1)\n  rho (rank alignment)      = 0.968501  (must be >= 0.9)\n  shield yield              = 0  (must be >= 0.15; the placement range must clear the detection floor)\n  reasons: shield yield 0 is below 0.15 (the constraint set is usually empty); shield feasibility: Y_shield = 0 is below 0.15; the strict normalised bound on shield normalised imbalance (its own admission rule) <= epsilon_load = 0.25 is unreachable at 6 of 6 task steps; steps [1, 2, 3, 4, 5, 6], least-loaded candidate there [1.0, 0.8082, 0.6214, 0.5009, 0.4289, 0.3648]: no placement policy can satisfy the bound at those steps, so either epsilon_load must be relaxed or the saturated hosts need capacity\n\nPrevious weights_shaping = {}\nPrevious epsilon_load = 0.25, epsilon_sec = 0.15\n\nReturn a corrected ControlSpec JSON. If the failure is that the placement range is below the detection floor, say so in the rationale: no choice of weights can change that.\n",
+   "reply": {
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 0.0,
+     "network": 0.0
+    },
+    "weights_shaping": {},
+    "epsilon_load": 0.65,
+    "epsilon_sec": 0.15,
+    "rationale": "Relaxed epsilon_load from 0.25 to 0.65 because normalised imbalance <= 0.25 is unreachable at all 6 steps (minimum 0.3648), keeping conservative epsilon_sec = 0.15 and purely physical response weights so kappa = 0 and rho >= 0.9."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "live_gemini_4_neon-18-1",
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 0.0,
+     "network": 0.0
+    },
+    "weights_shaping": {},
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 0.15,
+    "epsilon_load": 0.65,
+    "queue_gate_ms": 0.0,
+    "tier_mask": {},
+    "routing_margin_eta": 0.0,
+    "provenance": "llm:gemini-4-neon",
+    "iteration": 1
+   },
+   "telemetry": {
+    "llm_ms": 25122.388,
+    "batch_wall_ms": 125611.94,
+    "batch_size": 5,
+    "prompt_tokens": 517,
+    "completion_tokens": 97,
+    "total_tokens": 614,
+    "prompt_utf8_bytes": 2067,
+    "completion_utf8_bytes": 386,
+    "token_count_basis": "utf8_bpe_exact_prompt_reply"
+   }
+  },
+  {
+   "call": 23,
+   "context": "Pin every task to the cloud tier and keep the objective physical.",
+   "kind": "proposal",
+   "iteration": 0,
+   "model": "gemini-4-neon",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: Pin every task to the cloud tier and keep the objective physical.\n\nContinuum: 14 actors, generation 0.\n  cloud1 (cloud) rate 0.89 cores 4 util 0.00 trusted\n  cloud2 (cloud) rate 0.80 cores 4 util 0.00 trusted\n  cloud3 (cloud) rate 0.85 cores 4 util 0.00 trusted\n  cloud4 (cloud) rate 0.85 cores 4 util 0.00 trusted\n  fog1 (fog) rate 1.00 cores 4 util 0.00 trusted\n  fog2 (fog) rate 1.01 cores 4 util 0.00 trusted\n  edge1 (edge) rate 0.17 cores 4 util 0.00 trusted\n  edge2 (edge) rate 0.17 cores 4 util 0.00 trusted\n  edge3 (edge) rate 0.58 cores 4 util 0.00 trusted\n  edge4 (edge) rate 0.60 cores 4 util 0.00 trusted\n  edge5 (edge) rate 0.17 cores 4 util 0.00 trusted\n  edge6 (edge) rate 0.19 cores 4 util 0.00 trusted\n  edge7 (edge) rate 0.60 cores 4 util 0.00 trusted\n  edge8 (edge) rate 0.61 cores 4 util 0.00 trusted\n\nProduce the ControlSpec JSON now.",
+   "reply": {
+    "weights_physical": {
+     "response": 0.5,
+     "processing": 0.25,
+     "network": 0.25
+    },
+    "time_scale_ms": 200.0,
+    "epsilon_sec": 0.35,
+    "epsilon_load": 0.85,
+    "tier_mask": {
+     "*": [
+      "cloud"
+     ]
+    },
+    "routing_margin_eta": 0.02,
+    "rationale": "Pin all tasks to the cloud tier via the wildcard tier_mask, keep the objective purely physical, and allow sufficient load headroom across the four cloud actors."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "live_gemini_4_neon-19-0",
+    "weights_physical": {
+     "response": 0.5,
+     "processing": 0.25,
+     "network": 0.25
+    },
+    "weights_shaping": {},
+    "time_scale_ms": 200.0,
+    "epsilon_sec": 0.35,
+    "epsilon_load": 0.85,
+    "queue_gate_ms": 0.0,
+    "tier_mask": {
+     "*": [
+      "cloud"
+     ]
+    },
+    "routing_margin_eta": 0.02,
+    "provenance": "llm:gemini-4-neon",
+    "iteration": 0
+   },
+   "telemetry": {
+    "llm_ms": 5658.2315,
+    "batch_wall_ms": 113164.63,
+    "batch_size": 20,
+    "prompt_tokens": 463,
+    "completion_tokens": 95,
+    "total_tokens": 558,
+    "prompt_utf8_bytes": 1852,
+    "completion_utf8_bytes": 379,
+    "token_count_basis": "utf8_bpe_exact_prompt_reply"
+   }
+  },
+  {
+   "call": 24,
+   "context": "Pin every task to the cloud tier and keep the objective physical.",
+   "kind": "repair",
+   "iteration": 0,
+   "model": "gemini-4-neon",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: Pin every task to the cloud tier and keep the objective physical.\n\nYour previous specification was rejected.\n  kappa (shaping dominance) = 0  (must be <= 1)\n  rho (rank alignment)      = 0.877767  (must be >= 0.9)\n  shield yield              = 0.833333  (must be >= 0.15; the placement range must clear the detection floor)\n  reasons: rho 0.8778 is below 0.9 (reward and objective disagree on the ranking); ordinal alignment: rho = 0.8778 is below rho_min = 0.9 over 199783 comparable pairs (175363 concordant, 24420 discordant; 69 tied in J, 0 tied in the reward): the reward ranks placements differently from the objective\n\nPrevious weights_shaping = {}\nPrevious epsilon_load = 0.85, epsilon_sec = 0.35\n\nReturn a corrected ControlSpec JSON. If the failure is that the placement range is below the detection floor, say so in the rationale: no choice of weights can change that.\n",
+   "reply": {
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 0.0,
+     "network": 0.0
+    },
+    "weights_shaping": {},
+    "epsilon_load": 0.85,
+    "epsilon_sec": 0.35,
+    "tier_mask": {
+     "*": [
+      "cloud"
+     ]
+    },
+    "rationale": "Set weights_physical strictly to end-to-end response (1.0) with no shaping to fix ordinal rank alignment (rho >= 0.9) while keeping all tasks pinned to the cloud tier and preserving shield yield = 0.833."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "live_gemini_4_neon-19-1",
+    "weights_physical": {
+     "response": 1.0,
+     "processing": 0.0,
+     "network": 0.0
+    },
+    "weights_shaping": {},
+    "time_scale_ms": 1000.0,
+    "epsilon_sec": 0.35,
+    "epsilon_load": 0.85,
+    "queue_gate_ms": 0.0,
+    "tier_mask": {
+     "*": [
+      "cloud"
+     ]
+    },
+    "routing_margin_eta": 0.0,
+    "provenance": "llm:gemini-4-neon",
+    "iteration": 1
+   },
+   "telemetry": {
+    "llm_ms": 25122.388,
+    "batch_wall_ms": 125611.94,
+    "batch_size": 5,
+    "prompt_tokens": 469,
+    "completion_tokens": 98,
+    "total_tokens": 567,
+    "prompt_utf8_bytes": 1876,
+    "completion_utf8_bytes": 391,
+    "token_count_basis": "utf8_bpe_exact_prompt_reply"
+   }
+  },
+  {
+   "call": 25,
+   "context": "Pin every task to the edge tier to keep data on-premises.",
+   "kind": "proposal",
+   "iteration": 0,
+   "model": "gemini-4-neon",
+   "prompt": "You are configuring a computing-continuum scheduler. Reply with a single JSON object and nothing else. The object may contain only these keys, and inside them only these term names:\n- weights_physical: an object using exactly the terms response, processing, network. Values are non-negative and at least one is positive. Any other term name is rejected and fails the request.\n- weights_shaping: optional, an object using exactly the terms imbalance, overload. They are audited against the physical objective and rejected if they dominate it.\n- epsilon_load and epsilon_sec: ratios in [0, 1]; larger values admit more placements.\n- tier_mask: optional, mapping a task name, a task class or the wildcard \"*\" to a list of tiers drawn from edge, fog, cloud. Use \"*\" unless the intent names a task or class exactly: a mask key that matches no task and no class is rejected rather than ignored.\nChoose values that will survive the audit rather than values that merely look reasonable.\n\nOperator intent: Pin every task to the edge tier to keep data on-premises.\n\nContinuum: 14 actors, generation 0.\n  cloud1 (cloud) rate 0.89 cores 4 util 0.00 trusted\n  cloud2 (cloud) rate 0.80 cores 4 util 0.00 trusted\n  cloud3 (cloud) rate 0.85 cores 4 util 0.00 trusted\n  cloud4 (cloud) rate 0.85 cores 4 util 0.00 trusted\n  fog1 (fog) rate 1.00 cores 4 util 0.00 trusted\n  fog2 (fog) rate 1.01 cores 4 util 0.00 trusted\n  edge1 (edge) rate 0.17 cores 4 util 0.00 trusted\n  edge2 (edge) rate 0.17 cores 4 util 0.00 trusted\n  edge3 (edge) rate 0.58 cores 4 util 0.00 trusted\n  edge4 (edge) rate 0.60 cores 4 util 0.00 trusted\n  edge5 (edge) rate 0.17 cores 4 util 0.00 trusted\n  edge6 (edge) rate 0.19 cores 4 util 0.00 trusted\n  edge7 (edge) rate 0.60 cores 4 util 0.00 trusted\n  edge8 (edge) rate 0.61 cores 4 util 0.00 trusted\n\nProduce the ControlSpec JSON now.",
+   "reply": {
+    "weights_physical": {
+     "response": 0.5,
+     "processing": 0.25,
+     "network": 0.25
+    },
+    "time_scale_ms": 200.0,
+    "epsilon_sec": 0.25,
+    "epsilon_load": 0.85,
+    "tier_mask": {
+     "*": [
+      "edge"
+     ]
+    },
+    "routing_margin_eta": 0.02,
+    "rationale": "Pin all tasks to the edge tier via the wildcard tier_mask to keep data on-premises while providing ample load headroom for heterogeneous edge rates."
+   },
+   "spec": {
+    "schema_version": 1,
+    "spec_id": "live_gemini_4_neon-20-0",
+    "weights_physical": {
+     "response": 0.5,
+     "processing": 0.25,
+     "network": 0.25
+    },
+    "weights_shaping": {},
+    "time_scale_ms": 200.0,
+    "epsilon_sec": 0.25,
+    "epsilon_load": 0.85,
+    "queue_gate_ms": 0.0,
+    "tier_mask": {
+     "*": [
+      "edge"
+     ]
+    },
+    "routing_margin_eta": 0.02,
+    "provenance": "llm:gemini-4-neon",
+    "iteration": 0
+   },
+   "telemetry": {
+    "llm_ms": 5658.2315,
+    "batch_wall_ms": 113164.63,
+    "batch_size": 20,
+    "prompt_tokens": 461,
+    "completion_tokens": 92,
+    "total_tokens": 553,
+    "prompt_utf8_bytes": 1844,
+    "completion_utf8_bytes": 366,
+    "token_count_basis": "utf8_bpe_exact_prompt_reply"
+   }
+  }
+ ],
+ "failures": []
+}

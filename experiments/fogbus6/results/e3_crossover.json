@@ -1,0 +1,1701 @@
+{
+  "counts": {
+    "attempted": 80,
+    "failures": 0,
+    "rows": 80
+  },
+  "crossovers": [
+    {
+      "crossover_compute_ms": 0.008,
+      "crossover_mdd_ms": 1.4568420387250793,
+      "evaluated": 5,
+      "family": "all",
+      "shape": "serial",
+      "tasks": 4
+    },
+    {
+      "crossover_compute_ms": 1.0,
+      "crossover_mdd_ms": 1.4568420387250793,
+      "evaluated": 5,
+      "family": "fused",
+      "shape": "serial",
+      "tasks": 4
+    },
+    {
+      "crossover_compute_ms": 0.008,
+      "crossover_mdd_ms": 1.4568420387250793,
+      "evaluated": 5,
+      "family": "all",
+      "shape": "serial",
+      "tasks": 6
+    },
+    {
+      "crossover_compute_ms": 1.0,
+      "crossover_mdd_ms": 1.4568420387250793,
+      "evaluated": 5,
+      "family": "fused",
+      "shape": "serial",
+      "tasks": 6
+    },
+    {
+      "crossover_compute_ms": 1.0,
+      "crossover_mdd_ms": 1.4568420387250793,
+      "evaluated": 5,
+      "family": "all",
+      "shape": "independent",
+      "tasks": 4
+    },
+    {
+      "crossover_compute_ms": 1.0,
+      "crossover_mdd_ms": 1.4568420387250793,
+      "evaluated": 5,
+      "family": "fused",
+      "shape": "independent",
+      "tasks": 4
+    },
+    {
+      "crossover_compute_ms": 1.0,
+      "crossover_mdd_ms": 1.4568420387250793,
+      "evaluated": 5,
+      "family": "all",
+      "shape": "independent",
+      "tasks": 6
+    },
+    {
+      "crossover_compute_ms": 1.0,
+      "crossover_mdd_ms": 1.4568420387250793,
+      "evaluated": 5,
+      "family": "fused",
+      "shape": "independent",
+      "tasks": 6
+    },
+    {
+      "crossover_compute_ms": 0.008,
+      "crossover_mdd_ms": 1.4568420387250793,
+      "evaluated": 5,
+      "family": "all",
+      "shape": "diamond",
+      "tasks": 4
+    },
+    {
+      "crossover_compute_ms": 1.0,
+      "crossover_mdd_ms": 1.4568420387250793,
+      "evaluated": 5,
+      "family": "fused",
+      "shape": "diamond",
+      "tasks": 4
+    },
+    {
+      "crossover_compute_ms": 0.008,
+      "crossover_mdd_ms": 1.4568420387250793,
+      "evaluated": 5,
+      "family": "all",
+      "shape": "diamond",
+      "tasks": 6
+    },
+    {
+      "crossover_compute_ms": 1.0,
+      "crossover_mdd_ms": 1.4568420387250793,
+      "evaluated": 5,
+      "family": "fused",
+      "shape": "diamond",
+      "tasks": 6
+    },
+    {
+      "crossover_compute_ms": 0.008,
+      "crossover_mdd_ms": 1.4568420387250793,
+      "evaluated": 5,
+      "family": "all",
+      "shape": "layered",
+      "tasks": 4
+    },
+    {
+      "crossover_compute_ms": 1.0,
+      "crossover_mdd_ms": 1.4568420387250793,
+      "evaluated": 5,
+      "family": "fused",
+      "shape": "layered",
+      "tasks": 4
+    },
+    {
+      "crossover_compute_ms": 0.008,
+      "crossover_mdd_ms": 1.4568420387250793,
+      "evaluated": 5,
+      "family": "all",
+      "shape": "layered",
+      "tasks": 6
+    },
+    {
+      "crossover_compute_ms": 1.0,
+      "crossover_mdd_ms": 1.4568420387250793,
+      "evaluated": 5,
+      "family": "fused",
+      "shape": "layered",
+      "tasks": 6
+    }
+  ],
+  "design": {
+    "actors_per_tier": 1,
+    "compute_ms": [
+      0.008,
+      0.1,
+      1.0,
+      10.0,
+      100.0
+    ],
+    "families": [
+      "all",
+      "fused"
+    ],
+    "heterogeneity": 6.0,
+    "n_samples": 4,
+    "note": "3^4 = 81 and 3^6 = 729 placements, both enumerated exactly; no sampled range enters this experiment",
+    "profile": "emulated",
+    "shapes": [
+      "serial",
+      "independent",
+      "diamond",
+      "layered"
+    ],
+    "sigma_ep_ms": 0.7354,
+    "tasks": [
+      4,
+      6
+    ],
+    "transfer_bytes": 0.0
+  },
+  "experiment": "e3_crossover",
+  "failures": [],
+  "provenance": {
+    "argv": [],
+    "driver": "e3_crossover.py",
+    "paper_commit": "0633033",
+    "paper_dirty": true,
+    "platform": "Linux-6.1.0-49-amd64-x86_64-with-glibc2.36",
+    "python": "3.13.7",
+    "runtime_commit": "9aa93f7",
+    "runtime_dirty": true
+  },
+  "rows": [
+    {
+      "compute_ms": 0.008,
+      "delta_basis": "bounded",
+      "delta_forms": {
+        "model_additive_overhead": "T_comp = delta_disp*r_j + (q_j + w_v + gamma*sum_sib w_u) with r_j = max_k mu_k / mu_j; legacy host-additive overhead form (single startup charged once under fused execution)",
+        "model_amdahl_partial": "T_amd(v, h; eta) = d_0_task + (w_v + q_h + gamma*sum_sib w_u) * ((1 - eta) / mu_ref + eta / mu_h); partial CPU scaling whose inter-host compute differences scale proportionally with w_v and recover model_multiplicative_rate at eta = 1",
+        "model_multiplicative_rate": "T_comp = d_0_task + (q_j + w_v + gamma*sum_sib w_u) / mu_j; the host factor multiplies the task's execution cost, so the range scales with per-task compute (single startup d_0 + q_j/mu_j charged once under fused execution)"
+      },
+      "delta_lower_ms": 131.20932993161856,
+      "delta_upper_ms": 131.2256598632371,
+      "family": "all",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "placements": 81,
+      "rho": 1.0,
+      "separable": true,
+      "shape": "serial",
+      "tasks": 4
+    },
+    {
+      "compute_ms": 0.008,
+      "delta_basis": "bounded",
+      "delta_forms": {
+        "model_additive_overhead": "T_comp = delta_disp*r_j + (q_j + w_v + gamma*sum_sib w_u) with r_j = max_k mu_k / mu_j; legacy host-additive overhead form (single startup charged once under fused execution)",
+        "model_amdahl_partial": "T_amd(v, h; eta) = d_0_task + (w_v + q_h + gamma*sum_sib w_u) * ((1 - eta) / mu_ref + eta / mu_h); partial CPU scaling whose inter-host compute differences scale proportionally with w_v and recover model_multiplicative_rate at eta = 1",
+        "model_multiplicative_rate": "T_comp = d_0_task + (q_j + w_v + gamma*sum_sib w_u) / mu_j; the host factor multiplies the task's execution cost, so the range scales with per-task compute (single startup d_0 + q_j/mu_j charged once under fused execution)"
+      },
+      "delta_lower_ms": 0.03265986323710901,
+      "delta_upper_ms": 0.06531972647421802,
+      "family": "fused",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "placements": 3,
+      "rho": 1.0,
+      "separable": false,
+      "shape": "serial",
+      "tasks": 4
+    },
+    {
+      "compute_ms": 0.1,
+      "delta_basis": "bounded",
+      "delta_forms": {
+        "model_additive_overhead": "T_comp = delta_disp*r_j + (q_j + w_v + gamma*sum_sib w_u) with r_j = max_k mu_k / mu_j; legacy host-additive overhead form (single startup charged once under fused execution)",
+        "model_amdahl_partial": "T_amd(v, h; eta) = d_0_task + (w_v + q_h + gamma*sum_sib w_u) * ((1 - eta) / mu_ref + eta / mu_h); partial CPU scaling whose inter-host compute differences scale proportionally with w_v and recover model_multiplicative_rate at eta = 1",
+        "model_multiplicative_rate": "T_comp = d_0_task + (q_j + w_v + gamma*sum_sib w_u) / mu_j; the host factor multiplies the task's execution cost, so the range scales with per-task compute (single startup d_0 + q_j/mu_j charged once under fused execution)"
+      },
+      "delta_lower_ms": 131.39712414523194,
+      "delta_upper_ms": 131.60124829046384,
+      "family": "all",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "placements": 81,
+      "rho": 1.0,
+      "separable": true,
+      "shape": "serial",
+      "tasks": 4
+    },
+    {
+      "compute_ms": 0.1,
+      "delta_basis": "bounded",
+      "delta_forms": {
+        "model_additive_overhead": "T_comp = delta_disp*r_j + (q_j + w_v + gamma*sum_sib w_u) with r_j = max_k mu_k / mu_j; legacy host-additive overhead form (single startup charged once under fused execution)",
+        "model_amdahl_partial": "T_amd(v, h; eta) = d_0_task + (w_v + q_h + gamma*sum_sib w_u) * ((1 - eta) / mu_ref + eta / mu_h); partial CPU scaling whose inter-host compute differences scale proportionally with w_v and recover model_multiplicative_rate at eta = 1",
+        "model_multiplicative_rate": "T_comp = d_0_task + (q_j + w_v + gamma*sum_sib w_u) / mu_j; the host factor multiplies the task's execution cost, so the range scales with per-task compute (single startup d_0 + q_j/mu_j charged once under fused execution)"
+      },
+      "delta_lower_ms": 0.40824829046386313,
+      "delta_upper_ms": 0.8164965809277263,
+      "family": "fused",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "placements": 3,
+      "rho": 1.0,
+      "separable": false,
+      "shape": "serial",
+      "tasks": 4
+    },
+    {
+      "compute_ms": 1.0,
+      "delta_basis": "bounded",
+      "delta_forms": {
+        "model_additive_overhead": "T_comp = delta_disp*r_j + (q_j + w_v + gamma*sum_sib w_u) with r_j = max_k mu_k / mu_j; legacy host-additive overhead form (single startup charged once under fused execution)",
+        "model_amdahl_partial": "T_amd(v, h; eta) = d_0_task + (w_v + q_h + gamma*sum_sib w_u) * ((1 - eta) / mu_ref + eta / mu_h); partial CPU scaling whose inter-host compute differences scale proportionally with w_v and recover model_multiplicative_rate at eta = 1",
+        "model_multiplicative_rate": "T_comp = d_0_task + (q_j + w_v + gamma*sum_sib w_u) / mu_j; the host factor multiplies the task's execution cost, so the range scales with per-task compute (single startup d_0 + q_j/mu_j charged once under fused execution)"
+      },
+      "delta_lower_ms": 133.2342414523193,
+      "delta_upper_ms": 135.27548290463864,
+      "family": "all",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "placements": 81,
+      "rho": 1.0,
+      "separable": true,
+      "shape": "serial",
+      "tasks": 4
+    },
+    {
+      "compute_ms": 1.0,
+      "delta_basis": "bounded",
+      "delta_forms": {
+        "model_additive_overhead": "T_comp = delta_disp*r_j + (q_j + w_v + gamma*sum_sib w_u) with r_j = max_k mu_k / mu_j; legacy host-additive overhead form (single startup charged once under fused execution)",
+        "model_amdahl_partial": "T_amd(v, h; eta) = d_0_task + (w_v + q_h + gamma*sum_sib w_u) * ((1 - eta) / mu_ref + eta / mu_h); partial CPU scaling whose inter-host compute differences scale proportionally with w_v and recover model_multiplicative_rate at eta = 1",
+        "model_multiplicative_rate": "T_comp = d_0_task + (q_j + w_v + gamma*sum_sib w_u) / mu_j; the host factor multiplies the task's execution cost, so the range scales with per-task compute (single startup d_0 + q_j/mu_j charged once under fused execution)"
+      },
+      "delta_lower_ms": 4.0824829046386295,
+      "delta_upper_ms": 8.164965809277259,
+      "family": "fused",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "placements": 3,
+      "rho": 1.0,
+      "separable": true,
+      "shape": "serial",
+      "tasks": 4
+    },
+    {
+      "compute_ms": 10.0,
+      "delta_basis": "bounded",
+      "delta_forms": {
+        "model_additive_overhead": "T_comp = delta_disp*r_j + (q_j + w_v + gamma*sum_sib w_u) with r_j = max_k mu_k / mu_j; legacy host-additive overhead form (single startup charged once under fused execution)",
+        "model_amdahl_partial": "T_amd(v, h; eta) = d_0_task + (w_v + q_h + gamma*sum_sib w_u) * ((1 - eta) / mu_ref + eta / mu_h); partial CPU scaling whose inter-host compute differences scale proportionally with w_v and recover model_multiplicative_rate at eta = 1",
+        "model_multiplicative_rate": "T_comp = d_0_task + (q_j + w_v + gamma*sum_sib w_u) / mu_j; the host factor multiplies the task's execution cost, so the range scales with per-task compute (single startup d_0 + q_j/mu_j charged once under fused execution)"
+      },
+      "delta_lower_ms": 151.60541452319313,
+      "delta_upper_ms": 172.01782904638628,
+      "family": "all",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "placements": 81,
+      "rho": 0.9987472596304416,
+      "separable": true,
+      "shape": "serial",
+      "tasks": 4
+    },
+    {
+      "compute_ms": 10.0,
+      "delta_basis": "bounded",
+      "delta_forms": {
+        "model_additive_overhead": "T_comp = delta_disp*r_j + (q_j + w_v + gamma*sum_sib w_u) with r_j = max_k mu_k / mu_j; legacy host-additive overhead form (single startup charged once under fused execution)",
+        "model_amdahl_partial": "T_amd(v, h; eta) = d_0_task + (w_v + q_h + gamma*sum_sib w_u) * ((1 - eta) / mu_ref + eta / mu_h); partial CPU scaling whose inter-host compute differences scale proportionally with w_v and recover model_multiplicative_rate at eta = 1",
+        "model_multiplicative_rate": "T_comp = d_0_task + (q_j + w_v + gamma*sum_sib w_u) / mu_j; the host factor multiplies the task's execution cost, so the range scales with per-task compute (single startup d_0 + q_j/mu_j charged once under fused execution)"
+      },
+      "delta_lower_ms": 40.8248290463863,
+      "delta_upper_ms": 81.6496580927726,
+      "family": "fused",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "placements": 3,
+      "rho": 1.0,
+      "separable": true,
+      "shape": "serial",
+      "tasks": 4
+    },
+    {
+      "compute_ms": 100.0,
+      "delta_basis": "bounded",
+      "delta_forms": {
+        "model_additive_overhead": "T_comp = delta_disp*r_j + (q_j + w_v + gamma*sum_sib w_u) with r_j = max_k mu_k / mu_j; legacy host-additive overhead form (single startup charged once under fused execution)",
+        "model_amdahl_partial": "T_amd(v, h; eta) = d_0_task + (w_v + q_h + gamma*sum_sib w_u) * ((1 - eta) / mu_ref + eta / mu_h); partial CPU scaling whose inter-host compute differences scale proportionally with w_v and recover model_multiplicative_rate at eta = 1",
+        "model_multiplicative_rate": "T_comp = d_0_task + (q_j + w_v + gamma*sum_sib w_u) / mu_j; the host factor multiplies the task's execution cost, so the range scales with per-task compute (single startup d_0 + q_j/mu_j charged once under fused execution)"
+      },
+      "delta_lower_ms": 408.248290463863,
+      "delta_upper_ms": 816.4965809277261,
+      "family": "all",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "placements": 81,
+      "rho": 0.9912308174130912,
+      "separable": true,
+      "shape": "serial",
+      "tasks": 4
+    },
+    {
+      "compute_ms": 100.0,
+      "delta_basis": "bounded",
+      "delta_forms": {
+        "model_additive_overhead": "T_comp = delta_disp*r_j + (q_j + w_v + gamma*sum_sib w_u) with r_j = max_k mu_k / mu_j; legacy host-additive overhead form (single startup charged once under fused execution)",
+        "model_amdahl_partial": "T_amd(v, h; eta) = d_0_task + (w_v + q_h + gamma*sum_sib w_u) * ((1 - eta) / mu_ref + eta / mu_h); partial CPU scaling whose inter-host compute differences scale proportionally with w_v and recover model_multiplicative_rate at eta = 1",
+        "model_multiplicative_rate": "T_comp = d_0_task + (q_j + w_v + gamma*sum_sib w_u) / mu_j; the host factor multiplies the task's execution cost, so the range scales with per-task compute (single startup d_0 + q_j/mu_j charged once under fused execution)"
+      },
+      "delta_lower_ms": 408.248290463863,
+      "delta_upper_ms": 816.4965809277261,
+      "family": "fused",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "placements": 3,
+      "rho": 1.0,
+      "separable": true,
+      "shape": "serial",
+      "tasks": 4
+    },
+    {
+      "compute_ms": 0.008,
+      "delta_basis": "bounded",
+      "delta_forms": {
+        "model_additive_overhead": "T_comp = delta_disp*r_j + (q_j + w_v + gamma*sum_sib w_u) with r_j = max_k mu_k / mu_j; legacy host-additive overhead form (single startup charged once under fused execution)",
+        "model_amdahl_partial": "T_amd(v, h; eta) = d_0_task + (w_v + q_h + gamma*sum_sib w_u) * ((1 - eta) / mu_ref + eta / mu_h); partial CPU scaling whose inter-host compute differences scale proportionally with w_v and recover model_multiplicative_rate at eta = 1",
+        "model_multiplicative_rate": "T_comp = d_0_task + (q_j + w_v + gamma*sum_sib w_u) / mu_j; the host factor multiplies the task's execution cost, so the range scales with per-task compute (single startup d_0 + q_j/mu_j charged once under fused execution)"
+      },
+      "delta_lower_ms": 218.67949489742784,
+      "delta_upper_ms": 218.70398979485563,
+      "family": "all",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "placements": 729,
+      "rho": 1.0,
+      "separable": true,
+      "shape": "serial",
+      "tasks": 6
+    },
+    {
+      "compute_ms": 0.008,
+      "delta_basis": "bounded",
+      "delta_forms": {
+        "model_additive_overhead": "T_comp = delta_disp*r_j + (q_j + w_v + gamma*sum_sib w_u) with r_j = max_k mu_k / mu_j; legacy host-additive overhead form (single startup charged once under fused execution)",
+        "model_amdahl_partial": "T_amd(v, h; eta) = d_0_task + (w_v + q_h + gamma*sum_sib w_u) * ((1 - eta) / mu_ref + eta / mu_h); partial CPU scaling whose inter-host compute differences scale proportionally with w_v and recover model_multiplicative_rate at eta = 1",
+        "model_multiplicative_rate": "T_comp = d_0_task + (q_j + w_v + gamma*sum_sib w_u) / mu_j; the host factor multiplies the task's execution cost, so the range scales with per-task compute (single startup d_0 + q_j/mu_j charged once under fused execution)"
+      },
+      "delta_lower_ms": 0.04898979485566357,
+      "delta_upper_ms": 0.09797958971132703,
+      "family": "fused",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "placements": 3,
+      "rho": 1.0,
+      "separable": false,
+      "shape": "serial",
+      "tasks": 6
+    },
+    {
+      "compute_ms": 0.1,
+      "delta_basis": "bounded",
+      "delta_forms": {
+        "model_additive_overhead": "T_comp = delta_disp*r_j + (q_j + w_v + gamma*sum_sib w_u) with r_j = max_k mu_k / mu_j; legacy host-additive overhead form (single startup charged once under fused execution)",
+        "model_amdahl_partial": "T_amd(v, h; eta) = d_0_task + (w_v + q_h + gamma*sum_sib w_u) * ((1 - eta) / mu_ref + eta / mu_h); partial CPU scaling whose inter-host compute differences scale proportionally with w_v and recover model_multiplicative_rate at eta = 1",
+        "model_multiplicative_rate": "T_comp = d_0_task + (q_j + w_v + gamma*sum_sib w_u) / mu_j; the host factor multiplies the task's execution cost, so the range scales with per-task compute (single startup d_0 + q_j/mu_j charged once under fused execution)"
+      },
+      "delta_lower_ms": 218.96118621784788,
+      "delta_upper_ms": 219.26737243569576,
+      "family": "all",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "placements": 729,
+      "rho": 1.0,
+      "separable": true,
+      "shape": "serial",
+      "tasks": 6
+    },
+    {
+      "compute_ms": 0.1,
+      "delta_basis": "bounded",
+      "delta_forms": {
+        "model_additive_overhead": "T_comp = delta_disp*r_j + (q_j + w_v + gamma*sum_sib w_u) with r_j = max_k mu_k / mu_j; legacy host-additive overhead form (single startup charged once under fused execution)",
+        "model_amdahl_partial": "T_amd(v, h; eta) = d_0_task + (w_v + q_h + gamma*sum_sib w_u) * ((1 - eta) / mu_ref + eta / mu_h); partial CPU scaling whose inter-host compute differences scale proportionally with w_v and recover model_multiplicative_rate at eta = 1",
+        "model_multiplicative_rate": "T_comp = d_0_task + (q_j + w_v + gamma*sum_sib w_u) / mu_j; the host factor multiplies the task's execution cost, so the range scales with per-task compute (single startup d_0 + q_j/mu_j charged once under fused execution)"
+      },
+      "delta_lower_ms": 0.6123724356957945,
+      "delta_upper_ms": 1.2247448713915892,
+      "family": "fused",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "placements": 3,
+      "rho": 1.0,
+      "separable": false,
+      "shape": "serial",
+      "tasks": 6
+    },
+    {
+      "compute_ms": 1.0,
+      "delta_basis": "bounded",
+      "delta_forms": {
+        "model_additive_overhead": "T_comp = delta_disp*r_j + (q_j + w_v + gamma*sum_sib w_u) with r_j = max_k mu_k / mu_j; legacy host-additive overhead form (single startup charged once under fused execution)",
+        "model_amdahl_partial": "T_amd(v, h; eta) = d_0_task + (w_v + q_h + gamma*sum_sib w_u) * ((1 - eta) / mu_ref + eta / mu_h); partial CPU scaling whose inter-host compute differences scale proportionally with w_v and recover model_multiplicative_rate at eta = 1",
+        "model_multiplicative_rate": "T_comp = d_0_task + (q_j + w_v + gamma*sum_sib w_u) / mu_j; the host factor multiplies the task's execution cost, so the range scales with per-task compute (single startup d_0 + q_j/mu_j charged once under fused execution)"
+      },
+      "delta_lower_ms": 221.71686217847895,
+      "delta_upper_ms": 224.77872435695792,
+      "family": "all",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "placements": 729,
+      "rho": 1.0,
+      "separable": true,
+      "shape": "serial",
+      "tasks": 6
+    },
+    {
+      "compute_ms": 1.0,
+      "delta_basis": "bounded",
+      "delta_forms": {
+        "model_additive_overhead": "T_comp = delta_disp*r_j + (q_j + w_v + gamma*sum_sib w_u) with r_j = max_k mu_k / mu_j; legacy host-additive overhead form (single startup charged once under fused execution)",
+        "model_amdahl_partial": "T_amd(v, h; eta) = d_0_task + (w_v + q_h + gamma*sum_sib w_u) * ((1 - eta) / mu_ref + eta / mu_h); partial CPU scaling whose inter-host compute differences scale proportionally with w_v and recover model_multiplicative_rate at eta = 1",
+        "model_multiplicative_rate": "T_comp = d_0_task + (q_j + w_v + gamma*sum_sib w_u) / mu_j; the host factor multiplies the task's execution cost, so the range scales with per-task compute (single startup d_0 + q_j/mu_j charged once under fused execution)"
+      },
+      "delta_lower_ms": 6.123724356957945,
+      "delta_upper_ms": 12.24744871391589,
+      "family": "fused",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "placements": 3,
+      "rho": 1.0,
+      "separable": true,
+      "shape": "serial",
+      "tasks": 6
+    },
+    {
+      "compute_ms": 10.0,
+      "delta_basis": "bounded",
+      "delta_forms": {
+        "model_additive_overhead": "T_comp = delta_disp*r_j + (q_j + w_v + gamma*sum_sib w_u) with r_j = max_k mu_k / mu_j; legacy host-additive overhead form (single startup charged once under fused execution)",
+        "model_amdahl_partial": "T_amd(v, h; eta) = d_0_task + (w_v + q_h + gamma*sum_sib w_u) * ((1 - eta) / mu_ref + eta / mu_h); partial CPU scaling whose inter-host compute differences scale proportionally with w_v and recover model_multiplicative_rate at eta = 1",
+        "model_multiplicative_rate": "T_comp = d_0_task + (q_j + w_v + gamma*sum_sib w_u) / mu_j; the host factor multiplies the task's execution cost, so the range scales with per-task compute (single startup d_0 + q_j/mu_j charged once under fused execution)"
+      },
+      "delta_lower_ms": 249.27362178478973,
+      "delta_upper_ms": 279.8922435695794,
+      "family": "all",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "placements": 729,
+      "rho": 0.9980461551665817,
+      "separable": true,
+      "shape": "serial",
+      "tasks": 6
+    },
+    {
+      "compute_ms": 10.0,
+      "delta_basis": "bounded",
+      "delta_forms": {
+        "model_additive_overhead": "T_comp = delta_disp*r_j + (q_j + w_v + gamma*sum_sib w_u) with r_j = max_k mu_k / mu_j; legacy host-additive overhead form (single startup charged once under fused execution)",
+        "model_amdahl_partial": "T_amd(v, h; eta) = d_0_task + (w_v + q_h + gamma*sum_sib w_u) * ((1 - eta) / mu_ref + eta / mu_h); partial CPU scaling whose inter-host compute differences scale proportionally with w_v and recover model_multiplicative_rate at eta = 1",
+        "model_multiplicative_rate": "T_comp = d_0_task + (q_j + w_v + gamma*sum_sib w_u) / mu_j; the host factor multiplies the task's execution cost, so the range scales with per-task compute (single startup d_0 + q_j/mu_j charged once under fused execution)"
+      },
+      "delta_lower_ms": 61.23724356957945,
+      "delta_upper_ms": 122.47448713915888,
+      "family": "fused",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "placements": 3,
+      "rho": 1.0,
+      "separable": true,
+      "shape": "serial",
+      "tasks": 6
+    },
+    {
+      "compute_ms": 100.0,
+      "delta_basis": "bounded",
+      "delta_forms": {
+        "model_additive_overhead": "T_comp = delta_disp*r_j + (q_j + w_v + gamma*sum_sib w_u) with r_j = max_k mu_k / mu_j; legacy host-additive overhead form (single startup charged once under fused execution)",
+        "model_amdahl_partial": "T_amd(v, h; eta) = d_0_task + (w_v + q_h + gamma*sum_sib w_u) * ((1 - eta) / mu_ref + eta / mu_h); partial CPU scaling whose inter-host compute differences scale proportionally with w_v and recover model_multiplicative_rate at eta = 1",
+        "model_multiplicative_rate": "T_comp = d_0_task + (q_j + w_v + gamma*sum_sib w_u) / mu_j; the host factor multiplies the task's execution cost, so the range scales with per-task compute (single startup d_0 + q_j/mu_j charged once under fused execution)"
+      },
+      "delta_lower_ms": 612.3724356957945,
+      "delta_upper_ms": 1224.7448713915892,
+      "family": "all",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "placements": 729,
+      "rho": 0.9899530976266087,
+      "separable": true,
+      "shape": "serial",
+      "tasks": 6
+    },
+    {
+      "compute_ms": 100.0,
+      "delta_basis": "bounded",
+      "delta_forms": {
+        "model_additive_overhead": "T_comp = delta_disp*r_j + (q_j + w_v + gamma*sum_sib w_u) with r_j = max_k mu_k / mu_j; legacy host-additive overhead form (single startup charged once under fused execution)",
+        "model_amdahl_partial": "T_amd(v, h; eta) = d_0_task + (w_v + q_h + gamma*sum_sib w_u) * ((1 - eta) / mu_ref + eta / mu_h); partial CPU scaling whose inter-host compute differences scale proportionally with w_v and recover model_multiplicative_rate at eta = 1",
+        "model_multiplicative_rate": "T_comp = d_0_task + (q_j + w_v + gamma*sum_sib w_u) / mu_j; the host factor multiplies the task's execution cost, so the range scales with per-task compute (single startup d_0 + q_j/mu_j charged once under fused execution)"
+      },
+      "delta_lower_ms": 612.3724356957945,
+      "delta_upper_ms": 1224.7448713915892,
+      "family": "fused",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "placements": 3,
+      "rho": 1.0,
+      "separable": true,
+      "shape": "serial",
+      "tasks": 6
+    },
+    {
+      "compute_ms": 0.008,
+      "delta_basis": "bounded",
+      "delta_forms": {
+        "model_additive_overhead": "T_comp = delta_disp*r_j + (q_j + w_v + gamma*sum_sib w_u) with r_j = max_k mu_k / mu_j; legacy host-additive overhead form (single startup charged once under fused execution)",
+        "model_amdahl_partial": "T_amd(v, h; eta) = d_0_task + (w_v + q_h + gamma*sum_sib w_u) * ((1 - eta) / mu_ref + eta / mu_h); partial CPU scaling whose inter-host compute differences scale proportionally with w_v and recover model_multiplicative_rate at eta = 1",
+        "model_multiplicative_rate": "T_comp = d_0_task + (q_j + w_v + gamma*sum_sib w_u) / mu_j; the host factor multiplies the task's execution cost, so the range scales with per-task compute (single startup d_0 + q_j/mu_j charged once under fused execution)"
+      },
+      "delta_lower_ms": 0.04139387691339813,
+      "delta_upper_ms": 0.06858571279792902,
+      "family": "all",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "placements": 81,
+      "rho": 1.0,
+      "separable": false,
+      "shape": "independent",
+      "tasks": 4
+    },
+    {
+      "compute_ms": 0.008,
+      "delta_basis": "bounded",
+      "delta_forms": {
+        "model_additive_overhead": "T_comp = delta_disp*r_j + (q_j + w_v + gamma*sum_sib w_u) with r_j = max_k mu_k / mu_j; legacy host-additive overhead form (single startup charged once under fused execution)",
+        "model_amdahl_partial": "T_amd(v, h; eta) = d_0_task + (w_v + q_h + gamma*sum_sib w_u) * ((1 - eta) / mu_ref + eta / mu_h); partial CPU scaling whose inter-host compute differences scale proportionally with w_v and recover model_multiplicative_rate at eta = 1",
+        "model_multiplicative_rate": "T_comp = d_0_task + (q_j + w_v + gamma*sum_sib w_u) / mu_j; the host factor multiplies the task's execution cost, so the range scales with per-task compute (single startup d_0 + q_j/mu_j charged once under fused execution)"
+      },
+      "delta_lower_ms": 0.03265986323710901,
+      "delta_upper_ms": 0.06531972647421802,
+      "family": "fused",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "placements": 3,
+      "rho": 1.0,
+      "separable": false,
+      "shape": "independent",
+      "tasks": 4
+    },
+    {
+      "compute_ms": 0.1,
+      "delta_basis": "bounded",
+      "delta_forms": {
+        "model_additive_overhead": "T_comp = delta_disp*r_j + (q_j + w_v + gamma*sum_sib w_u) with r_j = max_k mu_k / mu_j; legacy host-additive overhead form (single startup charged once under fused execution)",
+        "model_amdahl_partial": "T_amd(v, h; eta) = d_0_task + (w_v + q_h + gamma*sum_sib w_u) * ((1 - eta) / mu_ref + eta / mu_h); partial CPU scaling whose inter-host compute differences scale proportionally with w_v and recover model_multiplicative_rate at eta = 1",
+        "model_multiplicative_rate": "T_comp = d_0_task + (q_j + w_v + gamma*sum_sib w_u) / mu_j; the host factor multiplies the task's execution cost, so the range scales with per-task compute (single startup d_0 + q_j/mu_j charged once under fused execution)"
+      },
+      "delta_lower_ms": 0.5174234614174766,
+      "delta_upper_ms": 0.8573214099741124,
+      "family": "all",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "placements": 81,
+      "rho": 1.0,
+      "separable": false,
+      "shape": "independent",
+      "tasks": 4
+    },
+    {
+      "compute_ms": 0.1,
+      "delta_basis": "bounded",
+      "delta_forms": {
+        "model_additive_overhead": "T_comp = delta_disp*r_j + (q_j + w_v + gamma*sum_sib w_u) with r_j = max_k mu_k / mu_j; legacy host-additive overhead form (single startup charged once under fused execution)",
+        "model_amdahl_partial": "T_amd(v, h; eta) = d_0_task + (w_v + q_h + gamma*sum_sib w_u) * ((1 - eta) / mu_ref + eta / mu_h); partial CPU scaling whose inter-host compute differences scale proportionally with w_v and recover model_multiplicative_rate at eta = 1",
+        "model_multiplicative_rate": "T_comp = d_0_task + (q_j + w_v + gamma*sum_sib w_u) / mu_j; the host factor multiplies the task's execution cost, so the range scales with per-task compute (single startup d_0 + q_j/mu_j charged once under fused execution)"
+      },
+      "delta_lower_ms": 0.40824829046386313,
+      "delta_upper_ms": 0.8164965809277263,
+      "family": "fused",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "placements": 3,
+      "rho": 1.0,
+      "separable": false,
+      "shape": "independent",
+      "tasks": 4
+    },
+    {
+      "compute_ms": 1.0,
+      "delta_basis": "bounded",
+      "delta_forms": {
+        "model_additive_overhead": "T_comp = delta_disp*r_j + (q_j + w_v + gamma*sum_sib w_u) with r_j = max_k mu_k / mu_j; legacy host-additive overhead form (single startup charged once under fused execution)",
+        "model_amdahl_partial": "T_amd(v, h; eta) = d_0_task + (w_v + q_h + gamma*sum_sib w_u) * ((1 - eta) / mu_ref + eta / mu_h); partial CPU scaling whose inter-host compute differences scale proportionally with w_v and recover model_multiplicative_rate at eta = 1",
+        "model_multiplicative_rate": "T_comp = d_0_task + (q_j + w_v + gamma*sum_sib w_u) / mu_j; the host factor multiplies the task's execution cost, so the range scales with per-task compute (single startup d_0 + q_j/mu_j charged once under fused execution)"
+      },
+      "delta_lower_ms": 5.174234614174766,
+      "delta_upper_ms": 8.573214099741122,
+      "family": "all",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "placements": 81,
+      "rho": 1.0,
+      "separable": true,
+      "shape": "independent",
+      "tasks": 4
+    },
+    {
+      "compute_ms": 1.0,
+      "delta_basis": "bounded",
+      "delta_forms": {
+        "model_additive_overhead": "T_comp = delta_disp*r_j + (q_j + w_v + gamma*sum_sib w_u) with r_j = max_k mu_k / mu_j; legacy host-additive overhead form (single startup charged once under fused execution)",
+        "model_amdahl_partial": "T_amd(v, h; eta) = d_0_task + (w_v + q_h + gamma*sum_sib w_u) * ((1 - eta) / mu_ref + eta / mu_h); partial CPU scaling whose inter-host compute differences scale proportionally with w_v and recover model_multiplicative_rate at eta = 1",
+        "model_multiplicative_rate": "T_comp = d_0_task + (q_j + w_v + gamma*sum_sib w_u) / mu_j; the host factor multiplies the task's execution cost, so the range scales with per-task compute (single startup d_0 + q_j/mu_j charged once under fused execution)"
+      },
+      "delta_lower_ms": 4.0824829046386295,
+      "delta_upper_ms": 8.164965809277259,
+      "family": "fused",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "placements": 3,
+      "rho": 1.0,
+      "separable": true,
+      "shape": "independent",
+      "tasks": 4
+    },
+    {
+      "compute_ms": 10.0,
+      "delta_basis": "bounded",
+      "delta_forms": {
+        "model_additive_overhead": "T_comp = delta_disp*r_j + (q_j + w_v + gamma*sum_sib w_u) with r_j = max_k mu_k / mu_j; legacy host-additive overhead form (single startup charged once under fused execution)",
+        "model_amdahl_partial": "T_amd(v, h; eta) = d_0_task + (w_v + q_h + gamma*sum_sib w_u) * ((1 - eta) / mu_ref + eta / mu_h); partial CPU scaling whose inter-host compute differences scale proportionally with w_v and recover model_multiplicative_rate at eta = 1",
+        "model_multiplicative_rate": "T_comp = d_0_task + (q_j + w_v + gamma*sum_sib w_u) / mu_j; the host factor multiplies the task's execution cost, so the range scales with per-task compute (single startup d_0 + q_j/mu_j charged once under fused execution)"
+      },
+      "delta_lower_ms": 51.742346141747674,
+      "delta_upper_ms": 85.73214099741124,
+      "family": "all",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "placements": 81,
+      "rho": 1.0,
+      "separable": true,
+      "shape": "independent",
+      "tasks": 4
+    },
+    {
+      "compute_ms": 10.0,
+      "delta_basis": "bounded",
+      "delta_forms": {
+        "model_additive_overhead": "T_comp = delta_disp*r_j + (q_j + w_v + gamma*sum_sib w_u) with r_j = max_k mu_k / mu_j; legacy host-additive overhead form (single startup charged once under fused execution)",
+        "model_amdahl_partial": "T_amd(v, h; eta) = d_0_task + (w_v + q_h + gamma*sum_sib w_u) * ((1 - eta) / mu_ref + eta / mu_h); partial CPU scaling whose inter-host compute differences scale proportionally with w_v and recover model_multiplicative_rate at eta = 1",
+        "model_multiplicative_rate": "T_comp = d_0_task + (q_j + w_v + gamma*sum_sib w_u) / mu_j; the host factor multiplies the task's execution cost, so the range scales with per-task compute (single startup d_0 + q_j/mu_j charged once under fused execution)"
+      },
+      "delta_lower_ms": 40.8248290463863,
+      "delta_upper_ms": 81.6496580927726,
+      "family": "fused",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "placements": 3,
+      "rho": 1.0,
+      "separable": true,
+      "shape": "independent",
+      "tasks": 4
+    },
+    {
+      "compute_ms": 100.0,
+      "delta_basis": "bounded",
+      "delta_forms": {
+        "model_additive_overhead": "T_comp = delta_disp*r_j + (q_j + w_v + gamma*sum_sib w_u) with r_j = max_k mu_k / mu_j; legacy host-additive overhead form (single startup charged once under fused execution)",
+        "model_amdahl_partial": "T_amd(v, h; eta) = d_0_task + (w_v + q_h + gamma*sum_sib w_u) * ((1 - eta) / mu_ref + eta / mu_h); partial CPU scaling whose inter-host compute differences scale proportionally with w_v and recover model_multiplicative_rate at eta = 1",
+        "model_multiplicative_rate": "T_comp = d_0_task + (q_j + w_v + gamma*sum_sib w_u) / mu_j; the host factor multiplies the task's execution cost, so the range scales with per-task compute (single startup d_0 + q_j/mu_j charged once under fused execution)"
+      },
+      "delta_lower_ms": 517.4234614174767,
+      "delta_upper_ms": 857.3214099741124,
+      "family": "all",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "placements": 81,
+      "rho": 1.0,
+      "separable": true,
+      "shape": "independent",
+      "tasks": 4
+    },
+    {
+      "compute_ms": 100.0,
+      "delta_basis": "bounded",
+      "delta_forms": {
+        "model_additive_overhead": "T_comp = delta_disp*r_j + (q_j + w_v + gamma*sum_sib w_u) with r_j = max_k mu_k / mu_j; legacy host-additive overhead form (single startup charged once under fused execution)",
+        "model_amdahl_partial": "T_amd(v, h; eta) = d_0_task + (w_v + q_h + gamma*sum_sib w_u) * ((1 - eta) / mu_ref + eta / mu_h); partial CPU scaling whose inter-host compute differences scale proportionally with w_v and recover model_multiplicative_rate at eta = 1",
+        "model_multiplicative_rate": "T_comp = d_0_task + (q_j + w_v + gamma*sum_sib w_u) / mu_j; the host factor multiplies the task's execution cost, so the range scales with per-task compute (single startup d_0 + q_j/mu_j charged once under fused execution)"
+      },
+      "delta_lower_ms": 408.248290463863,
+      "delta_upper_ms": 816.4965809277261,
+      "family": "fused",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "placements": 3,
+      "rho": 1.0,
+      "separable": true,
+      "shape": "independent",
+      "tasks": 4
+    },
+    {
+      "compute_ms": 0.008,
+      "delta_basis": "bounded",
+      "delta_forms": {
+        "model_additive_overhead": "T_comp = delta_disp*r_j + (q_j + w_v + gamma*sum_sib w_u) with r_j = max_k mu_k / mu_j; legacy host-additive overhead form (single startup charged once under fused execution)",
+        "model_amdahl_partial": "T_amd(v, h; eta) = d_0_task + (w_v + q_h + gamma*sum_sib w_u) * ((1 - eta) / mu_ref + eta / mu_h); partial CPU scaling whose inter-host compute differences scale proportionally with w_v and recover model_multiplicative_rate at eta = 1",
+        "model_multiplicative_rate": "T_comp = d_0_task + (q_j + w_v + gamma*sum_sib w_u) / mu_j; the host factor multiplies the task's execution cost, so the range scales with per-task compute (single startup d_0 + q_j/mu_j charged once under fused execution)"
+      },
+      "delta_lower_ms": 0.06588877434122986,
+      "delta_upper_ms": 0.10157550765359247,
+      "family": "all",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "placements": 729,
+      "rho": 0.9904686011691684,
+      "separable": false,
+      "shape": "independent",
+      "tasks": 6
+    },
+    {
+      "compute_ms": 0.008,
+      "delta_basis": "bounded",
+      "delta_forms": {
+        "model_additive_overhead": "T_comp = delta_disp*r_j + (q_j + w_v + gamma*sum_sib w_u) with r_j = max_k mu_k / mu_j; legacy host-additive overhead form (single startup charged once under fused execution)",
+        "model_amdahl_partial": "T_amd(v, h; eta) = d_0_task + (w_v + q_h + gamma*sum_sib w_u) * ((1 - eta) / mu_ref + eta / mu_h); partial CPU scaling whose inter-host compute differences scale proportionally with w_v and recover model_multiplicative_rate at eta = 1",
+        "model_multiplicative_rate": "T_comp = d_0_task + (q_j + w_v + gamma*sum_sib w_u) / mu_j; the host factor multiplies the task's execution cost, so the range scales with per-task compute (single startup d_0 + q_j/mu_j charged once under fused execution)"
+      },
+      "delta_lower_ms": 0.04898979485566357,
+      "delta_upper_ms": 0.09797958971132703,
+      "family": "fused",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "placements": 3,
+      "rho": 1.0,
+      "separable": false,
+      "shape": "independent",
+      "tasks": 6
+    },
+    {
+      "compute_ms": 0.1,
+      "delta_basis": "bounded",
+      "delta_forms": {
+        "model_additive_overhead": "T_comp = delta_disp*r_j + (q_j + w_v + gamma*sum_sib w_u) with r_j = max_k mu_k / mu_j; legacy host-additive overhead form (single startup charged once under fused execution)",
+        "model_amdahl_partial": "T_amd(v, h; eta) = d_0_task + (w_v + q_h + gamma*sum_sib w_u) * ((1 - eta) / mu_ref + eta / mu_h); partial CPU scaling whose inter-host compute differences scale proportionally with w_v and recover model_multiplicative_rate at eta = 1",
+        "model_multiplicative_rate": "T_comp = d_0_task + (q_j + w_v + gamma*sum_sib w_u) / mu_j; the host factor multiplies the task's execution cost, so the range scales with per-task compute (single startup d_0 + q_j/mu_j charged once under fused execution)"
+      },
+      "delta_lower_ms": 0.8236096792653738,
+      "delta_upper_ms": 1.269693845669907,
+      "family": "all",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "placements": 729,
+      "rho": 0.9904686011691684,
+      "separable": false,
+      "shape": "independent",
+      "tasks": 6
+    },
+    {
+      "compute_ms": 0.1,
+      "delta_basis": "bounded",
+      "delta_forms": {
+        "model_additive_overhead": "T_comp = delta_disp*r_j + (q_j + w_v + gamma*sum_sib w_u) with r_j = max_k mu_k / mu_j; legacy host-additive overhead form (single startup charged once under fused execution)",
+        "model_amdahl_partial": "T_amd(v, h; eta) = d_0_task + (w_v + q_h + gamma*sum_sib w_u) * ((1 - eta) / mu_ref + eta / mu_h); partial CPU scaling whose inter-host compute differences scale proportionally with w_v and recover model_multiplicative_rate at eta = 1",
+        "model_multiplicative_rate": "T_comp = d_0_task + (q_j + w_v + gamma*sum_sib w_u) / mu_j; the host factor multiplies the task's execution cost, so the range scales with per-task compute (single startup d_0 + q_j/mu_j charged once under fused execution)"
+      },
+      "delta_lower_ms": 0.6123724356957942,
+      "delta_upper_ms": 1.2247448713915892,
+      "family": "fused",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "placements": 3,
+      "rho": 1.0,
+      "separable": false,
+      "shape": "independent",
+      "tasks": 6
+    },
+    {
+      "compute_ms": 1.0,
+      "delta_basis": "bounded",
+      "delta_forms": {
+        "model_additive_overhead": "T_comp = delta_disp*r_j + (q_j + w_v + gamma*sum_sib w_u) with r_j = max_k mu_k / mu_j; legacy host-additive overhead form (single startup charged once under fused execution)",
+        "model_amdahl_partial": "T_amd(v, h; eta) = d_0_task + (w_v + q_h + gamma*sum_sib w_u) * ((1 - eta) / mu_ref + eta / mu_h); partial CPU scaling whose inter-host compute differences scale proportionally with w_v and recover model_multiplicative_rate at eta = 1",
+        "model_multiplicative_rate": "T_comp = d_0_task + (q_j + w_v + gamma*sum_sib w_u) / mu_j; the host factor multiplies the task's execution cost, so the range scales with per-task compute (single startup d_0 + q_j/mu_j charged once under fused execution)"
+      },
+      "delta_lower_ms": 8.236096792653738,
+      "delta_upper_ms": 12.696938456699069,
+      "family": "all",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "placements": 729,
+      "rho": 0.9904686011691684,
+      "separable": true,
+      "shape": "independent",
+      "tasks": 6
+    },
+    {
+      "compute_ms": 1.0,
+      "delta_basis": "bounded",
+      "delta_forms": {
+        "model_additive_overhead": "T_comp = delta_disp*r_j + (q_j + w_v + gamma*sum_sib w_u) with r_j = max_k mu_k / mu_j; legacy host-additive overhead form (single startup charged once under fused execution)",
+        "model_amdahl_partial": "T_amd(v, h; eta) = d_0_task + (w_v + q_h + gamma*sum_sib w_u) * ((1 - eta) / mu_ref + eta / mu_h); partial CPU scaling whose inter-host compute differences scale proportionally with w_v and recover model_multiplicative_rate at eta = 1",
+        "model_multiplicative_rate": "T_comp = d_0_task + (q_j + w_v + gamma*sum_sib w_u) / mu_j; the host factor multiplies the task's execution cost, so the range scales with per-task compute (single startup d_0 + q_j/mu_j charged once under fused execution)"
+      },
+      "delta_lower_ms": 6.123724356957943,
+      "delta_upper_ms": 12.24744871391589,
+      "family": "fused",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "placements": 3,
+      "rho": 1.0,
+      "separable": true,
+      "shape": "independent",
+      "tasks": 6
+    },
+    {
+      "compute_ms": 10.0,
+      "delta_basis": "bounded",
+      "delta_forms": {
+        "model_additive_overhead": "T_comp = delta_disp*r_j + (q_j + w_v + gamma*sum_sib w_u) with r_j = max_k mu_k / mu_j; legacy host-additive overhead form (single startup charged once under fused execution)",
+        "model_amdahl_partial": "T_amd(v, h; eta) = d_0_task + (w_v + q_h + gamma*sum_sib w_u) * ((1 - eta) / mu_ref + eta / mu_h); partial CPU scaling whose inter-host compute differences scale proportionally with w_v and recover model_multiplicative_rate at eta = 1",
+        "model_multiplicative_rate": "T_comp = d_0_task + (q_j + w_v + gamma*sum_sib w_u) / mu_j; the host factor multiplies the task's execution cost, so the range scales with per-task compute (single startup d_0 + q_j/mu_j charged once under fused execution)"
+      },
+      "delta_lower_ms": 82.36096792653738,
+      "delta_upper_ms": 126.9693845669907,
+      "family": "all",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "placements": 729,
+      "rho": 0.9904686011691684,
+      "separable": true,
+      "shape": "independent",
+      "tasks": 6
+    },
+    {
+      "compute_ms": 10.0,
+      "delta_basis": "bounded",
+      "delta_forms": {
+        "model_additive_overhead": "T_comp = delta_disp*r_j + (q_j + w_v + gamma*sum_sib w_u) with r_j = max_k mu_k / mu_j; legacy host-additive overhead form (single startup charged once under fused execution)",
+        "model_amdahl_partial": "T_amd(v, h; eta) = d_0_task + (w_v + q_h + gamma*sum_sib w_u) * ((1 - eta) / mu_ref + eta / mu_h); partial CPU scaling whose inter-host compute differences scale proportionally with w_v and recover model_multiplicative_rate at eta = 1",
+        "model_multiplicative_rate": "T_comp = d_0_task + (q_j + w_v + gamma*sum_sib w_u) / mu_j; the host factor multiplies the task's execution cost, so the range scales with per-task compute (single startup d_0 + q_j/mu_j charged once under fused execution)"
+      },
+      "delta_lower_ms": 61.23724356957944,
+      "delta_upper_ms": 122.47448713915891,
+      "family": "fused",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "placements": 3,
+      "rho": 1.0,
+      "separable": true,
+      "shape": "independent",
+      "tasks": 6
+    },
+    {
+      "compute_ms": 100.0,
+      "delta_basis": "bounded",
+      "delta_forms": {
+        "model_additive_overhead": "T_comp = delta_disp*r_j + (q_j + w_v + gamma*sum_sib w_u) with r_j = max_k mu_k / mu_j; legacy host-additive overhead form (single startup charged once under fused execution)",
+        "model_amdahl_partial": "T_amd(v, h; eta) = d_0_task + (w_v + q_h + gamma*sum_sib w_u) * ((1 - eta) / mu_ref + eta / mu_h); partial CPU scaling whose inter-host compute differences scale proportionally with w_v and recover model_multiplicative_rate at eta = 1",
+        "model_multiplicative_rate": "T_comp = d_0_task + (q_j + w_v + gamma*sum_sib w_u) / mu_j; the host factor multiplies the task's execution cost, so the range scales with per-task compute (single startup d_0 + q_j/mu_j charged once under fused execution)"
+      },
+      "delta_lower_ms": 823.6096792653739,
+      "delta_upper_ms": 1269.6938456699068,
+      "family": "all",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "placements": 729,
+      "rho": 0.9904686011691684,
+      "separable": true,
+      "shape": "independent",
+      "tasks": 6
+    },
+    {
+      "compute_ms": 100.0,
+      "delta_basis": "bounded",
+      "delta_forms": {
+        "model_additive_overhead": "T_comp = delta_disp*r_j + (q_j + w_v + gamma*sum_sib w_u) with r_j = max_k mu_k / mu_j; legacy host-additive overhead form (single startup charged once under fused execution)",
+        "model_amdahl_partial": "T_amd(v, h; eta) = d_0_task + (w_v + q_h + gamma*sum_sib w_u) * ((1 - eta) / mu_ref + eta / mu_h); partial CPU scaling whose inter-host compute differences scale proportionally with w_v and recover model_multiplicative_rate at eta = 1",
+        "model_multiplicative_rate": "T_comp = d_0_task + (q_j + w_v + gamma*sum_sib w_u) / mu_j; the host factor multiplies the task's execution cost, so the range scales with per-task compute (single startup d_0 + q_j/mu_j charged once under fused execution)"
+      },
+      "delta_lower_ms": 612.3724356957944,
+      "delta_upper_ms": 1224.744871391589,
+      "family": "fused",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "placements": 3,
+      "rho": 1.0,
+      "separable": true,
+      "shape": "independent",
+      "tasks": 6
+    },
+    {
+      "compute_ms": 0.008,
+      "delta_basis": "bounded",
+      "delta_forms": {
+        "model_additive_overhead": "T_comp = delta_disp*r_j + (q_j + w_v + gamma*sum_sib w_u) with r_j = max_k mu_k / mu_j; legacy host-additive overhead form (single startup charged once under fused execution)",
+        "model_amdahl_partial": "T_amd(v, h; eta) = d_0_task + (w_v + q_h + gamma*sum_sib w_u) * ((1 - eta) / mu_ref + eta / mu_h); partial CPU scaling whose inter-host compute differences scale proportionally with w_v and recover model_multiplicative_rate at eta = 1",
+        "model_multiplicative_rate": "T_comp = d_0_task + (q_j + w_v + gamma*sum_sib w_u) / mu_j; the host factor multiplies the task's execution cost, so the range scales with per-task compute (single startup d_0 + q_j/mu_j charged once under fused execution)"
+      },
+      "delta_lower_ms": 87.47832993161855,
+      "delta_upper_ms": 87.4946598632371,
+      "family": "all",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "placements": 81,
+      "rho": 0.9884057971014493,
+      "separable": true,
+      "shape": "diamond",
+      "tasks": 4
+    },
+    {
+      "compute_ms": 0.008,
+      "delta_basis": "bounded",
+      "delta_forms": {
+        "model_additive_overhead": "T_comp = delta_disp*r_j + (q_j + w_v + gamma*sum_sib w_u) with r_j = max_k mu_k / mu_j; legacy host-additive overhead form (single startup charged once under fused execution)",
+        "model_amdahl_partial": "T_amd(v, h; eta) = d_0_task + (w_v + q_h + gamma*sum_sib w_u) * ((1 - eta) / mu_ref + eta / mu_h); partial CPU scaling whose inter-host compute differences scale proportionally with w_v and recover model_multiplicative_rate at eta = 1",
+        "model_multiplicative_rate": "T_comp = d_0_task + (q_j + w_v + gamma*sum_sib w_u) / mu_j; the host factor multiplies the task's execution cost, so the range scales with per-task compute (single startup d_0 + q_j/mu_j charged once under fused execution)"
+      },
+      "delta_lower_ms": 0.03265986323710901,
+      "delta_upper_ms": 0.06531972647421802,
+      "family": "fused",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "placements": 3,
+      "rho": 1.0,
+      "separable": false,
+      "shape": "diamond",
+      "tasks": 4
+    },
+    {
+      "compute_ms": 0.1,
+      "delta_basis": "bounded",
+      "delta_forms": {
+        "model_additive_overhead": "T_comp = delta_disp*r_j + (q_j + w_v + gamma*sum_sib w_u) with r_j = max_k mu_k / mu_j; legacy host-additive overhead form (single startup charged once under fused execution)",
+        "model_amdahl_partial": "T_amd(v, h; eta) = d_0_task + (w_v + q_h + gamma*sum_sib w_u) * ((1 - eta) / mu_ref + eta / mu_h); partial CPU scaling whose inter-host compute differences scale proportionally with w_v and recover model_multiplicative_rate at eta = 1",
+        "model_multiplicative_rate": "T_comp = d_0_task + (q_j + w_v + gamma*sum_sib w_u) / mu_j; the host factor multiplies the task's execution cost, so the range scales with per-task compute (single startup d_0 + q_j/mu_j charged once under fused execution)"
+      },
+      "delta_lower_ms": 87.66612414523192,
+      "delta_upper_ms": 87.87024829046385,
+      "family": "all",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "placements": 81,
+      "rho": 0.9884057971014493,
+      "separable": true,
+      "shape": "diamond",
+      "tasks": 4
+    },
+    {
+      "compute_ms": 0.1,
+      "delta_basis": "bounded",
+      "delta_forms": {
+        "model_additive_overhead": "T_comp = delta_disp*r_j + (q_j + w_v + gamma*sum_sib w_u) with r_j = max_k mu_k / mu_j; legacy host-additive overhead form (single startup charged once under fused execution)",
+        "model_amdahl_partial": "T_amd(v, h; eta) = d_0_task + (w_v + q_h + gamma*sum_sib w_u) * ((1 - eta) / mu_ref + eta / mu_h); partial CPU scaling whose inter-host compute differences scale proportionally with w_v and recover model_multiplicative_rate at eta = 1",
+        "model_multiplicative_rate": "T_comp = d_0_task + (q_j + w_v + gamma*sum_sib w_u) / mu_j; the host factor multiplies the task's execution cost, so the range scales with per-task compute (single startup d_0 + q_j/mu_j charged once under fused execution)"
+      },
+      "delta_lower_ms": 0.40824829046386313,
+      "delta_upper_ms": 0.8164965809277263,
+      "family": "fused",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "placements": 3,
+      "rho": 1.0,
+      "separable": false,
+      "shape": "diamond",
+      "tasks": 4
+    },
+    {
+      "compute_ms": 1.0,
+      "delta_basis": "bounded",
+      "delta_forms": {
+        "model_additive_overhead": "T_comp = delta_disp*r_j + (q_j + w_v + gamma*sum_sib w_u) with r_j = max_k mu_k / mu_j; legacy host-additive overhead form (single startup charged once under fused execution)",
+        "model_amdahl_partial": "T_amd(v, h; eta) = d_0_task + (w_v + q_h + gamma*sum_sib w_u) * ((1 - eta) / mu_ref + eta / mu_h); partial CPU scaling whose inter-host compute differences scale proportionally with w_v and recover model_multiplicative_rate at eta = 1",
+        "model_multiplicative_rate": "T_comp = d_0_task + (q_j + w_v + gamma*sum_sib w_u) / mu_j; the host factor multiplies the task's execution cost, so the range scales with per-task compute (single startup d_0 + q_j/mu_j charged once under fused execution)"
+      },
+      "delta_lower_ms": 89.50324145231932,
+      "delta_upper_ms": 91.54448290463861,
+      "family": "all",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "placements": 81,
+      "rho": 0.9884057971014493,
+      "separable": true,
+      "shape": "diamond",
+      "tasks": 4
+    },
+    {
+      "compute_ms": 1.0,
+      "delta_basis": "bounded",
+      "delta_forms": {
+        "model_additive_overhead": "T_comp = delta_disp*r_j + (q_j + w_v + gamma*sum_sib w_u) with r_j = max_k mu_k / mu_j; legacy host-additive overhead form (single startup charged once under fused execution)",
+        "model_amdahl_partial": "T_amd(v, h; eta) = d_0_task + (w_v + q_h + gamma*sum_sib w_u) * ((1 - eta) / mu_ref + eta / mu_h); partial CPU scaling whose inter-host compute differences scale proportionally with w_v and recover model_multiplicative_rate at eta = 1",
+        "model_multiplicative_rate": "T_comp = d_0_task + (q_j + w_v + gamma*sum_sib w_u) / mu_j; the host factor multiplies the task's execution cost, so the range scales with per-task compute (single startup d_0 + q_j/mu_j charged once under fused execution)"
+      },
+      "delta_lower_ms": 4.0824829046386295,
+      "delta_upper_ms": 8.164965809277259,
+      "family": "fused",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "placements": 3,
+      "rho": 1.0,
+      "separable": true,
+      "shape": "diamond",
+      "tasks": 4
+    },
+    {
+      "compute_ms": 10.0,
+      "delta_basis": "bounded",
+      "delta_forms": {
+        "model_additive_overhead": "T_comp = delta_disp*r_j + (q_j + w_v + gamma*sum_sib w_u) with r_j = max_k mu_k / mu_j; legacy host-additive overhead form (single startup charged once under fused execution)",
+        "model_amdahl_partial": "T_amd(v, h; eta) = d_0_task + (w_v + q_h + gamma*sum_sib w_u) * ((1 - eta) / mu_ref + eta / mu_h); partial CPU scaling whose inter-host compute differences scale proportionally with w_v and recover model_multiplicative_rate at eta = 1",
+        "model_multiplicative_rate": "T_comp = d_0_task + (q_j + w_v + gamma*sum_sib w_u) / mu_j; the host factor multiplies the task's execution cost, so the range scales with per-task compute (single startup d_0 + q_j/mu_j charged once under fused execution)"
+      },
+      "delta_lower_ms": 107.87441452319315,
+      "delta_upper_ms": 128.2868290463863,
+      "family": "all",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "placements": 81,
+      "rho": 0.9619967793880837,
+      "separable": true,
+      "shape": "diamond",
+      "tasks": 4
+    },
+    {
+      "compute_ms": 10.0,
+      "delta_basis": "bounded",
+      "delta_forms": {
+        "model_additive_overhead": "T_comp = delta_disp*r_j + (q_j + w_v + gamma*sum_sib w_u) with r_j = max_k mu_k / mu_j; legacy host-additive overhead form (single startup charged once under fused execution)",
+        "model_amdahl_partial": "T_amd(v, h; eta) = d_0_task + (w_v + q_h + gamma*sum_sib w_u) * ((1 - eta) / mu_ref + eta / mu_h); partial CPU scaling whose inter-host compute differences scale proportionally with w_v and recover model_multiplicative_rate at eta = 1",
+        "model_multiplicative_rate": "T_comp = d_0_task + (q_j + w_v + gamma*sum_sib w_u) / mu_j; the host factor multiplies the task's execution cost, so the range scales with per-task compute (single startup d_0 + q_j/mu_j charged once under fused execution)"
+      },
+      "delta_lower_ms": 40.8248290463863,
+      "delta_upper_ms": 81.6496580927726,
+      "family": "fused",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "placements": 3,
+      "rho": 1.0,
+      "separable": true,
+      "shape": "diamond",
+      "tasks": 4
+    },
+    {
+      "compute_ms": 100.0,
+      "delta_basis": "bounded",
+      "delta_forms": {
+        "model_additive_overhead": "T_comp = delta_disp*r_j + (q_j + w_v + gamma*sum_sib w_u) with r_j = max_k mu_k / mu_j; legacy host-additive overhead form (single startup charged once under fused execution)",
+        "model_amdahl_partial": "T_amd(v, h; eta) = d_0_task + (w_v + q_h + gamma*sum_sib w_u) * ((1 - eta) / mu_ref + eta / mu_h); partial CPU scaling whose inter-host compute differences scale proportionally with w_v and recover model_multiplicative_rate at eta = 1",
+        "model_multiplicative_rate": "T_comp = d_0_task + (q_j + w_v + gamma*sum_sib w_u) / mu_j; the host factor multiplies the task's execution cost, so the range scales with per-task compute (single startup d_0 + q_j/mu_j charged once under fused execution)"
+      },
+      "delta_lower_ms": 408.248290463863,
+      "delta_upper_ms": 816.4965809277261,
+      "family": "all",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "placements": 81,
+      "rho": 0.9974235104669887,
+      "separable": true,
+      "shape": "diamond",
+      "tasks": 4
+    },
+    {
+      "compute_ms": 100.0,
+      "delta_basis": "bounded",
+      "delta_forms": {
+        "model_additive_overhead": "T_comp = delta_disp*r_j + (q_j + w_v + gamma*sum_sib w_u) with r_j = max_k mu_k / mu_j; legacy host-additive overhead form (single startup charged once under fused execution)",
+        "model_amdahl_partial": "T_amd(v, h; eta) = d_0_task + (w_v + q_h + gamma*sum_sib w_u) * ((1 - eta) / mu_ref + eta / mu_h); partial CPU scaling whose inter-host compute differences scale proportionally with w_v and recover model_multiplicative_rate at eta = 1",
+        "model_multiplicative_rate": "T_comp = d_0_task + (q_j + w_v + gamma*sum_sib w_u) / mu_j; the host factor multiplies the task's execution cost, so the range scales with per-task compute (single startup d_0 + q_j/mu_j charged once under fused execution)"
+      },
+      "delta_lower_ms": 408.248290463863,
+      "delta_upper_ms": 816.4965809277261,
+      "family": "fused",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "placements": 3,
+      "rho": 1.0,
+      "separable": true,
+      "shape": "diamond",
+      "tasks": 4
+    },
+    {
+      "compute_ms": 0.008,
+      "delta_basis": "bounded",
+      "delta_forms": {
+        "model_additive_overhead": "T_comp = delta_disp*r_j + (q_j + w_v + gamma*sum_sib w_u) with r_j = max_k mu_k / mu_j; legacy host-additive overhead form (single startup charged once under fused execution)",
+        "model_amdahl_partial": "T_amd(v, h; eta) = d_0_task + (w_v + q_h + gamma*sum_sib w_u) * ((1 - eta) / mu_ref + eta / mu_h); partial CPU scaling whose inter-host compute differences scale proportionally with w_v and recover model_multiplicative_rate at eta = 1",
+        "model_multiplicative_rate": "T_comp = d_0_task + (q_j + w_v + gamma*sum_sib w_u) / mu_j; the host factor multiplies the task's execution cost, so the range scales with per-task compute (single startup d_0 + q_j/mu_j charged once under fused execution)"
+      },
+      "delta_lower_ms": 131.21749489742785,
+      "delta_upper_ms": 131.24198979485564,
+      "family": "all",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "placements": 729,
+      "rho": 0.9382987855682077,
+      "separable": true,
+      "shape": "diamond",
+      "tasks": 6
+    },
+    {
+      "compute_ms": 0.008,
+      "delta_basis": "bounded",
+      "delta_forms": {
+        "model_additive_overhead": "T_comp = delta_disp*r_j + (q_j + w_v + gamma*sum_sib w_u) with r_j = max_k mu_k / mu_j; legacy host-additive overhead form (single startup charged once under fused execution)",
+        "model_amdahl_partial": "T_amd(v, h; eta) = d_0_task + (w_v + q_h + gamma*sum_sib w_u) * ((1 - eta) / mu_ref + eta / mu_h); partial CPU scaling whose inter-host compute differences scale proportionally with w_v and recover model_multiplicative_rate at eta = 1",
+        "model_multiplicative_rate": "T_comp = d_0_task + (q_j + w_v + gamma*sum_sib w_u) / mu_j; the host factor multiplies the task's execution cost, so the range scales with per-task compute (single startup d_0 + q_j/mu_j charged once under fused execution)"
+      },
+      "delta_lower_ms": 0.04898979485566357,
+      "delta_upper_ms": 0.09797958971132703,
+      "family": "fused",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "placements": 3,
+      "rho": 1.0,
+      "separable": false,
+      "shape": "diamond",
+      "tasks": 6
+    },
+    {
+      "compute_ms": 0.1,
+      "delta_basis": "bounded",
+      "delta_forms": {
+        "model_additive_overhead": "T_comp = delta_disp*r_j + (q_j + w_v + gamma*sum_sib w_u) with r_j = max_k mu_k / mu_j; legacy host-additive overhead form (single startup charged once under fused execution)",
+        "model_amdahl_partial": "T_amd(v, h; eta) = d_0_task + (w_v + q_h + gamma*sum_sib w_u) * ((1 - eta) / mu_ref + eta / mu_h); partial CPU scaling whose inter-host compute differences scale proportionally with w_v and recover model_multiplicative_rate at eta = 1",
+        "model_multiplicative_rate": "T_comp = d_0_task + (q_j + w_v + gamma*sum_sib w_u) / mu_j; the host factor multiplies the task's execution cost, so the range scales with per-task compute (single startup d_0 + q_j/mu_j charged once under fused execution)"
+      },
+      "delta_lower_ms": 131.49918621784786,
+      "delta_upper_ms": 131.80537243569577,
+      "family": "all",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "placements": 729,
+      "rho": 0.9384906708410129,
+      "separable": true,
+      "shape": "diamond",
+      "tasks": 6
+    },
+    {
+      "compute_ms": 0.1,
+      "delta_basis": "bounded",
+      "delta_forms": {
+        "model_additive_overhead": "T_comp = delta_disp*r_j + (q_j + w_v + gamma*sum_sib w_u) with r_j = max_k mu_k / mu_j; legacy host-additive overhead form (single startup charged once under fused execution)",
+        "model_amdahl_partial": "T_amd(v, h; eta) = d_0_task + (w_v + q_h + gamma*sum_sib w_u) * ((1 - eta) / mu_ref + eta / mu_h); partial CPU scaling whose inter-host compute differences scale proportionally with w_v and recover model_multiplicative_rate at eta = 1",
+        "model_multiplicative_rate": "T_comp = d_0_task + (q_j + w_v + gamma*sum_sib w_u) / mu_j; the host factor multiplies the task's execution cost, so the range scales with per-task compute (single startup d_0 + q_j/mu_j charged once under fused execution)"
+      },
+      "delta_lower_ms": 0.6123724356957945,
+      "delta_upper_ms": 1.2247448713915892,
+      "family": "fused",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "placements": 3,
+      "rho": 1.0,
+      "separable": false,
+      "shape": "diamond",
+      "tasks": 6
+    },
+    {
+      "compute_ms": 1.0,
+      "delta_basis": "bounded",
+      "delta_forms": {
+        "model_additive_overhead": "T_comp = delta_disp*r_j + (q_j + w_v + gamma*sum_sib w_u) with r_j = max_k mu_k / mu_j; legacy host-additive overhead form (single startup charged once under fused execution)",
+        "model_amdahl_partial": "T_amd(v, h; eta) = d_0_task + (w_v + q_h + gamma*sum_sib w_u) * ((1 - eta) / mu_ref + eta / mu_h); partial CPU scaling whose inter-host compute differences scale proportionally with w_v and recover model_multiplicative_rate at eta = 1",
+        "model_multiplicative_rate": "T_comp = d_0_task + (q_j + w_v + gamma*sum_sib w_u) / mu_j; the host factor multiplies the task's execution cost, so the range scales with per-task compute (single startup d_0 + q_j/mu_j charged once under fused execution)"
+      },
+      "delta_lower_ms": 134.25486217847896,
+      "delta_upper_ms": 137.31672435695793,
+      "family": "all",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "placements": 729,
+      "rho": 0.9433201856500023,
+      "separable": true,
+      "shape": "diamond",
+      "tasks": 6
+    },
+    {
+      "compute_ms": 1.0,
+      "delta_basis": "bounded",
+      "delta_forms": {
+        "model_additive_overhead": "T_comp = delta_disp*r_j + (q_j + w_v + gamma*sum_sib w_u) with r_j = max_k mu_k / mu_j; legacy host-additive overhead form (single startup charged once under fused execution)",
+        "model_amdahl_partial": "T_amd(v, h; eta) = d_0_task + (w_v + q_h + gamma*sum_sib w_u) * ((1 - eta) / mu_ref + eta / mu_h); partial CPU scaling whose inter-host compute differences scale proportionally with w_v and recover model_multiplicative_rate at eta = 1",
+        "model_multiplicative_rate": "T_comp = d_0_task + (q_j + w_v + gamma*sum_sib w_u) / mu_j; the host factor multiplies the task's execution cost, so the range scales with per-task compute (single startup d_0 + q_j/mu_j charged once under fused execution)"
+      },
+      "delta_lower_ms": 6.123724356957943,
+      "delta_upper_ms": 12.24744871391589,
+      "family": "fused",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "placements": 3,
+      "rho": 1.0,
+      "separable": true,
+      "shape": "diamond",
+      "tasks": 6
+    },
+    {
+      "compute_ms": 10.0,
+      "delta_basis": "bounded",
+      "delta_forms": {
+        "model_additive_overhead": "T_comp = delta_disp*r_j + (q_j + w_v + gamma*sum_sib w_u) with r_j = max_k mu_k / mu_j; legacy host-additive overhead form (single startup charged once under fused execution)",
+        "model_amdahl_partial": "T_amd(v, h; eta) = d_0_task + (w_v + q_h + gamma*sum_sib w_u) * ((1 - eta) / mu_ref + eta / mu_h); partial CPU scaling whose inter-host compute differences scale proportionally with w_v and recover model_multiplicative_rate at eta = 1",
+        "model_multiplicative_rate": "T_comp = d_0_task + (q_j + w_v + gamma*sum_sib w_u) / mu_j; the host factor multiplies the task's execution cost, so the range scales with per-task compute (single startup d_0 + q_j/mu_j charged once under fused execution)"
+      },
+      "delta_lower_ms": 161.81162178478974,
+      "delta_upper_ms": 192.43024356957943,
+      "family": "all",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "placements": 729,
+      "rho": 0.9460220676566491,
+      "separable": true,
+      "shape": "diamond",
+      "tasks": 6
+    },
+    {
+      "compute_ms": 10.0,
+      "delta_basis": "bounded",
+      "delta_forms": {
+        "model_additive_overhead": "T_comp = delta_disp*r_j + (q_j + w_v + gamma*sum_sib w_u) with r_j = max_k mu_k / mu_j; legacy host-additive overhead form (single startup charged once under fused execution)",
+        "model_amdahl_partial": "T_amd(v, h; eta) = d_0_task + (w_v + q_h + gamma*sum_sib w_u) * ((1 - eta) / mu_ref + eta / mu_h); partial CPU scaling whose inter-host compute differences scale proportionally with w_v and recover model_multiplicative_rate at eta = 1",
+        "model_multiplicative_rate": "T_comp = d_0_task + (q_j + w_v + gamma*sum_sib w_u) / mu_j; the host factor multiplies the task's execution cost, so the range scales with per-task compute (single startup d_0 + q_j/mu_j charged once under fused execution)"
+      },
+      "delta_lower_ms": 61.23724356957945,
+      "delta_upper_ms": 122.47448713915892,
+      "family": "fused",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "placements": 3,
+      "rho": 1.0,
+      "separable": true,
+      "shape": "diamond",
+      "tasks": 6
+    },
+    {
+      "compute_ms": 100.0,
+      "delta_basis": "bounded",
+      "delta_forms": {
+        "model_additive_overhead": "T_comp = delta_disp*r_j + (q_j + w_v + gamma*sum_sib w_u) with r_j = max_k mu_k / mu_j; legacy host-additive overhead form (single startup charged once under fused execution)",
+        "model_amdahl_partial": "T_amd(v, h; eta) = d_0_task + (w_v + q_h + gamma*sum_sib w_u) * ((1 - eta) / mu_ref + eta / mu_h); partial CPU scaling whose inter-host compute differences scale proportionally with w_v and recover model_multiplicative_rate at eta = 1",
+        "model_multiplicative_rate": "T_comp = d_0_task + (q_j + w_v + gamma*sum_sib w_u) / mu_j; the host factor multiplies the task's execution cost, so the range scales with per-task compute (single startup d_0 + q_j/mu_j charged once under fused execution)"
+      },
+      "delta_lower_ms": 729.7242739367603,
+      "delta_upper_ms": 1224.7448713915892,
+      "family": "all",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "placements": 729,
+      "rho": 0.9786352846103339,
+      "separable": true,
+      "shape": "diamond",
+      "tasks": 6
+    },
+    {
+      "compute_ms": 100.0,
+      "delta_basis": "bounded",
+      "delta_forms": {
+        "model_additive_overhead": "T_comp = delta_disp*r_j + (q_j + w_v + gamma*sum_sib w_u) with r_j = max_k mu_k / mu_j; legacy host-additive overhead form (single startup charged once under fused execution)",
+        "model_amdahl_partial": "T_amd(v, h; eta) = d_0_task + (w_v + q_h + gamma*sum_sib w_u) * ((1 - eta) / mu_ref + eta / mu_h); partial CPU scaling whose inter-host compute differences scale proportionally with w_v and recover model_multiplicative_rate at eta = 1",
+        "model_multiplicative_rate": "T_comp = d_0_task + (q_j + w_v + gamma*sum_sib w_u) / mu_j; the host factor multiplies the task's execution cost, so the range scales with per-task compute (single startup d_0 + q_j/mu_j charged once under fused execution)"
+      },
+      "delta_lower_ms": 612.3724356957945,
+      "delta_upper_ms": 1224.7448713915892,
+      "family": "fused",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "placements": 3,
+      "rho": 1.0,
+      "separable": true,
+      "shape": "diamond",
+      "tasks": 6
+    },
+    {
+      "compute_ms": 0.008,
+      "delta_basis": "bounded",
+      "delta_forms": {
+        "model_additive_overhead": "T_comp = delta_disp*r_j + (q_j + w_v + gamma*sum_sib w_u) with r_j = max_k mu_k / mu_j; legacy host-additive overhead form (single startup charged once under fused execution)",
+        "model_amdahl_partial": "T_amd(v, h; eta) = d_0_task + (w_v + q_h + gamma*sum_sib w_u) * ((1 - eta) / mu_ref + eta / mu_h); partial CPU scaling whose inter-host compute differences scale proportionally with w_v and recover model_multiplicative_rate at eta = 1",
+        "model_multiplicative_rate": "T_comp = d_0_task + (q_j + w_v + gamma*sum_sib w_u) / mu_j; the host factor multiplies the task's execution cost, so the range scales with per-task compute (single startup d_0 + q_j/mu_j charged once under fused execution)"
+      },
+      "delta_lower_ms": 87.47832993161855,
+      "delta_upper_ms": 87.4946598632371,
+      "family": "all",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "placements": 81,
+      "rho": 0.9594166138237159,
+      "separable": true,
+      "shape": "layered",
+      "tasks": 4
+    },
+    {
+      "compute_ms": 0.008,
+      "delta_basis": "bounded",
+      "delta_forms": {
+        "model_additive_overhead": "T_comp = delta_disp*r_j + (q_j + w_v + gamma*sum_sib w_u) with r_j = max_k mu_k / mu_j; legacy host-additive overhead form (single startup charged once under fused execution)",
+        "model_amdahl_partial": "T_amd(v, h; eta) = d_0_task + (w_v + q_h + gamma*sum_sib w_u) * ((1 - eta) / mu_ref + eta / mu_h); partial CPU scaling whose inter-host compute differences scale proportionally with w_v and recover model_multiplicative_rate at eta = 1",
+        "model_multiplicative_rate": "T_comp = d_0_task + (q_j + w_v + gamma*sum_sib w_u) / mu_j; the host factor multiplies the task's execution cost, so the range scales with per-task compute (single startup d_0 + q_j/mu_j charged once under fused execution)"
+      },
+      "delta_lower_ms": 0.03265986323710901,
+      "delta_upper_ms": 0.06531972647421802,
+      "family": "fused",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "placements": 3,
+      "rho": 1.0,
+      "separable": false,
+      "shape": "layered",
+      "tasks": 4
+    },
+    {
+      "compute_ms": 0.1,
+      "delta_basis": "bounded",
+      "delta_forms": {
+        "model_additive_overhead": "T_comp = delta_disp*r_j + (q_j + w_v + gamma*sum_sib w_u) with r_j = max_k mu_k / mu_j; legacy host-additive overhead form (single startup charged once under fused execution)",
+        "model_amdahl_partial": "T_amd(v, h; eta) = d_0_task + (w_v + q_h + gamma*sum_sib w_u) * ((1 - eta) / mu_ref + eta / mu_h); partial CPU scaling whose inter-host compute differences scale proportionally with w_v and recover model_multiplicative_rate at eta = 1",
+        "model_multiplicative_rate": "T_comp = d_0_task + (q_j + w_v + gamma*sum_sib w_u) / mu_j; the host factor multiplies the task's execution cost, so the range scales with per-task compute (single startup d_0 + q_j/mu_j charged once under fused execution)"
+      },
+      "delta_lower_ms": 87.66612414523192,
+      "delta_upper_ms": 87.87024829046385,
+      "family": "all",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "placements": 81,
+      "rho": 0.9594166138237159,
+      "separable": true,
+      "shape": "layered",
+      "tasks": 4
+    },
+    {
+      "compute_ms": 0.1,
+      "delta_basis": "bounded",
+      "delta_forms": {
+        "model_additive_overhead": "T_comp = delta_disp*r_j + (q_j + w_v + gamma*sum_sib w_u) with r_j = max_k mu_k / mu_j; legacy host-additive overhead form (single startup charged once under fused execution)",
+        "model_amdahl_partial": "T_amd(v, h; eta) = d_0_task + (w_v + q_h + gamma*sum_sib w_u) * ((1 - eta) / mu_ref + eta / mu_h); partial CPU scaling whose inter-host compute differences scale proportionally with w_v and recover model_multiplicative_rate at eta = 1",
+        "model_multiplicative_rate": "T_comp = d_0_task + (q_j + w_v + gamma*sum_sib w_u) / mu_j; the host factor multiplies the task's execution cost, so the range scales with per-task compute (single startup d_0 + q_j/mu_j charged once under fused execution)"
+      },
+      "delta_lower_ms": 0.40824829046386313,
+      "delta_upper_ms": 0.8164965809277263,
+      "family": "fused",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "placements": 3,
+      "rho": 1.0,
+      "separable": false,
+      "shape": "layered",
+      "tasks": 4
+    },
+    {
+      "compute_ms": 1.0,
+      "delta_basis": "bounded",
+      "delta_forms": {
+        "model_additive_overhead": "T_comp = delta_disp*r_j + (q_j + w_v + gamma*sum_sib w_u) with r_j = max_k mu_k / mu_j; legacy host-additive overhead form (single startup charged once under fused execution)",
+        "model_amdahl_partial": "T_amd(v, h; eta) = d_0_task + (w_v + q_h + gamma*sum_sib w_u) * ((1 - eta) / mu_ref + eta / mu_h); partial CPU scaling whose inter-host compute differences scale proportionally with w_v and recover model_multiplicative_rate at eta = 1",
+        "model_multiplicative_rate": "T_comp = d_0_task + (q_j + w_v + gamma*sum_sib w_u) / mu_j; the host factor multiplies the task's execution cost, so the range scales with per-task compute (single startup d_0 + q_j/mu_j charged once under fused execution)"
+      },
+      "delta_lower_ms": 89.50324145231932,
+      "delta_upper_ms": 91.54448290463861,
+      "family": "all",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "placements": 81,
+      "rho": 0.965440710209258,
+      "separable": true,
+      "shape": "layered",
+      "tasks": 4
+    },
+    {
+      "compute_ms": 1.0,
+      "delta_basis": "bounded",
+      "delta_forms": {
+        "model_additive_overhead": "T_comp = delta_disp*r_j + (q_j + w_v + gamma*sum_sib w_u) with r_j = max_k mu_k / mu_j; legacy host-additive overhead form (single startup charged once under fused execution)",
+        "model_amdahl_partial": "T_amd(v, h; eta) = d_0_task + (w_v + q_h + gamma*sum_sib w_u) * ((1 - eta) / mu_ref + eta / mu_h); partial CPU scaling whose inter-host compute differences scale proportionally with w_v and recover model_multiplicative_rate at eta = 1",
+        "model_multiplicative_rate": "T_comp = d_0_task + (q_j + w_v + gamma*sum_sib w_u) / mu_j; the host factor multiplies the task's execution cost, so the range scales with per-task compute (single startup d_0 + q_j/mu_j charged once under fused execution)"
+      },
+      "delta_lower_ms": 4.0824829046386295,
+      "delta_upper_ms": 8.164965809277259,
+      "family": "fused",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "placements": 3,
+      "rho": 1.0,
+      "separable": true,
+      "shape": "layered",
+      "tasks": 4
+    },
+    {
+      "compute_ms": 10.0,
+      "delta_basis": "bounded",
+      "delta_forms": {
+        "model_additive_overhead": "T_comp = delta_disp*r_j + (q_j + w_v + gamma*sum_sib w_u) with r_j = max_k mu_k / mu_j; legacy host-additive overhead form (single startup charged once under fused execution)",
+        "model_amdahl_partial": "T_amd(v, h; eta) = d_0_task + (w_v + q_h + gamma*sum_sib w_u) * ((1 - eta) / mu_ref + eta / mu_h); partial CPU scaling whose inter-host compute differences scale proportionally with w_v and recover model_multiplicative_rate at eta = 1",
+        "model_multiplicative_rate": "T_comp = d_0_task + (q_j + w_v + gamma*sum_sib w_u) / mu_j; the host factor multiplies the task's execution cost, so the range scales with per-task compute (single startup d_0 + q_j/mu_j charged once under fused execution)"
+      },
+      "delta_lower_ms": 107.87441452319315,
+      "delta_upper_ms": 128.2868290463863,
+      "family": "all",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "placements": 81,
+      "rho": 0.9627525252525253,
+      "separable": true,
+      "shape": "layered",
+      "tasks": 4
+    },
+    {
+      "compute_ms": 10.0,
+      "delta_basis": "bounded",
+      "delta_forms": {
+        "model_additive_overhead": "T_comp = delta_disp*r_j + (q_j + w_v + gamma*sum_sib w_u) with r_j = max_k mu_k / mu_j; legacy host-additive overhead form (single startup charged once under fused execution)",
+        "model_amdahl_partial": "T_amd(v, h; eta) = d_0_task + (w_v + q_h + gamma*sum_sib w_u) * ((1 - eta) / mu_ref + eta / mu_h); partial CPU scaling whose inter-host compute differences scale proportionally with w_v and recover model_multiplicative_rate at eta = 1",
+        "model_multiplicative_rate": "T_comp = d_0_task + (q_j + w_v + gamma*sum_sib w_u) / mu_j; the host factor multiplies the task's execution cost, so the range scales with per-task compute (single startup d_0 + q_j/mu_j charged once under fused execution)"
+      },
+      "delta_lower_ms": 40.8248290463863,
+      "delta_upper_ms": 81.6496580927726,
+      "family": "fused",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "placements": 3,
+      "rho": 1.0,
+      "separable": true,
+      "shape": "layered",
+      "tasks": 4
+    },
+    {
+      "compute_ms": 100.0,
+      "delta_basis": "bounded",
+      "delta_forms": {
+        "model_additive_overhead": "T_comp = delta_disp*r_j + (q_j + w_v + gamma*sum_sib w_u) with r_j = max_k mu_k / mu_j; legacy host-additive overhead form (single startup charged once under fused execution)",
+        "model_amdahl_partial": "T_amd(v, h; eta) = d_0_task + (w_v + q_h + gamma*sum_sib w_u) * ((1 - eta) / mu_ref + eta / mu_h); partial CPU scaling whose inter-host compute differences scale proportionally with w_v and recover model_multiplicative_rate at eta = 1",
+        "model_multiplicative_rate": "T_comp = d_0_task + (q_j + w_v + gamma*sum_sib w_u) / mu_j; the host factor multiplies the task's execution cost, so the range scales with per-task compute (single startup d_0 + q_j/mu_j charged once under fused execution)"
+      },
+      "delta_lower_ms": 478.66070498705614,
+      "delta_upper_ms": 816.4965809277261,
+      "family": "all",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "placements": 81,
+      "rho": 0.9908603844941696,
+      "separable": true,
+      "shape": "layered",
+      "tasks": 4
+    },
+    {
+      "compute_ms": 100.0,
+      "delta_basis": "bounded",
+      "delta_forms": {
+        "model_additive_overhead": "T_comp = delta_disp*r_j + (q_j + w_v + gamma*sum_sib w_u) with r_j = max_k mu_k / mu_j; legacy host-additive overhead form (single startup charged once under fused execution)",
+        "model_amdahl_partial": "T_amd(v, h; eta) = d_0_task + (w_v + q_h + gamma*sum_sib w_u) * ((1 - eta) / mu_ref + eta / mu_h); partial CPU scaling whose inter-host compute differences scale proportionally with w_v and recover model_multiplicative_rate at eta = 1",
+        "model_multiplicative_rate": "T_comp = d_0_task + (q_j + w_v + gamma*sum_sib w_u) / mu_j; the host factor multiplies the task's execution cost, so the range scales with per-task compute (single startup d_0 + q_j/mu_j charged once under fused execution)"
+      },
+      "delta_lower_ms": 408.248290463863,
+      "delta_upper_ms": 816.4965809277261,
+      "family": "fused",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "placements": 3,
+      "rho": 1.0,
+      "separable": true,
+      "shape": "layered",
+      "tasks": 4
+    },
+    {
+      "compute_ms": 0.008,
+      "delta_basis": "bounded",
+      "delta_forms": {
+        "model_additive_overhead": "T_comp = delta_disp*r_j + (q_j + w_v + gamma*sum_sib w_u) with r_j = max_k mu_k / mu_j; legacy host-additive overhead form (single startup charged once under fused execution)",
+        "model_amdahl_partial": "T_amd(v, h; eta) = d_0_task + (w_v + q_h + gamma*sum_sib w_u) * ((1 - eta) / mu_ref + eta / mu_h); partial CPU scaling whose inter-host compute differences scale proportionally with w_v and recover model_multiplicative_rate at eta = 1",
+        "model_multiplicative_rate": "T_comp = d_0_task + (q_j + w_v + gamma*sum_sib w_u) / mu_j; the host factor multiplies the task's execution cost, so the range scales with per-task compute (single startup d_0 + q_j/mu_j charged once under fused execution)"
+      },
+      "delta_lower_ms": 87.48649489742782,
+      "delta_upper_ms": 87.51098979485566,
+      "family": "all",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "placements": 729,
+      "rho": 0.9345903272783015,
+      "separable": true,
+      "shape": "layered",
+      "tasks": 6
+    },
+    {
+      "compute_ms": 0.008,
+      "delta_basis": "bounded",
+      "delta_forms": {
+        "model_additive_overhead": "T_comp = delta_disp*r_j + (q_j + w_v + gamma*sum_sib w_u) with r_j = max_k mu_k / mu_j; legacy host-additive overhead form (single startup charged once under fused execution)",
+        "model_amdahl_partial": "T_amd(v, h; eta) = d_0_task + (w_v + q_h + gamma*sum_sib w_u) * ((1 - eta) / mu_ref + eta / mu_h); partial CPU scaling whose inter-host compute differences scale proportionally with w_v and recover model_multiplicative_rate at eta = 1",
+        "model_multiplicative_rate": "T_comp = d_0_task + (q_j + w_v + gamma*sum_sib w_u) / mu_j; the host factor multiplies the task's execution cost, so the range scales with per-task compute (single startup d_0 + q_j/mu_j charged once under fused execution)"
+      },
+      "delta_lower_ms": 0.04898979485566357,
+      "delta_upper_ms": 0.09797958971132703,
+      "family": "fused",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "placements": 3,
+      "rho": 1.0,
+      "separable": false,
+      "shape": "layered",
+      "tasks": 6
+    },
+    {
+      "compute_ms": 0.1,
+      "delta_basis": "bounded",
+      "delta_forms": {
+        "model_additive_overhead": "T_comp = delta_disp*r_j + (q_j + w_v + gamma*sum_sib w_u) with r_j = max_k mu_k / mu_j; legacy host-additive overhead form (single startup charged once under fused execution)",
+        "model_amdahl_partial": "T_amd(v, h; eta) = d_0_task + (w_v + q_h + gamma*sum_sib w_u) * ((1 - eta) / mu_ref + eta / mu_h); partial CPU scaling whose inter-host compute differences scale proportionally with w_v and recover model_multiplicative_rate at eta = 1",
+        "model_multiplicative_rate": "T_comp = d_0_task + (q_j + w_v + gamma*sum_sib w_u) / mu_j; the host factor multiplies the task's execution cost, so the range scales with per-task compute (single startup d_0 + q_j/mu_j charged once under fused execution)"
+      },
+      "delta_lower_ms": 87.7681862178479,
+      "delta_upper_ms": 88.07437243569578,
+      "family": "all",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "placements": 729,
+      "rho": 0.9349582279451215,
+      "separable": true,
+      "shape": "layered",
+      "tasks": 6
+    },
+    {
+      "compute_ms": 0.1,
+      "delta_basis": "bounded",
+      "delta_forms": {
+        "model_additive_overhead": "T_comp = delta_disp*r_j + (q_j + w_v + gamma*sum_sib w_u) with r_j = max_k mu_k / mu_j; legacy host-additive overhead form (single startup charged once under fused execution)",
+        "model_amdahl_partial": "T_amd(v, h; eta) = d_0_task + (w_v + q_h + gamma*sum_sib w_u) * ((1 - eta) / mu_ref + eta / mu_h); partial CPU scaling whose inter-host compute differences scale proportionally with w_v and recover model_multiplicative_rate at eta = 1",
+        "model_multiplicative_rate": "T_comp = d_0_task + (q_j + w_v + gamma*sum_sib w_u) / mu_j; the host factor multiplies the task's execution cost, so the range scales with per-task compute (single startup d_0 + q_j/mu_j charged once under fused execution)"
+      },
+      "delta_lower_ms": 0.6123724356957945,
+      "delta_upper_ms": 1.2247448713915892,
+      "family": "fused",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "placements": 3,
+      "rho": 1.0,
+      "separable": false,
+      "shape": "layered",
+      "tasks": 6
+    },
+    {
+      "compute_ms": 1.0,
+      "delta_basis": "bounded",
+      "delta_forms": {
+        "model_additive_overhead": "T_comp = delta_disp*r_j + (q_j + w_v + gamma*sum_sib w_u) with r_j = max_k mu_k / mu_j; legacy host-additive overhead form (single startup charged once under fused execution)",
+        "model_amdahl_partial": "T_amd(v, h; eta) = d_0_task + (w_v + q_h + gamma*sum_sib w_u) * ((1 - eta) / mu_ref + eta / mu_h); partial CPU scaling whose inter-host compute differences scale proportionally with w_v and recover model_multiplicative_rate at eta = 1",
+        "model_multiplicative_rate": "T_comp = d_0_task + (q_j + w_v + gamma*sum_sib w_u) / mu_j; the host factor multiplies the task's execution cost, so the range scales with per-task compute (single startup d_0 + q_j/mu_j charged once under fused execution)"
+      },
+      "delta_lower_ms": 90.52386217847895,
+      "delta_upper_ms": 93.58572435695794,
+      "family": "all",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "placements": 729,
+      "rho": 0.9442528295138091,
+      "separable": true,
+      "shape": "layered",
+      "tasks": 6
+    },
+    {
+      "compute_ms": 1.0,
+      "delta_basis": "bounded",
+      "delta_forms": {
+        "model_additive_overhead": "T_comp = delta_disp*r_j + (q_j + w_v + gamma*sum_sib w_u) with r_j = max_k mu_k / mu_j; legacy host-additive overhead form (single startup charged once under fused execution)",
+        "model_amdahl_partial": "T_amd(v, h; eta) = d_0_task + (w_v + q_h + gamma*sum_sib w_u) * ((1 - eta) / mu_ref + eta / mu_h); partial CPU scaling whose inter-host compute differences scale proportionally with w_v and recover model_multiplicative_rate at eta = 1",
+        "model_multiplicative_rate": "T_comp = d_0_task + (q_j + w_v + gamma*sum_sib w_u) / mu_j; the host factor multiplies the task's execution cost, so the range scales with per-task compute (single startup d_0 + q_j/mu_j charged once under fused execution)"
+      },
+      "delta_lower_ms": 6.123724356957943,
+      "delta_upper_ms": 12.247448713915889,
+      "family": "fused",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "placements": 3,
+      "rho": 1.0,
+      "separable": true,
+      "shape": "layered",
+      "tasks": 6
+    },
+    {
+      "compute_ms": 10.0,
+      "delta_basis": "bounded",
+      "delta_forms": {
+        "model_additive_overhead": "T_comp = delta_disp*r_j + (q_j + w_v + gamma*sum_sib w_u) with r_j = max_k mu_k / mu_j; legacy host-additive overhead form (single startup charged once under fused execution)",
+        "model_amdahl_partial": "T_amd(v, h; eta) = d_0_task + (w_v + q_h + gamma*sum_sib w_u) * ((1 - eta) / mu_ref + eta / mu_h); partial CPU scaling whose inter-host compute differences scale proportionally with w_v and recover model_multiplicative_rate at eta = 1",
+        "model_multiplicative_rate": "T_comp = d_0_task + (q_j + w_v + gamma*sum_sib w_u) / mu_j; the host factor multiplies the task's execution cost, so the range scales with per-task compute (single startup d_0 + q_j/mu_j charged once under fused execution)"
+      },
+      "delta_lower_ms": 118.08062178478971,
+      "delta_upper_ms": 148.69924356957944,
+      "family": "all",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "placements": 729,
+      "rho": 0.9452101664275027,
+      "separable": true,
+      "shape": "layered",
+      "tasks": 6
+    },
+    {
+      "compute_ms": 10.0,
+      "delta_basis": "bounded",
+      "delta_forms": {
+        "model_additive_overhead": "T_comp = delta_disp*r_j + (q_j + w_v + gamma*sum_sib w_u) with r_j = max_k mu_k / mu_j; legacy host-additive overhead form (single startup charged once under fused execution)",
+        "model_amdahl_partial": "T_amd(v, h; eta) = d_0_task + (w_v + q_h + gamma*sum_sib w_u) * ((1 - eta) / mu_ref + eta / mu_h); partial CPU scaling whose inter-host compute differences scale proportionally with w_v and recover model_multiplicative_rate at eta = 1",
+        "model_multiplicative_rate": "T_comp = d_0_task + (q_j + w_v + gamma*sum_sib w_u) / mu_j; the host factor multiplies the task's execution cost, so the range scales with per-task compute (single startup d_0 + q_j/mu_j charged once under fused execution)"
+      },
+      "delta_lower_ms": 61.237243569579455,
+      "delta_upper_ms": 122.47448713915892,
+      "family": "fused",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "placements": 3,
+      "rho": 1.0,
+      "separable": true,
+      "shape": "layered",
+      "tasks": 6
+    },
+    {
+      "compute_ms": 100.0,
+      "delta_basis": "bounded",
+      "delta_forms": {
+        "model_additive_overhead": "T_comp = delta_disp*r_j + (q_j + w_v + gamma*sum_sib w_u) with r_j = max_k mu_k / mu_j; legacy host-additive overhead form (single startup charged once under fused execution)",
+        "model_amdahl_partial": "T_amd(v, h; eta) = d_0_task + (w_v + q_h + gamma*sum_sib w_u) * ((1 - eta) / mu_ref + eta / mu_h); partial CPU scaling whose inter-host compute differences scale proportionally with w_v and recover model_multiplicative_rate at eta = 1",
+        "model_multiplicative_rate": "T_comp = d_0_task + (q_j + w_v + gamma*sum_sib w_u) / mu_j; the host factor multiplies the task's execution cost, so the range scales with per-task compute (single startup d_0 + q_j/mu_j charged once under fused execution)"
+      },
+      "delta_lower_ms": 734.8469228349534,
+      "delta_upper_ms": 1265.5697004379751,
+      "family": "all",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "placements": 729,
+      "rho": 0.9821269812072718,
+      "separable": true,
+      "shape": "layered",
+      "tasks": 6
+    },
+    {
+      "compute_ms": 100.0,
+      "delta_basis": "bounded",
+      "delta_forms": {
+        "model_additive_overhead": "T_comp = delta_disp*r_j + (q_j + w_v + gamma*sum_sib w_u) with r_j = max_k mu_k / mu_j; legacy host-additive overhead form (single startup charged once under fused execution)",
+        "model_amdahl_partial": "T_amd(v, h; eta) = d_0_task + (w_v + q_h + gamma*sum_sib w_u) * ((1 - eta) / mu_ref + eta / mu_h); partial CPU scaling whose inter-host compute differences scale proportionally with w_v and recover model_multiplicative_rate at eta = 1",
+        "model_multiplicative_rate": "T_comp = d_0_task + (q_j + w_v + gamma*sum_sib w_u) / mu_j; the host factor multiplies the task's execution cost, so the range scales with per-task compute (single startup d_0 + q_j/mu_j charged once under fused execution)"
+      },
+      "delta_lower_ms": 612.3724356957945,
+      "delta_upper_ms": 1224.744871391589,
+      "family": "fused",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "placements": 3,
+      "rho": 1.0,
+      "separable": true,
+      "shape": "layered",
+      "tasks": 6
+    }
+  ]
+}

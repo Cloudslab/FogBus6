@@ -1,0 +1,1185 @@
+{
+  "counts": {
+    "attempted": 33,
+    "failures": 24,
+    "rows": 9
+  },
+  "decision_resources": {
+    "available": true,
+    "design": {
+      "checkpoint": "/opt/fogbus6/experiments/fogbus6/results/gadrl_w1w2w3.pt",
+      "cpu_note": "decision CPU is process user+system time; one thread",
+      "experiment": "resource cost of one placement decision",
+      "provenance": "twin",
+      "reps": 300,
+      "rss_note": "RSS sampled at 1 kHz during the timed loop",
+      "threads": 1,
+      "warmups": 15,
+      "workloads": [
+        "MicroTelemetry4",
+        "VideoOcrPipeline6",
+        "MedicalStreamAnalytics8"
+      ]
+    },
+    "path": "experiments/fogbus6/results/e18_3site_decision_resources.json",
+    "provenance": {
+      "argv": [
+        "--reps",
+        "300",
+        "--warmups",
+        "15",
+        "--out",
+        "/opt/fogbus6/experiments/fogbus6/results/e18_3site_decision_resources.json"
+      ],
+      "driver": "e18_decision_resources.py",
+      "paper_commit": "207a814",
+      "paper_dirty": true,
+      "platform": "Linux-6.1.0-49-amd64-x86_64-with-glibc2.36",
+      "python": "3.13.7",
+      "runtime_commit": "03d45b5",
+      "runtime_dirty": true
+    },
+    "rows": [
+      {
+        "arm": "HEFT",
+        "cpu_ms": {
+          "max": 0.41663000000000117,
+          "median": 0.270569499999998,
+          "min": 0.26479900000001,
+          "n": 300,
+          "p95": 0.2921829999999806
+        },
+        "kind": "decision",
+        "modes": {},
+        "reps": 300,
+        "rss_baseline_mb": 49.750016,
+        "rss_delta_mb": -49.749964152832,
+        "rss_mb": {
+          "max": 51.847168,
+          "median": 51.847168,
+          "min": 51.847168,
+          "n": 1,
+          "p95": 51.847168
+        },
+        "wall_ms": {
+          "max": 0.4147840663790703,
+          "median": 0.2695061266422272,
+          "min": 0.2637924626469612,
+          "n": 300,
+          "p95": 0.29064216651022434
+        },
+        "workload": "MicroTelemetry4"
+      },
+      {
+        "arm": "CPOP",
+        "cpu_ms": {
+          "max": 0.4165990000000175,
+          "median": 0.37775900000003304,
+          "min": 0.3715890000000055,
+          "n": 300,
+          "p95": 0.39729344999999416
+        },
+        "kind": "decision",
+        "modes": {},
+        "reps": 300,
+        "rss_baseline_mb": 49.975296,
+        "rss_delta_mb": -49.975246024704,
+        "rss_mb": {
+          "max": 49.975296,
+          "median": 49.975296,
+          "min": 49.975296,
+          "n": 1,
+          "p95": 49.975296
+        },
+        "wall_ms": {
+          "max": 0.4157833755016327,
+          "median": 0.37662824615836143,
+          "min": 0.37044286727905273,
+          "n": 300,
+          "p95": 0.39634471759200096
+        },
+        "workload": "MicroTelemetry4"
+      },
+      {
+        "arm": "RT-SANE",
+        "cpu_ms": {
+          "max": 0.148808999999972,
+          "median": 0.10263499999998982,
+          "min": 0.10115999999998904,
+          "n": 300,
+          "p95": 0.11336345000002024
+        },
+        "kind": "decision",
+        "modes": {},
+        "reps": 300,
+        "rss_baseline_mb": 49.975296,
+        "rss_delta_mb": -49.975246024704,
+        "rss_mb": {
+          "max": 49.975296,
+          "median": 49.975296,
+          "min": 49.975296,
+          "n": 1,
+          "p95": 49.975296
+        },
+        "wall_ms": {
+          "max": 0.14758016914129257,
+          "median": 0.10168598964810371,
+          "min": 0.1002410426735878,
+          "n": 300,
+          "p95": 0.11245235800743104
+        },
+        "workload": "MicroTelemetry4"
+      },
+      {
+        "arm": "GA-DRL",
+        "cpu_ms": {
+          "max": 4.865270999999893,
+          "median": 3.5816979999998555,
+          "min": 3.1958740000002095,
+          "n": 300,
+          "p95": 4.030047000000203
+        },
+        "kind": "decision",
+        "modes": {},
+        "reps": 300,
+        "rss_baseline_mb": 333.316096,
+        "rss_delta_mb": -333.315760467968,
+        "rss_mb": {
+          "max": 335.532032,
+          "median": 335.532032,
+          "min": 335.532032,
+          "n": 164,
+          "p95": 335.532032
+        },
+        "wall_ms": {
+          "max": 4.863519221544266,
+          "median": 3.5795089788734913,
+          "min": 3.193836659193039,
+          "n": 300,
+          "p95": 4.025136958807707
+        },
+        "workload": "MicroTelemetry4"
+      },
+      {
+        "arm": "FogBus6-gate",
+        "cpu_ms": {
+          "max": 0.838308999999704,
+          "median": 0.4740045000000137,
+          "min": 0.46059999999981116,
+          "n": 300,
+          "p95": 0.7616389999999917
+        },
+        "kind": "decision",
+        "modes": {
+          "fused_fast_path": 300
+        },
+        "reps": 300,
+        "rss_baseline_mb": 335.54432,
+        "rss_delta_mb": -335.543984185344,
+        "rss_mb": {
+          "max": 335.814656,
+          "median": 335.814656,
+          "min": 335.814656,
+          "n": 1,
+          "p95": 335.814656
+        },
+        "wall_ms": {
+          "max": 0.8364478126168251,
+          "median": 0.472943764179945,
+          "min": 0.4594540223479271,
+          "n": 300,
+          "p95": 0.7592606358230114
+        },
+        "workload": "MicroTelemetry4"
+      },
+      {
+        "arm": "HEFT",
+        "cpu_ms": {
+          "max": 0.5337190000003211,
+          "median": 0.4910389999999154,
+          "min": 0.4802389999998269,
+          "n": 300,
+          "p95": 0.5090864500000514
+        },
+        "kind": "decision",
+        "modes": {},
+        "reps": 300,
+        "rss_baseline_mb": 335.814656,
+        "rss_delta_mb": -335.814320185344,
+        "rss_mb": {
+          "max": 335.814656,
+          "median": 335.814656,
+          "min": 335.814656,
+          "n": 1,
+          "p95": 335.814656
+        },
+        "wall_ms": {
+          "max": 0.5327137187123299,
+          "median": 0.4900689236819744,
+          "min": 0.47935452312231064,
+          "n": 300,
+          "p95": 0.5079667549580336
+        },
+        "workload": "VideoOcrPipeline6"
+      },
+      {
+        "arm": "CPOP",
+        "cpu_ms": {
+          "max": 3.125954000000153,
+          "median": 0.6748535000000722,
+          "min": 0.6610080000002405,
+          "n": 300,
+          "p95": 0.6940009500000954
+        },
+        "kind": "decision",
+        "modes": {},
+        "reps": 300,
+        "rss_baseline_mb": 335.814656,
+        "rss_delta_mb": -335.814320185344,
+        "rss_mb": {
+          "max": 335.814656,
+          "median": 335.814656,
+          "min": 335.814656,
+          "n": 2,
+          "p95": 335.814656
+        },
+        "wall_ms": {
+          "max": 3.1244568526744843,
+          "median": 0.6739054806530476,
+          "min": 0.6600953638553619,
+          "n": 300,
+          "p95": 0.6929027382284403
+        },
+        "workload": "VideoOcrPipeline6"
+      },
+      {
+        "arm": "RT-SANE",
+        "cpu_ms": {
+          "max": 0.19886000000024495,
+          "median": 0.16802450000019675,
+          "min": 0.1656200000001995,
+          "n": 300,
+          "p95": 0.1792689999997599
+        },
+        "kind": "decision",
+        "modes": {},
+        "reps": 300,
+        "rss_baseline_mb": 335.814656,
+        "rss_delta_mb": -335.814320185344,
+        "rss_mb": {
+          "max": 335.814656,
+          "median": 335.814656,
+          "min": 335.814656,
+          "n": 1,
+          "p95": 335.814656
+        },
+        "wall_ms": {
+          "max": 0.19806250929832458,
+          "median": 0.16711140051484108,
+          "min": 0.16472209244966507,
+          "n": 300,
+          "p95": 0.17824508249759674
+        },
+        "workload": "VideoOcrPipeline6"
+      },
+      {
+        "arm": "GA-DRL",
+        "cpu_ms": {
+          "max": 5.078890000000058,
+          "median": 4.964575499999846,
+          "min": 4.909320000000328,
+          "n": 300,
+          "p95": 5.024471049999857
+        },
+        "kind": "decision",
+        "modes": {},
+        "reps": 300,
+        "rss_baseline_mb": 336.084992,
+        "rss_delta_mb": -336.084655915008,
+        "rss_mb": {
+          "max": 336.084992,
+          "median": 336.084992,
+          "min": 336.084992,
+          "n": 225,
+          "p95": 336.08499200000006
+        },
+        "wall_ms": {
+          "max": 5.076611414551735,
+          "median": 4.961635451763868,
+          "min": 4.907038994133472,
+          "n": 300,
+          "p95": 5.024663265794516
+        },
+        "workload": "VideoOcrPipeline6"
+      },
+      {
+        "arm": "FogBus6-gate",
+        "cpu_ms": {
+          "max": 0.7289190000001611,
+          "median": 0.6835739999999646,
+          "min": 0.667059000000414,
+          "n": 300,
+          "p95": 0.7038549999998089
+        },
+        "kind": "decision",
+        "modes": {
+          "fused_fast_path": 300
+        },
+        "reps": 300,
+        "rss_baseline_mb": 336.093184,
+        "rss_delta_mb": -336.092847906816,
+        "rss_mb": {
+          "max": 336.093184,
+          "median": 336.093184,
+          "min": 336.093184,
+          "n": 2,
+          "p95": 336.093184
+        },
+        "wall_ms": {
+          "max": 0.7275762036442757,
+          "median": 0.6825802847743034,
+          "min": 0.6658760830760002,
+          "n": 300,
+          "p95": 0.7027422077953815
+        },
+        "workload": "VideoOcrPipeline6"
+      },
+      {
+        "arm": "HEFT",
+        "cpu_ms": {
+          "max": 0.5227389999999943,
+          "median": 0.42697899999977196,
+          "min": 0.4180990000000051,
+          "n": 300,
+          "p95": 0.44858604999982177
+        },
+        "kind": "decision",
+        "modes": {},
+        "reps": 300,
+        "rss_baseline_mb": 336.093184,
+        "rss_delta_mb": -336.092847906816,
+        "rss_mb": {
+          "max": 336.093184,
+          "median": 336.093184,
+          "min": 336.093184,
+          "n": 1,
+          "p95": 336.093184
+        },
+        "wall_ms": {
+          "max": 0.5214745178818703,
+          "median": 0.42565353214740753,
+          "min": 0.41710399091243744,
+          "n": 300,
+          "p95": 0.4475134890526533
+        },
+        "workload": "MedicalStreamAnalytics8"
+      },
+      {
+        "arm": "CPOP",
+        "cpu_ms": {
+          "max": 0.5369189999999691,
+          "median": 0.49556949999995936,
+          "min": 0.4835590000000778,
+          "n": 300,
+          "p95": 0.5123824999999638
+        },
+        "kind": "decision",
+        "modes": {},
+        "reps": 300,
+        "rss_baseline_mb": 336.093184,
+        "rss_delta_mb": -336.092847906816,
+        "rss_mb": {
+          "max": 336.093184,
+          "median": 336.093184,
+          "min": 336.093184,
+          "n": 1,
+          "p95": 336.093184
+        },
+        "wall_ms": {
+          "max": 0.5358746275305748,
+          "median": 0.4945038817822933,
+          "min": 0.48266351222991943,
+          "n": 300,
+          "p95": 0.5113538354635239
+        },
+        "workload": "MedicalStreamAnalytics8"
+      },
+      {
+        "arm": "RT-SANE",
+        "cpu_ms": {
+          "max": 0.2080890000000224,
+          "median": 0.17472949999985943,
+          "min": 0.1713400000005194,
+          "n": 300,
+          "p95": 0.1886345000003953
+        },
+        "kind": "decision",
+        "modes": {},
+        "reps": 300,
+        "rss_baseline_mb": 336.093184,
+        "rss_delta_mb": -336.092847906816,
+        "rss_mb": {
+          "max": 336.093184,
+          "median": 336.093184,
+          "min": 336.093184,
+          "n": 1,
+          "p95": 336.093184
+        },
+        "wall_ms": {
+          "max": 0.20713172852993011,
+          "median": 0.17380109056830406,
+          "min": 0.17026253044605255,
+          "n": 300,
+          "p95": 0.1877135131508112
+        },
+        "workload": "MedicalStreamAnalytics8"
+      },
+      {
+        "arm": "GA-DRL",
+        "cpu_ms": {
+          "max": 9.438342000000155,
+          "median": 6.550362000000476,
+          "min": 6.475276999999835,
+          "n": 300,
+          "p95": 6.608305549999871
+        },
+        "kind": "decision",
+        "modes": {},
+        "reps": 300,
+        "rss_baseline_mb": 336.36352,
+        "rss_delta_mb": -336.36318363648,
+        "rss_mb": {
+          "max": 336.36352,
+          "median": 336.36352,
+          "min": 336.36352,
+          "n": 300,
+          "p95": 336.36352
+        },
+        "wall_ms": {
+          "max": 9.435896761715412,
+          "median": 6.548437289893627,
+          "min": 6.473122164607048,
+          "n": 300,
+          "p95": 6.606812123209238
+        },
+        "workload": "MedicalStreamAnalytics8"
+      },
+      {
+        "arm": "FogBus6-gate",
+        "cpu_ms": {
+          "max": 0.8542890000011738,
+          "median": 0.8009135000000001,
+          "min": 0.7812180000001945,
+          "n": 300,
+          "p95": 0.8229030000001636
+        },
+        "kind": "decision",
+        "modes": {
+          "twin_shielded_drl": 300
+        },
+        "reps": 300,
+        "rss_baseline_mb": 336.36352,
+        "rss_delta_mb": -336.36318363648,
+        "rss_mb": {
+          "max": 336.36352,
+          "median": 336.36352,
+          "min": 336.36352,
+          "n": 2,
+          "p95": 336.36352
+        },
+        "wall_ms": {
+          "max": 0.8531380444765091,
+          "median": 0.7998566143214703,
+          "min": 0.7800264284014702,
+          "n": 300,
+          "p95": 0.8221589494496584
+        },
+        "workload": "MedicalStreamAnalytics8"
+      }
+    ]
+  },
+  "design": {
+    "arms": [
+      "OHNSGA"
+    ],
+    "boundaries": {
+      "data_plane": "'Data has sent' -> 'The result is'",
+      "setup": "user log first line -> 'Data has sent'"
+    },
+    "progress": "live",
+    "question": "do the scheduler differences hold on the live three-site continuum under native and 60 ms WAN cloud regimes?",
+    "regime": "wan60",
+    "requests_per_cell": 30,
+    "warmup_per_cell": 3,
+    "workloads": [
+      "DeFogTrafficONNX5"
+    ]
+  },
+  "experiment": "e22_sota_schedulers",
+  "failures": [
+    {
+      "cell": {
+        "app_id": "S50",
+        "application": "DeFogTrafficONNX5",
+        "arm": "OHNSGA",
+        "cell_note": null,
+        "executed_application": "DeFogTrafficONNX5",
+        "kind": "scheduler_request",
+        "port": 50139,
+        "regime": "wan60",
+        "routed_mode": "distributed",
+        "scheduler": "OHNSGA",
+        "trial": 9,
+        "warm": false
+      },
+      "error": "RuntimeError",
+      "message": "FAIL no result for DeFogTrafficONNX5 on port 50139 after 22s: no error line in the client log"
+    },
+    {
+      "cell": {
+        "app_id": "S50",
+        "application": "DeFogTrafficONNX5",
+        "arm": "OHNSGA",
+        "cell_note": null,
+        "executed_application": "DeFogTrafficONNX5",
+        "kind": "scheduler_request",
+        "port": 50140,
+        "regime": "wan60",
+        "routed_mode": "distributed",
+        "scheduler": "OHNSGA",
+        "trial": 10,
+        "warm": false
+      },
+      "error": "RuntimeError",
+      "message": "FAIL no result for DeFogTrafficONNX5 on port 50140 after 22s: no error line in the client log"
+    },
+    {
+      "cell": {
+        "app_id": "S50",
+        "application": "DeFogTrafficONNX5",
+        "arm": "OHNSGA",
+        "cell_note": null,
+        "executed_application": "DeFogTrafficONNX5",
+        "kind": "scheduler_request",
+        "port": 50141,
+        "regime": "wan60",
+        "routed_mode": "distributed",
+        "scheduler": "OHNSGA",
+        "trial": 11,
+        "warm": false
+      },
+      "error": "RuntimeError",
+      "message": "FAIL no result for DeFogTrafficONNX5 on port 50141 after 22s: no error line in the client log"
+    },
+    {
+      "cell": {
+        "app_id": "S50",
+        "application": "DeFogTrafficONNX5",
+        "arm": "OHNSGA",
+        "cell_note": null,
+        "executed_application": "DeFogTrafficONNX5",
+        "kind": "scheduler_request",
+        "port": 50142,
+        "regime": "wan60",
+        "routed_mode": "distributed",
+        "scheduler": "OHNSGA",
+        "trial": 12,
+        "warm": false
+      },
+      "error": "RuntimeError",
+      "message": "FAIL no result for DeFogTrafficONNX5 on port 50142 after 22s: no error line in the client log"
+    },
+    {
+      "cell": {
+        "app_id": "S50",
+        "application": "DeFogTrafficONNX5",
+        "arm": "OHNSGA",
+        "cell_note": null,
+        "executed_application": "DeFogTrafficONNX5",
+        "kind": "scheduler_request",
+        "port": 50143,
+        "regime": "wan60",
+        "routed_mode": "distributed",
+        "scheduler": "OHNSGA",
+        "trial": 13,
+        "warm": false
+      },
+      "error": "RuntimeError",
+      "message": "FAIL no result for DeFogTrafficONNX5 on port 50143 after 22s: no error line in the client log"
+    },
+    {
+      "cell": {
+        "app_id": "S50",
+        "application": "DeFogTrafficONNX5",
+        "arm": "OHNSGA",
+        "cell_note": null,
+        "executed_application": "DeFogTrafficONNX5",
+        "kind": "scheduler_request",
+        "port": 50144,
+        "regime": "wan60",
+        "routed_mode": "distributed",
+        "scheduler": "OHNSGA",
+        "trial": 14,
+        "warm": false
+      },
+      "error": "RuntimeError",
+      "message": "FAIL no result for DeFogTrafficONNX5 on port 50144 after 22s: no error line in the client log"
+    },
+    {
+      "cell": {
+        "app_id": "S50",
+        "application": "DeFogTrafficONNX5",
+        "arm": "OHNSGA",
+        "cell_note": null,
+        "executed_application": "DeFogTrafficONNX5",
+        "kind": "scheduler_request",
+        "port": 50145,
+        "regime": "wan60",
+        "routed_mode": "distributed",
+        "scheduler": "OHNSGA",
+        "trial": 15,
+        "warm": false
+      },
+      "error": "RuntimeError",
+      "message": "FAIL no result for DeFogTrafficONNX5 on port 50145 after 22s: no error line in the client log"
+    },
+    {
+      "cell": {
+        "app_id": "S50",
+        "application": "DeFogTrafficONNX5",
+        "arm": "OHNSGA",
+        "cell_note": null,
+        "executed_application": "DeFogTrafficONNX5",
+        "kind": "scheduler_request",
+        "port": 50146,
+        "regime": "wan60",
+        "routed_mode": "distributed",
+        "scheduler": "OHNSGA",
+        "trial": 16,
+        "warm": false
+      },
+      "error": "RuntimeError",
+      "message": "FAIL no result for DeFogTrafficONNX5 on port 50146 after 22s: no error line in the client log"
+    },
+    {
+      "cell": {
+        "app_id": "S50",
+        "application": "DeFogTrafficONNX5",
+        "arm": "OHNSGA",
+        "cell_note": null,
+        "executed_application": "DeFogTrafficONNX5",
+        "kind": "scheduler_request",
+        "port": 50147,
+        "regime": "wan60",
+        "routed_mode": "distributed",
+        "scheduler": "OHNSGA",
+        "trial": 17,
+        "warm": false
+      },
+      "error": "RuntimeError",
+      "message": "FAIL no result for DeFogTrafficONNX5 on port 50147 after 22s: no error line in the client log"
+    },
+    {
+      "cell": {
+        "app_id": "S50",
+        "application": "DeFogTrafficONNX5",
+        "arm": "OHNSGA",
+        "cell_note": null,
+        "executed_application": "DeFogTrafficONNX5",
+        "kind": "scheduler_request",
+        "port": 50148,
+        "regime": "wan60",
+        "routed_mode": "distributed",
+        "scheduler": "OHNSGA",
+        "trial": 18,
+        "warm": false
+      },
+      "error": "RuntimeError",
+      "message": "FAIL no result for DeFogTrafficONNX5 on port 50148 after 22s: no error line in the client log"
+    },
+    {
+      "cell": {
+        "app_id": "S50",
+        "application": "DeFogTrafficONNX5",
+        "arm": "OHNSGA",
+        "cell_note": null,
+        "executed_application": "DeFogTrafficONNX5",
+        "kind": "scheduler_request",
+        "port": 50149,
+        "regime": "wan60",
+        "routed_mode": "distributed",
+        "scheduler": "OHNSGA",
+        "trial": 19,
+        "warm": false
+      },
+      "error": "RuntimeError",
+      "message": "FAIL no result for DeFogTrafficONNX5 on port 50149 after 22s: no error line in the client log"
+    },
+    {
+      "cell": {
+        "app_id": "S50",
+        "application": "DeFogTrafficONNX5",
+        "arm": "OHNSGA",
+        "cell_note": null,
+        "executed_application": "DeFogTrafficONNX5",
+        "kind": "scheduler_request",
+        "port": 50150,
+        "regime": "wan60",
+        "routed_mode": "distributed",
+        "scheduler": "OHNSGA",
+        "trial": 20,
+        "warm": false
+      },
+      "error": "RuntimeError",
+      "message": "FAIL no result for DeFogTrafficONNX5 on port 50150 after 22s: no error line in the client log"
+    },
+    {
+      "cell": {
+        "app_id": "S50",
+        "application": "DeFogTrafficONNX5",
+        "arm": "OHNSGA",
+        "cell_note": null,
+        "executed_application": "DeFogTrafficONNX5",
+        "kind": "scheduler_request",
+        "port": 50151,
+        "regime": "wan60",
+        "routed_mode": "distributed",
+        "scheduler": "OHNSGA",
+        "trial": 21,
+        "warm": false
+      },
+      "error": "RuntimeError",
+      "message": "FAIL no result for DeFogTrafficONNX5 on port 50151 after 22s: no error line in the client log"
+    },
+    {
+      "cell": {
+        "app_id": "S50",
+        "application": "DeFogTrafficONNX5",
+        "arm": "OHNSGA",
+        "cell_note": null,
+        "executed_application": "DeFogTrafficONNX5",
+        "kind": "scheduler_request",
+        "port": 50152,
+        "regime": "wan60",
+        "routed_mode": "distributed",
+        "scheduler": "OHNSGA",
+        "trial": 22,
+        "warm": false
+      },
+      "error": "RuntimeError",
+      "message": "FAIL no result for DeFogTrafficONNX5 on port 50152 after 22s: no error line in the client log"
+    },
+    {
+      "cell": {
+        "app_id": "S50",
+        "application": "DeFogTrafficONNX5",
+        "arm": "OHNSGA",
+        "cell_note": null,
+        "executed_application": "DeFogTrafficONNX5",
+        "kind": "scheduler_request",
+        "port": 50153,
+        "regime": "wan60",
+        "routed_mode": "distributed",
+        "scheduler": "OHNSGA",
+        "trial": 23,
+        "warm": false
+      },
+      "error": "RuntimeError",
+      "message": "FAIL no result for DeFogTrafficONNX5 on port 50153 after 22s: no error line in the client log"
+    },
+    {
+      "cell": {
+        "app_id": "S50",
+        "application": "DeFogTrafficONNX5",
+        "arm": "OHNSGA",
+        "cell_note": null,
+        "executed_application": "DeFogTrafficONNX5",
+        "kind": "scheduler_request",
+        "port": 50154,
+        "regime": "wan60",
+        "routed_mode": "distributed",
+        "scheduler": "OHNSGA",
+        "trial": 24,
+        "warm": false
+      },
+      "error": "RuntimeError",
+      "message": "FAIL no result for DeFogTrafficONNX5 on port 50154 after 22s: no error line in the client log"
+    },
+    {
+      "cell": {
+        "app_id": "S50",
+        "application": "DeFogTrafficONNX5",
+        "arm": "OHNSGA",
+        "cell_note": null,
+        "executed_application": "DeFogTrafficONNX5",
+        "kind": "scheduler_request",
+        "port": 50155,
+        "regime": "wan60",
+        "routed_mode": "distributed",
+        "scheduler": "OHNSGA",
+        "trial": 25,
+        "warm": false
+      },
+      "error": "RuntimeError",
+      "message": "FAIL no result for DeFogTrafficONNX5 on port 50155 after 22s: no error line in the client log"
+    },
+    {
+      "cell": {
+        "app_id": "S50",
+        "application": "DeFogTrafficONNX5",
+        "arm": "OHNSGA",
+        "cell_note": null,
+        "executed_application": "DeFogTrafficONNX5",
+        "kind": "scheduler_request",
+        "port": 50156,
+        "regime": "wan60",
+        "routed_mode": "distributed",
+        "scheduler": "OHNSGA",
+        "trial": 26,
+        "warm": false
+      },
+      "error": "RuntimeError",
+      "message": "FAIL no result for DeFogTrafficONNX5 on port 50156 after 22s: no error line in the client log"
+    },
+    {
+      "cell": {
+        "app_id": "S50",
+        "application": "DeFogTrafficONNX5",
+        "arm": "OHNSGA",
+        "cell_note": null,
+        "executed_application": "DeFogTrafficONNX5",
+        "kind": "scheduler_request",
+        "port": 50157,
+        "regime": "wan60",
+        "routed_mode": "distributed",
+        "scheduler": "OHNSGA",
+        "trial": 27,
+        "warm": false
+      },
+      "error": "RuntimeError",
+      "message": "FAIL no result for DeFogTrafficONNX5 on port 50157 after 22s: no error line in the client log"
+    },
+    {
+      "cell": {
+        "app_id": "S50",
+        "application": "DeFogTrafficONNX5",
+        "arm": "OHNSGA",
+        "cell_note": null,
+        "executed_application": "DeFogTrafficONNX5",
+        "kind": "scheduler_request",
+        "port": 50158,
+        "regime": "wan60",
+        "routed_mode": "distributed",
+        "scheduler": "OHNSGA",
+        "trial": 28,
+        "warm": false
+      },
+      "error": "RuntimeError",
+      "message": "FAIL no result for DeFogTrafficONNX5 on port 50158 after 22s: no error line in the client log"
+    },
+    {
+      "cell": {
+        "app_id": "S50",
+        "application": "DeFogTrafficONNX5",
+        "arm": "OHNSGA",
+        "cell_note": null,
+        "executed_application": "DeFogTrafficONNX5",
+        "kind": "scheduler_request",
+        "port": 50159,
+        "regime": "wan60",
+        "routed_mode": "distributed",
+        "scheduler": "OHNSGA",
+        "trial": 29,
+        "warm": false
+      },
+      "error": "RuntimeError",
+      "message": "FAIL no result for DeFogTrafficONNX5 on port 50159 after 22s: no error line in the client log"
+    },
+    {
+      "cell": {
+        "app_id": "S50",
+        "application": "DeFogTrafficONNX5",
+        "arm": "OHNSGA",
+        "cell_note": null,
+        "executed_application": "DeFogTrafficONNX5",
+        "kind": "scheduler_request",
+        "port": 50160,
+        "regime": "wan60",
+        "routed_mode": "distributed",
+        "scheduler": "OHNSGA",
+        "trial": 30,
+        "warm": false
+      },
+      "error": "RuntimeError",
+      "message": "FAIL no result for DeFogTrafficONNX5 on port 50160 after 22s: no error line in the client log"
+    },
+    {
+      "cell": {
+        "app_id": "S50",
+        "application": "DeFogTrafficONNX5",
+        "arm": "OHNSGA",
+        "cell_note": null,
+        "executed_application": "DeFogTrafficONNX5",
+        "kind": "scheduler_request",
+        "port": 50161,
+        "regime": "wan60",
+        "routed_mode": "distributed",
+        "scheduler": "OHNSGA",
+        "trial": 31,
+        "warm": false
+      },
+      "error": "RuntimeError",
+      "message": "FAIL no result for DeFogTrafficONNX5 on port 50161 after 22s: no error line in the client log"
+    },
+    {
+      "cell": {
+        "app_id": "S50",
+        "application": "DeFogTrafficONNX5",
+        "arm": "OHNSGA",
+        "cell_note": null,
+        "executed_application": "DeFogTrafficONNX5",
+        "kind": "scheduler_request",
+        "port": 50162,
+        "regime": "wan60",
+        "routed_mode": "distributed",
+        "scheduler": "OHNSGA",
+        "trial": 32,
+        "warm": false
+      },
+      "error": "RuntimeError",
+      "message": "FAIL no result for DeFogTrafficONNX5 on port 50162 after 22s: no error line in the client log"
+    }
+  ],
+  "mode": "live",
+  "provenance": {
+    "argv": [],
+    "driver": "-",
+    "paper_commit": "207a814",
+    "paper_dirty": true,
+    "platform": "Linux-6.1.0-49-amd64-x86_64-with-glibc2.36",
+    "python": "3.13.7",
+    "runtime_commit": "03d45b5",
+    "runtime_dirty": true,
+    "timestamp": "2026-12-18T12:22:01+00:00"
+  },
+  "regime": "wan60",
+  "rows": [
+    {
+      "app_id": "S50",
+      "application": "DeFogTrafficONNX5",
+      "arm": "OHNSGA",
+      "cell_note": null,
+      "data_ms": 360.0,
+      "decision_ms": 128.913086,
+      "executed_application": "DeFogTrafficONNX5",
+      "kind": "scheduler_request",
+      "makespan_ms": 360.0,
+      "ok": true,
+      "port": 50130,
+      "regime": "wan60",
+      "routed_mode": "distributed",
+      "scheduler": "OHNSGA",
+      "setup_ms": 4343.0,
+      "trial": 0,
+      "wall_ms": 4703.0,
+      "warm": true
+    },
+    {
+      "app_id": "S50",
+      "application": "DeFogTrafficONNX5",
+      "arm": "OHNSGA",
+      "cell_note": null,
+      "data_ms": 252.0,
+      "decision_ms": 89.901123,
+      "executed_application": "DeFogTrafficONNX5",
+      "kind": "scheduler_request",
+      "makespan_ms": 252.0,
+      "ok": true,
+      "port": 50131,
+      "regime": "wan60",
+      "routed_mode": "distributed",
+      "scheduler": "OHNSGA",
+      "setup_ms": 3190.0,
+      "trial": 1,
+      "wall_ms": 3442.0,
+      "warm": true
+    },
+    {
+      "app_id": "S50",
+      "application": "DeFogTrafficONNX5",
+      "arm": "OHNSGA",
+      "cell_note": null,
+      "data_ms": 162.0,
+      "decision_ms": 87.037842,
+      "executed_application": "DeFogTrafficONNX5",
+      "kind": "scheduler_request",
+      "makespan_ms": 162.0,
+      "ok": true,
+      "port": 50132,
+      "regime": "wan60",
+      "routed_mode": "distributed",
+      "scheduler": "OHNSGA",
+      "setup_ms": 4379.0,
+      "trial": 2,
+      "wall_ms": 4541.0,
+      "warm": true
+    },
+    {
+      "app_id": "S50",
+      "application": "DeFogTrafficONNX5",
+      "arm": "OHNSGA",
+      "cell_note": null,
+      "data_ms": 691.0,
+      "decision_ms": 87.27002,
+      "executed_application": "DeFogTrafficONNX5",
+      "kind": "scheduler_request",
+      "makespan_ms": 691.0,
+      "ok": true,
+      "port": 50133,
+      "regime": "wan60",
+      "routed_mode": "distributed",
+      "scheduler": "OHNSGA",
+      "setup_ms": 7414.0,
+      "trial": 3,
+      "wall_ms": 8105.0,
+      "warm": false
+    },
+    {
+      "app_id": "S50",
+      "application": "DeFogTrafficONNX5",
+      "arm": "OHNSGA",
+      "cell_note": null,
+      "data_ms": 483.0,
+      "decision_ms": 71.831787,
+      "executed_application": "DeFogTrafficONNX5",
+      "kind": "scheduler_request",
+      "makespan_ms": 483.0,
+      "ok": true,
+      "port": 50134,
+      "regime": "wan60",
+      "routed_mode": "distributed",
+      "scheduler": "OHNSGA",
+      "setup_ms": 4395.0,
+      "trial": 4,
+      "wall_ms": 4878.0,
+      "warm": false
+    },
+    {
+      "app_id": "S50",
+      "application": "DeFogTrafficONNX5",
+      "arm": "OHNSGA",
+      "cell_note": null,
+      "data_ms": 1659.0,
+      "decision_ms": 150.859375,
+      "executed_application": "DeFogTrafficONNX5",
+      "kind": "scheduler_request",
+      "makespan_ms": 1659.0,
+      "ok": true,
+      "port": 50135,
+      "regime": "wan60",
+      "routed_mode": "distributed",
+      "scheduler": "OHNSGA",
+      "setup_ms": 8117.0,
+      "trial": 5,
+      "wall_ms": 9776.0,
+      "warm": false
+    },
+    {
+      "app_id": "S50",
+      "application": "DeFogTrafficONNX5",
+      "arm": "OHNSGA",
+      "cell_note": null,
+      "data_ms": 789.0,
+      "decision_ms": 70.539062,
+      "executed_application": "DeFogTrafficONNX5",
+      "kind": "scheduler_request",
+      "makespan_ms": 789.0,
+      "ok": true,
+      "port": 50136,
+      "regime": "wan60",
+      "routed_mode": "distributed",
+      "scheduler": "OHNSGA",
+      "setup_ms": 12312.0,
+      "trial": 6,
+      "wall_ms": 13101.0,
+      "warm": false
+    },
+    {
+      "app_id": "S50",
+      "application": "DeFogTrafficONNX5",
+      "arm": "OHNSGA",
+      "cell_note": null,
+      "data_ms": 339.0,
+      "decision_ms": 75.477539,
+      "executed_application": "DeFogTrafficONNX5",
+      "kind": "scheduler_request",
+      "makespan_ms": 339.0,
+      "ok": true,
+      "port": 50137,
+      "regime": "wan60",
+      "routed_mode": "distributed",
+      "scheduler": "OHNSGA",
+      "setup_ms": 3145.0,
+      "trial": 7,
+      "wall_ms": 3484.0,
+      "warm": false
+    },
+    {
+      "app_id": "S50",
+      "application": "DeFogTrafficONNX5",
+      "arm": "OHNSGA",
+      "cell_note": null,
+      "data_ms": 814.0,
+      "decision_ms": 76.419678,
+      "executed_application": "DeFogTrafficONNX5",
+      "kind": "scheduler_request",
+      "makespan_ms": 814.0,
+      "ok": true,
+      "port": 50138,
+      "regime": "wan60",
+      "routed_mode": "distributed",
+      "scheduler": "OHNSGA",
+      "setup_ms": 4613.0,
+      "trial": 8,
+      "wall_ms": 5427.0,
+      "warm": false
+    }
+  ],
+  "summary": [
+    {
+      "app_id": "S50",
+      "arm": "OHNSGA",
+      "data_ms": {
+        "max": 1659.0,
+        "median": 740.0,
+        "min": 339.0,
+        "n": 6,
+        "p95": 1659.0
+      },
+      "decision_ms": {
+        "max": 150.859375,
+        "median": 75.948609,
+        "min": 70.539062,
+        "n": 6,
+        "p95": 150.859375
+      },
+      "makespan_ms": {
+        "max": 1659.0,
+        "median": 740.0,
+        "min": 339.0,
+        "n": 6,
+        "p95": 1659.0
+      },
+      "n": 6,
+      "regime": "wan60",
+      "wall_ms": {
+        "max": 13101.0,
+        "median": 6766.0,
+        "min": 3484.0,
+        "n": 6,
+        "p95": 13101.0
+      },
+      "workload": "DeFogTrafficONNX5"
+    }
+  ]
+}

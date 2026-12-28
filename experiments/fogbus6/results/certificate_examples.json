@@ -1,0 +1,123 @@
+{
+  "counts": {
+    "attempted": 5,
+    "failures": 0,
+    "rows": 5
+  },
+  "design": {
+    "n_samples": 4,
+    "placement_sample_limit": 1500,
+    "profile": "emulated",
+    "purpose": "worked examples, not an experiment",
+    "sigma_ep_ms": 0.7354
+  },
+  "experiment": "certificate_examples",
+  "failures": [],
+  "provenance": {
+    "argv": [],
+    "driver": "certificate_examples.py",
+    "paper_commit": "0200ae6",
+    "paper_dirty": true,
+    "platform": "Linux-6.1.0-49-amd64-x86_64-with-glibc2.36",
+    "python": "3.13.7",
+    "runtime_commit": "373a029",
+    "runtime_dirty": true
+  },
+  "rows": [
+    {
+      "delta_basis": "bounded",
+      "delta_lower_ms": 0.013333333333333308,
+      "delta_upper_ms": 0.026666666666666727,
+      "failures": [
+        "placement range [0.01333, 0.02667] ms lies entirely below the detection floor MDD = 1.457 ms (sigma_ep = 0.7354 ms, n_samples = 4): no pair of feasible placements is distinguishable at this design"
+      ],
+      "family": "fused",
+      "imbalance_scale": "normalized",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "mdd_statistic": "both",
+      "passed": false,
+      "placements": 6,
+      "rho": 1.0,
+      "separable": false,
+      "shield_yield": 0.0,
+      "spec": "physical",
+      "workload": "W1_micro"
+    },
+    {
+      "delta_basis": "bounded",
+      "delta_lower_ms": 131.26215114666667,
+      "delta_upper_ms": 131.26881781333333,
+      "failures": [],
+      "family": "all",
+      "imbalance_scale": "normalized",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "mdd_statistic": "both",
+      "passed": true,
+      "placements": 1296,
+      "rho": 1.0,
+      "separable": true,
+      "shield_yield": 0.0,
+      "spec": "physical",
+      "workload": "W1_micro"
+    },
+    {
+      "delta_basis": "bounded",
+      "delta_lower_ms": 131.26215114666667,
+      "delta_upper_ms": 131.26881781333333,
+      "failures": [
+        "shaping dominance: kappa = 1.036 exceeds kappa_max = 1, i.e. the shaping terms move 1.036x more across placements (spread 0.1529) than the objective terms (spread 0.1476); remove or down-weight ['imbalance', 'overload']",
+        "ordinal alignment: rho = 0.7737 is below rho_min = 0.9 over 197598 comparable pairs (152876 concordant, 44722 discordant; 1965 tied in J, 1271 tied in the reward): the reward ranks placements differently from the objective"
+      ],
+      "family": "all",
+      "imbalance_scale": "normalized",
+      "kappa": 1.0359022165862115,
+      "mdd_ms": 1.4568420387250793,
+      "mdd_statistic": "both",
+      "passed": false,
+      "placements": 1296,
+      "rho": 0.7736717982975536,
+      "separable": true,
+      "shield_yield": 0.0,
+      "spec": "shipped",
+      "workload": "W1_micro"
+    },
+    {
+      "delta_basis": "bounded",
+      "delta_lower_ms": 734.2611253333333,
+      "delta_upper_ms": 873.8444586666667,
+      "failures": [],
+      "family": "all",
+      "imbalance_scale": "normalized",
+      "kappa": 0.0,
+      "mdd_ms": 1.4568420387250793,
+      "mdd_statistic": "both",
+      "passed": true,
+      "placements": 1500,
+      "rho": 0.9793235059880689,
+      "separable": true,
+      "shield_yield": 0.16666666666666666,
+      "spec": "physical",
+      "workload": "W2_video"
+    },
+    {
+      "delta_basis": "bounded",
+      "delta_lower_ms": 734.2611253333333,
+      "delta_upper_ms": 873.8444586666667,
+      "failures": [],
+      "family": "all",
+      "imbalance_scale": "normalized",
+      "kappa": 0.3685482276787661,
+      "mdd_ms": 1.4568420387250793,
+      "mdd_statistic": "both",
+      "passed": true,
+      "placements": 1500,
+      "rho": 0.9201340365745541,
+      "separable": true,
+      "shield_yield": 0.16666666666666666,
+      "spec": "shipped",
+      "workload": "W2_video"
+    }
+  ]
+}

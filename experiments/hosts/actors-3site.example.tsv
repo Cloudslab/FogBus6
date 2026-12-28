@@ -1,0 +1,19 @@
+# Example three-site actor file for local/private continuum deployments.
+# Columns: ssh_host|bindIP|cpu_quota|port|tier
+# Addresses are RFC 5737 documentation addresses; replace them with your
+# own reachable hosts. Quotas reproduce the 500/1000/4000 ms/s capacity
+# convention on a four-vCPU-class machine.
+fb6-edge1|198.51.100.11|50%|50000|edge
+fb6-edge2|198.51.100.12|50%|50001|edge
+fb6-edge3|198.51.100.13|50%|50002|edge
+fb6-edge4|198.51.100.14|50%|50003|edge
+fb6-edge5|198.51.100.15|50%|50004|edge
+fb6-edge6|198.51.100.16|50%|50005|edge
+fb6-edge7|198.51.100.17|50%|50006|edge
+fb6-edge8|198.51.100.18|50%|50007|edge
+fb6-fog1|198.51.100.19|100%|50008|fog
+fb6-fog2|198.51.100.20|100%|50009|fog
+fb6-cloud1|198.51.100.21|-|50010|cloud
+fb6-cloud2|198.51.100.22|-|50011|cloud
+fb6-cloud3|198.51.100.23|-|50012|cloud
+fb6-cloud4|198.51.100.24|-|50013|cloud
